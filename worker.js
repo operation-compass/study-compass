@@ -2,7 +2,7 @@ const PUBLIC_HEADER = "question_id,version,subject,grade,unit_major,unit_minor,q
 const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
 
 // Read only the isolated publication tab. Never read MASTER or review sheets.
-function parsePublicCsv(csv) {
+function parsePublicRows(csv) {
   const rows = [], row = []; let cell = "", quoted = false;
   for (let i = 0; i < csv.length; i++) {
     const c = csv[i];
@@ -22,10 +22,26 @@ function parsePublicCsv(csv) {
   }
   if (quoted) throw Error("Unclosed CSV quote");
   row.push(cell); if (row.some(x => x !== "")) rows.push(row);
-  const header = PUBLIC_HEADER.split(",");
-  if (!rows.length || rows[0].length !== header.length || rows[0].some((v,i) => (i === 0 ? v.replace(/^\uFEFF/, "") : v) !== header[i])) throw Error("Unexpected public schema");
+  const legacy = PUBLIC_HEADER.split(",");
+  if (!rows.length) throw Error("Unexpected public schema");
+  const actual = rows[0].map((v,i)=>i===0?v.replace(/^\uFEFF/,""):v);
+  const hasPriority = actual.length===legacy.length+1 && actual[legacy.length]==="priority";
+  const header = hasPriority ? [...legacy,"priority"] : legacy;
+  if (actual.length!==header.length || actual.some((v,i)=>v!==header[i])) throw Error("Unexpected public schema");
+  if(rows.slice(1).some(cells=>cells.length!==header.length)) throw Error("Bad public question row");
+  return {header, rows:rows.slice(1), hasPriority};
+}
+function legacyPublicCsv(csv){
+  const parsed=parsePublicRows(csv);
+  if(!parsed.hasPriority)return csv;
+  const escape=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  return PUBLIC_HEADER+"\n"+parsed.rows.map(cells=>cells.slice(0,15).map(escape).join(",")).join("\n")+"\n";
+}
+function parsePublicCsv(csv) {
+  const parsed=parsePublicRows(csv);
+  const {header, rows}=parsed;
   const ids = new Set();
-  return rows.slice(1).map(cells => {
+  return rows.map(cells => {
     if (cells.length !== header.length) throw Error("Bad public question row");
     const q = Object.fromEntries(header.map((key,i) => [key,cells[i]]));
     if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
@@ -45,7 +61,7 @@ function parsePublicCsv(csv) {
       unit:q.unit_major === "歴史" ? (period ? "歴史・" + period : "歴史") : q.unit_major,
       unit_id: socialUnit || undefined,
       field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
-      answer, options, ex:q.explanation };
+      answer, options, ex:q.explanation, priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null };
   });
 }
 async function addPublishedQuestions(html, maxQuestions = Infinity) {
@@ -1704,7 +1720,7 @@ const ICE_AGE_DIAGRAM = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0
 const CHIPPED_STONE_IMAGE_PATH = "/media/learning/chipped-stone-tool.svg";
 const CHIPPED_STONE_DIAGRAM = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 460\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">打製石器の模式図</title><desc id=\"desc\">石を打ち欠いて形を整えた石器の一例。実物の写真ではない。</desc><rect width=\"640\" height=\"460\" fill=\"#fffdf9\"/><g stroke=\"#51483d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M322 40 L287 78 254 129 225 193 209 258 228 326 265 382 318 411 369 384 405 328 428 265 411 201 380 138 349 81 Z\" fill=\"#80776b\"/><path d=\"M322 40 287 78 254 129 279 153 321 127 349 81Z\" fill=\"#b6aa98\"/><path d=\"M322 40 349 81 380 138 355 169 321 127Z\" fill=\"#918575\"/><path d=\"M254 129 225 193 209 258 258 248 279 153Z\" fill=\"#9e9383\"/><path d=\"M279 153 321 127 355 169 332 225 258 248Z\" fill=\"#c3b7a5\"/><path d=\"M355 169 380 138 411 201 428 265 384 251 332 225Z\" fill=\"#6c665d\"/><path d=\"M209 258 228 326 265 382 286 326 258 248Z\" fill=\"#776d60\"/><path d=\"M258 248 332 225 384 251 349 312 286 326Z\" fill=\"#a79b88\"/><path d=\"M384 251 428 265 405 328 369 384 349 312Z\" fill=\"#948776\"/><path d=\"M286 326 349 312 369 384 318 411 265 382Z\" fill=\"#b0a38f\"/></g><g fill=\"none\" stroke=\"#e0d6c5\" stroke-width=\"2\" opacity=\".65\"><path d=\"M287 85Q302 98 307 120M239 193Q255 200 266 222M295 164Q304 179 315 188M363 185Q380 203 389 224M286 267Q308 274 329 291M239 287Q251 310 266 322M365 331Q378 345 379 360M291 353Q307 369 318 386\"/></g><g font-family=\"sans-serif\" fill=\"#403b35\"><text x=\"320\" y=\"440\" font-size=\"16\" text-anchor=\"middle\">打製石器の一例（模式図・実物写真ではありません）</text></g></svg>";
 function answerImage(q){if(q.id==="SC-SOC-HIS-000170")return {answer_image_url:"/assets/learning/chipped-stone-tool.webp",answer_image_alt:"石を打ち欠いて形を整えた打製石器の一例。AI生成の参考イメージで、実物写真ではありません。",answer_image_caption:"SHIRUNOERA 作成・AI生成参考イメージ（実物写真ではありません）",answer_image_width:800,answer_image_height:600};return q.id===ANSWER_IMAGE_ID?{answer_image_url:ANSWER_IMAGE_PATH,answer_image_alt:"同じ地形で海面が低下すると浅い海底の一部が陸地になる模式図"}:{};}
-function questionPriority(q){return Object.hasOwn(ADDED_PUBLIC_PRIORITY,q.id)?ADDED_PUBLIC_PRIORITY[q.id]:Object.hasOwn(PUBLIC_PRIORITY,q.id)?PUBLIC_PRIORITY[q.id]:null;}
+function questionPriority(q){return [1,2,3].includes(q.priority)?q.priority:Object.hasOwn(ADDED_PUBLIC_PRIORITY,q.id)?ADDED_PUBLIC_PRIORITY[q.id]:Object.hasOwn(PUBLIC_PRIORITY,q.id)?PUBLIC_PRIORITY[q.id]:null;}
 function socialDisplay(q){
   if(q.subject!=="社会")return {};
   const key=q.field_name+" / "+q.topic_name;
@@ -2041,9 +2057,8 @@ export default {
         const upstream = await fetch(urlCsv, { headers: { Accept: "text/csv" } });
         if (!upstream.ok) throw new Error("csv unavailable");
         const csv = await upstream.text();
-        const header = "question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url";
-        if (csv.replace(/^\uFEFF/, "").split(/\r?\n/)[0] !== header) throw new Error("schema mismatch");
-        return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
+        const legacyCsv=legacyPublicCsv(csv);
+        return new Response(legacyCsv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Cache-Control": "no-store" } });
       } catch (_) {
         return new Response("Question feed unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
       }
