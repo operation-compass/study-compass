@@ -9,6 +9,7 @@ on:
       - 'lessons.html'
       - 'assets/editorial/lessons.json'
       - 'tests/editorial-lessons-browser.test.cjs'
+      - 'tests/editorial-live-links.test.cjs'
       - '.github/workflows/test-public-questions.yml'
   workflow_dispatch:
 
@@ -70,3 +71,14 @@ jobs:
           actual="$(head -n 1 "$csv_file" | tr -d '\r' | sed 's/^\xef\xbb\xbf//')"
           [[ "$actual" == "$expected" ]] || { echo 'Public CSV schema does not match expected 15 columns'; exit 1; }
           echo 'Public CSV header verified (15 columns).'
+
+  verify-editorial-live-links:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public catalog and note URLs (read only)
+        run: node tests/editorial-live-links.test.cjs
