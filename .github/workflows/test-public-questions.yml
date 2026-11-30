@@ -256,7 +256,26 @@ jobs:
             exit 1
           fi
           npx --yes wrangler@4.148.0 preview --name editorial-pr65 --json > "$RUNNER_TEMP/editorial-preview.json"
-          preview_url="$(node -e 'const fs=require("node:fs"),a=require("node:assert/strict");const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));const u=new URL(j.preview.urls[0]);a.equal(u.protocol,"https:");a(u.hostname.endsWith(".workers.dev"));a(!u.username&&!u.password&&!u.port&&!u.search&&!u.hash);process.stdout.write(u.origin)' "$RUNNER_TEMP/editorial-preview.json")"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://editorial-pr65-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify Preview routes without credentials
