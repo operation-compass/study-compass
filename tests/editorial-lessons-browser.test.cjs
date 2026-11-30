@@ -5,7 +5,7 @@ const html=fs.readFileSync('lessons.html','utf8');
 const source=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
 const home=fs.readFileSync('home-v2.html','utf8');
 const rows=source.lessons;
-const catalog={schema:1,questions:rows.flatMap((r,i)=>Array.from({length:[8,12,0][i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))};
+const catalog={schema:1,questions:rows.flatMap((r,i)=>Array.from({length:[8,31,0][i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))};
 catalog.questions.push({id:'fixture-other',subject:'社会',major:'歴史',minor:'弥生時代',display_chapter:'原始・古代',display_section:'弥生時代'});
 const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
 (async()=>{
@@ -45,9 +45,11 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
    const quiz=page.locator('a[href^="/study.html?"]');
    if(i===2){assert.equal(await quiz.count(),0);assert.match(await page.locator('#lessons').innerText(),/公開問題は準備中/)}
-   else {const u=new URL(await quiz.getAttribute('href'),'https://test.invalid');assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会');assert.equal(u.searchParams.get('count'),i===0?'all':'10')}
+   else {const urls=(await quiz.evaluateAll(nodes=>nodes.map(n=>n.href))).map(href=>new URL(href));assert.deepEqual(urls.map(u=>u.searchParams.get('count')),i===0?['5','all']:['5','10','20','all']);for(const u of urls){assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会')}assert.match(await page.locator('.practice-choices').innerText(),i===0?/ALL（8問）/:/ALL（31問）/)}
    assert(await fit(),'detail overflow '+width);assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  // A 12-question unit must not offer 20; it must offer 5, 10 and ALL.
+  feed={...catalog,questions:catalog.questions.filter(q=>!q.id.startsWith('fixture-1-')||Number(q.id.split('-').at(-1))<12)};await page.goto(url(rows[1]));await ready();assert.deepEqual(await page.locator('.practice-choices a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count'))),['5','10','all']);feed=catalog;
   await page.goto(url({display_chapter:'原始・古代',display_section:'弥生時代'}));await ready();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),1);
   await page.goto(url({display_chapter:'原始・古代',display_section:'存在しない単元'}));await ready();assert.equal(await page.locator('a[href^="/study.html?"]').count(),0);
   // Explicitly test the disabled and unpublished gates even when the source rows are enabled.
