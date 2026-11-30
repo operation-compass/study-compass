@@ -77,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -220,7 +220,7 @@ jobs:
 
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -261,6 +261,7 @@ jobs:
           case "$GITHUB_HEAD_REF" in
             feature/unit-editorial-lessons-20261130) export PREVIEW_NAME=editorial-pr65 ;;
             feature/editorial-design-v3-20261130) export PREVIEW_NAME=editorial-v3 ;;
+            feature/paleolithic-video-20261201) export PREVIEW_NAME=editorial-video ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -314,6 +315,21 @@ jobs:
           NODE
           echo "Preview routes verified; production deployment not attempted."
 
+      - name: Verify registered Paleolithic YouTube video
+        if: github.event.pull_request.number == 67
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 20 --get 'https://www.youtube.com/oembed' --data-urlencode 'url=https://www.youtube.com/watch?v=li785WG3yKw' --data-urlencode 'format=json' -o "$RUNNER_TEMP/editorial-video.json"
+          node - "$RUNNER_TEMP/editorial-video.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const info=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          assert.equal(info.provider_name,'YouTube');
+          assert.equal(info.type,'video');
+          assert(typeof info.title==='string'&&info.title.includes('旧石器'),'Video title does not identify the requested unit');
+          assert(typeof info.html==='string'&&info.html.includes('/embed/li785WG3yKw'),'Embed metadata missing');
+          console.log('YouTube oEmbed verified:',info.title,'/ author:',info.author_name);
+          NODE
       - name: Verify actual web fonts and mobile layout in Preview
         if: github.event.pull_request.number == 66
         shell: bash
@@ -352,7 +368,7 @@ jobs:
           NODE
 
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
