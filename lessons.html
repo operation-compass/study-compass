@@ -120,6 +120,7 @@ header a.small:hover{text-decoration:underline}
 .card-index{font-family:var(--latin);font-weight:500}
 .card h3,#editorial h3{font-family:var(--serif);font-weight:600}
 @media(max-width:540px){.brand{letter-spacing:.055em}}
+.article-cover{margin:16px 0 19px}.article-cover .cover{margin:0;object-fit:contain;background:#f0ded9;border:1px solid var(--line)}.article-cover figcaption{font-size:11px;line-height:1.65;margin-top:7px}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/">SHIRUNOERA</a><a class="small" href="/high-school">高校受験へ戻る</a></div></header>
 <main class="wrap"><nav class="trail" aria-label="パンくず"><a href="/high-school">高校受験</a> / 社会 / 歴史 <span id="trail"></span></nav><div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="page-title">単元別解説</h1><p id="subtitle">読む・理解する・問題を解く。</p></div><p id="status" role="status">解説と公開問題を確認しています。</p><div id="lessons"></div><noscript><p>解説ページの表示にはJavaScriptが必要です。<a href="/high-school">一問一答へ進む</a></p></noscript></main>
@@ -132,7 +133,7 @@ const link=(text,url,cls="button")=>{const a=el("a",text,cls);a.href=url;return 
 const pathOf=q=>JSON.stringify([q.major,q.display_chapter,q.display_section]);
 const exactText=(x,max)=>typeof x==="string"&&x.trim().length>0&&x.length<=max;
 function noteLink(value){try{const u=new URL(value);return u.origin==="https://note.com"&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/shirunoera\/n\/n[a-z0-9]+$/.test(u.pathname)?u.href:null}catch{return null}}
-function coverLink(value){try{const u=new URL(value,location.origin);return u.origin===location.origin&&u.pathname.startsWith("/assets/editorial/")&&/\.(webp|png|jpe?g)$/.test(u.pathname)&&!u.search&&!u.hash?u.href:null}catch{return null}}
+function coverLink(value){try{const u=new URL(value,location.origin);if(u.username||u.password||u.hash)return null;if(u.origin===location.origin&&u.pathname.startsWith("/assets/editorial/")&&/\.(webp|png|jpe?g)$/.test(u.pathname)&&!u.search)return u.href;if(u.origin==="https://assets.st-note.com"&&/^\/production\/uploads\/images\/\d+\/rectangle_large_type_2_[a-f0-9]{32}\.(png|jpe?g|webp)$/.test(u.pathname)&&u.search==="?fit=bounds&quality=85&width=1280")return u.href;return null}catch{return null}}
 function videoLink(value){try{const u=new URL(value);const id=u.searchParams.get("v");return u.origin==="https://www.youtube.com"&&u.pathname==="/watch"&&!u.username&&!u.password&&/^[A-Za-z0-9_-]{11}$/.test(id||"")?"https://www.youtube.com/watch?v="+id:null}catch{return null}}
 function validateLessons(payload){
  if(!payload||payload.schema!==1||!Array.isArray(payload.lessons)||payload.lessons.length>1000)throw Error("invalid lesson data");
@@ -163,7 +164,7 @@ function detail(r,counts,rows){
  const basics=el("section",null,"panel");basics.id="basics";basics.append(el("div","01 / BASIC KNOWLEDGE","section-label"),el("h2","まず押さえるポイント"),el("p",r.overview),el("h3","重要用語"));const ul=el("ul",null,"points");for(const p of r.points)ul.append(el("li",p));basics.append(ul);if(Array.isArray(r.terms)&&r.terms.length<=12&&r.terms.every(t=>t&&exactText(t.term,80)&&exactText(t.meaning,300))){const dl=el("dl",null,"terms");for(const t of r.terms)dl.append(el("dt",t.term),el("dd",t.meaning));basics.append(dl)}if(Array.isArray(r.exam_points)&&r.exam_points.length&&r.exam_points.length<=8&&r.exam_points.every(p=>exactText(p,300))){const exam=el("div",null,"exam"),list=el("ul");exam.append(el("h3","入試重要ポイント"));for(const p of r.exam_points)list.append(el("li",p));exam.append(list);basics.append(exam)}root.append(basics);
  const article=el("section",null,"panel");article.id="editorial";article.append(el("div","02 / EDITORIAL","section-label"),el("h2","記事で深く理解する"),el("p","SHIRUNOERA EDITORIAL｜知識には、物語がある。","small"));
  const img=r.web_enabled&&r.article_published?coverLink(r.cover_url):null;
- if(img&&exactText(r.cover_alt,200)){const picture=el("img",null,"cover");picture.src=img;picture.alt=r.cover_alt;picture.loading="lazy";picture.addEventListener("error",()=>picture.remove());article.append(picture)}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
+ if(img&&exactText(r.cover_alt,200)){const figure=el("figure",null,"article-cover"),picture=el("img",null,"cover");picture.alt=r.cover_alt;picture.loading="lazy";picture.decoding="async";picture.referrerPolicy="no-referrer";picture.addEventListener("error",()=>figure.replaceWith(el("div","KNOWLEDGE HAS A STORY.","editorial-mark")),{once:true});figure.append(picture,el("figcaption","SHIRUNOERA EDITORIAL｜記事表紙（歴史を題材としたイメージ）","small"));article.append(figure);picture.src=img}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
  article.append(el("h3",r.title),el("p",r.summary));
  if(r.web_enabled&&r.article_published){const a=link("noteで記事を読む ↗",noteLink(r.note_url));a.target="_blank";a.rel="noopener noreferrer";article.append(a)}else article.append(el("span","記事リンクは掲載確認中です。","unavailable"));
  root.append(article);
