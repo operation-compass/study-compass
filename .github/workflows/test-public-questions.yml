@@ -126,9 +126,21 @@ jobs:
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/shirunoera-runtime" --no-save --no-package-lock wrangler@4.148.0 playwright-core@1.56.1
-          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
+          # Separate immutable assets from Wrangler's generated working files to prevent reload loops.
+          stage="$RUNNER_TEMP/shirunoera-runtime-stage"
+          mkdir -p "$stage/site" "$stage/worker"
+          git archive HEAD | tar -x -C "$stage/site"
+          cp worker.js "$stage/worker/worker.js"
+          node - "$stage" <<'CONFIG'
+          const fs=require('node:fs'),path=require('node:path');
+          const stage=process.argv[2];
+          const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          cfg.assets.directory='../site';
+          fs.writeFileSync(path.join(stage,'worker','wrangler.jsonc'),JSON.stringify(cfg,null,2));
+          CONFIG
+          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/shirunoera-runtime-state" > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; tail -n 35 "$RUNNER_TEMP/shirunoera-runtime.log"' EXIT
+          trap 'kill "$server_pid" 2>/dev/null || true; tail -n 80 "$RUNNER_TEMP/shirunoera-runtime.log"' EXIT
           for attempt in {1..45}; do
             if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
             if [ "$attempt" -eq 45 ]; then exit 1; fi
