@@ -31,6 +31,25 @@ async function checkNote(r){
  assert(title&&normalize(title).includes(normalize(r.title)),'Article title not confirmed: '+r.article_id);
  const og=metas.find(m=>attr(m,'property')==='og:url');
  if(og)assert.equal(attr(og,'content'),r.note_url,'unexpected canonical article');
+ // Retrieve the exact published cover candidate for the existing Genko article.
+ if(r.article_id==='EDIT-0001'){
+  const image=metas.find(m=>attr(m,'property')==='og:image');
+  const candidate=attr(image||'','content').replace(/&amp;/g,'&');
+  if(candidate){
+   const u=new URL(candidate);
+   assert.equal(u.protocol,'https:');assert(!u.username&&!u.password&&!u.hash);
+   console.log('GENKO PUBLIC COVER CANDIDATE:',JSON.stringify({url:u.href,host:u.hostname}));
+   if(u.hostname==='assets.st-note.com'){
+    const response=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'image/*'}});
+    assert(response.ok,'Published image HTTP '+response.status);
+    const ct=response.headers.get('content-type')||'';
+    assert(/^image\/(jpeg|png|webp)(;|$)/i.test(ct),'Unexpected image type');
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    assert(bytes.length>1024&&bytes.length<8*1024*1024,'Unexpected image size');
+    console.log('GENKO COVER FETCH:',ct,bytes.length,'bytes');
+   }
+  }else console.log('GENKO PUBLIC COVER CANDIDATE: none');
+ }
  // A title and successful HTTP response do not prove the full article is free.
  // Free status must be confirmed separately by editorial management.
  console.log('NOTE',r.article_id,'HTTP 200, expected og:title matched; free status not independently determined');
