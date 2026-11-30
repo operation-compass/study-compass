@@ -175,7 +175,7 @@ jobs:
                 await page.goto(base+'/high-school');
                 const entry=page.locator('a[href="/lessons.html"]').first();
                 await entry.click();
-                await page.waitForFunction(()=>document.querySelectorAll('.card').length===3);
+                await page.waitForFunction(n=>document.querySelectorAll('.card').length===n,rows.length);
                 assert(await fit(),'list overflow '+width);
                 for(const r of rows){
                   const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
@@ -184,7 +184,10 @@ jobs:
                   await page.goto(detail);
                   await page.locator('.practice-choices').waitFor();
                   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
-                  assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  if(r.article_id===null){
+                    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+                    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+                  }else assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
                   assert(await fit(),'detail overflow '+width);
                   const countLinks=page.locator('.practice-choices a');
                   const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
