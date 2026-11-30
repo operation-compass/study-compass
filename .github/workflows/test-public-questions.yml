@@ -1,11 +1,16 @@
 name: Study public CSV verification
 on:
   pull_request:
+    types: [opened, reopened, synchronize, closed]
     paths:
       - 'worker.js'
       - 'tests/public-question-feed.test.mjs'
       - 'tests/multi-unit-browser.test.cjs'
       - 'home-v2.html'
+      - 'lessons.html'
+      - 'assets/editorial/lessons.json'
+      - 'tests/editorial-lessons-browser.test.cjs'
+      - 'tests/editorial-live-links.test.cjs'
       - '.github/workflows/test-public-questions.yml'
   workflow_dispatch:
 
@@ -14,6 +19,7 @@ permissions:
 
 jobs:
   verify-public-feed:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +41,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/shirunoera-ui-test" --no-save --no-package-lock playwright-core@1.56.1
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/multi-unit-browser.test.cjs
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/editorial-lessons-browser.test.cjs
       - name: Inspect existing question schema (field names only)
         run: |
           node - <<'NODE'
@@ -50,6 +57,7 @@ jobs:
           NODE
 
   verify-google-csv-access:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Check Google CSV endpoint (headers only, no data logging)
@@ -66,3 +74,294 @@ jobs:
           actual="$(head -n 1 "$csv_file" | tr -d '\r' | sed 's/^\xef\xbb\xbf//')"
           [[ "$actual" == "$expected" ]] || { echo 'Public CSV schema does not match expected 15 columns'; exit 1; }
           echo 'Public CSV header verified (15 columns).'
+
+  verify-editorial-live-links:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public catalog and note URLs (read only)
+        run: node tests/editorial-live-links.test.cjs
+
+  verify-editorial-build-dry-run:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing production preflight without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check worker.js
+          node --test tests/public-question-feed.test.mjs
+          node --test tests/traffic-analytics.test.mjs
+          python3 -m unittest discover -s tests -p 'test_traffic_report.py'
+          node tests/live-catalog-home.test.cjs
+          node scripts/check-question-release.cjs
+          node scripts/check-history.cjs
+          node scripts/check-beta.cjs
+          node scripts/check-home-safety.cjs
+          node scripts/check-shirunoera-quiz-rotation.cjs
+          node scripts/check-approval-contract.cjs
+          node scripts/audit-drive-export.cjs --self-test
+      - name: Build with production-pinned Wrangler (dry-run only, no publish)
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/shirunoera-dry-run"
+          test -d "$RUNNER_TEMP/shirunoera-dry-run"
+          echo "Credential-free Wrangler dry-run completed; no deployment attempted."
+
+      - name: Serve actual Worker locally and verify editorial learning route
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-runtime" --no-save --no-package-lock wrangler@4.148.0 playwright-core@1.56.1
+          # Separate immutable assets from Wrangler's generated working files to prevent reload loops.
+          stage="$RUNNER_TEMP/shirunoera-runtime-stage"
+          mkdir -p "$stage/site" "$stage/worker"
+          git archive HEAD | tar -x -C "$stage/site"
+          cp worker.js "$stage/worker/worker.js"
+          node - "$stage" <<'CONFIG'
+          const fs=require('node:fs'),path=require('node:path');
+          const stage=process.argv[2];
+          const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          cfg.assets.directory='../site';
+          fs.writeFileSync(path.join(stage,'worker','wrangler.jsonc'),JSON.stringify(cfg,null,2));
+          CONFIG
+          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/shirunoera-runtime-state" > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; tail -n 80 "$RUNNER_TEMP/shirunoera-runtime.log"' EXIT
+          for attempt in {1..45}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
+            if [ "$attempt" -eq 45 ]; then exit 1; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-runtime/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base='http://127.0.0.1:8787';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          (async()=>{
+            const res=await fetch(base+'/api/question-catalog.json?display=1',{signal:AbortSignal.timeout(15000)});
+            assert.equal(res.status,200,'actual Worker catalog unavailable');
+            const catalog=await res.json();
+            assert.equal(catalog.schema,1);
+            assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+            const data=await fetch(base+'/assets/editorial/lessons.json');
+            assert.equal(data.status,200);
+            assert.deepEqual((await data.json()).lessons,rows);
+            assert.equal((await fetch(base+'/legacy-study.html')).status,404);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}});
+                const page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+                await page.goto(base+'/high-school');
+                const entry=page.locator('a[href="/lessons.html"]').first();
+                await entry.click();
+                await page.waitForFunction(()=>document.querySelectorAll('.card').length===3);
+                assert(await fit(),'list overflow '+width);
+                for(const r of rows){
+                  const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
+                  assert(expected.length>=5,'insufficient real questions '+r.article_id);
+                  const detail=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
+                  assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  assert(await fit(),'detail overflow '+width);
+                  const countLinks=page.locator('.practice-choices a');
+                  const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
+                  assert(values.includes('5')&&values.includes('all'));
+                  const quiz=countLinks.filter({hasText:/^5問$/});
+                  await quiz.click();
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*5\s*問/);
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  const allowed=new Set(expected.map(q=>q.id));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before,'skip must not change history');
+                  await page.locator('#next').click();
+                  assert.match(await page.locator('#progress').innerText(),/2\s*\/\s*5\s*問/);
+                  await page.locator('#choices button').first().click();
+                  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  assert(saved&&saved.schema===1&&saved.answers);
+                  assert(Object.keys(saved.answers).some(id=>allowed.has(id)),'answer not recorded under selected unit');
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1'))),saved,'lesson changed learning history');
+                  console.log('Actual Worker learning route verified',width,r.article_id,'catalog count',expected.length);
+                }
+                assert.deepEqual(errors,[]);
+                await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          echo "Local Worker integration passed; no Cloudflare upload performed."
+
+  verify-editorial-cloudflare-preview:
+    needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.number == 65 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          npx --yes wrangler@4.148.0 preview --name editorial-pr65 --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://editorial-pr65-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify Preview routes without credentials
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 2 --max-time 20 "$PREVIEW_URL/lessons.html" -o "$RUNNER_TEMP/preview-lessons.html"
+          cmp "$RUNNER_TEMP/preview-lessons.html" lessons.html
+          curl -fsSL --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json" -o "$RUNNER_TEMP/preview-lessons.json"
+          cmp "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json
+          curl -fsSL --max-time 20 "$PREVIEW_URL/high-school" -o "$RUNNER_TEMP/preview-home.html"
+          grep -q 'href="/lessons.html"' "$RUNNER_TEMP/preview-home.html"
+          curl -fsSL --max-time 20 "$PREVIEW_URL/api/question-catalog.json?display=1" -o "$RUNNER_TEMP/preview-catalog.json"
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$PREVIEW_URL/legacy-study.html")" = "404"
+          node - "$RUNNER_TEMP/preview-catalog.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const catalog=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          assert.equal(catalog.schema,1);
+          assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+          for(const r of rows){
+            const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
+            assert(count>=5,r.article_id+' has insufficient questions');
+            console.log('Preview catalog verified',r.article_id,count);
+          }
+          NODE
+          echo "Preview routes verified; production deployment not attempted."
+
+  verify-editorial-production-after-merge:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.number == 65 && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for existing production deployment and verify editorial bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://shirunoera.occompass-info.workers.dev"
+          dir="$RUNNER_TEMP/editorial-production"
+          mkdir -p "$dir"
+          matched=false
+          for attempt in {1..48}; do
+            if curl -fsSL --max-time 8 "$base/lessons.html?verify=$GITHUB_SHA-$attempt" -o "$dir/lessons.html" 2>/dev/null &&
+               curl -fsSL --max-time 8 "$base/assets/editorial/lessons.json?verify=$GITHUB_SHA-$attempt" -o "$dir/lessons.json" 2>/dev/null &&
+               cmp -s "$dir/lessons.html" lessons.html &&
+               cmp -s "$dir/lessons.json" assets/editorial/lessons.json; then
+              matched=true
+              break
+            fi
+            echo "Awaiting matching production editorial assets (attempt $attempt)"
+            sleep 8
+          done
+          test "$matched" = true || { echo "::error::Production editorial assets did not match the merged commit"; exit 1; }
+          curl -fsSL --max-time 20 "$base/high-school?verify=$GITHUB_SHA" -o "$dir/home.html"
+          grep -q 'href="/lessons.html"' "$dir/home.html"
+          curl -fsSL --max-time 20 "$base/api/question-catalog.json?display=1" -o "$dir/catalog.json"
+          curl -fsSL --max-time 20 "$base/api/questions.csv" -o "$dir/questions.csv"
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$base/legacy-study.html")" = "404"
+          node - "$dir" <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+          const dir=process.argv[2];
+          const catalog=JSON.parse(fs.readFileSync(path.join(dir,'catalog.json'),'utf8'));
+          const header=fs.readFileSync(path.join(dir,'questions.csv'),'utf8').split(/\r?\n/,1)[0].replace(/^\uFEFF/,'');
+          assert.equal(header,'question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url');
+          assert.equal(catalog.schema,1);
+          assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          for(const r of rows){
+            const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
+            assert(count>=5,r.article_id+' has insufficient questions');
+            console.log('Production catalog verified',r.article_id,count);
+          }
+          console.log('Production editorial assets and public schema verified.');
+          NODE
+          echo "Production verification complete; this job did not deploy or modify production."

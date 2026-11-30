@@ -1,0 +1,43 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+const catalogUrl='https://shirunoera.occompass-info.workers.dev/api/question-catalog.json?display=1';
+const normalize=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').normalize('NFKC').replace(/\s+/g,'');
+async function get(url,type){
+ const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:type}});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const ct=r.headers.get('content-type')||'';
+ if(!ct.includes(type))throw Error('unexpected content type '+ct.split(';')[0]);
+ return r.text();
+}
+async function checkCatalog(){
+ const raw=await get(catalogUrl,'application/json'),data=JSON.parse(raw);
+ assert.equal(data.schema,1);assert(Array.isArray(data.questions));
+ const ids=new Set();
+ for(const q of data.questions){assert(q&&typeof q.id==='string'&&q.id&&!ids.has(q.id));ids.add(q.id)}
+ for(const r of rows){
+  const count=data.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
+  console.log('CATALOG',r.article_id,'published questions:',count);
+  assert(count>0,'No published questions: '+r.article_id);
+ }
+}
+async function checkNote(r){
+ assert(/^https:\/\/note\.com\/shirunoera\/n\/n[a-z0-9]+$/.test(r.note_url));
+ const html=await get(r.note_url,'text/html');
+ const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]);
+ function attr(tag,name){return tag.match(new RegExp('\\b'+name+'=["\x27]([^"\x27]*)["\x27]','i'))?.[1]||''}
+ const tag=metas.find(m=>attr(m,'property')==='og:title');
+ const title=tag?attr(tag,'content'):'';
+ assert(title&&normalize(title).includes(normalize(r.title)),'Article title not confirmed: '+r.article_id);
+ const og=metas.find(m=>attr(m,'property')==='og:url');
+ if(og)assert.equal(attr(og,'content'),r.note_url,'unexpected canonical article');
+ // A title and successful HTTP response do not prove the full article is free.
+ // Free status must be confirmed separately by editorial management.
+ console.log('NOTE',r.article_id,'HTTP 200, expected og:title matched; free status not independently determined');
+}
+(async()=>{
+ const results=await Promise.allSettled([checkCatalog(),...rows.map(checkNote)]);
+ let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':rows[i-1].article_id,String(results[i].reason?.message||results[i].reason).slice(0,250))}
+ if(errors)throw Error(errors+' live checks unverified; keep publication gate closed');
+ console.log('All live catalog and note URL/title checks passed.');
+})().catch(e=>{console.error(e.message);process.exitCode=1});
