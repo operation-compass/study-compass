@@ -34,8 +34,9 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    const r=rows[i];await page.goto(url(r));await ready();
    assert.equal(await page.locator('#page-title').innerText(),r.display_section);
    assert.equal(await page.locator('.points li').count(),r.points.length);
-   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
-   assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
+   const article=page.locator('a[href^="https://note.com/"]');
+   if(r.article_published&&r.web_enabled){assert.equal(await article.count(),1);assert.equal(await article.getAttribute('href'),r.note_url);assert.equal(await article.getAttribute('target'),'_blank');assert.equal(await article.getAttribute('rel'),'noopener noreferrer')}
+   else{assert.equal(await article.count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/)}
    assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
    const quiz=page.locator('a[href^="/study.html?"]');
    if(i===2){assert.equal(await quiz.count(),0);assert.match(await page.locator('#lessons').innerText(),/公開問題は準備中/)}
@@ -44,6 +45,12 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   }
   await page.goto(url({display_chapter:'原始・古代',display_section:'弥生時代'}));await ready();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),1);
   await page.goto(url({display_chapter:'原始・古代',display_section:'存在しない単元'}));await ready();assert.equal(await page.locator('a[href^="/study.html?"]').count(),0);
+  // Explicitly test the disabled and unpublished gates even when the source rows are enabled.
+  for(const flags of [{web_enabled:false},{article_published:false,web_enabled:true}]){
+   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,...flags}:r)};
+   await page.goto(url(rows[0]));await ready();
+   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
+  }
   // Test the approved-link branch using mock data only: no external navigation.
   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,web_enabled:true}:r)};
   await page.goto(url(rows[0]));await ready();
