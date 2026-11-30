@@ -315,7 +315,7 @@ jobs:
           NODE
           echo "Preview routes verified; production deployment not attempted."
 
-      - name: Verify registered Paleolithic YouTube video
+      - name: Verify registered Jomon YouTube video and exact unit association
         if: github.event.pull_request.number == 67
         shell: bash
         run: |
@@ -330,7 +330,12 @@ jobs:
           console.log('YouTube supplied video metadata:',JSON.stringify({title:info.title,author:info.author_name,width:info.width,height:info.height}));
           assert(typeof info.html==='string'&&info.html.includes('/embed/li785WG3yKw'),'Embed metadata missing');
           console.log('YouTube oEmbed verified for the user-supplied exact video ID: li785WG3yKw');
-          if(!info.title.includes('旧石器'))console.log('Title does not contain the unit name; review the returned metadata before merge.');
+          assert(info.title.includes('縄文時代'),'Video must match the Jomon unit');
+          assert.equal(info.author_name,'SHIRUNOERA');
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          assert.equal(rows.find(r=>r.article_id==='EDIT-0002').video_url,'');
+          assert.equal(rows.find(r=>r.article_id==='EDIT-0003').video_url,'https://www.youtube.com/watch?v=li785WG3yKw');
+          assert.equal(rows.filter(r=>r.video_url.includes('li785WG3yKw')).length,1);
           NODE
       - name: Verify actual web fonts and mobile layout in Preview
         if: github.event.pull_request.number == 66
