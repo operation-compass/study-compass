@@ -53,7 +53,13 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    const article=page.locator('a[href^="https://note.com/"]');
    if(r.article_published&&r.web_enabled){assert.equal(await article.count(),1);assert.equal(await article.getAttribute('href'),r.note_url);assert.equal(await article.getAttribute('target'),'_blank');assert.equal(await article.getAttribute('rel'),'noopener noreferrer')}
    else{assert.equal(await article.count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/)}
-   assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
+   if(r.video_url&&r.web_enabled){
+    const player=page.getByRole('button',{name:'▶ 解説動画を表示',exact:true});
+    assert.equal(await player.count(),1);
+    assert.equal(await page.locator('#video a[href^="https://www.youtube.com/watch"]').getAttribute('href'),r.video_url);
+    await player.click();
+    assert.equal(await page.locator('iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+new URL(r.video_url).searchParams.get('v'));
+   }else assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
    const quiz=page.locator('a[href^="/study.html?"]');
    if(i===2){assert.equal(await quiz.count(),0);assert.match(await page.locator('#lessons').innerText(),/公開問題は準備中/)}
    else {const urls=(await quiz.evaluateAll(nodes=>nodes.map(n=>n.href))).map(href=>new URL(href));assert.deepEqual(urls.map(u=>u.searchParams.get('count')),i===0?['5','all']:['5','10','20','all']);for(const u of urls){assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会')}assert.match(await page.locator('.practice-choices').innerText(),i===0?/ALL（8問）/:/ALL（31問）/)}
