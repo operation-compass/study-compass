@@ -117,3 +117,88 @@ jobs:
           npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/shirunoera-dry-run"
           test -d "$RUNNER_TEMP/shirunoera-dry-run"
           echo "Credential-free Wrangler dry-run completed; no deployment attempted."
+
+      - name: Serve actual Worker locally and verify editorial learning route
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-runtime" --no-save --no-package-lock wrangler@4.148.0 playwright-core@1.56.1
+          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; tail -n 35 "$RUNNER_TEMP/shirunoera-runtime.log"' EXIT
+          for attempt in {1..45}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
+            if [ "$attempt" -eq 45 ]; then exit 1; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-runtime/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base='http://127.0.0.1:8787';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          (async()=>{
+            const res=await fetch(base+'/api/question-catalog.json?display=1',{signal:AbortSignal.timeout(15000)});
+            assert.equal(res.status,200,'actual Worker catalog unavailable');
+            const catalog=await res.json();
+            assert.equal(catalog.schema,1);
+            assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+            const data=await fetch(base+'/assets/editorial/lessons.json');
+            assert.equal(data.status,200);
+            assert.deepEqual((await data.json()).lessons,rows);
+            assert.equal((await fetch(base+'/legacy-study.html')).status,404);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}});
+                const page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+                await page.goto(base+'/high-school');
+                const entry=page.locator('a[href="/lessons.html"]').first();
+                await entry.click();
+                await page.waitForFunction(()=>document.querySelectorAll('.card').length===3);
+                assert(await fit(),'list overflow '+width);
+                for(const r of rows){
+                  const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
+                  assert(expected.length>=5,'insufficient real questions '+r.article_id);
+                  const detail=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
+                  assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  assert(await fit(),'detail overflow '+width);
+                  const countLinks=page.locator('.practice-choices a');
+                  const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
+                  assert(values.includes('5')&&values.includes('all'));
+                  const quiz=countLinks.filter({hasText:/^5問$/});
+                  await quiz.click();
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*5\s*問/);
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  const allowed=new Set(expected.map(q=>q.id));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before,'skip must not change history');
+                  await page.locator('#next').click();
+                  assert.match(await page.locator('#progress').innerText(),/2\s*\/\s*5\s*問/);
+                  await page.locator('#choices button').first().click();
+                  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  assert(saved&&saved.schema===1&&saved.answers);
+                  assert(Object.keys(saved.answers).some(id=>allowed.has(id)),'answer not recorded under selected unit');
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1'))),saved,'lesson changed learning history');
+                  console.log('Actual Worker learning route verified',width,r.article_id,'catalog count',expected.length);
+                }
+                assert.deepEqual(errors,[]);
+                await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          echo "Local Worker integration passed; no Cloudflare upload performed."
