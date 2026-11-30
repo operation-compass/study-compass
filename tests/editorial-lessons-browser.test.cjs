@@ -34,6 +34,11 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    const r=rows[i];await page.goto(url(r));await ready();
    assert.equal(await page.locator('#page-title').innerText(),r.display_section);
    assert.equal(await page.locator('.points li').count(),r.points.length);
+   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
+   assert.equal(await page.locator('.terms dt').count(),r.terms.length);
+   assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
+   assert.equal(await page.locator('.video-frame').count(),0);
+   assert.equal(await page.locator('.unit-nav a').count(),i===1?2:1);
    const article=page.locator('a[href^="https://note.com/"]');
    if(r.article_published&&r.web_enabled){assert.equal(await article.count(),1);assert.equal(await article.getAttribute('href'),r.note_url);assert.equal(await article.getAttribute('target'),'_blank');assert.equal(await article.getAttribute('rel'),'noopener noreferrer')}
    else{assert.equal(await article.count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/)}
@@ -50,6 +55,17 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,...flags}:r)};
    await page.goto(url(rows[0]));await ready();
    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
+  }
+  // Verify the optional video slot: no iframe or network request before click, allowlisted embed after click.
+  const videoId='abcdefghijk';
+  lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,web_enabled:true,video_url:'https://www.youtube.com/watch?v='+videoId}:r)};
+  await page.goto(url(rows[0]));await ready();assert.equal(await page.locator('iframe').count(),0);
+  await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).click();
+  assert.equal(await page.locator('iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+videoId);
+  assert(await fit(),'video overflow '+width);
+  for(const invalid of ['javascript:alert(1)','https://example.com/watch?v='+videoId,'https://www.youtube.com/watch?v=bad']){
+   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,video_url:invalid}:r)};
+   await page.goto(url(rows[0]));await ready();assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).count(),0);
   }
   // Test the approved-link branch using mock data only: no external navigation.
   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,web_enabled:true}:r)};
