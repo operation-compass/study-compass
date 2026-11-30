@@ -28,6 +28,11 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   const ready=()=>page.waitForFunction(()=>document.querySelector('#status').textContent!=='解説と公開問題を確認しています。');
   await page.goto('https://test.invalid/lessons.html');await ready();
   assert.equal(await page.locator('.card').count(),3);assert(await fit(),'list overflow '+width);
+  assert.equal(await page.locator('.list-heading h2').innerText(),'歴史の解説');
+  assert.deepEqual(await page.locator('.card-index').allTextContents(),rows.map((r,i)=>String(i+1).padStart(2,'0')+r.display_chapter));
+  assert.equal(await page.locator('.card-body .button').count(),3);
+  const gridCols=await page.locator('.grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+  assert.equal(gridCols,width<=540?1:2);
   await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1','{"answers":{"existing":{"correct":true}}}'));
   const history=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
   for(let i=0;i<rows.length;i++){
@@ -36,6 +41,12 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    assert.equal(await page.locator('.points li').count(),r.points.length);
    assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
+   assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['#basics','#editorial','#video','#drill']);
+   assert.deepEqual(await page.locator('.detail-layout>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['basics','editorial','video','drill']);
+   const display=await page.locator('.detail-layout').evaluate(e=>getComputedStyle(e).display);assert.equal(display,width<=800?'block':'grid');
+   for(const box of await page.locator('.section-nav a, .practice-choices a').evaluateAll(nodes=>nodes.map(a=>({height:a.getBoundingClientRect().height,width:a.getBoundingClientRect().width}))))assert(box.height>=44&&box.width>=44,'small tap target '+width);
+   await page.locator('.section-nav a[href="#drill"]').click();assert.equal(new URL(page.url()).hash,'#drill');
+   if(width>800){const a=await page.locator('#basics').boundingBox(),b=await page.locator('#editorial').boundingBox(),c=await page.locator('#video').boundingBox(),d=await page.locator('#drill').boundingBox();assert(a.x+a.width<=b.x+1&&Math.abs(a.y-b.y)<2&&c.y>=b.y+b.height-1&&d.y>=Math.max(a.y+a.height,c.y+c.height)-1,'desktop editorial grid');}
    assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
    assert.equal(await page.locator('.video-frame').count(),0);
    assert.equal(await page.locator('.unit-nav a').count(),i===1?2:1);
