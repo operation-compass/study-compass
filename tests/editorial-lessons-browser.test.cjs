@@ -90,6 +90,37 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   feed={...catalog,questions:catalog.questions.filter(q=>!q.id.startsWith('fixture-1-')||Number(q.id.split('-').at(-1))<12)};await page.goto(url(rows[1]));await ready();assert.deepEqual(await page.locator('.practice-choices a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count'))),['5','10','all']);feed=catalog;
   await page.goto(url({display_chapter:'原始・古代',display_section:'弥生時代'}));await ready();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),1);
   await page.goto(url({display_chapter:'原始・古代',display_section:'存在しない単元'}));await ready();assert.equal(await page.locator('a[href^="/study.html?"]').count(),0);
+  // A basic lesson may exist before its associated editorial is written.
+  const independent={...rows[0],lesson_id:'LESSON-HIS-9999',article_id:null,note_url:null,article_published:false,display_section:'弥生時代',title:'基礎解説テスト',summary:'基礎解説のみの検証用データ',cover_url:'',cover_alt:'',video_url:''};
+  lessons={...source,lessons:[...rows,independent]};
+  await page.goto('https://test.invalid/lessons.html');await ready();assert.equal(await page.locator('.card').count(),rows.length+1);
+  await page.goto(url(independent));await ready();assert.equal(await page.locator('#page-title').innerText(),'弥生時代');
+  assert.equal(await page.locator('#basics > p').innerText(),independent.overview);
+  assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+  assert.equal(await page.locator('#editorial h3').count(),0);
+  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+  assert.equal(await page.locator('#video .video-pending').count(),1);
+  const independentLinks=await page.locator('#drill a[href^="/study.html?"]').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('range')));
+  assert.deepEqual(independentLinks,[JSON.stringify(['歴史','原始・古代','弥生時代'])]);assert(await fit(),'independent overflow '+width);
+  // Video can be published independently of an article, without auto-loading an iframe.
+  lessons={...source,lessons:[...rows,{...independent,video_url:'https://www.youtube.com/watch?v=abcdefghijk'}]};
+  await page.goto(url(independent));await ready();assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).count(),1);
+  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+  // Invalid associations or duplicate IDs must fail closed, not leak unpublished URLs.
+  for(const invalidRows of [
+   [...rows,{...independent,lesson_id:undefined}],
+   [...rows,{...independent,article_published:true}],
+   [...rows,{...independent,note_url:rows[0].note_url}],
+   [...rows,{...independent,cover_url:cover}],
+   [...rows,independent,{...independent,display_section:'古墳時代'}],
+   [...rows,{...independent,article_id:rows[0].article_id,note_url:rows[0].note_url}],
+   [...rows,{...independent,display_section:rows[0].display_section}]
+  ]){
+   lessons={...source,lessons:invalidRows};await page.goto(url(independent));await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
+   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+  }
+  lessons=source;
   // Explicitly test the disabled and unpublished gates even when the source rows are enabled.
   for(const flags of [{web_enabled:false},{article_published:false,web_enabled:true}]){
    lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,...flags}:r)};
