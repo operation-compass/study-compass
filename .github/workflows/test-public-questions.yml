@@ -77,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -220,7 +220,7 @@ jobs:
 
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -262,6 +262,7 @@ jobs:
             feature/unit-editorial-lessons-20261130) export PREVIEW_NAME=editorial-pr65 ;;
             feature/editorial-design-v3-20261130) export PREVIEW_NAME=editorial-v3 ;;
             feature/paleolithic-video-20261201) export PREVIEW_NAME=editorial-video ;;
+            feature/editorial-note-cover-20261201) export PREVIEW_NAME=editorial-cover ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -337,6 +338,37 @@ jobs:
           assert.equal(rows.find(r=>r.article_id==='EDIT-0003').video_url,'https://www.youtube.com/watch?v=li785WG3yKw');
           assert.equal(rows.filter(r=>r.video_url.includes('li785WG3yKw')).length,1);
           NODE
+      - name: Verify published Genko cover in real Preview
+        if: github.event.pull_request.number == 69
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-cover-test" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-cover-test/node_modules/playwright-core"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const row=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons.find(r=>r.article_id==='EDIT-0001');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,390,1280]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.goto(process.env.PREVIEW_URL+'/lessons.html?'+new URLSearchParams({chapter:row.display_chapter,section:row.display_section}));
+                const img=page.locator('.article-cover img');
+                await img.scrollIntoViewIfNeeded();
+                await page.waitForFunction(()=>{const img=document.querySelector('.article-cover img');return img&&img.complete&&img.naturalWidth>=640});
+                assert.equal(await img.getAttribute('src'),row.cover_url);
+                assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),row.note_url);
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
+                console.log('Genko cover rendered',width,await img.evaluate(i=>i.naturalWidth+'x'+i.naturalHeight));
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
       - name: Verify actual web fonts and mobile layout in Preview
         if: github.event.pull_request.number == 66
         shell: bash
@@ -375,7 +407,7 @@ jobs:
           NODE
 
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:

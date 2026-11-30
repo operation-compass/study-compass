@@ -14,9 +14,11 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
  for(const width of [320,360,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:800}});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let lessons=source,feed=catalog,lessonStatus=200,feedStatus=200;
+  let lessons=source,feed=catalog,lessonStatus=200,feedStatus=200,coverFails=false;
+  const cover=rows.find(r=>r.article_id==='EDIT-0001').cover_url;
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
+   if(u.href===cover)return coverFails?route.abort():route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+WefkAAAAASUVORK5CYII=','base64')});
    if(u.origin!=='https://test.invalid')return route.abort();
    if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
@@ -60,11 +62,30 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
     await player.click();
     assert.equal(await page.locator('iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+new URL(r.video_url).searchParams.get('v'));
    }else assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
+   if(r.cover_url&&r.web_enabled&&r.article_published){
+    assert.equal(await page.locator('.article-cover img').getAttribute('src'),r.cover_url);
+    assert.equal(await page.locator('.article-cover img').getAttribute('referrerpolicy'),'no-referrer');
+    assert.equal(await page.locator('.article-cover img').getAttribute('alt'),r.cover_alt);
+    assert.equal(await page.locator('.article-cover figcaption').count(),1);
+   }else assert.equal(await page.locator('.editorial-mark').count(),1);
    const quiz=page.locator('a[href^="/study.html?"]');
    if(i===2){assert.equal(await quiz.count(),0);assert.match(await page.locator('#lessons').innerText(),/公開問題は準備中/)}
    else {const urls=(await quiz.evaluateAll(nodes=>nodes.map(n=>n.href))).map(href=>new URL(href));assert.deepEqual(urls.map(u=>u.searchParams.get('count')),i===0?['5','all']:['5','10','20','all']);for(const u of urls){assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会')}assert.match(await page.locator('.practice-choices').innerText(),i===0?/ALL（8問）/:/ALL（31問）/)}
    assert(await fit(),'detail overflow '+width);assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  // Approved published cover is optional; keep the editorial card usable if CDN fails.
+  const genko=rows.find(r=>r.article_id==='EDIT-0001');
+  coverFails=true;await page.goto(url(genko));await ready();
+  await page.locator('#editorial').scrollIntoViewIfNeeded();
+  await page.locator('.editorial-mark').waitFor();
+  assert.equal(await page.locator('.article-cover').count(),0);
+  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),1);
+  coverFails=false;
+  for(const invalid of ['https://example.com/cover.png',cover.replace('https://','http://'),cover+'&token=unapproved']){
+   lessons={...source,lessons:rows.map(r=>r.article_id==='EDIT-0001'?{...r,cover_url:invalid}:r)};
+   await page.goto(url(genko));await ready();assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
+  }
+  lessons=source;
   // A 12-question unit must not offer 20; it must offer 5, 10 and ALL.
   feed={...catalog,questions:catalog.questions.filter(q=>!q.id.startsWith('fixture-1-')||Number(q.id.split('-').at(-1))<12)};await page.goto(url(rows[1]));await ready();assert.deepEqual(await page.locator('.practice-choices a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count'))),['5','10','all']);feed=catalog;
   await page.goto(url({display_chapter:'原始・古代',display_section:'弥生時代'}));await ready();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),1);
