@@ -17,11 +17,21 @@ async function checkCatalog(){
  for(const q of data.questions){assert(q&&typeof q.id==='string'&&q.id&&!ids.has(q.id));ids.add(q.id)}
  for(const r of rows){
   const count=data.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
-  console.log('CATALOG',r.article_id,'published questions:',count);
-  assert(count>0,'No published questions: '+r.article_id);
+  const id=r.lesson_id||r.article_id;
+  console.log('CATALOG',id,'published questions:',count);
+  assert(count>0,'No published questions: '+id);
+ }
+ for(const section of ['弥生時代','古墳時代']){
+  const matches=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_section===section);
+  const counts={};for(const q of matches){counts[q.display_chapter]=(counts[q.display_chapter]||0)+1}
+  console.log('NEXT LESSON EXACT CATALOG:',JSON.stringify({section,counts}));
  }
 }
 async function checkNote(r){
+ if(r.article_id===null){
+  assert(/^LESSON-HIS-\d{4,}$/.test(r.lesson_id||'')&&r.note_url===null&&r.article_published===false&&!r.cover_url&&!r.cover_alt,'Invalid independent lesson association');
+  console.log('NOTE',r.lesson_id,'not yet published; no URL registered');return;
+ }
  assert(/^https:\/\/note\.com\/shirunoera\/n\/n[a-z0-9]+$/.test(r.note_url));
  const html=await get(r.note_url,'text/html');
  const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]);
@@ -63,7 +73,7 @@ async function checkNote(r){
 }
 (async()=>{
  const results=await Promise.allSettled([checkCatalog(),...rows.map(checkNote)]);
- let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':rows[i-1].article_id,String(results[i].reason?.message||results[i].reason).slice(0,250))}
+ let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':(rows[i-1].lesson_id||rows[i-1].article_id),String(results[i].reason?.message||results[i].reason).slice(0,250))}
  if(errors)throw Error(errors+' live checks unverified; keep publication gate closed');
  console.log('All live catalog and note URL/title checks passed.');
 })().catch(e=>{console.error(e.message);process.exitCode=1});
