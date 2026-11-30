@@ -314,8 +314,45 @@ jobs:
           NODE
           echo "Preview routes verified; production deployment not attempted."
 
+      - name: Verify actual web fonts and mobile layout in Preview
+        if: github.event.pull_request.number == 66
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-font-test" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-font-test/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,390,1280]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.goto(process.env.PREVIEW_URL+'/lessons.html?'+new URLSearchParams({chapter:'原始・古代',section:'縄文時代'}));
+                await page.locator('#basics').waitFor();
+                const results=await page.evaluate(async()=>{
+                  const fonts=[['Bodoni Moda',500,'SHIRUNOERA','.brand'],['Cormorant Garamond',600,'STUDY GUIDE','.kicker'],['Noto Serif JP',700,'縄文時代','#page-title'],['Noto Sans JP',400,'縄文時代の暮らし','#basics > p']];
+                  const loaded=[];
+                  for(const [family,weight,sample,selector] of fonts){
+                    const faces=await document.fonts.load(weight+' 20px "'+family+'"',sample);
+                    loaded.push({family,loaded:faces.some(f=>f.status==='loaded'),assigned:getComputedStyle(document.querySelector(selector)).fontFamily.includes(family)});
+                  }
+                  await document.fonts.ready;
+                  return {loaded,fits:document.documentElement.scrollWidth<=innerWidth+1};
+                });
+                assert(results.fits,'horizontal overflow '+width);
+                for(const f of results.loaded){assert(f.loaded&&f.assigned,'font unavailable or unassigned: '+f.family);console.log('Web font verified',width,f.family)}
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.number == 65 && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
