@@ -1,6 +1,7 @@
 name: Study public CSV verification
 on:
   pull_request:
+    types: [opened, reopened, synchronize, closed]
     paths:
       - 'worker.js'
       - 'tests/public-question-feed.test.mjs'
@@ -18,6 +19,7 @@ permissions:
 
 jobs:
   verify-public-feed:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +57,7 @@ jobs:
           NODE
 
   verify-google-csv-access:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Check Google CSV endpoint (headers only, no data logging)
@@ -74,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -85,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.head_ref == 'feature/unit-editorial-lessons-20261130'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -217,7 +220,7 @@ jobs:
 
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
-    if: github.event_name == 'pull_request' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.number == 65 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/unit-editorial-lessons-20261130'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.number == 65 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/unit-editorial-lessons-20261130'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -305,3 +308,60 @@ jobs:
           }
           NODE
           echo "Preview routes verified; production deployment not attempted."
+
+  verify-editorial-production-after-merge:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.number == 65 && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for existing production deployment and verify editorial bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://shirunoera.occompass-info.workers.dev"
+          dir="$RUNNER_TEMP/editorial-production"
+          mkdir -p "$dir"
+          matched=false
+          for attempt in {1..48}; do
+            if curl -fsSL --max-time 8 "$base/lessons.html?verify=$GITHUB_SHA-$attempt" -o "$dir/lessons.html" 2>/dev/null &&
+               curl -fsSL --max-time 8 "$base/assets/editorial/lessons.json?verify=$GITHUB_SHA-$attempt" -o "$dir/lessons.json" 2>/dev/null &&
+               cmp -s "$dir/lessons.html" lessons.html &&
+               cmp -s "$dir/lessons.json" assets/editorial/lessons.json; then
+              matched=true
+              break
+            fi
+            echo "Awaiting matching production editorial assets (attempt $attempt)"
+            sleep 8
+          done
+          test "$matched" = true || { echo "::error::Production editorial assets did not match the merged commit"; exit 1; }
+          curl -fsSL --max-time 20 "$base/high-school?verify=$GITHUB_SHA" -o "$dir/home.html"
+          grep -q 'href="/lessons.html"' "$dir/home.html"
+          curl -fsSL --max-time 20 "$base/api/question-catalog.json?display=1" -o "$dir/catalog.json"
+          curl -fsSL --max-time 20 "$base/api/questions.csv" -o "$dir/questions.csv"
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$base/legacy-study.html")" = "404"
+          node - "$dir" <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+          const dir=process.argv[2];
+          const catalog=JSON.parse(fs.readFileSync(path.join(dir,'catalog.json'),'utf8'));
+          const header=fs.readFileSync(path.join(dir,'questions.csv'),'utf8').split(/\r?\n/,1)[0].replace(/^\uFEFF/,'');
+          assert.equal(header,'question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url');
+          assert.equal(catalog.schema,1);
+          assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          for(const r of rows){
+            const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
+            assert(count>=5,r.article_id+' has insufficient questions');
+            console.log('Production catalog verified',r.article_id,count);
+          }
+          console.log('Production editorial assets and public schema verified.');
+          NODE
+          echo "Production verification complete; this job did not deploy or modify production."
