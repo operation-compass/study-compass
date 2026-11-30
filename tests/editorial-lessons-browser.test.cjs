@@ -2,7 +2,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const html=fs.readFileSync('lessons.html','utf8');
-const source=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
+const actualSource=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
+const source={...actualSource,lessons:actualSource.lessons.filter(r=>r.article_id!==null)};
+const newRows=actualSource.lessons.filter(r=>r.article_id===null);
+assert.deepEqual(newRows.map(r=>r.lesson_id),['LESSON-HIS-0001','LESSON-HIS-0002']);
 const home=fs.readFileSync('home-v2.html','utf8');
 const rows=source.lessons;
 const catalog={schema:1,questions:rows.flatMap((r,i)=>Array.from({length:[8,31,0][i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))};
@@ -121,6 +124,25 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
   }
   lessons=source;
+  // Verify the actual five-row data set and both newly added basic units.
+  lessons=actualSource;
+  feed={...catalog,questions:[...catalog.questions,...newRows.flatMap((r,i)=>Array.from({length:30},(_,j)=>({id:'new-fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))]};
+  await page.goto('https://test.invalid/lessons.html');await ready();
+  assert.equal(await page.locator('.card').count(),actualSource.lessons.length);
+  assert.deepEqual(await page.locator('.card h2').allTextContents(),actualSource.lessons.map(r=>r.display_section));assert(await fit());
+  for(const r of newRows){
+   await page.goto(url(r));await ready();assert.equal(await page.locator('#page-title').innerText(),r.display_section);
+   assert.equal(await page.locator('.terms dt').count(),r.terms.length);
+   assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
+   assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+   assert.equal(await page.locator('.article-cover').count(),0);
+   const links=await page.locator('#drill a[href^="/study.html?"]').evaluateAll(nodes=>nodes.map(a=>[new URL(a.href).searchParams.get('count'),new URL(a.href).searchParams.get('range')]));
+   assert.deepEqual(links,['5','10','20','all'].map(count=>[count,JSON.stringify(['歴史','原始・古代',r.display_section])]));
+   assert.equal(await page.locator('.unit-nav a').count(),2);
+   assert(await fit(),'new basic lesson overflow '+width);
+  }
+  lessons=source;feed=catalog;
   // Explicitly test the disabled and unpublished gates even when the source rows are enabled.
   for(const flags of [{web_enabled:false},{article_published:false,web_enabled:true}]){
    lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,...flags}:r)};
