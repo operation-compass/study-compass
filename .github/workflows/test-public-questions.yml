@@ -266,7 +266,7 @@ jobs:
             feature/editorial-design-v3-20261130) export PREVIEW_NAME=editorial-v3 ;;
             feature/paleolithic-video-20261201) export PREVIEW_NAME=editorial-video ;;
             feature/editorial-note-cover-20261201) export PREVIEW_NAME=editorial-cover ;;
-            feature/independent-basic-lessons-20261201) export PREVIEW_NAME=editorial-basic ;;
+            feature/independent-basic-lessons-20261201) export PREVIEW_NAME=editorial-basic-v3 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
