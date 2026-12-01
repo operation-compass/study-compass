@@ -2,6 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const home=fs.readFileSync('home-v2.html','utf8');
+const lessons=fs.readFileSync('lessons.html','utf8');
 const worker=fs.readFileSync('worker.js','utf8');
 const q=(id,subject,major,minor)=>({id,subject,field_name:major,topic_name:minor,q:id,options:['正解','不正解','選択肢3','選択肢4'],answer:'正解',ex:'解説'});
 const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','弥生時代'),q('h3','社会','歴史','江戸時代'),q('g1','社会','地理','九州地方'),q('c1','社会','公民','国会'),q('e1','英語','文法','過去形'),q('e2','英語','文法','未来形'),q('e3','英語','語彙','動詞'),q('j1','国語','漢字','読み'),q('m1','数学','関数','一次関数'),q('s1','理科','物理','力')];
@@ -17,6 +18,8 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+   if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:lessons});
+   if(u.pathname==='/assets/editorial/lessons.json')return route.fulfill({contentType:'application/json',body:fs.readFileSync('assets/editorial/lessons.json','utf8')});
    if(u.pathname==='/api/question-catalog.json')return route.fulfill({json:catalog});
    if(u.pathname==='/study.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:quiz});
    return route.fulfill({status:404,body:''});
