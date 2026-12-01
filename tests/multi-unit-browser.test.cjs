@@ -11,7 +11,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
  const quiz=api.approvedOnlyHtml(data);
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
- for(const width of [320,390,768,1280]){
+ for(const width of [320,360,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:800}});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{
@@ -21,6 +21,22 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
    if(u.pathname==='/study.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:quiz});
    return route.fulfill({status:404,body:''});
   });
+  await page.goto('https://test.invalid/high-school');
+  const guide=page.locator('.study-guide-link');
+  assert.equal(await guide.getAttribute('href'),'/lessons.html');
+  assert.equal(await guide.getAttribute('aria-labelledby'),'study-guide-title study-guide-action');
+  assert.match(await guide.innerText(),/掲載中：社会・歴史/);
+  assert.equal(await guide.locator('img').count(),0);
+  const box=await guide.boundingBox();
+  assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1,'guide touch area '+width);
+  const styles=await guide.evaluate(e=>({shadow:getComputedStyle(e).boxShadow,bg:getComputedStyle(e.parentElement).backgroundColor,color:getComputedStyle(e.querySelector('h2')).color,overflow:e.scrollWidth>e.clientWidth+1}));
+  assert.equal(styles.shadow,'none');
+  assert.equal(styles.color,'rgb(98, 43, 69)');
+  assert(!styles.overflow,'guide overflows '+width);
+  await guide.focus();
+  assert(await guide.evaluate(e=>document.activeElement===e));
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/lessons.html');
   await page.goto('https://test.invalid/high-school');
   await page.locator('[data-subject="社会"]').click();
   assert.match(await page.locator('#available').innerText(),/選択中：5問/);
@@ -38,6 +54,10 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     });
     assert(ratio>=min,selector+' contrast '+ratio+' at '+width);
   };
+  await page.locator('#back').click();
+  for(const selector of ['.study-guide-kicker','#study-guide-title','#study-guide-copy','#study-guide-scope','.study-guide-action'])await contrast(selector);
+  assert(await fit(),'guide horizontal overflow '+width);
+  await page.locator('[data-subject="社会"]').click();
   for(const selector of ['[data-mode="normal"]','[data-mode="wrong"]','#mode-note','#available','.range-row label','.range-count','#start','[data-n="20"]'])await contrast(selector);
 
   assert(await fit(),'initial horizontal overflow at '+width);
