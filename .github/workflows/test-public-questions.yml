@@ -77,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -223,7 +223,7 @@ jobs:
 
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201') || (github.event.pull_request.number == 71 && github.head_ref == 'feature/editorial-ancient-four-20261201') || (github.event.pull_request.number == 72 && github.head_ref == 'feature/editorial-design-v4-20261201'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -267,6 +267,8 @@ jobs:
             feature/paleolithic-video-20261201) export PREVIEW_NAME=editorial-video ;;
             feature/editorial-note-cover-20261201) export PREVIEW_NAME=editorial-cover ;;
             feature/independent-basic-lessons-20261201) export PREVIEW_NAME=editorial-basic-v3 ;;
+            feature/editorial-ancient-four-20261201) export PREVIEW_NAME=editorial-ancient-four ;;
+            feature/editorial-design-v4-20261201) export PREVIEW_NAME=editorial-design-v4 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -411,7 +413,7 @@ jobs:
           NODE
 
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69 || github.event.pull_request.number == 70) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69 || github.event.pull_request.number == 70 || github.event.pull_request.number == 71 || github.event.pull_request.number == 72) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
