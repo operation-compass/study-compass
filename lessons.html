@@ -137,10 +137,18 @@ function coverLink(value){try{const u=new URL(value,location.origin);if(u.userna
 function videoLink(value){try{const u=new URL(value);const id=u.searchParams.get("v");return u.origin==="https://www.youtube.com"&&u.pathname==="/watch"&&!u.username&&!u.password&&/^[A-Za-z0-9_-]{11}$/.test(id||"")?"https://www.youtube.com/watch?v="+id:null}catch{return null}}
 function validateLessons(payload){
  if(!payload||payload.schema!==1||!Array.isArray(payload.lessons)||payload.lessons.length>1000)throw Error("invalid lesson data");
- const ids=new Set(),paths=new Set();
+ const ids=new Set(),articleIds=new Set(),paths=new Set();
  return payload.lessons.map(r=>{
-  if(!r||!/^EDIT-\d{4,}$/.test(r.article_id)||ids.has(r.article_id)||r.subject!=="社会"||r.major!=="歴史"||!exactText(r.display_chapter,80)||!exactText(r.display_section,80)||!exactText(r.title,180)||!exactText(r.summary,300)||!exactText(r.overview,600)||!Array.isArray(r.points)||r.points.length>8||!r.points.every(p=>exactText(p,100))||typeof r.article_published!=="boolean"||typeof r.web_enabled!=="boolean"||!noteLink(r.note_url))throw Error("invalid lesson row");
-  const k=pathOf(r);if(paths.has(k))throw Error("duplicate lesson path");paths.add(k);ids.add(r.article_id);return r;
+  if(!r||r.subject!=="社会"||r.major!=="歴史"||!exactText(r.display_chapter,80)||!exactText(r.display_section,80)||!exactText(r.title,180)||!exactText(r.summary,300)||!exactText(r.overview,600)||!Array.isArray(r.points)||r.points.length>8||!r.points.every(p=>exactText(p,100))||typeof r.article_published!=="boolean"||typeof r.web_enabled!=="boolean")throw Error("invalid lesson row");
+  const hasArticle=typeof r.article_id==="string"&&/^EDIT-\d{4,}$/.test(r.article_id)&&!!noteLink(r.note_url);
+  const articleAbsent=r.article_id===null&&r.note_url===null&&r.article_published===false&&!r.cover_url&&!r.cover_alt;
+  if(!hasArticle&&!articleAbsent)throw Error("invalid article association");
+  if(r.lesson_id!==undefined&&!(typeof r.lesson_id==="string"&&/^LESSON-HIS-\d{4,}$/.test(r.lesson_id)))throw Error("invalid lesson id");
+  if(articleAbsent&&!r.lesson_id)throw Error("missing independent lesson id");
+  const id=r.lesson_id||r.article_id;
+  if(ids.has(id)||hasArticle&&articleIds.has(r.article_id))throw Error("duplicate lesson id");
+  if(hasArticle)articleIds.add(r.article_id);
+  const k=pathOf(r);if(paths.has(k))throw Error("duplicate lesson path");paths.add(k);ids.add(id);return r;
  });
 }
 function validateCatalog(payload){
@@ -165,8 +173,8 @@ function detail(r,counts,rows){
  const article=el("section",null,"panel");article.id="editorial";article.append(el("div","02 / EDITORIAL","section-label"),el("h2","記事で深く理解する"),el("p","SHIRUNOERA EDITORIAL｜知識には、物語がある。","small"));
  const img=r.web_enabled&&r.article_published?coverLink(r.cover_url):null;
  if(img&&exactText(r.cover_alt,200)){const figure=el("figure",null,"article-cover"),picture=el("img",null,"cover");picture.alt=r.cover_alt;picture.loading="lazy";picture.decoding="async";picture.referrerPolicy="no-referrer";picture.addEventListener("error",()=>figure.replaceWith(el("div","KNOWLEDGE HAS A STORY.","editorial-mark")),{once:true});figure.append(picture,el("figcaption","SHIRUNOERA EDITORIAL｜記事表紙（歴史を題材としたイメージ）","small"));article.append(figure);picture.src=img}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
- article.append(el("h3",r.title),el("p",r.summary));
- if(r.web_enabled&&r.article_published){const a=link("noteで記事を読む ↗",noteLink(r.note_url));a.target="_blank";a.rel="noopener noreferrer";article.append(a)}else article.append(el("span","記事リンクは掲載確認中です。","unavailable"));
+ if(r.article_id===null){article.append(el("p","特集記事は準備中です。基礎解説と問題演習は利用できます。","small"))}else{article.append(el("h3",r.title),el("p",r.summary));
+ if(r.web_enabled&&r.article_published){const a=link("noteで記事を読む ↗",noteLink(r.note_url));a.target="_blank";a.rel="noopener noreferrer";article.append(a)}else article.append(el("span","記事リンクは掲載確認中です。","unavailable"))}
  root.append(article);
  const video=el("section",null,"panel");video.id="video";video.append(el("div","03 / WEB LESSON","section-label"),el("h2","解説動画"));const v=r.web_enabled?videoLink(r.video_url):null;
  if(v){const id=new URL(v).searchParams.get("v");const play=el("button","▶ 解説動画を表示","button");play.type="button";const note=el("p","表示するとYouTubeに接続します。","small");play.addEventListener("click",()=>{const iframe=el("iframe",null,"video-frame");iframe.title=r.display_section+"の解説動画";iframe.src="https://www.youtube-nocookie.com/embed/"+id;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;iframe.allow="encrypted-media; picture-in-picture; fullscreen";play.replaceWith(iframe);note.remove()},{once:true});const a=link("YouTubeで解説を見る ↗",v,"button secondary");a.target="_blank";a.rel="noopener noreferrer";video.append(note,play,a)}else video.append(el("div","動画解説：準備中","video-pending"),el("p","動画がなくても、解説と問題演習を利用できます。","small"));root.append(video);

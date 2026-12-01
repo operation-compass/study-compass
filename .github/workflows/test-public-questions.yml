@@ -77,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -175,16 +175,19 @@ jobs:
                 await page.goto(base+'/high-school');
                 const entry=page.locator('a[href="/lessons.html"]').first();
                 await entry.click();
-                await page.waitForFunction(()=>document.querySelectorAll('.card').length===3);
+                await page.waitForFunction(n=>document.querySelectorAll('.card').length===n,rows.length);
                 assert(await fit(),'list overflow '+width);
                 for(const r of rows){
                   const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
-                  assert(expected.length>=5,'insufficient real questions '+r.article_id);
+                  assert(expected.length>=5,'insufficient real questions '+(r.lesson_id||r.article_id));
                   const detail=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
                   await page.goto(detail);
                   await page.locator('.practice-choices').waitFor();
                   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
-                  assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  if(r.article_id===null){
+                    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+                    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+                  }else assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
                   assert(await fit(),'detail overflow '+width);
                   const countLinks=page.locator('.practice-choices a');
                   const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
@@ -208,7 +211,7 @@ jobs:
                   await page.goto(detail);
                   await page.locator('.practice-choices').waitFor();
                   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1'))),saved,'lesson changed learning history');
-                  console.log('Actual Worker learning route verified',width,r.article_id,'catalog count',expected.length);
+                  console.log('Actual Worker learning route verified',width,(r.lesson_id||r.article_id),'catalog count',expected.length);
                 }
                 assert.deepEqual(errors,[]);
                 await context.close();
@@ -220,7 +223,7 @@ jobs:
 
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -263,6 +266,7 @@ jobs:
             feature/editorial-design-v3-20261130) export PREVIEW_NAME=editorial-v3 ;;
             feature/paleolithic-video-20261201) export PREVIEW_NAME=editorial-video ;;
             feature/editorial-note-cover-20261201) export PREVIEW_NAME=editorial-cover ;;
+            feature/independent-basic-lessons-20261201) export PREVIEW_NAME=editorial-basic-v3 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -310,8 +314,8 @@ jobs:
           assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
           for(const r of rows){
             const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
-            assert(count>=5,r.article_id+' has insufficient questions');
-            console.log('Preview catalog verified',r.article_id,count);
+            assert(count>=5,(r.lesson_id||r.article_id)+' has insufficient questions');
+            console.log('Preview catalog verified',(r.lesson_id||r.article_id),count);
           }
           NODE
           echo "Preview routes verified; production deployment not attempted."
@@ -407,7 +411,7 @@ jobs:
           NODE
 
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69 || github.event.pull_request.number == 70) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -456,8 +460,8 @@ jobs:
           const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
           for(const r of rows){
             const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
-            assert(count>=5,r.article_id+' has insufficient questions');
-            console.log('Production catalog verified',r.article_id,count);
+            assert(count>=5,(r.lesson_id||r.article_id)+' has insufficient questions');
+            console.log('Production catalog verified',(r.lesson_id||r.article_id),count);
           }
           console.log('Production editorial assets and public schema verified.');
           NODE
