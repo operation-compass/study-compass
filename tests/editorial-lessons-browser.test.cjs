@@ -43,6 +43,11 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   for(let i=0;i<rows.length;i++){
    const r=rows[i];await page.goto(url(r));await ready();
    assert.equal(await page.locator('#page-title').innerText(),r.display_section);
+   assert.equal(await page.locator('#subtitle').innerText(),r.title);
+   assert.equal(await page.locator('.hero-index span').first().innerText(),r.display_chapter);
+   assert.match(await page.locator('.hero-index span').last().innerText(),/公開問題 \d+問/);
+   assert.equal(await page.locator('.panel').first().evaluate(e=>getComputedStyle(e).boxShadow),'none');
+   assert.equal(await page.locator('.exam ul').evaluate(e=>getComputedStyle(e).listStyleType),'none');
    assert.equal(await page.locator('.points li').count(),r.points.length);
    assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
@@ -134,6 +139,9 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    await page.goto(url(r));await ready();assert.equal(await page.locator('#page-title').innerText(),r.display_section);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
    assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
+   assert.equal(await page.locator('#subtitle').innerText(),r.title);
+   assert.equal(await page.locator('.hero-index span').first().innerText(),r.display_chapter);
+   assert.match(await page.locator('.hero-index span').last().innerText(),/公開問題 \d+問/);
    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
    assert.equal(await page.locator('.article-cover').count(),0);
