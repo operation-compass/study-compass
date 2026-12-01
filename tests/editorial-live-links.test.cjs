@@ -20,8 +20,9 @@ async function checkCatalog(){
   const id=r.lesson_id||r.article_id;
   console.log('CATALOG',id,'published questions:',count);
   assert(count>0,'No published questions: '+id);
+  if(['LESSON-HIS-0003','LESSON-HIS-0004','LESSON-HIS-0005','LESSON-HIS-0006'].includes(id))assert(count>=30,'New ancient lesson below the 30-question target: '+id);
  }
- for(const section of ['弥生時代','古墳時代']){
+ for(const section of ['弥生時代','古墳時代','飛鳥時代','飛鳥〜奈良時代','奈良時代','平安時代']){
   const matches=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_section===section);
   const counts={};for(const q of matches){counts[q.display_chapter]=(counts[q.display_chapter]||0)+1}
   console.log('NEXT LESSON EXACT CATALOG:',JSON.stringify({section,counts}));
