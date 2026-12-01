@@ -20,8 +20,9 @@ async function checkCatalog(){
   const id=r.lesson_id||r.article_id;
   console.log('CATALOG',id,'published questions:',count);
   assert(count>0,'No published questions: '+id);
+  if(['LESSON-HIS-0003','LESSON-HIS-0004','LESSON-HIS-0005','LESSON-HIS-0006'].includes(id))assert(count>=30,'New ancient lesson below the 30-question target: '+id);
  }
- for(const section of ['弥生時代','古墳時代']){
+ for(const section of ['弥生時代','古墳時代','飛鳥時代','飛鳥〜奈良時代','奈良時代','平安時代']){
   const matches=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_section===section);
   const counts={};for(const q of matches){counts[q.display_chapter]=(counts[q.display_chapter]||0)+1}
   console.log('NEXT LESSON EXACT CATALOG:',JSON.stringify({section,counts}));
@@ -46,6 +47,11 @@ async function checkNote(r){
   const image=metas.find(m=>attr(m,'property')==='og:image');
   const candidate=attr(image||'','content').replace(/&amp;/g,'&');
   assert(candidate,'Public cover metadata missing');
+  // Diagnose a changed public article cover without relaxing the existing exact-match gate.
+  if(candidate!==r.cover_url){
+   const safePublicCover=value=>{try{const u=new URL(value);return u.origin==='https://assets.st-note.com'&&!u.username&&!u.password&&!u.hash&&/^\/production\/uploads\/images\/\d+\/[a-z0-9_]+\.(png|jpe?g|webp)$/i.test(u.pathname)?{path:u.pathname,publicTransform:[...u.searchParams.entries()].filter(([key])=>['fit','quality','width','height','format','auto'].includes(key)),otherQueryKeys:[...u.searchParams.keys()].filter(key=>!['fit','quality','width','height','format','auto'].includes(key))}:null}catch{return null}};
+   console.log('GENKO COVER MISMATCH:',JSON.stringify({registered:safePublicCover(r.cover_url),current:safePublicCover(candidate)}));
+  }
   assert.equal(candidate,r.cover_url,'Registered cover must match public article');
   if(candidate){
    const u=new URL(candidate);
