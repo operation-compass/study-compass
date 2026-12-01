@@ -47,6 +47,11 @@ async function checkNote(r){
   const image=metas.find(m=>attr(m,'property')==='og:image');
   const candidate=attr(image||'','content').replace(/&amp;/g,'&');
   assert(candidate,'Public cover metadata missing');
+  // Diagnose a changed public article cover without relaxing the existing exact-match gate.
+  if(candidate!==r.cover_url){
+   const safePublicCover=value=>{try{const u=new URL(value);return u.origin==='https://assets.st-note.com'&&!u.username&&!u.password&&!u.hash&&/^\/production\/uploads\/images\/\d+\/[a-z0-9_]+\.(png|jpe?g|webp)$/i.test(u.pathname)?{path:u.pathname,publicTransform:[...u.searchParams.entries()].filter(([key])=>['fit','quality','width','height','format','auto'].includes(key)),otherQueryKeys:[...u.searchParams.keys()].filter(key=>!['fit','quality','width','height','format','auto'].includes(key))}:null}catch{return null}};
+   console.log('GENKO COVER MISMATCH:',JSON.stringify({registered:safePublicCover(r.cover_url),current:safePublicCover(candidate)}));
+  }
   assert.equal(candidate,r.cover_url,'Registered cover must match public article');
   if(candidate){
    const u=new URL(candidate);
