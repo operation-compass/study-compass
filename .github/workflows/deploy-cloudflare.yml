@@ -253,6 +253,70 @@ jobs:
           print('Rendered dashboard:',p.status)
           PY
 
+      - name: Verify editorial lesson pages after deployment
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://shirunoera.occompass-info.workers.dev"
+          BROWSER="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          test -n "$BROWSER"
+          mkdir -p /tmp/shirunoera-lessons
+          curl -fsSL --retry 5 --retry-delay 2 "$BASE/lessons.html?smoke=${GITHUB_SHA}" -o /tmp/shirunoera-lessons/live.html
+          curl -fsSL --retry 5 --retry-delay 2 "$BASE/assets/editorial/lessons.json?smoke=${GITHUB_SHA}" -o /tmp/shirunoera-lessons/live.json
+          cmp lessons.html /tmp/shirunoera-lessons/live.html
+          cmp assets/editorial/lessons.json /tmp/shirunoera-lessons/live.json
+          python3 - "$BROWSER" "$BASE" <<'PY'
+          import json, pathlib, subprocess, sys, urllib.parse
+          from html.parser import HTMLParser
+          browser, base = sys.argv[1:]
+          out = pathlib.Path('/tmp/shirunoera-lessons')
+          rows = json.loads((out / 'live.json').read_text())['lessons']
+          assert rows, 'No lessons'
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+                  self.chapters = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get('id'): self.ids.add(a['id'])
+                  if tag == 'a': self.links.append(a.get('href', ''))
+                  if tag == 'section' and 'chapter' in a.get('class','').split(): self.chapters += 1
+          def render(name, url, size):
+              args = [browser, '--headless', '--no-sandbox', '--disable-gpu',
+                      '--hide-scrollbars', '--virtual-time-budget=15000',
+                      '--window-size='+size]
+              result = subprocess.run(args + ['--dump-dom', url], capture_output=True, timeout=60, check=True)
+              html = result.stdout.decode('utf-8', errors='replace')
+              (out / (name+'.html')).write_text(html, encoding='utf-8')
+              page = Page()
+              page.feed(html)
+              assert '解説データを取得できません' not in html, name
+              assert '解説と公開問題を確認しています。' not in html, name
+              if name.startswith('index'):
+                  assert page.chapters == len({r['display_chapter'] for r in rows}), name
+                  assert len([a for a in page.links if a.startswith('/lessons.html?')]) == len(rows), name
+              else:
+                  assert {'basics','editorial','video','drill'} <= page.ids, name
+                  assert '公開問題数を確認できません' not in html, name
+                  for a in page.links:
+                      if a.startswith('/study.html?'):
+                          q = urllib.parse.parse_qs(urllib.parse.urlsplit(a).query)
+                          assert q.get('subject') == ['社会'] and len(q.get('range',[])) == 1, name
+              if name.startswith('index') or name.startswith('detail-0-'):
+                  subprocess.run(args + ['--screenshot='+str(out/(name+'.png')),url],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60, check=True)
+              print('PASS', name)
+          render('index-mobile', base+'/lessons.html', '390,844')
+          render('index-desktop', base+'/lessons.html', '1280,900')
+          for i,r in enumerate(rows):
+              url = base+'/lessons.html?'+urllib.parse.urlencode({'chapter':r['display_chapter'],'section':r['display_section']})
+              render('detail-'+str(i)+'-mobile',url,'390,844')
+              if i==0: render('detail-0-desktop',url,'1280,900')
+          PY
+
       - name: Preserve production diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -270,3 +334,4 @@ jobs:
             /tmp/rendered-high-school.html
             /tmp/rendered-flashcards.html
             /tmp/rendered-questions.html
+            /tmp/shirunoera-lessons/
