@@ -121,6 +121,101 @@ header a.small:hover{text-decoration:underline}
 .card h3,#editorial h3{font-family:var(--serif);font-weight:600}
 @media(max-width:540px){.brand{letter-spacing:.055em}}
 .article-cover{margin:16px 0 19px}.article-cover .cover{margin:0;object-fit:contain;background:#f0ded9;border:1px solid var(--line)}.article-cover figcaption{font-size:11px;line-height:1.65;margin-top:7px}
+
+/* EDITORIAL V4 candidate — museum catalogue meets a modern editorial journal.
+   The content contract, approved palette, fonts and existing learning routes remain unchanged. */
+:root{--editorial-rule:#cdbbb0;--editorial-quiet:#f5e8dd}
+body{background:var(--paper);font-size:15px}
+.wrap{width:min(100%,1200px);padding:28px 36px}
+header{background:var(--paper);border-top:4px solid var(--wine)}
+header .wrap{padding-top:15px;padding-bottom:15px}
+.brand{font-size:clamp(19px,3.1vw,31px);letter-spacing:.12em}
+.trail{margin-bottom:20px;font-size:12px}
+.hero{background:var(--wine-dark);min-height:250px;padding:36px 42px 42px;margin-bottom:30px;border-top:3px solid var(--gold);border-bottom:1px solid var(--gold)}
+.hero::after{width:360px;height:360px;right:-90px;box-shadow:0 0 0 28px #fff6ec0a,0 0 0 64px #fff6ec08,0 0 0 100px #fff6ec05}
+.hero .kicker{font-size:13px;letter-spacing:.22em}
+.hero h1{font-size:clamp(32px,5.4vw,58px);letter-spacing:.04em;line-height:1.35;margin:14px 0}
+.hero p{max-width:44em;font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+.hero .hero-index{display:flex;flex-wrap:wrap;gap:9px 16px;font:600 13px/1.6 var(--sans);color:#fff6ec;margin-top:20px}
+.hero .hero-index span+span{border-left:1px solid #d9bcb8;padding-left:16px}
+.list-heading{padding-bottom:16px;margin-bottom:0;border-bottom:2px solid var(--wine)}
+.list-heading h2{font-size:25px}
+.grid{gap:0 32px}
+.card,.panel{box-shadow:none;border:0;border-top:1px solid var(--line);background:transparent;padding:26px 0}
+.card{border-top:0;border-bottom:1px solid var(--line)}
+.card:first-child{background:var(--editorial-quiet);margin-top:18px;margin-bottom:5px;padding:30px;grid-template-columns:minmax(100px,.5fr) minmax(0,1.8fr);border-bottom:1px solid var(--line)}
+.card-index{font-size:58px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);gap:6px}
+.card:first-child .card-index{font-size:clamp(70px,9vw,112px)}
+.card h2,.panel h2{font-size:clamp(25px,3vw,33px)}
+.card h3,#editorial h3{font-size:18px;line-height:1.8}
+.card p{font-size:14px;line-height:1.85}
+.card .button{background:transparent;color:var(--wine);border:0;border-top:1px solid var(--wine);padding:12px 0;min-height:48px}
+.card .button:hover{background:var(--editorial-quiet)}
+.card-meta::before{border-radius:0;width:5px;height:5px;transform:rotate(45deg)}
+.detail-layout{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:26px 40px}
+.section-nav{background:transparent;border-top:2px solid var(--wine);border-bottom:1px solid var(--line);margin:0}
+.section-nav a{min-height:64px;padding:9px 14px}
+.section-nav .nav-number{font-size:17px;color:var(--wine)}
+.section-label{font-size:13px;letter-spacing:.14em;margin-bottom:14px}
+.section-label::after{background:var(--gold)}
+.detail-layout>.panel{padding-top:20px;padding-bottom:20px}
+#basics{padding-right:24px;border-right:1px solid var(--line)}
+#basics>p{font-size:16px;line-height:2.05}
+#basics h3{font-family:var(--serif);font-size:20px;color:var(--wine);margin:28px 0 12px}
+.points{gap:8px}
+.points li{border:0;border-bottom:1px solid var(--gold);background:var(--editorial-quiet);font-size:12px;padding:7px 10px}
+.terms{margin-top:16px;margin-bottom:30px}
+.terms dt{font-family:var(--serif);font-size:16px;line-height:1.75;padding:14px 0 5px;overflow-wrap:anywhere}
+.terms dd{font-size:14px;line-height:1.9;padding-bottom:16px}
+.exam{background:var(--editorial-quiet);border-left:0;border-top:2px solid var(--gold);padding:20px}
+#basics .exam h3{font-size:19px;margin:0 0 14px}
+.exam ul{padding-left:0;list-style:none;counter-reset:exam}
+.exam li{position:relative;counter-increment:exam;padding:0 0 12px 32px;border-bottom:1px solid var(--line)}
+.exam li::before{content:counter(exam,decimal-leading-zero);position:absolute;left:0;top:1px;color:var(--wine);font:600 18px/1.4 var(--latin)}
+.exam li+li{margin-top:12px}
+.exam li:last-child{padding-bottom:0;border-bottom:0}
+#editorial,#video{background:transparent}
+.article-cover{margin:18px 0 22px}
+.article-cover .cover{border:0;object-fit:contain;background:var(--editorial-quiet)}
+.article-cover figcaption{border-top:1px solid var(--line);padding-top:9px;font-size:11px}
+.editorial-mark{background:var(--editorial-quiet);border:0;min-height:90px}
+.video-pending{min-height:90px;background:transparent;border:1px dashed var(--line)}
+#drill{padding:25px 28px;border-top:3px solid var(--wine);background:var(--editorial-quiet)}
+.practice-choices .button{min-height:56px}
+.button,.practice-choices .button{border-radius:0}
+.footer{background:var(--editorial-quiet);border-top:1px solid var(--line)}
+@media(max-width:800px){
+ .wrap{padding:20px 24px}
+ .hero{min-height:210px;padding:28px 26px 32px}
+ .detail-layout>.panel{margin-bottom:22px}
+ #basics{padding-right:0;border-right:0}
+}
+@media(max-width:540px){
+ .wrap{padding:16px 18px}
+ header .wrap{padding-top:10px;padding-bottom:10px}
+ .brand{font-size:18px;letter-spacing:.055em}
+ .hero{min-height:185px;padding:24px 20px 26px;margin-bottom:22px}
+ .hero .kicker{font-size:11px}
+ .hero h1{font-size:clamp(28px,8vw,40px)}
+ .hero p{font-size:14px}
+ .hero .hero-index{font-size:11px;gap:6px 10px;margin-top:14px}
+ .hero .hero-index span+span{padding-left:10px}
+ .grid{gap:0}
+ .card,.card:first-child{padding:22px 0}
+ .card:first-child{padding:20px}
+ .card .card-index,.card:first-child .card-index{font-size:40px}
+ .card h2,.panel h2{font-size:25px}
+ .section-nav a{min-height:60px;padding:7px 5px;font-size:11px}
+ .section-nav .nav-number{font-size:15px}
+ .section-label{font-size:11px}
+ .detail-layout>.panel{padding:18px 0}
+ #basics>p{font-size:15px;line-height:2}
+ .terms dt{font-size:15px}
+ .terms dd{font-size:14px}
+ .exam{padding:16px 13px}
+ .exam li{padding-left:28px}
+ #drill{padding:20px 14px}
+}
 .note-embed{display:block;width:100%;height:420px;border:0;margin:14px 0 0}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/">SHIRUNOERA</a><a class="small" href="/high-school">高校受験へ戻る</a></div></header>
@@ -168,7 +263,8 @@ function practice(panel,chapter,section,counts){
 }
 function detail(r,counts,rows){
  $("page-title").textContent=r.display_section;$("trail").textContent=" / "+r.display_chapter+" / "+r.display_section;
- $("subtitle").textContent="単元の基本をつかんで、物語から理解を深める。";
+ $("subtitle").textContent=r.title;
+ const meta=el("div",null,"hero-index");const n=counts===null?null:counts.get(pathOf(r))||0;meta.append(el("span",r.display_chapter),el("span",n===null?"公開問題数：確認中":"公開問題 "+n+"問"));$("subtitle").after(meta);
  const root=$("lessons");root.classList.add("detail-layout");root.append(link("← 解説一覧","/lessons.html","back-link"));const sectionNav=el("nav",null,"section-nav");sectionNav.setAttribute("aria-label","解説ページ内の目次");for(const [i,id,label] of [["01","basics","基礎知識"],["02","editorial","特集記事"],["03","video","解説動画"],["04","drill","問題演習"]]){const a=link("", "#"+id,"");a.append(el("span",i,"nav-number"),el("span",label));sectionNav.append(a)}root.append(sectionNav);
  const basics=el("section",null,"panel");basics.id="basics";basics.append(el("div","01 / BASIC KNOWLEDGE","section-label"),el("h2","まず押さえるポイント"),el("p",r.overview),el("h3","重要用語"));const ul=el("ul",null,"points");for(const p of r.points)ul.append(el("li",p));basics.append(ul);if(Array.isArray(r.terms)&&r.terms.length<=12&&r.terms.every(t=>t&&exactText(t.term,80)&&exactText(t.meaning,300))){const dl=el("dl",null,"terms");for(const t of r.terms)dl.append(el("dt",t.term),el("dd",t.meaning));basics.append(dl)}if(Array.isArray(r.exam_points)&&r.exam_points.length&&r.exam_points.length<=8&&r.exam_points.every(p=>exactText(p,300))){const exam=el("div",null,"exam"),list=el("ul");exam.append(el("h3","入試重要ポイント"));for(const p of r.exam_points)list.append(el("li",p));exam.append(list);basics.append(exam)}root.append(basics);
  const article=el("section",null,"panel");article.id="editorial";article.append(el("div","02 / EDITORIAL","section-label"),el("h2","記事で深く理解する"),el("p","SHIRUNOERA EDITORIAL｜知識には、物語がある。","small"));
