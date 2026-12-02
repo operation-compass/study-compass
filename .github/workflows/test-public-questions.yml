@@ -77,7 +77,7 @@ jobs:
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201' || github.head_ref == 'feature/editorial-v4-current-20261202')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201' || github.head_ref == 'feature/editorial-v4-current-20261202' || github.head_ref == 'feature/editorial-medieval-draft-20261202')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,7 +88,7 @@ jobs:
 
   verify-editorial-build-dry-run:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201' || github.head_ref == 'feature/editorial-v4-current-20261202')
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && (github.head_ref == 'feature/unit-editorial-lessons-20261130' || github.head_ref == 'feature/editorial-design-v3-20261130' || github.head_ref == 'feature/paleolithic-video-20261201' || github.head_ref == 'feature/editorial-note-cover-20261201' || github.head_ref == 'feature/independent-basic-lessons-20261201' || github.head_ref == 'feature/editorial-ancient-four-20261201' || github.head_ref == 'feature/editorial-design-v4-20261201' || github.head_ref == 'feature/editorial-v4-nine-units-20261201' || github.head_ref == 'feature/editorial-v4-current-20261202' || github.head_ref == 'feature/editorial-medieval-draft-20261202')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -347,6 +347,116 @@ jobs:
           })().catch(err=>{console.error(err);process.exit(1)});
           NODE
 
+  verify-medieval-catalog:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 78 && github.head_ref == 'feature/editorial-medieval-draft-20261202'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check live question catalog independently of note availability
+        run: node tests/editorial-live-links.test.cjs --catalog-only
+
+  verify-medieval-technical-preview:
+    needs: [verify-public-feed, verify-google-csv-access, verify-medieval-catalog, verify-editorial-build-dry-run]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 78 && github.head_ref == 'feature/editorial-medieval-draft-20261202' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          case "$GITHUB_HEAD_REF" in
+            feature/editorial-medieval-draft-20261202) export PREVIEW_NAME=editorial-medieval-eleven ;; 
+            *) exit 1 ;;
+          esac
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify Preview routes without credentials
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 2 --max-time 20 "$PREVIEW_URL/lessons.html" -o "$RUNNER_TEMP/preview-lessons.html"
+          cmp "$RUNNER_TEMP/preview-lessons.html" lessons.html
+          curl -fsSL --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json" -o "$RUNNER_TEMP/preview-lessons.json"
+          cmp "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json
+          curl -fsSL --max-time 20 "$PREVIEW_URL/high-school" -o "$RUNNER_TEMP/preview-home.html"
+          grep -q 'href="/lessons.html"' "$RUNNER_TEMP/preview-home.html"
+          curl -fsSL --max-time 20 "$PREVIEW_URL/api/question-catalog.json?display=1" -o "$RUNNER_TEMP/preview-catalog.json"
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$PREVIEW_URL/legacy-study.html")" = "404"
+          node - "$RUNNER_TEMP/preview-catalog.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const catalog=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          assert.equal(catalog.schema,1);
+          assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+          for(const r of rows){
+            const count=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section).length;
+            assert(count>=30,(r.lesson_id||r.article_id)+' has insufficient questions');
+            console.log('Preview catalog verified',(r.lesson_id||r.article_id),count);
+          }
+          NODE
+          echo "Draft-only technical Preview verified. External note gate is separate and remains mandatory for production."
+
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201') || (github.event.pull_request.number == 71 && github.head_ref == 'feature/editorial-ancient-four-20261201') || (github.event.pull_request.number == 72 && github.head_ref == 'feature/editorial-design-v4-20261201') || (github.event.pull_request.number == 74 && github.head_ref == 'feature/editorial-v4-nine-units-20261201') || (github.event.pull_request.number == 77 && github.head_ref == 'feature/editorial-v4-current-20261202'))
@@ -541,7 +651,7 @@ jobs:
           NODE
 
   verify-editorial-production-after-merge:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69 || github.event.pull_request.number == 70 || github.event.pull_request.number == 71 || github.event.pull_request.number == 72 || github.event.pull_request.number == 74 || github.event.pull_request.number == 77) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true && (github.event.pull_request.number == 65 || github.event.pull_request.number == 66 || github.event.pull_request.number == 67 || github.event.pull_request.number == 69 || github.event.pull_request.number == 70 || github.event.pull_request.number == 71 || github.event.pull_request.number == 72 || github.event.pull_request.number == 74 || github.event.pull_request.number == 77 || github.event.pull_request.number == 78) && github.event.pull_request.base.ref == 'main' && github.repository == 'operation-compass/study-compass'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
