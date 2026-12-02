@@ -20,7 +20,7 @@ async function checkCatalog(){
   const id=r.lesson_id||r.article_id;
   console.log('CATALOG',id,'published questions:',count);
   assert(count>0,'No published questions: '+id);
-  if(['LESSON-HIS-0003','LESSON-HIS-0004','LESSON-HIS-0005','LESSON-HIS-0006'].includes(id))assert(count>=30,'New ancient lesson below the 30-question target: '+id);
+  if(['LESSON-HIS-0003','LESSON-HIS-0004','LESSON-HIS-0005','LESSON-HIS-0006','LESSON-HIS-0007','LESSON-HIS-0008','EDIT-0001'].includes(id))assert(count>=30,'Lesson below the 30-question target: '+id);
  }
  for(const section of ['弥生時代','古墳時代','飛鳥時代','飛鳥〜奈良時代','奈良時代','平安時代']){
   const matches=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_section===section);
@@ -78,6 +78,8 @@ async function checkNote(r){
  console.log('NOTE',r.article_id,'HTTP 200, expected og:title matched; free status not independently determined');
 }
 (async()=>{
+ const catalogOnly=process.argv.includes('--catalog-only');
+ if(catalogOnly){await checkCatalog();console.log('Catalog-only validation passed; external note verification is NOT performed and production release remains gated by the full check.');return}
  const results=await Promise.allSettled([checkCatalog(),...rows.map(checkNote)]);
  let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':(rows[i-1].lesson_id||rows[i-1].article_id),String(results[i].reason?.message||results[i].reason).slice(0,250))}
  if(errors)throw Error(errors+' live checks unverified; keep publication gate closed');
