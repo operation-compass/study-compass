@@ -122,9 +122,77 @@ header a.small:hover{text-decoration:underline}
 @media(max-width:540px){.brand{letter-spacing:.055em}}
 .article-cover{margin:16px 0 19px}.article-cover .cover{margin:0;object-fit:contain;background:#f0ded9;border:1px solid var(--line)}.article-cover figcaption{font-size:11px;line-height:1.65;margin-top:7px}
 .note-embed{display:block;width:100%;height:420px;border:0;margin:14px 0 0}
+
+/* EDITORIAL V5 — an editorial reading experience, not a dashboard. */
+:root{--canvas:#f6f1e9;--paper:#fffcf7;--ink:#30282b;--muted:#6c5a60;--wine:#622b45;--wine-dark:#432133;--line:#d9cdc2;--gold:#aa8656;--blush:#eee2df}
+body{background:var(--canvas);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+.wrap{width:min(100%,1120px);padding:28px 36px}
+header{background:var(--canvas);border-top:4px solid var(--wine);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:20px;padding-bottom:20px}
+.brand{font-size:clamp(21px,3.3vw,31px);letter-spacing:.085em;line-height:1.1}
+header a.small{font-size:12px;font-weight:600}
+.trail{font-size:12px;line-height:1.6;margin:0 0 22px}
+.hero{min-height:0;display:block;background:transparent;color:var(--wine);border:0;border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);margin:0 0 34px;padding:33px 0 34px;isolation:auto;overflow:visible}
+.hero::after{display:none}
+.hero .kicker{font-family:var(--latin);font-size:15px;font-weight:600;letter-spacing:.14em;line-height:1.4}
+.hero .kicker::before{width:24px;background:var(--gold)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:600;letter-spacing:.055em;line-height:1.35;margin:14px 0 12px}
+.hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:48em}
+.list-heading{align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-color:var(--line)}
+.list-heading h2{font-size:23px;letter-spacing:.035em}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.chapter-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none;font-weight:650;border-bottom:1px solid transparent}
+.chapter-nav a:hover{border-color:var(--wine)}
+.chapter{margin:0 0 44px;scroll-margin-top:20px}
+.chapter-head{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;padding:0 0 13px;margin-bottom:18px;border-bottom:1px solid var(--wine);color:var(--wine)}
+.chapter-no{font:500 34px/1 var(--latin);font-variant-numeric:lining-nums}
+.chapter-head h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:.05em}
+.chapter-head .small{font-size:12px;white-space:nowrap}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.card,.card:first-child{display:grid;grid-column:auto;grid-template-columns:52px minmax(0,1fr);gap:17px;align-items:start;border:0;border-bottom:1px solid var(--line);padding:23px 0 25px;background:transparent;box-shadow:none;overflow:visible;min-width:0}
+.card .card-index,.card:first-child .card-index{font-size:43px;line-height:1;letter-spacing:-.04em;font-weight:500;padding:4px 0 0;margin:0;border:0;width:auto;display:block;color:var(--wine)}
+.card-index .small{display:none}
+.card-body{min-width:0;width:100%;align-items:stretch}
+.card h2{font-size:clamp(21px,2.5vw,27px);font-weight:650;line-height:1.5;letter-spacing:.035em;margin:0 0 9px}
+.card h3{font-size:14px;line-height:1.75;font-weight:600;color:var(--ink);margin:0 0 7px}
+.card p{font-size:14px;color:var(--muted);line-height:1.8;margin:0 0 9px}
+.card .card-meta{padding-top:3px;margin-top:auto;font-size:12px}
+.card .button{width:auto;min-height:44px;align-self:flex-start;background:transparent;color:var(--wine);border:0;border-bottom:1px solid var(--wine);border-radius:0;padding:5px 0;gap:16px;margin-top:4px;font-size:13px}
+.card .button:hover{background:transparent;color:var(--wine-dark);border-bottom-width:2px}
+.card .button::after{font-size:17px;margin:0}
+.detail-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:23px}
+.detail-layout>#basics{align-self:start}
+.detail-layout>.panel{scroll-margin-top:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--wine);padding:28px;box-shadow:none}
+.panel h2{font-weight:650;font-size:clamp(23px,3vw,31px);letter-spacing:.025em;line-height:1.55;margin:0 0 17px}
+.section-label{font-size:14px;letter-spacing:.115em;margin-bottom:16px;line-height:1.4}
+.section-nav{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:3px}
+.section-nav a{min-height:65px;padding:9px 15px;font-size:13px}
+.section-nav .nav-number{font-size:17px;line-height:1}
+#basics>p{font-size:16px;line-height:2.05;letter-spacing:.015em}
+#basics h3{font-family:var(--serif);color:var(--wine);font-size:18px;letter-spacing:.035em;margin-top:27px}
+.points{gap:7px;margin-bottom:22px}
+.points li{background:transparent;border-color:var(--line);font-weight:600;padding:6px 9px}
+.terms{margin:12px 0 27px}
+.terms dt{font-family:var(--sans);font-size:15px;padding-top:15px}
+.terms dd{font-size:14px;line-height:1.95;padding-bottom:15px;color:var(--ink)}
+.exam{background:#f3ebe2;border-left:2px solid var(--gold);padding:20px}
+.exam ul{line-height:1.9}
+.editorial-mark{background:var(--blush);font-size:17px;min-height:100px;letter-spacing:.1em}
+.video-pending{background:transparent;min-height:100px;color:var(--muted)}
+#editorial h3{font-size:17px;line-height:1.8}
+#editorial>p,#video>p{font-size:14px;line-height:1.85}
+.button{border-radius:0;font-size:14px}
+.practice-choices{gap:10px}
+.practice-choices .button{font-variant-numeric:tabular-nums}
+.footer{background:transparent;border-color:var(--line);letter-spacing:.04em;margin-top:45px}
+@media(max-width:800px){.wrap{padding:20px 24px}.hero{padding:28px 0 29px;margin-bottom:27px}.detail-layout{display:block}.panel{padding:24px}.grid{gap:0 22px}.card,.card:first-child{grid-template-columns:42px minmax(0,1fr);gap:12px}.card .card-index,.card:first-child .card-index{font-size:35px}.detail-layout>.panel{margin-bottom:18px}.detail-layout>.section-nav{margin-bottom:18px}}
+@media(max-width:540px){.wrap{padding:16px 19px}header .wrap{padding-top:13px;padding-bottom:13px}.brand{font-size:21px;letter-spacing:.045em}header a.small{font-size:11px}.trail{font-size:11px;margin-bottom:16px}.hero{padding:24px 0 26px;margin-bottom:26px}.hero h1{font-size:clamp(34px,9vw,43px);margin:10px 0 9px}.hero .kicker{font-size:12px}.hero p{font-size:14px}.chapter-nav{gap:0 15px;margin-bottom:25px;padding-bottom:9px}.chapter{margin-bottom:32px}.chapter-head{gap:10px;margin-bottom:2px;padding-bottom:10px}.chapter-no{font-size:29px}.chapter-head h3{font-size:23px}.grid{grid-template-columns:1fr;gap:0}.card,.card:first-child{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:21px 0}.card .card-index,.card:first-child .card-index{font-size:35px}.card h2{font-size:24px}.card h3{font-size:14px}.panel{padding:19px}.panel h2{font-size:25px}.section-label{font-size:12px}.section-nav a{font-size:11px;padding:8px 6px;min-height:58px}.section-nav .nav-number{font-size:15px}#basics>p{font-size:16px;line-height:1.95}.exam{padding:16px 14px}.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.note-embed{height:360px}}
+@media(max-width:350px){.wrap{padding-left:14px;padding-right:14px}.brand{font-size:18px}.chapter-head{gap:8px}.chapter-head h3{font-size:20px}.chapter-head .small{font-size:11px}.section-nav a{font-size:10px}}
+
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/">SHIRUNOERA</a><a class="small" href="/high-school">高校受験へ戻る</a></div></header>
-<main class="wrap"><nav class="trail" aria-label="パンくず"><a href="/high-school">高校受験</a> / 社会 / 歴史 <span id="trail"></span></nav><div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="page-title">単元別解説</h1><p id="subtitle">読む・理解する・問題を解く。</p></div><p id="status" role="status">解説と公開問題を確認しています。</p><div id="lessons"></div><noscript><p>解説ページの表示にはJavaScriptが必要です。<a href="/high-school">一問一答へ進む</a></p></noscript></main>
+<main class="wrap"><nav class="trail" aria-label="パンくず"><a href="/high-school">高校受験</a> / 社会 / 歴史 <span id="trail"></span></nav><div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="page-title">単元別解説</h1><p id="subtitle">知識には、物語がある。読む、理解する、問題を解く。</p></div><p id="status" role="status">解説と公開問題を確認しています。</p><div id="lessons"></div><noscript><p>解説ページの表示にはJavaScriptが必要です。<a href="/high-school">一問一答へ進む</a></p></noscript></main>
 <footer class="footer">SHIRUNOERA — 知ることから、世界は広がる。</footer>
 <script>
 "use strict";
@@ -181,7 +249,19 @@ function detail(r,counts,rows){
  if(v){const id=new URL(v).searchParams.get("v");const play=el("button","▶ 解説動画を表示","button");play.type="button";const note=el("p","表示するとYouTubeに接続します。","small");play.addEventListener("click",()=>{const iframe=el("iframe",null,"video-frame");iframe.title=r.display_section+"の解説動画";iframe.src="https://www.youtube-nocookie.com/embed/"+id;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;iframe.allow="encrypted-media; picture-in-picture; fullscreen";play.replaceWith(iframe);note.remove()},{once:true});const a=link("YouTubeで解説を見る ↗",v,"button secondary");a.target="_blank";a.rel="noopener noreferrer";video.append(note,play,a)}else video.append(el("div","動画解説：準備中","video-pending"),el("p","動画がなくても、解説と問題演習を利用できます。","small"));root.append(video);
  const q=el("section",null,"panel");q.id="drill";practice(q,r.display_chapter,r.display_section,counts);root.append(q);const nav=el("nav",null,"unit-nav");nav.setAttribute("aria-label","掲載済み解説の移動");const i=rows.indexOf(r);if(i>0){const p=rows[i-1];nav.append(link("← "+p.display_section,lessonUrl(p.display_chapter,p.display_section),"button secondary"))}if(i+1<rows.length){const n=rows[i+1];nav.append(link(n.display_section+" →",lessonUrl(n.display_chapter,n.display_section),"button secondary"))}root.append(nav);
 }
-function list(rows,counts){const root=$("lessons"),heading=el("div",null,"list-heading"),grid=el("div",null,"grid");heading.append(el("h2","歴史の解説"),el("p",rows.length+"単元 掲載中","small"));root.append(heading);for(const [i,r] of rows.entries()){const c=el("article",null,"card"),index=el("div",String(i+1).padStart(2,"0"),"card-index"),body=el("div",null,"card-body");index.append(el("span",r.display_chapter,"small"));body.append(el("h2",r.display_section),el("h3",r.title),el("p",r.summary));const n=counts===null?null:counts.get(pathOf(r))||0;body.append(el("p",n===null?"公開問題数：確認できません":"公開問題 "+n+"問","card-meta"),link("単元解説を開く",lessonUrl(r.display_chapter,r.display_section)));c.append(index,body);grid.append(c)}root.append(grid)}
+function list(rows,counts){
+ const root=$("lessons"),heading=el("div",null,"list-heading");heading.append(el("h2","歴史の解説"),el("p",rows.length+"単元 掲載中","small"));root.append(heading);
+ const groups=new Map();for(const [i,r] of rows.entries()){if(!groups.has(r.display_chapter))groups.set(r.display_chapter,[]);groups.get(r.display_chapter).push({i,r})}
+ const nav=el("nav",null,"chapter-nav");nav.setAttribute("aria-label","章別目次");let cnum=0;
+ for(const [chapter,items] of groups){const id="chapter-"+(++cnum);nav.append(link(chapter+"（"+items.length+"）","#"+id,""))}
+ root.append(nav);cnum=0;
+ for(const [chapter,items] of groups){
+  const sec=el("section",null,"chapter");sec.id="chapter-"+(++cnum);const head=el("div",null,"chapter-head");head.append(el("span",String(cnum).padStart(2,"0"),"chapter-no"),el("h3",chapter),el("span",items.length+"単元","small"));sec.append(head);
+  const grid=el("div",null,"grid");
+  for(const {i,r} of items){const c=el("article",null,"card"),index=el("div",String(i+1).padStart(2,"0"),"card-index"),body=el("div",null,"card-body");index.setAttribute("aria-hidden","true");body.append(el("h2",r.display_section),el("h3",r.title),el("p",r.summary));const n=counts===null?null:counts.get(pathOf(r))||0;body.append(el("p",n===null?"公開問題数：確認できません":"公開問題 "+n+"問","card-meta"),link("単元解説を開く",lessonUrl(r.display_chapter,r.display_section)));c.append(index,body);grid.append(c)}
+  sec.append(grid);root.append(sec)
+ }
+}
 async function init(){
  const [a,b]=await Promise.allSettled([loadJson("/assets/editorial/lessons.json").then(validateLessons),loadJson("/api/question-catalog.json?display=1").then(validateCatalog)]);
  const counts=b.status==="fulfilled"?b.value:null;
