@@ -82,6 +82,7 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    else {const urls=(await quiz.evaluateAll(nodes=>nodes.map(n=>n.href))).map(href=>new URL(href));assert.deepEqual(urls.map(u=>u.searchParams.get('count')),i===0?['5','all']:['5','10','20','all']);for(const u of urls){assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会')}assert.match(await page.locator('.practice-choices').innerText(),i===0?/ALL（8問）/:/ALL（31問）/)}
    assert(await fit(),'detail overflow '+width);assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  const genko=rows.find(r=>r.article_id==='EDIT-0001');
   // Keep the current production Genko note embed when applying V4.
   await page.goto(url(genko));await ready();
   assert.equal(await page.locator('#editorial iframe.note-embed').getAttribute('src'),'https://note.com/embed/notes/necc0de0ebd48');
@@ -89,7 +90,6 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   assert.equal(await page.locator('#video iframe').count(),0);
   assert(await fit(),'note embed overflow '+width);
   // Approved published cover is optional; keep the editorial card usable if CDN fails.
-  const genko=rows.find(r=>r.article_id==='EDIT-0001');
   coverFails=true;await page.goto(url(genko));await ready();
   await page.locator('#editorial').scrollIntoViewIfNeeded();
   await page.locator('.editorial-mark').waitFor();
