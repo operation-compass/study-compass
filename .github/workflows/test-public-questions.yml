@@ -221,6 +221,113 @@ jobs:
           NODE
           echo "Local Worker integration passed; no Cloudflare upload performed."
 
+  verify-home-study-guide-preview:
+    needs: [verify-public-feed, verify-google-csv-access]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          case "$GITHUB_HEAD_REF" in
+            feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
+            *) exit 1 ;;
+          esac
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify home banner and existing routes on isolated Preview
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 2 --max-time 20 "$PREVIEW_URL/high-school" -o "$RUNNER_TEMP/preview-home.html"
+          grep -Fq 'class="study-guide-link" href="/lessons.html"' "$RUNNER_TEMP/preview-home.html"
+          grep -Fq '掲載中：社会・歴史' "$RUNNER_TEMP/preview-home.html"
+          grep -Fq '読む。理解する。問題を解く。' "$RUNNER_TEMP/preview-home.html"
+          curl -fsSL --max-time 20 "$PREVIEW_URL/lessons.html" -o "$RUNNER_TEMP/preview-lessons.html"
+          cmp "$RUNNER_TEMP/preview-lessons.html" lessons.html
+          npm install --prefix "$RUNNER_TEMP/shirunoera-home-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-home-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,360,390,768,1280]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.goto(process.env.PREVIEW_URL+'/high-school',{waitUntil:'domcontentloaded'});
+                const guide=page.locator('.study-guide-link');
+                assert.equal(await guide.getAttribute('href'),'/lessons.html');
+                assert.equal(await guide.locator('h2').innerText(),'単元別解説');
+                const box=await guide.boundingBox();
+                assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
+                assert(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1));
+                await guide.focus();
+                await page.keyboard.press('Enter');
+                await page.waitForURL('**/lessons.html');
+                await page.locator('#page-title').waitFor();
+                console.log('Home study guide preview verified',width);
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(err=>{console.error(err);process.exit(1)});
+          NODE
+
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201'))
