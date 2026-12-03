@@ -205,6 +205,29 @@ header .wrap{min-width:0}
 @media(max-width:540px){.card .unit-title{font-size:24px}.card .unit-deck{font-size:14px}}
 @media(max-width:360px){header .wrap{gap:8px}.brand{font-size:18px;letter-spacing:.025em}header a.small{font-size:11px;max-width:90px;white-space:normal}.section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.section-nav a:nth-child(2){border-right:0}.section-nav a:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-nav a{min-height:52px;font-size:12px;padding:8px 10px}}
 
+
+/* EDITORIAL V5.2 — readable features, compact supplementary material. */
+.detail-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.detail-layout>#basics{grid-column:1/-1;grid-row:auto}
+.detail-layout>#editorial,.detail-layout>#video{grid-column:auto;grid-row:auto}
+.detail-layout>.panel{margin:0}
+.detail-layout>#basics{padding:clamp(22px,4vw,42px)}
+#basics>p{max-width:56em;margin:0 auto 26px;font-size:clamp(16px,1.8vw,18px);line-height:2.05}
+#basics .points{margin-bottom:27px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:12px 0 29px;border:0}
+.term-entry{min-width:0;border-top:1px solid var(--line);padding:14px 0 15px}
+.terms .term-entry dt{padding:0 0 7px;margin:0;font-size:15px;line-height:1.65}
+.terms .term-entry dd{padding:0;border:0;margin:0;font-size:14px;line-height:1.9}
+#basics .exam{padding:20px 24px}
+#basics .exam h3{margin:0 0 10px}
+.exam li+li{margin-top:9px}
+.detail-layout>.supplement-pending{padding:20px 24px;border:1px solid var(--line);background:transparent}
+.supplement-pending .section-label{margin-bottom:8px}
+.supplement-pending h2{font-size:20px;margin:0 0 9px}
+.supplement-pending>p{margin:0;font-size:13px;line-height:1.8;color:var(--muted)}
+.detail-layout>#drill{padding:28px clamp(20px,4vw,36px)}
+@media(max-width:700px){.detail-layout{display:flex;flex-direction:column;gap:18px}.detail-layout>*{width:100%;min-width:0}.detail-layout>.back-link{width:auto;margin-bottom:0}.detail-layout>.section-nav{margin:0}.detail-layout>.panel{margin:0}.terms{grid-template-columns:1fr;gap:0}.term-entry{padding:13px 0 14px}#basics>p{margin-bottom:20px;line-height:1.95}#basics .exam{padding:16px 14px}.detail-layout>.supplement-pending{padding:18px 19px}}
+
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/">SHIRUNOERA</a><a class="small" href="/high-school">高校受験へ戻る</a></div></header>
 <main class="wrap"><nav class="trail" aria-label="パンくず"><a href="/high-school">高校受験</a> / 社会 / 歴史 <span id="trail"></span></nav><div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="page-title">単元別解説</h1><p id="subtitle">知識には、物語がある。読む、理解する、問題を解く。</p></div><p id="status" role="status">解説と公開問題を確認しています。</p><div id="lessons"></div><noscript><p>解説ページの表示にはJavaScriptが必要です。<a href="/high-school">一問一答へ進む</a></p></noscript></main>
@@ -253,15 +276,15 @@ function detail(r,counts,rows){
  $("page-title").textContent=r.display_section;$("trail").textContent=" / "+r.display_chapter+" / "+r.display_section;
  $("subtitle").textContent="単元の基本をつかんで、物語から理解を深める。";
  const root=$("lessons");root.classList.add("detail-layout");root.append(link("← 解説一覧","/lessons.html","back-link"));const sectionNav=el("nav",null,"section-nav");sectionNav.setAttribute("aria-label","解説ページ内の目次");for(const [i,id,label] of [["01","basics","基礎知識"],["02","editorial","特集記事"],["03","video","解説動画"],["04","drill","問題演習"]]){const a=link("", "#"+id,"");a.append(el("span",i,"nav-number"),el("span",label));sectionNav.append(a)}root.append(sectionNav);
- const basics=el("section",null,"panel");basics.id="basics";basics.append(el("div","01 / BASIC KNOWLEDGE","section-label"),el("h2","まず押さえるポイント"),el("p",r.overview),el("h3","重要用語"));const ul=el("ul",null,"points");for(const p of r.points)ul.append(el("li",p));basics.append(ul);if(Array.isArray(r.terms)&&r.terms.length<=12&&r.terms.every(t=>t&&exactText(t.term,80)&&exactText(t.meaning,300))){const dl=el("dl",null,"terms");for(const t of r.terms)dl.append(el("dt",t.term),el("dd",t.meaning));basics.append(dl)}if(Array.isArray(r.exam_points)&&r.exam_points.length&&r.exam_points.length<=8&&r.exam_points.every(p=>exactText(p,300))){const exam=el("div",null,"exam"),list=el("ul");exam.append(el("h3","入試重要ポイント"));for(const p of r.exam_points)list.append(el("li",p));exam.append(list);basics.append(exam)}root.append(basics);
+ const basics=el("section",null,"panel");basics.id="basics";basics.append(el("div","01 / BASIC KNOWLEDGE","section-label"),el("h2","まず押さえるポイント"),el("p",r.overview),el("h3","重要用語"));const ul=el("ul",null,"points");for(const p of r.points)ul.append(el("li",p));basics.append(ul);if(Array.isArray(r.terms)&&r.terms.length<=12&&r.terms.every(t=>t&&exactText(t.term,80)&&exactText(t.meaning,300))){const dl=el("dl",null,"terms");for(const t of r.terms){const entry=el("div",null,"term-entry");entry.append(el("dt",t.term),el("dd",t.meaning));dl.append(entry)}basics.append(dl)}if(Array.isArray(r.exam_points)&&r.exam_points.length&&r.exam_points.length<=8&&r.exam_points.every(p=>exactText(p,300))){const exam=el("div",null,"exam"),list=el("ul");exam.append(el("h3","入試重要ポイント"));for(const p of r.exam_points)list.append(el("li",p));exam.append(list);basics.append(exam)}root.append(basics);
  const article=el("section",null,"panel");article.id="editorial";article.append(el("div","02 / EDITORIAL","section-label"),el("h2","記事で深く理解する"),el("p","SHIRUNOERA EDITORIAL｜知識には、物語がある。","small"));
  const img=r.web_enabled&&r.article_published?coverLink(r.cover_url):null;
- if(img&&exactText(r.cover_alt,200)){const figure=el("figure",null,"article-cover"),picture=el("img",null,"cover");picture.alt=r.cover_alt;picture.loading="lazy";picture.decoding="async";picture.referrerPolicy="no-referrer";picture.addEventListener("error",()=>figure.replaceWith(el("div","KNOWLEDGE HAS A STORY.","editorial-mark")),{once:true});figure.append(picture,el("figcaption","SHIRUNOERA EDITORIAL｜記事表紙（歴史を題材としたイメージ）","small"));article.append(figure);picture.src=img}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
+ if(r.article_id===null){article.classList.add("supplement-pending")}else if(img&&exactText(r.cover_alt,200)){const figure=el("figure",null,"article-cover"),picture=el("img",null,"cover");picture.alt=r.cover_alt;picture.loading="lazy";picture.decoding="async";picture.referrerPolicy="no-referrer";picture.addEventListener("error",()=>figure.replaceWith(el("div","KNOWLEDGE HAS A STORY.","editorial-mark")),{once:true});figure.append(picture,el("figcaption","SHIRUNOERA EDITORIAL｜記事表紙（歴史を題材としたイメージ）","small"));article.append(figure);picture.src=img}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
  if(r.article_id===null){article.append(el("p","特集記事は準備中です。基礎解説と問題演習は利用できます。","small"))}else{article.append(el("h3",r.title),el("p",r.summary));
  if(r.web_enabled&&r.article_published){const a=link("noteで記事を読む ↗",noteLink(r.note_url));a.target="_blank";a.rel="noopener noreferrer";if(r.article_id==="EDIT-0001"){const frame=el("iframe",null,"note-embed");frame.title="元寇特集のプレビュー（note）";frame.src="https://note.com/embed/notes/necc0de0ebd48";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";article.append(frame)}article.append(a)}else article.append(el("span","記事リンクは掲載確認中です。","unavailable"))}
  root.append(article);
  const video=el("section",null,"panel");video.id="video";video.append(el("div","03 / WEB LESSON","section-label"),el("h2","解説動画"));const v=r.web_enabled?videoLink(r.video_url):null;
- if(v){const id=new URL(v).searchParams.get("v");const play=el("button","▶ 解説動画を表示","button");play.type="button";const note=el("p","表示するとYouTubeに接続します。","small");play.addEventListener("click",()=>{const iframe=el("iframe",null,"video-frame");iframe.title=r.display_section+"の解説動画";iframe.src="https://www.youtube-nocookie.com/embed/"+id;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;iframe.allow="encrypted-media; picture-in-picture; fullscreen";play.replaceWith(iframe);note.remove()},{once:true});const a=link("YouTubeで解説を見る ↗",v,"button secondary");a.target="_blank";a.rel="noopener noreferrer";video.append(note,play,a)}else video.append(el("div","動画解説：準備中","video-pending"),el("p","動画がなくても、解説と問題演習を利用できます。","small"));root.append(video);
+ if(v){const id=new URL(v).searchParams.get("v");const play=el("button","▶ 解説動画を表示","button");play.type="button";const note=el("p","表示するとYouTubeに接続します。","small");play.addEventListener("click",()=>{const iframe=el("iframe",null,"video-frame");iframe.title=r.display_section+"の解説動画";iframe.src="https://www.youtube-nocookie.com/embed/"+id;iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;iframe.allow="encrypted-media; picture-in-picture; fullscreen";play.replaceWith(iframe);note.remove()},{once:true});const a=link("YouTubeで解説を見る ↗",v,"button secondary");a.target="_blank";a.rel="noopener noreferrer";video.append(note,play,a)}else{video.classList.add("supplement-pending");video.append(el("p","動画解説は準備中です。基礎解説と問題演習は利用できます。","small"))}root.append(video);
  const q=el("section",null,"panel");q.id="drill";practice(q,r.display_chapter,r.display_section,counts);root.append(q);const nav=el("nav",null,"unit-nav");nav.setAttribute("aria-label","掲載済み解説の移動");const i=rows.indexOf(r);if(i>0){const p=rows[i-1];nav.append(link("← "+p.display_section,lessonUrl(p.display_chapter,p.display_section),"button secondary"))}if(i+1<rows.length){const n=rows[i+1];nav.append(link(n.display_section+" →",lessonUrl(n.display_chapter,n.display_section),"button secondary"))}root.append(nav);
 }
 function list(rows,counts){
