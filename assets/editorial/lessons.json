@@ -1383,6 +1383,13 @@
         "普通選挙法と治安維持法が同年に成立した意味を考える。",
         "全国水平社、女性の権利運動、労働運動など社会運動の広がりを整理する。",
         "1920年国際連盟発足、ワシントン会議と国際協調を関連付ける。"
+      ],
+      "sources": [
+        "https://www.ndl.go.jp/modern/cha3/",
+        "https://www.ndl.go.jp/modern/cha3/description06.html",
+        "https://www.ndl.go.jp/modern/cha3/description08.html",
+        "https://www.archives.go.jp/learning/archive_collection_1/",
+        "https://www.ndl.go.jp/kaleido/entry/10/2.html"
       ]
     },
     {
@@ -1422,7 +1429,7 @@
         },
         {
           "term": "昭和恐慌",
-          "meaning": "世界恐慌などの影響で1930年代初めに日本の経済が落ち込み、失業や農村の困窮が深まった。"
+          "meaning": "世界恐慌などの影響で1930～1931年に日本の経済が深刻に落ち込み、失業や農村の困窮が深まった経済危機。"
         },
         {
           "term": "ブロック経済",
@@ -1464,12 +1471,19 @@
       "exam_points": [
         "1927年金融恐慌、1929年世界恐慌、昭和恐慌の関係を整理する。",
         "失業・農村の困窮と政治の変化を関連付ける。",
-        "1931年満州事変、1932年満州国建国、1933年国際連盟脱退通告を押さえる。",
+        "1931年満州事変、1932年満州国建国、1933年国際連盟脱退通告（1935年発効）を区別する。",
         "満州事変に対する国際連盟の調査と日本の外交的孤立を理解する。",
         "1932年五・一五事件と1936年二・二六事件を区別する。",
         "経済危機だけで軍国主義の台頭を説明せず、政治制度・国際情勢も考える。",
         "欧米のブロック経済と国際的な対立の深まりを理解する。",
         "1937年日中戦争開始を次の戦時体制への流れとして整理する。"
+      ],
+      "sources": [
+        "https://www.boj.or.jp/research/wps_rev/rev_2009/rev09j01.htm",
+        "https://www.ndl.go.jp/modern/cha4/description01.html",
+        "https://www.ndl.go.jp/modern/column/07.html",
+        "https://www.ndl.go.jp/modern/utility/chronology.html",
+        "https://www.ndl.go.jp/modern/cha4/"
       ]
     },
     {
@@ -1541,7 +1555,7 @@
         },
         {
           "term": "ポツダム宣言",
-          "meaning": "1945年、連合国が日本に降伏を求めた宣言。日本は8月に受諾した。"
+          "meaning": "1945年7月26日、米・英・中が日本に降伏を求めて発表した宣言。後にソ連も参加し、日本は8月14日に受諾を最終決定した。"
         },
         {
           "term": "敗戦・降伏文書",
@@ -1556,7 +1570,13 @@
         "戦争がアジア各地や日本の民間人にも大きな被害を与えたことを理解する。",
         "1945年沖縄戦、8月6日広島、8月9日長崎への原爆投下を押さえる。",
         "ソ連参戦とポツダム宣言受諾を終戦への流れの中で理解する。",
-        "8月15日の終戦の告知と9月2日の降伏文書署名を区別する。"
+        "8月14日のポツダム宣言受諾の最終決定、8月15日の終戦の告知、9月2日の降伏文書署名を区別する。"
+      ],
+      "sources": [
+        "https://www.ndl.go.jp/modern/cha4/",
+        "https://www.archives.go.jp/ayumi/kobetsu/s20_1945_04.html",
+        "https://www.archives.go.jp/exhibition/digital/s20/contents/5_01.html",
+        "https://www.jacar.archives.go.jp/das/meta/B02033037000"
       ]
     },
     {
