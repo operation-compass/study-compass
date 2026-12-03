@@ -5,7 +5,8 @@ const html=fs.readFileSync('lessons.html','utf8');
 const actualSource=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
 const source={...actualSource,lessons:actualSource.lessons.filter(r=>r.article_id!==null)};
 const newRows=actualSource.lessons.filter(r=>r.article_id===null);
-assert.deepEqual(newRows.map(r=>r.lesson_id),['LESSON-HIS-0001','LESSON-HIS-0002']);
+assert.deepEqual(newRows.map(r=>r.lesson_id),['LESSON-HIS-0001','LESSON-HIS-0002','LESSON-HIS-0003','LESSON-HIS-0004','LESSON-HIS-0005','LESSON-HIS-0006']);
+assert.deepEqual(newRows.map(r=>r.display_section),['弥生時代','古墳時代','飛鳥時代','飛鳥〜奈良時代','奈良時代','平安時代']);
 const home=fs.readFileSync('home-v2.html','utf8');
 const rows=source.lessons;
 const catalog={schema:1,questions:rows.flatMap((r,i)=>Array.from({length:[8,31,0][i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))};
@@ -124,7 +125,7 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
   }
   lessons=source;
-  // Verify the actual five-row data set and both newly added basic units.
+  // Verify the actual nine-row data set and all six independent basic units.
   lessons=actualSource;
   feed={...catalog,questions:[...catalog.questions,...newRows.flatMap((r,i)=>Array.from({length:30},(_,j)=>({id:'new-fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))]};
   await page.goto('https://test.invalid/lessons.html');await ready();
@@ -134,6 +135,8 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
    await page.goto(url(r));await ready();assert.equal(await page.locator('#page-title').innerText(),r.display_section);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
    assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
+   assert.equal(await page.locator('#basics > p').innerText(),r.overview);
+   assert.equal(await page.locator('#video .video-pending').count(),1);
    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
    assert.equal(await page.locator('.article-cover').count(),0);
