@@ -1644,7 +1644,7 @@
         },
         {
           "term": "サンフランシスコ平和条約",
-          "meaning": "1951年調印、1952年発効。日本は主権を回復したが、沖縄などは引き続き米国の施政下に置かれた。"
+          "meaning": "1951年9月8日調印、1952年4月28日発効。日本は主権を回復したが、沖縄などは引き続き米国の施政下に置かれた。"
         },
         {
           "term": "日米安全保障条約",
@@ -1664,6 +1664,12 @@
         "1950年朝鮮戦争と特需景気を関連付ける。",
         "1951年平和条約調印と1952年の発効・主権回復を区別する。",
         "平和条約と日米安全保障条約の目的の違いを理解する。"
+      ],
+      "sources": [
+        "https://www.archives.go.jp/owning/mini_img/1-4.html",
+        "https://www.archives.go.jp/ayumi/kobetsu/s26_1951_01.html",
+        "https://www.archives.go.jp/learning/archive_collection_7/",
+        "https://www.archives.go.jp/learning/archive_collection_2/"
       ]
     },
     {
@@ -1699,7 +1705,7 @@
         },
         {
           "term": "所得倍増計画",
-          "meaning": "1960年に池田勇人内閣が決定した経済成長を目指す計画。"
+          "meaning": "1960年に池田勇人内閣が閣議決定した国民所得倍増計画。10年以内に実質国民総生産を2倍にすることを目標とした。"
         },
         {
           "term": "三種の神器",
@@ -1751,6 +1757,12 @@
         "四大公害病の発生地域と原因を整理する。",
         "1967年公害対策基本法、1971年環境庁発足を押さえる。",
         "1973年第一次石油危機と高度経済成長の終わりを関連付ける。"
+      ],
+      "sources": [
+        "https://www.archives.go.jp/learning/archive_collection_8/collection_1/",
+        "https://www.archives.go.jp/exhibition/digital/high-growth/policy.html",
+        "https://www.env.go.jp/guide/info/ecojin/eye/20260916.html",
+        "https://www.env.go.jp/policy/hakusyo/s49/1581.html"
       ]
     },
     {
@@ -1802,7 +1814,7 @@
         },
         {
           "term": "沖縄返還",
-          "meaning": "1972年5月15日に沖縄の施政権が米国から日本へ返還された。"
+          "meaning": "1972年5月15日に沖縄の施政権が米国から日本へ返還された。復帰後も米軍基地の問題は残った。"
         },
         {
           "term": "日中共同声明",
@@ -1810,7 +1822,7 @@
         },
         {
           "term": "ベルリンの壁・冷戦終結",
-          "meaning": "1989年にベルリンの壁が崩壊し、1990年にドイツが統一された。米ソ首脳は1989年に冷戦終結を確認した。"
+          "meaning": "1989年にベルリンの壁が崩壊。同年12月の米ソ首脳によるマルタ会談は冷戦終結の象徴的な転機となった。1990年にドイツが統一された。"
         },
         {
           "term": "ソ連解体",
@@ -1838,6 +1850,13 @@
         "1989年ベルリンの壁崩壊、1990年ドイツ統一、1991年ソ連解体を時系列で整理する。",
         "欧州統合とグローバル化を国際社会の変化として理解する。",
         "国際協力と平和・環境・人権などの課題を関連付ける。"
+      ],
+      "sources": [
+        "https://www.mofa.go.jp/mofaj/area/hoppo/mondai_qa.html",
+        "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/qa/sengo_03.html",
+        "https://www.mofa.go.jp/mofaj/annai/honsho/sosiki/gaichi/nenpyo.html",
+        "https://www.mofa.go.jp/mofaj/gaiko/bluebook/1990/h02-2-1.htm",
+        "https://www.archives.pref.okinawa.jp/event_information/past_exhibitions/934"
       ]
     }
   ]
