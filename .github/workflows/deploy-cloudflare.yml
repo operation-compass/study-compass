@@ -371,6 +371,64 @@ jobs:
               print(f"TIMING {resource}: median TTFB={statistics.median(float(r['ttfb_seconds']) for r in samples):.3f}s, median total={statistics.median(float(r['total_seconds']) for r in samples):.3f}s, median downloaded bytes={statistics.median(int(r['bytes']) for r in samples):.0f}")
           PY
 
+      - name: Pilot editorial cover optimization
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'pilot editorial cover')
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT=/tmp/shirunoera-lessons/cover-pilot
+          mkdir -p "$OUT"
+          URL="$(python3 - <<'PY'
+          import json
+          from urllib.parse import urlsplit
+          rows = json.load(open('assets/editorial/lessons.json'))['lessons']
+          row = next(r for r in rows if r['article_id'] == 'EDIT-0001')
+          assert row['article_published'] and row['web_enabled']
+          url = row['cover_url']
+          p = urlsplit(url)
+          assert p.scheme == 'https' and p.netloc == 'assets.st-note.com'
+          assert p.path.startswith('/production/uploads/images/') and p.path.endswith('.png')
+          print(url)
+          PY
+          )"
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 8 --max-time 20 --max-filesize 5000000 "$URL" -o "$OUT/original.png"
+          python3 - "$OUT" <<'PY'
+          import io, pathlib, sys, json
+          from PIL import Image, ImageOps
+          out = pathlib.Path(sys.argv[1])
+          Image.MAX_IMAGE_PIXELS = 20000000
+          original = out / 'original.png'
+          with Image.open(original) as src:
+              assert src.format == 'PNG'
+              src.load()
+              assert 600 <= src.width <= 4096 and 300 <= src.height <= 4096
+              image = ImageOps.exif_transpose(src).convert('RGBA' if 'A' in src.getbands() or 'transparency' in src.info else 'RGB')
+          print('COVER ORIGINAL', original.stat().st_size, image.size)
+          selected = None
+          for width in (1280, 1120, 960):
+              resized = image.copy()
+              resized.thumbnail((width, 2160), Image.Resampling.LANCZOS)
+              for quality in (90, 85, 80):
+                  buffer = io.BytesIO()
+                  resized.save(buffer, 'WEBP', quality=quality, method=6)
+                  data = buffer.getvalue()
+                  print('COVER CANDIDATE', resized.size, quality, len(data))
+                  if len(data) <= 150000:
+                      selected = (data, resized.size, quality)
+                      break
+              if selected: break
+          assert selected, 'No candidate within 150 KB at approved trial quality levels'
+          data, size, quality = selected
+          with Image.open(io.BytesIO(data)) as check:
+              check.load()
+              assert check.format == 'WEBP' and check.size == size
+          (out / 'genko-candidate.webp').write_bytes(data)
+          result = dict(original_bytes=original.stat().st_size, candidate_bytes=len(data), width=size[0], height=size[1], quality=quality, status='candidate_only_visual_review_required')
+          (out / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
+          print('COVER PILOT RESULT', json.dumps(result))
+          PY
+
       - name: Preserve production diagnostics
         if: always()
         uses: actions/upload-artifact@v4
