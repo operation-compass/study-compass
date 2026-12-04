@@ -1,0 +1,73 @@
+name: Editorial PR80 read-only preflight
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  live-catalog-and-links:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify candidate count from production catalog (read only)
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const r=await fetch('https://shirunoera.occompass-info.workers.dev/api/question-catalog.json?display=1',{redirect:'error',signal:AbortSignal.timeout(20000)});
+            assert(r.ok,'catalog HTTP '+r.status);
+            assert((r.headers.get('content-type')||'').includes('application/json'),'catalog content type');
+            const data=await r.json();
+            assert.equal(data.schema,1);assert(Array.isArray(data.questions));
+            const ids=new Set();
+            for(const q of data.questions){assert(typeof q.id==='string'&&q.id&&!ids.has(q.id));ids.add(q.id)}
+            const count=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_chapter==='原始・古代'&&q.display_section==='古代文明と交流').length;
+            console.log('LESSON-HIS-0021 real catalog count:',count);
+            assert(count>=5,'minimum 5 not met');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Verify existing editorial live links
+        run: node tests/editorial-live-links.test.cjs
+  build-dry-run:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Production preflight tests (no credentials)
+        run: |
+          set -euo pipefail
+          node --check worker.js
+          node --test tests/public-question-feed.test.mjs
+          node --test tests/traffic-analytics.test.mjs
+          python3 -m unittest discover -s tests -p 'test_traffic_report.py'
+          node tests/live-catalog-home.test.cjs
+          node scripts/check-question-release.cjs
+          node scripts/check-history.cjs
+          node scripts/check-beta.cjs
+          node scripts/check-home-safety.cjs
+          node scripts/check-shirunoera-quiz-rotation.cjs
+          node scripts/check-approval-contract.cjs
+          node scripts/audit-drive-export.cjs --self-test
+      - name: Pinned Wrangler build only
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/editorial-pr80-dry-run"
+          test -d "$RUNNER_TEMP/editorial-pr80-dry-run"
+          echo 'Dry run completed; no upload.'
