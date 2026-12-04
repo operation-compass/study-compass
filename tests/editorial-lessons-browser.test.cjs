@@ -105,6 +105,12 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    assert(await fit(),'detail overflow '+width+' '+r.display_section);
    assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  // Unpublished note associations keep basic knowledge and drills, but never expose links or embeds.
+  for(const r of rows.filter(r=>r.article_id!==null&&!r.article_published)){
+   await open(r);await drillReady();assert.equal(await note().count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.equal(await page.locator('.note-embed').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/);assert(await page.locator('#basics').isVisible());assert(await page.locator('#drill').isVisible());
+  }
+  // Published state is explicitly simulated; never require actual note publication for base lessons.
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true}:r)};
   // Primary image, original fallback, then text fallback. Test real error events with mocked requests.
   await open(genko);await loadCover();
   await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});
@@ -117,10 +123,10 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await note().count(),1);
   failLight=failOriginal=false;
   for(const invalid of ['https://example.com/cover.png',original.replace('https://','http://'),original+'&token=unapproved']){
-   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_url:invalid}:r)};
+   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_url:invalid}:r)};
    await open(genko);assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
   }
-  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_web_url:'https://example.com/unapproved.webp'}:r)};
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_web_url:'https://example.com/unapproved.webp'}:r)};
   await open(genko);assert.equal(await page.locator('.article-cover img').getAttribute('src'),original);
   lessons=source;
   // Missing but catalogued unit, unknown unit, and explicitly disabled unit.
