@@ -927,8 +927,8 @@
       "major": "歴史",
       "display_chapter": "中世",
       "display_section": "室町時代",
-      "title": "京都から広がった、武家と町の文化。",
-      "summary": "室町幕府の成立、明との貿易、民衆の自治と室町文化を学ぶ。",
+      "title": "将軍が決まっても、戦争は終わらなかった。｜応仁の乱",
+      "summary": "室町幕府の政治と文化、応仁の乱から戦国時代へとつながる歴史を学ぶ。",
       "overview": "鎌倉幕府の滅亡後、後醍醐天皇は建武の新政を行ったが、足利尊氏が離反し、武家政権を築いた。南北朝の対立は1392年に足利義満のもとで統一された。室町幕府は守護大名の力に支えられ、明との勘合貿易も行った。農村では惣が発達し、土一揆が起こった。京都では北山文化や東山文化が栄えたが、1467年に始まる応仁の乱によって幕府の力が弱まり、戦国時代へとつながった。",
       "points": [
         "建武の新政",
@@ -940,9 +940,9 @@
         "北山・東山文化",
         "応仁の乱"
       ],
-      "article_id": null,
-      "note_url": null,
-      "article_published": false,
+      "article_id": "EDIT-0004",
+      "note_url": "https://note.com/shirunoera/n/n8b4b284098f3",
+      "article_published": true,
       "web_enabled": true,
       "cover_url": "",
       "cover_alt": "",
