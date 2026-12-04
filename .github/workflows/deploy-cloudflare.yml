@@ -51,6 +51,18 @@ jobs:
           print("Static learning-route checks passed.")
           PY
 
+      - name: Verify already deployed Genko asset before activation
+        if: contains(github.event.head_commit.message, 'activate Genko WebP')
+        shell: bash
+        run: |
+          set -euo pipefail
+          ASSET='/assets/editorial/edit-0001-genko-cover-v1.webp'
+          TYPE="$(curl -fsS --retry 3 --retry-delay 2 --max-time 20 --output /tmp/genko-before.webp --write-out '%{content_type}' "https://shirunoera.occompass-info.workers.dev$ASSET")"
+          test "$TYPE" = 'image/webp'
+          cmp "${ASSET#/}" /tmp/genko-before.webp
+          echo "PASS Genko existing production asset"
+          sha256sum /tmp/genko-before.webp
+
       - name: Verify Cloudflare secrets
         shell: bash
         env:
@@ -273,11 +285,23 @@ jobs:
           out = pathlib.Path('/tmp/shirunoera-lessons')
           rows = json.loads((out / 'live.json').read_text())['lessons']
           assert rows, 'No lessons'
+          for row in rows:
+              local = row.get('cover_web_url')
+              if local:
+                  import re
+                  assert re.fullmatch(r'/assets/editorial/[a-z0-9][a-z0-9-]*\.webp', local)
+                  expected = pathlib.Path(local.lstrip('/')).read_bytes()
+                  assert len(expected) <= 150000 and expected[:4] == b'RIFF' and expected[8:12] == b'WEBP'
+                  target = out / pathlib.Path(local).name
+                  info = subprocess.check_output(['curl','-fsS','--retry','3','--max-time','20','-o',str(target),'-w','%{content_type}',base+local],text=True)
+                  assert info == 'image/webp' and target.read_bytes() == expected, local
+                  print('PASS local cover HTTP and bytes', local, len(expected))
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
                   self.ids = set()
                   self.links = []
+                  self.covers = []
                   self.chapters = 0
                   self.text = []
                   self.ignored = []
@@ -289,6 +313,7 @@ jobs:
                   a = dict(attrs)
                   if a.get('id'): self.ids.add(a['id'])
                   if tag == 'a': self.links.append(a.get('href', ''))
+                  if tag == 'img' and 'cover' in a.get('class','').split(): self.covers.append(a)
                   if tag == 'section' and 'chapter' in a.get('class','').split(): self.chapters += 1
               def handle_endtag(self, tag):
                   if self.ignored and tag == self.ignored[-1]: self.ignored.pop()
@@ -302,7 +327,7 @@ jobs:
           probe = Page()
           probe.feed('<body><p>解説データを取得できません</p></body>')
           assert '解説データを取得できません' in ''.join(probe.text), 'error detection regression'
-          def render(name, url, size):
+          def render(name, url, size, row=None):
               args = [browser, '--headless', '--no-sandbox', '--disable-gpu',
                       '--hide-scrollbars', '--virtual-time-budget=15000',
                       '--window-size='+size]
@@ -326,7 +351,12 @@ jobs:
                       if a.startswith('/study.html?'):
                           q = urllib.parse.parse_qs(urllib.parse.urlsplit(a).query)
                           assert q.get('subject') == ['社会'] and len(q.get('range',[])) == 1, name
-              if name.startswith('index') or name.startswith('detail-0-'):
+              if row and row.get('cover_web_url'):
+                  expected = base + row['cover_web_url']
+                  assert any(a.get('src') == expected and a.get('alt') == row['cover_alt'] and a.get('loading') == 'lazy' for a in page.covers), name + ': optimized cover not rendered'
+                  assert row['note_url'] in page.links, name + ': note link missing'
+                  print('PASS optimized cover DOM', name)
+              if name.startswith('index') or name.startswith('detail-0-') or (row and row.get('cover_web_url')):
                   subprocess.run(args + ['--screenshot='+str(out/(name+'.png')),url],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60, check=True)
               print('PASS', name)
@@ -334,8 +364,8 @@ jobs:
           render('index-desktop', base+'/lessons.html', '1280,900')
           for i,r in enumerate(rows):
               url = base+'/lessons.html?'+urllib.parse.urlencode({'chapter':r['display_chapter'],'section':r['display_section']})
-              render('detail-'+str(i)+'-mobile',url,'390,844')
-              if i==0: render('detail-0-desktop',url,'1280,900')
+              render('detail-'+str(i)+'-mobile',url,'390,844',r)
+              if i==0 or r.get('cover_web_url'): render('detail-'+str(i)+'-desktop',url,'1280,900',r)
           PY
 
       - name: Measure editorial response baseline
