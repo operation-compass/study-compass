@@ -94,7 +94,7 @@ jobs:
           CONFIG
           "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/shirunoera-runtime-state" > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; echo 'Local runtime stopped'' EXIT
+          trap 'kill "$server_pid" 2>/dev/null || true; echo "Local runtime stopped"' EXIT
           for attempt in {1..45}; do
             if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
             if [ "$attempt" -eq 45 ]; then exit 1; fi
