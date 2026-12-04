@@ -71,3 +71,109 @@ jobs:
           npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/editorial-pr80-dry-run"
           test -d "$RUNNER_TEMP/editorial-pr80-dry-run"
           echo 'Dry run completed; no upload.'
+
+      - name: Serve actual Worker locally and verify editorial learning route
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-runtime" --no-save --no-package-lock wrangler@4.148.0 playwright-core@1.56.1
+          # Separate immutable assets from Wrangler's generated working files to prevent reload loops.
+          stage="$RUNNER_TEMP/shirunoera-runtime-stage"
+          mkdir -p "$stage/site" "$stage/worker"
+          git archive HEAD | tar -x -C "$stage/site"
+          cp worker.js "$stage/worker/worker.js"
+          node - "$stage" <<'CONFIG'
+          const fs=require('node:fs'),path=require('node:path');
+          const stage=process.argv[2];
+          const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          cfg.assets.directory='../site';
+          fs.writeFileSync(path.join(stage,'worker','wrangler.jsonc'),JSON.stringify(cfg,null,2));
+          CONFIG
+          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/shirunoera-runtime-state" > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; echo 'Local runtime stopped'' EXIT
+          for attempt in {1..45}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
+            if [ "$attempt" -eq 45 ]; then exit 1; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-runtime/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base='http://127.0.0.1:8787';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons.filter(r=>r.web_enabled);
+          (async()=>{
+            const res=await fetch(base+'/api/question-catalog.json?display=1',{signal:AbortSignal.timeout(15000)});
+            assert.equal(res.status,200,'actual Worker catalog unavailable');
+            const catalog=await res.json();
+            assert.equal(catalog.schema,1);
+            assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+            const data=await fetch(base+'/assets/editorial/lessons.json');
+            assert.equal(data.status,200);
+            assert.deepEqual((await data.json()).lessons,rows);
+            assert.equal((await fetch(base+'/legacy-study.html')).status,404);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}});
+                const page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+                await page.goto(base+'/high-school');
+                const entry=page.locator('a[href="/lessons.html"]').first();
+                await entry.click();
+                await page.waitForFunction(n=>document.querySelectorAll('.card').length===n,rows.length);
+                assert(await fit(),'list overflow '+width);
+                for(const r of rows){
+                  const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
+                  const id=r.lesson_id||r.article_id;
+                  assert(expected.length>=1,'no real questions '+id);
+                  if(id==='LESSON-HIS-0021')assert(expected.length>=5,'candidate minimum 5 not met');
+                  const detail=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / STUDY DRILL','03 / EDITORIAL','04 / WEB LESSON']);
+                  if(r.article_id===null){
+                    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+                    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+                  }else if(r.article_published)assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  else{assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);assert.equal(await page.locator('.article-cover img,.note-embed').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
+                  assert(await fit(),'detail overflow '+width);
+                  const countLinks=page.locator('.practice-choices a');
+                  const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
+                  assert.deepEqual(values,[...[5,10,20].filter(n=>expected.length>=n).map(String),'all']);
+                  const n=Math.min(5,expected.length);
+                  const quiz=countLinks.filter({hasText:expected.length>=5?/^5問$/:/ALL/});
+                  await quiz.click();
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.match(await page.locator('#progress').innerText(),new RegExp('1\\s*/\\s*'+n+'\\s*問'));
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  const allowed=new Set(expected.map(q=>q.id));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  if(n>1){await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before,'skip must not change history');
+                  await page.locator('#next').click();
+                  assert.match(await page.locator('#progress').innerText(),new RegExp('2\\s*/\\s*'+n+'\\s*問'));}
+                  await page.locator('#choices button').first().click();
+                  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  assert(saved&&saved.schema===1&&saved.answers);
+                  const previous=JSON.parse(before||'{"answers":{}}').answers||{};
+                  const changed=Object.keys(saved.answers).filter(id=>JSON.stringify(saved.answers[id])!==JSON.stringify(previous[id]));
+                  assert(changed.length===1&&changed.every(id=>allowed.has(id)),'answer not recorded under selected unit');
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1'))),saved,'lesson changed learning history');
+                  console.log('Actual Worker learning route verified',width,(r.lesson_id||r.article_id),'catalog count',expected.length);
+                }
+                assert.deepEqual(errors,[]);
+                await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          echo "Local Worker integration passed; no Cloudflare upload performed."
