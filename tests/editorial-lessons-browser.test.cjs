@@ -18,7 +18,7 @@ assert.equal(new Set(rows.map(key)).size,rows.length);
 assert.equal(new Set(rows.map(pathOf)).size,rows.length);
 const candidate=rows.find(r=>r.lesson_id==='LESSON-HIS-0021');
 assert(candidate&&candidate.display_chapter==='原始・古代'&&candidate.display_section==='古代文明と交流');
-assert(rows.length===24,'isolated pilot must preserve all 23 existing units');
+for(const id of ["LESSON-HIS-0021","EDIT-0002","EDIT-0003","LESSON-HIS-0001","LESSON-HIS-0002","LESSON-HIS-0003","LESSON-HIS-0004","LESSON-HIS-0005","LESSON-HIS-0018","LESSON-HIS-0019","EDIT-0001","LESSON-HIS-0006","LESSON-HIS-0007","LESSON-HIS-0008","LESSON-HIS-0009","LESSON-HIS-0020","LESSON-HIS-0010","LESSON-HIS-0011","LESSON-HIS-0012","LESSON-HIS-0013","LESSON-HIS-0014","LESSON-HIS-0015","LESSON-HIS-0016","LESSON-HIS-0017"])assert(rows.some(r=>key(r)===id),'published unit missing '+id);
 const counts=rows.map((r,i)=>r===candidate?9:[8,31,0,12,30][Math.min(rows.filter((x,j)=>j<i&&x!==candidate).length,4)]);
 const questions=rows.flatMap((r,i)=>Array.from({length:counts[i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})));
 const missing={display_chapter:'検証用章',display_section:'未掲載の検証単元'};
