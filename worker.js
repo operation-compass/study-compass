@@ -1171,6 +1171,8 @@ const PUBLISHED_EXPLANATIONS = Object.freeze({});
 // Exact explicit units only. Never infer broad periods, regions or concepts from keywords.
 // ID-specific reviewed mapping always takes precedence; unknown items remain visible in the review bucket.
 const SOCIAL_EXACT_UNIT = Object.freeze({
+  "歴史 / 戦後世界と日本": ["戦後・現代","戦後世界と日本"],
+  "歴史 / 欧米の近代化": ["近代","欧米の近代化"],
   "歴史 / 古代文明と交流": ["原始・古代", "古代文明と交流"],
   "歴史 / 旧石器時代": [
     "原始・古代",
