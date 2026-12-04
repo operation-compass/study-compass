@@ -2,27 +2,43 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const html=fs.readFileSync('lessons.html','utf8');
-const actualSource=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
-const source={...actualSource,lessons:actualSource.lessons.filter(r=>r.article_id!==null)};
-const newRows=actualSource.lessons.filter(r=>r.article_id===null);
-assert.deepEqual(newRows.map(r=>r.lesson_id),['LESSON-HIS-0001','LESSON-HIS-0002']);
+const source=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8'));
 const home=fs.readFileSync('home-v2.html','utf8');
-const rows=source.lessons;
-const catalog={schema:1,questions:rows.flatMap((r,i)=>Array.from({length:[8,31,0][i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))};
-catalog.questions.push({id:'fixture-other',subject:'社会',major:'歴史',minor:'弥生時代',display_chapter:'原始・古代',display_section:'弥生時代'});
-const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+const rows=source.lessons.filter(r=>r.web_enabled);
+const genko=rows.find(r=>r.article_id==='EDIT-0001');
+const independent=rows.find(r=>r.article_id===null);
+const videoRow=rows.find(r=>r.video_url);
+assert(rows.length>=23,'protect existing published units');
+assert(genko&&genko.cover_url&&genko.cover_web_url&&independent&&videoRow);
+const origin='https://test.invalid';
+const url=r=>origin+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+const pathOf=r=>JSON.stringify([r.major,r.display_chapter,r.display_section]);
+const key=r=>r.lesson_id||r.article_id;
+assert.equal(new Set(rows.map(key)).size,rows.length);
+assert.equal(new Set(rows.map(pathOf)).size,rows.length);
+const counts=rows.map((_,i)=>[8,31,0,12,30][Math.min(i,4)]);
+const questions=rows.flatMap((r,i)=>Array.from({length:counts[i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})));
+const missing={display_chapter:'検証用章',display_section:'未掲載の検証単元'};
+questions.push({id:'fixture-missing',subject:'社会',major:'歴史',...missing});
+const catalog={schema:1,questions};
+const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+WefkAAAAASUVORK5CYII=','base64');
+const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_web_url,origin).href;
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
  for(const width of [320,360,390,768,1280]){
-  const context=await browser.newContext({viewport:{width,height:800}});
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  let lessons=source,feed=catalog,lessonStatus=200,feedStatus=200,coverFails=false;
-  const cover=rows.find(r=>r.article_id==='EDIT-0001').cover_url;
+  const context=await browser.newContext({viewport:{width,height:850}});
+  const page=await context.newPage(),errors=[],requests=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>requests.push(r.url()));
+  let lessons=source,feed=catalog,lessonStatus=200,feedStatus=200,failLight=false,failOriginal=false;
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
-   if(u.href===cover)return coverFails?route.abort():route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+WefkAAAAASUVORK5CYII=','base64')});
-   if(u.origin!=='https://test.invalid')return route.abort();
+   if(u.href===light||u.href===original){
+    if(u.href===light?failLight:failOriginal)return route.abort();
+    return route.fulfill({contentType:'image/png',body:pixel});
+   }
+   if(u.origin!==origin)return route.abort();
    if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
    if(u.pathname==='/assets/editorial/lessons.json')return route.fulfill({status:lessonStatus,json:lessons});
@@ -31,150 +47,113 @@ const url=r=>'https://test.invalid/lessons.html?'+new URLSearchParams({chapter:r
   });
   const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
   const ready=()=>page.waitForFunction(()=>document.querySelector('#status').textContent!=='解説と公開問題を確認しています。');
-  await page.goto('https://test.invalid/lessons.html');await ready();
-  assert.equal(await page.locator('.card').count(),3);assert(await fit(),'list overflow '+width);
-  assert.equal(await page.locator('.list-heading h2').innerText(),'歴史の解説');
-  assert.deepEqual(await page.locator('.card-index').allTextContents(),rows.map((r,i)=>String(i+1).padStart(2,'0')+r.display_chapter));
-  assert.equal(await page.locator('.card-body .button').count(),3);
-  const gridCols=await page.locator('.grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
-  assert.equal(gridCols,width<=540?1:2);
+  const drillReady=()=>page.waitForFunction(()=>{const p=document.querySelector('#drill');return p&&!p.innerText.includes('公開問題数を確認中')});
+  const open=async r=>{await page.goto(url(r));await ready()};
+  const loadCover=async()=>{await page.locator('#editorial').scrollIntoViewIfNeeded();await page.locator('.article-cover img').scrollIntoViewIfNeeded()};
+  const quiz=()=>page.locator('a[href^="/study.html?"]');
+  const note=()=>page.locator('a[href^="https://note.com/"]');
+  await page.goto(origin+'/lessons.html');await ready();
+  assert.equal(await page.locator('.card').count(),rows.length);
+  assert.deepEqual(await page.locator('.card .unit-title').allTextContents(),rows.map(r=>r.display_section));
+  assert.deepEqual(await page.locator('.card-index').allTextContents(),rows.map((_,i)=>String(i+1).padStart(2,'0')));
+  assert.equal(await page.locator('.card-body .button').count(),rows.length);
+  assert.equal(await page.locator('.chapter-nav a').count(),new Set(rows.map(r=>r.display_chapter)).size);
+  for(const grid of await page.locator('.grid').all())assert.equal(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width<=540?1:2);
+  assert(await fit(),'list overflow '+width);
   await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1','{"answers":{"existing":{"correct":true}}}'));
   const history=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
   for(let i=0;i<rows.length;i++){
-   const r=rows[i];await page.goto(url(r));await ready();
+   const r=rows[i],n=counts[i];await open(r);await drillReady();
    assert.equal(await page.locator('#page-title').innerText(),r.display_section);
+   assert.equal(await page.locator('#subtitle').innerText(),r.title);
    assert.equal(await page.locator('.points li').count(),r.points.length);
-   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / EDITORIAL','03 / WEB LESSON','04 / STUDY DRILL']);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
-   assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['#basics','#editorial','#video','#drill']);
-   assert.deepEqual(await page.locator('.detail-layout>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['basics','editorial','video','drill']);
-   const display=await page.locator('.detail-layout').evaluate(e=>getComputedStyle(e).display);assert.equal(display,width<=800?'block':'grid');
-   for(const box of await page.locator('.section-nav a, .practice-choices a').evaluateAll(nodes=>nodes.map(a=>({height:a.getBoundingClientRect().height,width:a.getBoundingClientRect().width}))))assert(box.height>=44&&box.width>=44,'small tap target '+width);
+   assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
+   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / STUDY DRILL','03 / EDITORIAL','04 / WEB LESSON']);
+   assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['#basics','#drill','#editorial','#video']);
+   assert.deepEqual(await page.locator('.detail-layout>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['basics','drill','editorial','video']);
+   assert.equal(await page.locator('.detail-layout').evaluate(e=>getComputedStyle(e).display),width<=700?'flex':'grid');
+   for(const b of await page.locator('.section-nav a, .practice-choices a').evaluateAll(nodes=>nodes.map(a=>({height:a.getBoundingClientRect().height,width:a.getBoundingClientRect().width}))))assert(b.height>=44&&b.width>=44,'small tap target '+width);
    await page.locator('.section-nav a[href="#drill"]').click();assert.equal(new URL(page.url()).hash,'#drill');
-   if(width>800){const a=await page.locator('#basics').boundingBox(),b=await page.locator('#editorial').boundingBox(),c=await page.locator('#video').boundingBox(),d=await page.locator('#drill').boundingBox();assert(a.x+a.width<=b.x+1&&Math.abs(a.y-b.y)<2&&c.y>=b.y+b.height-1&&d.y>=Math.max(a.y+a.height,c.y+c.height)-1,'desktop editorial grid');}
-   assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
-   assert.equal(await page.locator('.video-frame').count(),0);
-   assert.equal(await page.locator('.unit-nav a').count(),i===1?2:1);
-   const article=page.locator('a[href^="https://note.com/"]');
-   if(r.article_published&&r.web_enabled){assert.equal(await article.count(),1);assert.equal(await article.getAttribute('href'),r.note_url);assert.equal(await article.getAttribute('target'),'_blank');assert.equal(await article.getAttribute('rel'),'noopener noreferrer')}
-   else{assert.equal(await article.count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/)}
-   if(r.video_url&&r.web_enabled){
-    const player=page.getByRole('button',{name:'▶ 解説動画を表示',exact:true});
-    assert.equal(await player.count(),1);
-    assert.equal(await page.locator('#video a[href^="https://www.youtube.com/watch"]').getAttribute('href'),r.video_url);
-    await player.click();
-    assert.equal(await page.locator('iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+new URL(r.video_url).searchParams.get('v'));
-   }else assert.match(await page.locator('#lessons').innerText(),/動画解説：準備中/);
-   if(r.cover_url&&r.web_enabled&&r.article_published){
-    assert.equal(await page.locator('.article-cover img').getAttribute('src'),r.cover_url);
-    assert.equal(await page.locator('.article-cover img').getAttribute('referrerpolicy'),'no-referrer');
+   assert.equal(await page.locator('.unit-nav a').count(),(i>0?1:0)+(i<rows.length-1?1:0));
+   if(r.article_id===null){assert.equal(await note().count(),0);assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/)}
+   else if(r.article_published){assert.equal(await note().count(),1);assert.equal(await note().getAttribute('href'),r.note_url);assert.equal(await note().getAttribute('target'),'_blank');assert.equal(await note().getAttribute('rel'),'noopener noreferrer')}
+   else {assert.equal(await note().count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
+   assert.equal(await page.locator('iframe').count(),0);
+   if(r.video_url){
+    const before=requests.length;
+    await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).click();
+    const embed='https://www.youtube-nocookie.com/embed/'+new URL(r.video_url).searchParams.get('v');
+    assert.equal(await page.locator('.video-frame').getAttribute('src'),embed);
+    assert(!requests.slice(0,before).some(v=>v===embed),'embed requested before click');
+   }else assert.match(await page.locator('#video').innerText(),/動画解説は準備中/);
+   if(r.cover_url&&r.article_published){
+    assert.equal(await page.locator('.article-cover img').getAttribute('src'),new URL(r.cover_web_url||r.cover_url,origin).href);
     assert.equal(await page.locator('.article-cover img').getAttribute('alt'),r.cover_alt);
+    assert.equal(await page.locator('.article-cover img').getAttribute('referrerpolicy'),'no-referrer');
     assert.equal(await page.locator('.article-cover figcaption').count(),1);
-   }else assert.equal(await page.locator('.editorial-mark').count(),1);
-   const quiz=page.locator('a[href^="/study.html?"]');
-   if(i===2){assert.equal(await quiz.count(),0);assert.match(await page.locator('#lessons').innerText(),/公開問題は準備中/)}
-   else {const urls=(await quiz.evaluateAll(nodes=>nodes.map(n=>n.href))).map(href=>new URL(href));assert.deepEqual(urls.map(u=>u.searchParams.get('count')),i===0?['5','all']:['5','10','20','all']);for(const u of urls){assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史',r.display_chapter,r.display_section]);assert.equal(u.searchParams.get('subject'),'社会')}assert.match(await page.locator('.practice-choices').innerText(),i===0?/ALL（8問）/:/ALL（31問）/)}
-   assert(await fit(),'detail overflow '+width);assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
+   }else if(r.article_id!==null)assert.equal(await page.locator('.editorial-mark').count(),1);
+   const links=await quiz().evaluateAll(nodes=>nodes.map(a=>{const u=new URL(a.href);return [u.searchParams.get('count'),u.searchParams.get('range'),u.searchParams.get('subject')]}));
+   const expected=n?[...[5,10,20].filter(k=>n>=k).map(String),'all']:[];
+   assert.deepEqual(links,expected.map(k=>[k,pathOf(r),'社会']));
+   if(n)assert.match(await page.locator('#drill').innerText(),new RegExp('ALL（'+n+'問）'));
+   else assert.match(await page.locator('#drill').innerText(),/公開問題は準備中/);
+   assert(await fit(),'detail overflow '+width+' '+r.display_section);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
-  // Approved published cover is optional; keep the editorial card usable if CDN fails.
-  const genko=rows.find(r=>r.article_id==='EDIT-0001');
-  coverFails=true;await page.goto(url(genko));await ready();
-  await page.locator('#editorial').scrollIntoViewIfNeeded();
+  // Primary image, original fallback, then text fallback. Test real error events with mocked requests.
+  await open(genko);await loadCover();
+  await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});
+  assert.equal(await page.locator('.article-cover img').getAttribute('src'),light);
+  failLight=true;await open(genko);await page.locator('#editorial').scrollIntoViewIfNeeded();
+  await page.waitForFunction(u=>{const p=document.querySelector('.article-cover img');return p&&p.src===u&&p.complete&&p.naturalWidth>0},original);
+  assert.equal(await note().count(),1);
+  failOriginal=true;await open(genko);await page.locator('#editorial').scrollIntoViewIfNeeded();
   await page.locator('.editorial-mark').waitFor();
-  assert.equal(await page.locator('.article-cover').count(),0);
-  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),1);
-  coverFails=false;
-  for(const invalid of ['https://example.com/cover.png',cover.replace('https://','http://'),cover+'&token=unapproved']){
-   lessons={...source,lessons:rows.map(r=>r.article_id==='EDIT-0001'?{...r,cover_url:invalid}:r)};
-   await page.goto(url(genko));await ready();assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
+  assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await note().count(),1);
+  failLight=failOriginal=false;
+  for(const invalid of ['https://example.com/cover.png',original.replace('https://','http://'),original+'&token=unapproved']){
+   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_url:invalid}:r)};
+   await open(genko);assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
   }
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_web_url:'https://example.com/unapproved.webp'}:r)};
+  await open(genko);assert.equal(await page.locator('.article-cover img').getAttribute('src'),original);
   lessons=source;
-  // A 12-question unit must not offer 20; it must offer 5, 10 and ALL.
-  feed={...catalog,questions:catalog.questions.filter(q=>!q.id.startsWith('fixture-1-')||Number(q.id.split('-').at(-1))<12)};await page.goto(url(rows[1]));await ready();assert.deepEqual(await page.locator('.practice-choices a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count'))),['5','10','all']);feed=catalog;
-  await page.goto(url({display_chapter:'原始・古代',display_section:'弥生時代'}));await ready();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),1);
-  await page.goto(url({display_chapter:'原始・古代',display_section:'存在しない単元'}));await ready();assert.equal(await page.locator('a[href^="/study.html?"]').count(),0);
-  // A basic lesson may exist before its associated editorial is written.
-  const independent={...rows[0],lesson_id:'LESSON-HIS-9999',article_id:null,note_url:null,article_published:false,display_section:'弥生時代',title:'基礎解説テスト',summary:'基礎解説のみの検証用データ',cover_url:'',cover_alt:'',video_url:''};
-  lessons={...source,lessons:[...rows,independent]};
-  await page.goto('https://test.invalid/lessons.html');await ready();assert.equal(await page.locator('.card').count(),rows.length+1);
-  await page.goto(url(independent));await ready();assert.equal(await page.locator('#page-title').innerText(),'弥生時代');
-  assert.equal(await page.locator('#basics > p').innerText(),independent.overview);
-  assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
-  assert.equal(await page.locator('#editorial h3').count(),0);
-  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
-  assert.equal(await page.locator('#video .video-pending').count(),1);
-  const independentLinks=await page.locator('#drill a[href^="/study.html?"]').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('range')));
-  assert.deepEqual(independentLinks,[JSON.stringify(['歴史','原始・古代','弥生時代'])]);assert(await fit(),'independent overflow '+width);
-  // Video can be published independently of an article, without auto-loading an iframe.
-  lessons={...source,lessons:[...rows,{...independent,video_url:'https://www.youtube.com/watch?v=abcdefghijk'}]};
-  await page.goto(url(independent));await ready();assert.equal(await page.locator('iframe').count(),0);
-  assert.equal(await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).count(),1);
-  assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
-  // Invalid associations or duplicate IDs must fail closed, not leak unpublished URLs.
-  for(const invalidRows of [
-   [...rows,{...independent,lesson_id:undefined}],
-   [...rows,{...independent,article_published:true}],
-   [...rows,{...independent,note_url:rows[0].note_url}],
-   [...rows,{...independent,cover_url:cover}],
-   [...rows,independent,{...independent,display_section:'古墳時代'}],
-   [...rows,{...independent,article_id:rows[0].article_id,note_url:rows[0].note_url}],
-   [...rows,{...independent,display_section:rows[0].display_section}]
-  ]){
-   lessons={...source,lessons:invalidRows};await page.goto(url(independent));await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
-   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
-  }
-  lessons=source;
-  // Verify the actual five-row data set and both newly added basic units.
-  lessons=actualSource;
-  feed={...catalog,questions:[...catalog.questions,...newRows.flatMap((r,i)=>Array.from({length:30},(_,j)=>({id:'new-fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})))]};
-  await page.goto('https://test.invalid/lessons.html');await ready();
-  assert.equal(await page.locator('.card').count(),actualSource.lessons.length);
-  assert.deepEqual(await page.locator('.card h2').allTextContents(),actualSource.lessons.map(r=>r.display_section));assert(await fit());
-  for(const r of newRows){
-   await page.goto(url(r));await ready();assert.equal(await page.locator('#page-title').innerText(),r.display_section);
-   assert.equal(await page.locator('.terms dt').count(),r.terms.length);
-   assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
-   assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
-   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
-   assert.equal(await page.locator('.article-cover').count(),0);
-   const links=await page.locator('#drill a[href^="/study.html?"]').evaluateAll(nodes=>nodes.map(a=>[new URL(a.href).searchParams.get('count'),new URL(a.href).searchParams.get('range')]));
-   assert.deepEqual(links,['5','10','20','all'].map(count=>[count,JSON.stringify(['歴史','原始・古代',r.display_section])]));
-   assert.equal(await page.locator('.unit-nav a').count(),2);
-   assert(await fit(),'new basic lesson overflow '+width);
-  }
-  lessons=source;feed=catalog;
-  // Explicitly test the disabled and unpublished gates even when the source rows are enabled.
-  for(const flags of [{web_enabled:false},{article_published:false,web_enabled:true}]){
-   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,...flags}:r)};
-   await page.goto(url(rows[0]));await ready();
-   assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
-  }
-  // Verify the optional video slot: no iframe or network request before click, allowlisted embed after click.
+  // Missing but catalogued unit, unknown unit, and explicitly disabled unit.
+  await open(missing);await quiz().first().waitFor();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await quiz().count(),1);
+  await open({...missing,display_section:'存在しない単元'});assert.equal(await quiz().count(),0);
+  lessons={...source,lessons:source.lessons.map(r=>r===rows[0]?{...r,web_enabled:false}:r)};
+  await open(rows[0]);assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await note().count(),0);assert.equal(await quiz().count(),0);
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:false}:r)};
+  await open(genko);assert.equal(await note().count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
+  // An independent video can be added without an article.
   const videoId='abcdefghijk';
-  lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,web_enabled:true,video_url:'https://www.youtube.com/watch?v='+videoId}:r)};
-  await page.goto(url(rows[0]));await ready();assert.equal(await page.locator('iframe').count(),0);
+  lessons={...source,lessons:source.lessons.map(r=>r===independent?{...r,video_url:'https://www.youtube.com/watch?v='+videoId}:r)};
+  await open(independent);assert.equal(await note().count(),0);assert.equal(await page.locator('iframe').count(),0);
   await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).click();
-  assert.equal(await page.locator('iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+videoId);
-  assert(await fit(),'video overflow '+width);
+  assert.equal(await page.locator('.video-frame').getAttribute('src'),'https://www.youtube-nocookie.com/embed/'+videoId);
   for(const invalid of ['javascript:alert(1)','https://example.com/watch?v='+videoId,'https://www.youtube.com/watch?v=bad']){
-   lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,video_url:invalid}:r)};
-   await page.goto(url(rows[0]));await ready();assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).count(),0);
+   lessons={...source,lessons:source.lessons.map(r=>r===independent?{...r,video_url:invalid}:r)};
+   await open(independent);assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.getByRole('button',{name:'▶ 解説動画を表示',exact:true}).count(),0);
   }
-  // Test the approved-link branch using mock data only: no external navigation.
-  lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,web_enabled:true}:r)};
-  await page.goto(url(rows[0]));await ready();
-  const note=page.locator('a[href^="https://note.com/"]');assert.equal(await note.getAttribute('href'),rows[0].note_url);assert.equal(await note.getAttribute('target'),'_blank');assert.equal(await note.getAttribute('rel'),'noopener noreferrer');
-  lessons={...source,lessons:rows.map((r,i)=>i===0?{...r,note_url:'javascript:alert(1)',web_enabled:true}:r)};
-  await page.goto(url(rows[0]));await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);assert.equal(await page.locator('a[href^="javascript:"]').count(),0);
-  lessons={...source,lessons:[]};await page.goto('https://test.invalid/lessons.html');await ready();assert.match(await page.locator('#status').innerText(),/準備中/);
-  lessons=source;feedStatus=503;await page.goto(url(rows[0]));await ready();assert.match(await page.locator('#lessons').innerText(),/公開問題数を確認できません/);assert.equal(await page.locator('a[href^="/study.html?"]').count(),0);
-  lessonStatus=503;await page.goto(url(rows[0]));await ready();assert.match(await page.locator('#status').innerText(),/解説データを取得できません/);
-  lessonStatus=feedStatus=200;
-  await page.goto('https://test.invalid/high-school');await page.locator('[data-subject="社会"]').click();
-  await page.getByRole('button',{name:'歴史の単元を展開',exact:true}).click();await page.getByRole('button',{name:'原始・古代の単元を展開',exact:true}).click();
-  await page.getByRole('link',{name:'縄文時代の解説へ',exact:true}).click();await ready();assert.equal(await page.locator('#page-title').innerText(),'縄文時代');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);assert.deepEqual(errors,[]);await context.close();
+  // Preserve fail-closed association, ID and path checks.
+  const changed=fields=>source.lessons.map(r=>r===independent?{...r,...fields}:r);
+  for(const invalidRows of [changed({lesson_id:undefined}),changed({article_published:true}),changed({note_url:genko.note_url}),changed({cover_url:original}),changed({cover_web_url:genko.cover_web_url}),changed({article_id:genko.article_id,note_url:genko.note_url}),changed({display_chapter:genko.display_chapter,display_section:genko.display_section}),[...source.lessons,{...independent,...missing}],source.lessons.map(r=>r===genko?{...r,note_url:'javascript:alert(1)'}:r)]){
+   lessons={...source,lessons:invalidRows};await open(independent);assert.match(await page.locator('#status').innerText(),/取得できません/);assert.equal(await note().count(),0);assert.equal(await page.locator('a[href^="javascript:"]').count(),0);
+  }
+  lessons={...source,lessons:[]};await page.goto(origin+'/lessons.html');await ready();assert.match(await page.locator('#status').innerText(),/準備中/);
+  lessons=source;feedStatus=503;await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
+  feedStatus=200;feed={...catalog,questions:[...catalog.questions,catalog.questions[0]]};await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
+  feed=catalog;lessonStatus=503;await open(rows[0]);assert.match(await page.locator('#status').innerText(),/解説データを取得できません/);
+  lessonStatus=200;
+  await page.goto(origin+'/high-school');await page.locator('[data-subject="社会"]').click();
+  await page.getByRole('button',{name:'歴史の単元を展開',exact:true}).click();
+  await page.getByRole('button',{name:'原始・古代の単元を展開',exact:true}).click();
+  await page.getByRole('link',{name:'縄文時代の解説へ',exact:true}).click();await ready();
+  assert.equal(await page.locator('#page-title').innerText(),'縄文時代');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
+  assert.deepEqual(errors,[]);await context.close();
+  console.log('PASS '+width+'px: '+rows.length+' lessons and failure fixtures');
  }
- console.log('Lesson browser fixture tests passed at 320/360/390/768/1280px');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
