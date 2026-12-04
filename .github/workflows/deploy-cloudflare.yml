@@ -279,11 +279,29 @@ jobs:
                   self.ids = set()
                   self.links = []
                   self.chapters = 0
+                  self.text = []
+                  self.ignored = []
               def handle_starttag(self, tag, attrs):
+                  if tag in ('script','style','template','noscript','head'):
+                      self.ignored.append(tag)
+                      return
+                  if self.ignored: return
                   a = dict(attrs)
                   if a.get('id'): self.ids.add(a['id'])
                   if tag == 'a': self.links.append(a.get('href', ''))
                   if tag == 'section' and 'chapter' in a.get('class','').split(): self.chapters += 1
+              def handle_endtag(self, tag):
+                  if self.ignored and tag == self.ignored[-1]: self.ignored.pop()
+              def handle_data(self, data):
+                  if not self.ignored: self.text.append(data)
+          # The DOM includes inline JavaScript containing the error messages.
+          # Verify only rendered document text, without ignoring actual errors.
+          probe = Page()
+          probe.feed('<head><title>ignored</title></head><body><script>解説データを取得できません</script><p>正常</p></body>')
+          assert ''.join(probe.text) == '正常', 'text extraction regression'
+          probe = Page()
+          probe.feed('<body><p>解説データを取得できません</p></body>')
+          assert '解説データを取得できません' in ''.join(probe.text), 'error detection regression'
           def render(name, url, size):
               args = [browser, '--headless', '--no-sandbox', '--disable-gpu',
                       '--hide-scrollbars', '--virtual-time-budget=15000',
@@ -293,14 +311,15 @@ jobs:
               (out / (name+'.html')).write_text(html, encoding='utf-8')
               page = Page()
               page.feed(html)
-              assert '解説データを取得できません' not in html, name
-              assert '解説と公開問題を確認しています。' not in html, name
+              visible = ' '.join(page.text)
+              assert '解説データを取得できません' not in visible, name + ': lesson data unavailable'
+              assert '解説と公開問題を確認しています。' not in visible, name + ': loading did not finish'
               if name.startswith('index'):
                   assert page.chapters == len({r['display_chapter'] for r in rows}), name
                   assert len([a for a in page.links if a.startswith('/lessons.html?')]) == len(rows), name
               else:
                   assert {'basics','editorial','video','drill'} <= page.ids, name
-                  assert '公開問題数を確認できません' not in html, name
+                  assert '公開問題数を確認できません' not in visible, name + ': question catalog unavailable'
                   for a in page.links:
                       if a.startswith('/study.html?'):
                           q = urllib.parse.parse_qs(urllib.parse.urlsplit(a).query)
