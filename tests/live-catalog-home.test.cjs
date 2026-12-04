@@ -42,6 +42,8 @@ const worker=fs.readFileSync('worker.js','utf8');
 const exactMapText=worker.split('const SOCIAL_EXACT_UNIT = Object.freeze(')[1].split(');')[0];
 const exactMap=JSON.parse(exactMapText);
 assert.deepEqual(exactMap['歴史 / 古代文明と交流'],['原始・古代','古代文明と交流']);
+assert.deepEqual(exactMap["歴史 / 宗教の成立と交流（古代）"],["原始・古代","宗教の成立と交流"]);
+assert.deepEqual(exactMap["歴史 / 宗教の成立と交流（中世）"],["中世","宗教の成立と交流"]);
 assert.deepEqual(exactMap["歴史 / 戦後世界と日本"],["戦後・現代","戦後世界と日本"]);
 assert.deepEqual(exactMap["歴史 / 欧米の近代化"],["近代","欧米の近代化"]);
 assert.deepEqual(exactMap['歴史 / 旧石器時代'],['原始・古代','旧石器時代']);
