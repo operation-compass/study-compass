@@ -2,6 +2,105 @@
   "schema": 1,
   "lessons": [
     {
+      "lesson_id": "LESSON-HIS-0021",
+      "subject": "社会",
+      "major": "歴史",
+      "display_chapter": "原始・古代",
+      "display_section": "古代文明と交流",
+      "title": "古代文明と交流｜大河から広がる人類の世界",
+      "summary": "大河の流域で発達した文明から、中国の統一、古代ギリシャの民主政、シルクロードまで。人々の暮らしと文化がどのようにつながったかを理解する。",
+      "overview": "古代には、大河の水を農業に利用し、食料を蓄えられる地域で都市や国家が発達した。ナイル川流域のエジプト、チグリス川・ユーフラテス川流域のメソポタミア、インダス川流域のインダス文明、中国の黄河流域などの文明を位置と特徴で整理しよう。中国では殷の甲骨文字、孔子の教え、秦の始皇帝による統一が重要である。古代ギリシャのアテネでは市民が政治に参加した。交易路の発達によって、商品だけでなく技術や思想、宗教も地域を越えて伝わった。",
+      "points": [
+        "大河の水を利用した農業は、食料生産や都市の発達を支えた。",
+        "エジプト文明はナイル川流域。ピラミッドは王の墓などの葬祭施設として築かれた。",
+        "メソポタミア文明はチグリス川・ユーフラテス川流域。くさび形文字が使われた。",
+        "インダス文明ではモヘンジョ・ダロなどの計画的な都市が発達した。",
+        "中国の殷では占いの記録を甲骨文字で刻んだ。孔子の教えをもとに儒学が発達した。",
+        "紀元前221年、秦の始皇帝が中国を統一し、文字・貨幣・度量衡の統一を進めた。",
+        "古代ギリシャのアテネでは市民が集会で政治に参加したが、参加資格には制限があった。",
+        "シルクロードはユーラシアの交易路の総称。絹などの商品や宗教・文化が伝わった。"
+      ],
+      "article_id": null,
+      "note_url": null,
+      "article_published": false,
+      "web_enabled": true,
+      "cover_url": "",
+      "cover_alt": "",
+      "video_url": "",
+      "terms": [
+        {
+          "term": "エジプト文明",
+          "meaning": "ナイル川流域で発達した文明。ピラミッドや象形文字が代表的。"
+        },
+        {
+          "term": "メソポタミア文明",
+          "meaning": "チグリス川とユーフラテス川の流域を中心に発達した文明。"
+        },
+        {
+          "term": "インダス文明",
+          "meaning": "インダス川流域などで発達した文明。計画的な都市遺跡が残る。"
+        },
+        {
+          "term": "モヘンジョ・ダロ",
+          "meaning": "インダス文明の代表的な都市遺跡。整然とした市街地が特徴。"
+        },
+        {
+          "term": "くさび形文字",
+          "meaning": "メソポタミアで用いられた、くさび形の記号からなる文字。"
+        },
+        {
+          "term": "殷（いん）",
+          "meaning": "古代中国の王朝。後期の王室では占いの記録に甲骨文字が使われた。"
+        },
+        {
+          "term": "甲骨文字（こうこつもじ）",
+          "meaning": "亀の甲羅や動物の骨に刻まれた文字で、漢字の祖型にあたる。"
+        },
+        {
+          "term": "孔子（こうし）",
+          "meaning": "古代中国の思想家。人間関係や道徳を重視する教えを説いた。"
+        },
+        {
+          "term": "儒学（じゅがく）",
+          "meaning": "孔子の教えをもとに発達した思想・学問。東アジアにも広がった。"
+        },
+        {
+          "term": "始皇帝（しこうてい）",
+          "meaning": "紀元前221年に中国を統一した秦の最初の皇帝。"
+        },
+        {
+          "term": "民主政（みんしゅせい）",
+          "meaning": "市民が政治に参加する仕組み。アテネでは市民の集会が重要だった。"
+        },
+        {
+          "term": "シルクロード",
+          "meaning": "中国や中央アジア、西アジアなどを結んだ陸上・海上の交易路のネットワーク。"
+        }
+      ],
+      "exam_points": [
+        "文明と川を組み合わせる。エジプト＝ナイル川、メソポタミア＝チグリス川・ユーフラテス川、インダス＝インダス川、中国＝黄河など。中国文明を黄河だけに限定しない。",
+        "ピラミッドはエジプト、くさび形文字はメソポタミア、モヘンジョ・ダロはインダス、甲骨文字は中国の殷。遺跡・文字・地域を結び付ける。",
+        "大河の水を農業に利用できることが文明発達の一因。水だけで文明が成立したと単純化しない。",
+        "孔子は儒学、始皇帝は秦の統一と制度整備。人物の役割を区別する。",
+        "始皇帝による統一は紀元前221年。文字、貨幣、度量衡の標準化を結び付ける。",
+        "アテネでは市民が政治に直接参加したが、女性、奴隷、外国人居住者などは市民としての政治参加から除外された。現代の民主政治と同じではない。",
+        "シルクロードでは絹のような商品に加え、宗教や技術も伝わった。単一の道路ではなく複数の交易路として理解する。"
+      ],
+      "sources": [
+        "https://whc.unesco.org/en/list/86/",
+        "https://www.metmuseum.org/exhibitions/listings/2003/art-of-the-first-cities",
+        "https://www.metmuseum.org/essays/uruk-the-first-city",
+        "https://whc.unesco.org/en/list/138/",
+        "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
+        "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-theme/traditions-and-belief-systems/",
+        "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-dynasty/qin-dynasty/",
+        "https://www.sydney.edu.au/museum/whats-on/exhibitions/impressions-of-greece/the-pnyx.html",
+        "https://www.unesco.org/en/silk-roads/about-silk-roads",
+        "https://plato.stanford.edu/entries/japanese-confucian/",
+        "https://www.metmuseum.org/fr/toah/ht/02/afe.html"
+      ]
+    },
+    {
       "article_id": "EDIT-0002",
       "subject": "社会",
       "major": "歴史",
