@@ -314,6 +314,8 @@ jobs:
               visible = ' '.join(page.text)
               assert '解説データを取得できません' not in visible, name + ': lesson data unavailable'
               assert '解説と公開問題を確認しています。' not in visible, name + ': loading did not finish'
+              assert '公開問題数を確認中です。' not in visible and '公開問題数：確認中' not in visible, name + ': question count still pending'
+              assert '公開問題数：確認できません' not in visible, name + ': index question catalog unavailable'
               if name.startswith('index'):
                   assert page.chapters == len({r['display_chapter'] for r in rows}), name
                   assert len([a for a in page.links if a.startswith('/lessons.html?')]) == len(rows), name
@@ -334,6 +336,39 @@ jobs:
               url = base+'/lessons.html?'+urllib.parse.urlencode({'chapter':r['display_chapter'],'section':r['display_section']})
               render('detail-'+str(i)+'-mobile',url,'390,844')
               if i==0: render('detail-0-desktop',url,'1280,900')
+          PY
+
+      - name: Measure editorial response baseline
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://shirunoera.occompass-info.workers.dev"
+          mkdir -p /tmp/shirunoera-lessons
+          OUT=/tmp/shirunoera-lessons/network-timing.tsv
+          printf 'resource\tsample\thttp\tbytes\tttfb_seconds\ttotal_seconds\n' > "$OUT"
+          for sample in 1 2 3; do
+            for resource in html lessons catalog; do
+              case "$resource" in
+                html) path='/lessons.html';;
+                lessons) path='/assets/editorial/lessons.json';;
+                catalog) path='/api/question-catalog.json?display=1';;
+              esac
+              printf '%s\t%s\t' "$resource" "$sample" >> "$OUT"
+              curl --compressed --silent --show-error --location --fail --connect-timeout 10 --max-time 30 \
+                --output /dev/null --write-out '%{http_code}\t%{size_download}\t%{time_starttransfer}\t%{time_total}\n' \
+                "$BASE$path" >> "$OUT"
+            done
+          done
+          cat "$OUT"
+          python3 - "$OUT" <<'PY'
+          import csv, statistics, sys
+          with open(sys.argv[1]) as f:
+              rows = list(csv.DictReader(f, delimiter='\t'))
+          for resource in ('html','lessons','catalog'):
+              samples = [r for r in rows if r['resource'] == resource]
+              assert len(samples) == 3 and all(r['http'] == '200' for r in samples), resource
+              print(f"TIMING {resource}: median TTFB={statistics.median(float(r['ttfb_seconds']) for r in samples):.3f}s, median total={statistics.median(float(r['total_seconds']) for r in samples):.3f}s, median downloaded bytes={statistics.median(int(r['bytes']) for r in samples):.0f}")
           PY
 
       - name: Preserve production diagnostics
