@@ -62,7 +62,7 @@ jobs:
               console.log('PRODUCTION',JSON.stringify({total:catalog.questions.length,unique:ids.size,missingFromProduction:missing,extraInProduction:extra}));
             }
           }catch(e){console.log('PRODUCTION probe unavailable',e.name);}
-          assert.equal(additional.length,0,'New unclassified IDs require review; do not deploy');
+          assert.equal(unknown.length,0,'Unclassified IDs require review; do not deploy');
           NODE
       - name: Exercise local Worker with real approved feed
         env:
@@ -111,4 +111,52 @@ jobs:
             assert(html.includes('id="quiz"'));
           }
           console.log('Local Worker live feed routes verified; no deployment');
+          NODE
+          npm install --prefix "$RUNNER_TEMP/pr85-browser" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/pr85-browser/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base='http://127.0.0.1:8787';
+          (async()=>{
+            const response=await fetch(base+'/api/question-catalog.json?display=1');
+            assert.equal(response.status,200);
+            const {questions}=await response.json();
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const ctx=await browser.newContext({viewport:{width,height:850}});
+                const page=await ctx.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const targets=[
+                  ...['国語','数学','英語','理科','社会'].map(subject=>({subject,major:'all'})),
+                  {subject:'社会',major:'地理',range:['地理','日本の諸地域','中国・四国地方']},
+                  {subject:'社会',major:'公民',range:['公民','民主政治','地方自治']}
+                ];
+                for(const t of targets){
+                  const allowed=new Set(questions.filter(q=>q.subject===t.subject&&(!t.range||(q.major===t.range[0]&&q.display_chapter===t.range[1]&&q.display_section===t.range[2]))).map(q=>q.id));
+                  assert(allowed.size>0);
+                  const qs=new URLSearchParams({subject:t.subject,major:t.major,unit:'all',count:'5',mode:'normal'});
+                  if(t.range)qs.append('range',JSON.stringify(t.range));
+                  await page.goto(base+'/study.html?'+qs);
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before);
+                  await page.locator('#next').click();
+                  await page.locator('#choices button').first().click();
+                  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  const prev=JSON.parse(before||'{"answers":{}}').answers||{};
+                  const changed=Object.keys(after.answers).filter(id=>JSON.stringify(after.answers[id])!==JSON.stringify(prev[id]));
+                  assert(changed.length===1&&allowed.has(changed[0]));
+                  console.log('LIVE BROWSER',width,t.subject,t.range?.[2]||'all','PASS');
+                }
+                assert.deepEqual(errors,[]);
+                await ctx.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
           NODE
