@@ -282,3 +282,47 @@ jobs:
           NODE
           echo "Draft-only technical Preview verified. This does not satisfy or change the formal release gate."
 
+  verify-kofun-note-candidate:
+    if: github.event_name == 'pull_request' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only public article metadata check
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const row=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons.find(r=>r.lesson_id==='LESSON-HIS-0002');
+          const url='https://note.com/shirunoera/n/n478c71ef20db';
+          assert.equal(row.note_url,url);
+          assert.equal(row.article_published,false);
+          const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+          const normalize=s=>decode(s).normalize('NFKC').replace(/\s+/g,'');
+          (async()=>{
+            const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html'}});
+            console.log('KOFUN NOTE HTTP',r.status);
+            assert(r.ok,'Public article not independently accessible');
+            assert((r.headers.get('content-type')||'').includes('text/html'));
+            const html=await r.text(),tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]);
+            const attr=(tag,name)=>tag.match(new RegExp('\\b'+name+'=["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'';
+            const meta=name=>decode(attr(tags.find(t=>attr(t,'property')===name)||'','content'));
+            const title=meta('og:title'),canonical=meta('og:url'),cover=meta('og:image');
+            console.log('KOFUN NOTE TITLE',JSON.stringify(title));
+            console.log('KOFUN NOTE CANONICAL',JSON.stringify(canonical));
+            assert(title&&normalize(title).includes(normalize(row.article_title)),'Candidate title mismatch');
+            assert.equal(canonical,url,'Candidate canonical URL mismatch');
+            if(cover){
+              const u=new URL(cover);
+              assert(u.origin==='https://assets.st-note.com'&&!u.username&&!u.password&&!u.hash,'Unexpected image origin');
+              console.log('KOFUN NOTE COVER CANDIDATE',JSON.stringify(u.href));
+            }
+            console.log('Metadata verified; full body, free access and adopted cover require separate editorial confirmation. Publication flag unchanged.');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
