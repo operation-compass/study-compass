@@ -1,0 +1,65 @@
+name: Verify production social classification (read only)
+on:
+  push:
+    branches: [verify/social-live-20261205]
+permissions:
+  contents: read
+jobs:
+  compare-production:
+    if: github.repository == 'operation-compass/study-compass' && github.ref == 'refs/heads/verify/social-live-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare actual production catalog and approved CSV by ID and classification
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const source=fs.readFileSync('worker.js','utf8');
+          const api=await import('data:text/javascript;base64,'+Buffer.from(source+'\nexport { PUBLIC_URL, MAX_PUBLIC_CSV_CHARS, parsePublicCsv, socialDisplay };').toString('base64'));
+          const origin='https://shirunoera.occompass-info.workers.dev';
+          async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-store'});assert.equal(r.status,200);return r;}
+          let matched=false;
+          for(let attempt=1;attempt<=3;attempt++){
+            const raw=await (await get(api.PUBLIC_URL)).text();
+            assert(raw.length<=api.MAX_PUBLIC_CSV_CHARS);
+            const rows=api.parsePublicCsv(raw);
+            const expected=new Map(rows.map(q=>[q.id,q]));
+            const payload=await (await get(origin+'/api/question-catalog.json?display=1')).json();
+            assert.equal(payload.schema,1);
+            const actual=new Map(payload.questions.map(q=>[q.id,q]));
+            assert.equal(actual.size,payload.questions.length);
+            const missing=[...expected.keys()].filter(id=>!actual.has(id)).length;
+            const extra=[...actual.keys()].filter(id=>!expected.has(id)).length;
+            if(missing||extra){console.log('SNAPSHOT DIFFERENCE',JSON.stringify({attempt,missing,extra}));continue;}
+            const groups={},fields={};
+            let mismatched=0,unclassified=0;
+            for(const [id,q] of expected){
+              const a=actual.get(id);
+              if(a.subject!==q.subject||a.major!==q.field_name||a.minor!==q.topic_name){mismatched++;continue;}
+              if(q.subject!=='社会')continue;
+              const d=api.socialDisplay(q);
+              if((a.display_chapter||'')!==(d.display_chapter||'')||(a.display_section||'')!==(d.display_section||''))mismatched++;
+              fields[a.major]=(fields[a.major]||0)+1;
+              if(!a.display_section){unclassified++;continue;}
+              const key=[a.major,a.display_chapter,a.display_section].join('｜');
+              groups[key]=(groups[key]||0)+1;
+            }
+            assert.equal(mismatched,0);
+            const social=Object.values(fields).reduce((s,v)=>s+v,0);
+            const report={total:actual.size,missing,extra,duplicate:payload.questions.length-actual.size,mismatched,social,unclassified,fields,units:Object.keys(groups).length,under30:Object.values(groups).filter(n=>n<30).length,deficit:Object.values(groups).reduce((s,n)=>s+Math.max(0,30-n),0),region:groups['地理｜日本の諸地域｜中国・四国地方']||0,localGov:groups['公民｜民主政治｜地方自治']||0};
+            console.log('LIVE VERIFIED',JSON.stringify(report));
+            console.log('LIVE UNIT COUNTS',JSON.stringify(groups));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Production classification reconciliation\n\n'+JSON.stringify(report)+'\n');
+            assert.equal(unclassified,0);
+            assert(report.region>=30);
+            matched=true;break;
+          }
+          assert(matched,'Unable to obtain a matching live snapshot');
+          NODE
