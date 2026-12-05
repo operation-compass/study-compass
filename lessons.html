@@ -278,6 +278,7 @@ function validateLessons(payload){
   const hasArticle=typeof r.article_id==="string"&&/^EDIT-\d{4,}$/.test(r.article_id)&&!!noteLink(r.note_url);
   const articleAbsent=r.article_id===null&&r.note_url===null&&r.article_published===false&&!r.cover_url&&!r.cover_web_url&&!r.cover_alt;
   if(!hasArticle&&!articleAbsent)throw Error("invalid article association");
+  if(r.article_title!==undefined&&(!hasArticle||!exactText(r.article_title,180)))throw Error("invalid article title");
   if(r.lesson_id!==undefined&&!(typeof r.lesson_id==="string"&&/^LESSON-HIS-\d{4,}$/.test(r.lesson_id)))throw Error("invalid lesson id");
   if(articleAbsent&&!r.lesson_id)throw Error("missing independent lesson id");
   const id=r.lesson_id||r.article_id;
@@ -321,7 +322,7 @@ function detail(r,counts,rows){
  const originalCover=r.web_enabled&&r.article_published?coverLink(r.cover_url):null;
  const img=originalCover?(webCoverLink(r.cover_web_url)||originalCover):null;
  if(r.article_id===null){article.classList.add("supplement-pending")}else if(img&&exactText(r.cover_alt,200)){const figure=el("figure",null,"article-cover"),picture=el("img",null,"cover");picture.alt=r.cover_alt;picture.loading="lazy";picture.decoding="async";picture.referrerPolicy="no-referrer";let retried=false;picture.addEventListener("error",()=>{if(!retried&&img!==originalCover){retried=true;picture.src=originalCover;return}figure.replaceWith(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"))});figure.append(picture,el("figcaption","SHIRUNOERA EDITORIAL｜記事表紙（歴史を題材としたイメージ）","small"));article.append(figure);picture.src=img}else article.append(el("div","KNOWLEDGE HAS A STORY.","editorial-mark"));
- if(r.article_id===null){article.append(el("p","特集記事は準備中です。まずは基礎解説をご利用ください。","small"))}else{article.append(el("h3",r.title),el("p",r.summary));
+ if(r.article_id===null){article.append(el("p","特集記事は準備中です。まずは基礎解説をご利用ください。","small"))}else{article.append(el("h3",r.article_title||r.title),el("p",r.summary));
  if(r.web_enabled&&r.article_published){const a=link("noteで記事を読む ↗",noteLink(r.note_url));a.target="_blank";a.rel="noopener noreferrer";if(r.article_id==="EDIT-0001"){const preview=el("button","記事プレビューを表示","button secondary");preview.type="button";preview.addEventListener("click",()=>{const frame=el("iframe",null,"note-embed");frame.title="元寇特集のプレビュー（note）";frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://note.com/embed/notes/necc0de0ebd48";preview.replaceWith(frame)},{once:true});article.append(preview)}article.append(a)}else article.append(el("span","記事リンクは掲載確認中です。","unavailable"))}
  root.append(article);
  const video=el("section",null,"panel");video.id="video";video.append(el("div","04 / WEB LESSON","section-label"),el("h2","解説動画"));const v=r.web_enabled?videoLink(r.video_url):null;

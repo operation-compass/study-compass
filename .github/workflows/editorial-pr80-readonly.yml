@@ -1,0 +1,396 @@
+name: Editorial PR80 preflight and isolated technical preview
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  live-catalog-and-links:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify candidate count from production catalog (read only)
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const r=await fetch('https://shirunoera.occompass-info.workers.dev/api/question-catalog.json?display=1',{redirect:'error',signal:AbortSignal.timeout(20000)});
+            assert(r.ok,'catalog HTTP '+r.status);
+            assert((r.headers.get('content-type')||'').includes('application/json'),'catalog content type');
+            const data=await r.json();
+            assert.equal(data.schema,1);assert(Array.isArray(data.questions));
+            const ids=new Set();
+            for(const q of data.questions){assert(typeof q.id==='string'&&q.id&&!ids.has(q.id));ids.add(q.id)}
+            const count=data.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_chapter==='原始・古代'&&q.display_section==='古代文明と交流').length;
+            console.log('LESSON-HIS-0021 real catalog count:',count);
+            assert(count>=5,'minimum 5 not met');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Verify existing editorial live links
+        run: node tests/editorial-live-links.test.cjs
+  build-dry-run:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Production preflight tests (no credentials)
+        run: |
+          set -euo pipefail
+          node --check worker.js
+          node --test tests/public-question-feed.test.mjs
+          node --test tests/traffic-analytics.test.mjs
+          python3 -m unittest discover -s tests -p 'test_traffic_report.py'
+          node tests/live-catalog-home.test.cjs
+          node scripts/check-question-release.cjs
+          node scripts/check-history.cjs
+          node scripts/check-beta.cjs
+          node scripts/check-home-safety.cjs
+          node scripts/check-shirunoera-quiz-rotation.cjs
+          node scripts/check-approval-contract.cjs
+          node scripts/audit-drive-export.cjs --self-test
+      - name: Pinned Wrangler build only
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/editorial-pr80-dry-run"
+          test -d "$RUNNER_TEMP/editorial-pr80-dry-run"
+          echo 'Dry run completed; no upload.'
+
+      - name: Serve actual Worker locally and verify editorial learning route
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/shirunoera-runtime" --no-save --no-package-lock wrangler@4.148.0 playwright-core@1.56.1
+          # Separate immutable assets from Wrangler's generated working files to prevent reload loops.
+          stage="$RUNNER_TEMP/shirunoera-runtime-stage"
+          mkdir -p "$stage/site" "$stage/worker"
+          git archive HEAD | tar -x -C "$stage/site"
+          cp worker.js "$stage/worker/worker.js"
+          node - "$stage" <<'CONFIG'
+          const fs=require('node:fs'),path=require('node:path');
+          const stage=process.argv[2];
+          const cfg=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          cfg.assets.directory='../site';
+          fs.writeFileSync(path.join(stage,'worker','wrangler.jsonc'),JSON.stringify(cfg,null,2));
+          CONFIG
+          "$RUNNER_TEMP/shirunoera-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/shirunoera-runtime-state" > "$RUNNER_TEMP/shirunoera-runtime.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; echo "Local runtime stopped"' EXIT
+          for attempt in {1..45}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
+            if [ "$attempt" -eq 45 ]; then exit 1; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-runtime/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base='http://127.0.0.1:8787';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons.filter(r=>r.web_enabled);
+          (async()=>{
+            const res=await fetch(base+'/api/question-catalog.json?display=1',{signal:AbortSignal.timeout(15000)});
+            assert.equal(res.status,200,'actual Worker catalog unavailable');
+            const catalog=await res.json();
+            assert.equal(catalog.schema,1);
+            assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+            const data=await fetch(base+'/assets/editorial/lessons.json');
+            assert.equal(data.status,200);
+            assert.deepEqual((await data.json()).lessons,rows);
+            assert.equal((await fetch(base+'/legacy-study.html')).status,404);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}});
+                const page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+                await page.goto(base+'/high-school');
+                const entry=page.locator('a[href="/lessons.html"]').first();
+                await entry.click();
+                await page.waitForFunction(n=>document.querySelectorAll('.card').length===n,rows.length);
+                assert(await fit(),'list overflow '+width);
+                for(const r of rows){
+                  const expected=catalog.questions.filter(q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section);
+                  const id=r.lesson_id||r.article_id;
+                  assert(expected.length>=1,'no real questions '+id);
+                  if(id==='LESSON-HIS-0021')assert(expected.length>=5,'candidate minimum 5 not met');
+                  const detail=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / STUDY DRILL','03 / EDITORIAL','04 / WEB LESSON']);
+                  if(r.article_id===null){
+                    assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);
+                    assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/);
+                  }else if(r.article_published)assert.equal(await page.locator('a[href^="https://note.com/"]').getAttribute('href'),r.note_url);
+                  else{assert.equal(await page.locator('a[href^="https://note.com/"]').count(),0);assert.equal(await page.locator('.article-cover img,.note-embed').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
+                  assert(await fit(),'detail overflow '+width);
+                  const countLinks=page.locator('.practice-choices a');
+                  const values=await countLinks.evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('count')));
+                  assert.deepEqual(values,[...[5,10,20].filter(n=>expected.length>=n).map(String),'all']);
+                  const n=Math.min(5,expected.length);
+                  const quiz=countLinks.filter({hasText:expected.length>=5?/^5問$/:/ALL/});
+                  await quiz.click();
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.match(await page.locator('#progress').innerText(),new RegExp('1\\s*/\\s*'+n+'\\s*問'));
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  const allowed=new Set(expected.map(q=>q.id));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  if(n>1){await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before,'skip must not change history');
+                  await page.locator('#next').click();
+                  assert.match(await page.locator('#progress').innerText(),new RegExp('2\\s*/\\s*'+n+'\\s*問'));}
+                  await page.locator('#choices button').first().click();
+                  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  assert(saved&&saved.schema===1&&saved.answers);
+                  const previous=JSON.parse(before||'{"answers":{}}').answers||{};
+                  const changed=Object.keys(saved.answers).filter(id=>JSON.stringify(saved.answers[id])!==JSON.stringify(previous[id]));
+                  assert(changed.length===1&&changed.every(id=>allowed.has(id)),'answer not recorded under selected unit');
+                  await page.goto(detail);
+                  await page.locator('.practice-choices').waitFor();
+                  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1'))),saved,'lesson changed learning history');
+                  console.log('Actual Worker learning route verified',width,(r.lesson_id||r.article_id),'catalog count',expected.length);
+                }
+                assert.deepEqual(errors,[]);
+                await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          echo "Local Worker integration passed; no Cloudflare upload performed."
+
+  verify-ancient-technical-preview:
+    needs: [live-catalog-and-links, build-dry-run]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name','previews']);
+          assert.deepEqual(cfg.previews,{});
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          case "$GITHUB_HEAD_REF" in
+            test/editorial-ancient-civilizations-20261204) export PREVIEW_NAME=editorial-pr80-v${GITHUB_RUN_ID} ;; 
+            *) exit 1 ;;
+          esac
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify Preview routes without credentials
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          # Wait for the exact candidate bytes; never accept a stale Preview.
+          for attempt in {1..8}; do
+            if curl -fsSL --max-time 20 "$PREVIEW_URL/lessons.html?check=$GITHUB_SHA" -o "$RUNNER_TEMP/preview-lessons.html" &&
+               curl -fsSL --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json?check=$GITHUB_SHA" -o "$RUNNER_TEMP/preview-lessons.json" &&
+               cmp -s "$RUNNER_TEMP/preview-lessons.html" lessons.html &&
+               cmp -s "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json; then
+              echo 'Preview HTML and JSON exact bytes verified'
+              break
+            fi
+            if [ "$attempt" -eq 8 ]; then
+              sha256sum "$RUNNER_TEMP/preview-lessons.html" lessons.html "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json
+              exit 1
+            fi
+            sleep 3
+          done
+          curl -fsSL --max-time 20 "$PREVIEW_URL/high-school" -o "$RUNNER_TEMP/preview-home.html"
+          grep -q 'href="/lessons.html"' "$RUNNER_TEMP/preview-home.html"
+          curl -fsSL --max-time 20 "$PREVIEW_URL/api/question-catalog.json?display=1" -o "$RUNNER_TEMP/preview-catalog.json"
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$PREVIEW_URL/legacy-study.html")" = "404"
+          curl -fsSL --max-time 20 "https://shirunoera.occompass-info.workers.dev/api/question-catalog.json?display=1" -o "$RUNNER_TEMP/production-catalog.json"
+          node - "$RUNNER_TEMP/preview-catalog.json" "$RUNNER_TEMP/production-catalog.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const read=file=>{const c=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(c.schema,1);assert(Array.isArray(c.questions));assert.equal(new Set(c.questions.map(q=>q.id)).size,c.questions.length);return c.questions;};
+          const preview=read(process.argv[2]),production=read(process.argv[3]);
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
+          assert.equal(rows.length,24);
+          for(const r of rows){
+            const matches=q=>q.subject===r.subject&&q.major===r.major&&q.display_chapter===r.display_chapter&&q.display_section===r.display_section;
+            const ids=new Set(preview.filter(matches).map(q=>q.id));
+            const prior=production.filter(matches);
+            assert(prior.every(q=>ids.has(q.id)),'Missing production question in isolated preview');
+            const id=r.lesson_id||r.article_id;
+            assert(ids.size>=(id==='LESSON-HIS-0021'?5:1),id+' has insufficient questions');
+            console.log('Technical Preview catalog verified',id,ids.size,'production',prior.length);
+            if(ids.size<30)console.log('30-question completion target remains unmet:',id,30-ids.size);
+            if(ids.size<5)console.log('Formal release minimum remains unmet:',id);
+          }
+          NODE
+          echo "Draft-only technical Preview verified. This does not satisfy or change the formal release gate."
+
+  verify-kofun-note-candidate:
+    if: github.event_name == 'pull_request' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 80 && github.head_ref == 'test/editorial-ancient-civilizations-20261204' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read-only public article metadata check
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const row=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons.find(r=>r.lesson_id==='LESSON-HIS-0002');
+          const url='https://note.com/shirunoera/n/n478c71ef20db';
+          assert.equal(row.note_url,url);
+          assert.equal(row.article_published,false);
+          const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+          const normalize=s=>decode(s).normalize('NFKC').replace(/\s+/g,'');
+          (async()=>{
+            const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html'}});
+            console.log('KOFUN NOTE HTTP',r.status);
+            assert(r.ok,'Public article not independently accessible');
+            assert((r.headers.get('content-type')||'').includes('text/html'));
+            const html=await r.text(),tags=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]);
+            const attr=(tag,name)=>tag.match(new RegExp('\\b'+name+'=["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'';
+            const meta=name=>decode(attr(tags.find(t=>attr(t,'property')===name)||'','content'));
+            const title=meta('og:title'),canonical=meta('og:url'),cover=meta('og:image');
+            console.log('KOFUN NOTE TITLE',JSON.stringify(title));
+            console.log('KOFUN NOTE CANONICAL',JSON.stringify(canonical));
+            assert(title&&normalize(title).includes(normalize(row.article_title)),'Candidate title mismatch');
+            assert.equal(canonical,url,'Candidate canonical URL mismatch');
+            if(cover){
+              const u=new URL(cover);
+              assert(u.origin==='https://assets.st-note.com'&&!u.username&&!u.password&&!u.hash,'Unexpected image origin');
+              console.log('KOFUN NOTE COVER CANDIDATE',JSON.stringify(u.href));
+            }
+            console.log('Metadata verified; full body, free access and adopted cover require separate editorial confirmation. Publication flag unchanged.');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+
+      - name: Anonymous article body and free access evidence
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/kofun-note-browser" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/kofun-note-browser/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const url='https://note.com/shirunoera/n/n478c71ef20db';
+          // 23 section anchors plus all six final questions and answer key, omitting Markdown list numerals (not DOM text). Log counts only, never private text.
+          const anchors=[[35,'2b04c535'],[42,'a9e28752'],[46,'ecec9fbb'],[25,'e2d10fb5'],[48,'fa55253f'],[60,'c2114583'],[42,'8e64eeb7'],[29,'b03ba17a'],[44,'35dabebc'],[29,'fec52929'],[55,'b0104779'],[27,'58663383'],[39,'3647a8b1'],[21,'1ab920b7'],[49,'3c83a82e'],[57,'cc8e496e'],[39,'614f2fe7'],[38,'18903d96'],[23,'51df8fb5'],[28,'154ddf79'],[27,'264366dd'],[33,'cdeb7e31'],[29,'62fa2b22'],[25,'9c52ab22'],[38,'443ca81d'],[23,'6b7b8bd0'],[33,'85aa7a27'],[33,'ef211c49'],[37,'caec837f'],[159,'aa190364']];
+          const norm=s=>s.normalize('NFKC').replace(/[\s\u200b\uFEFF]/gu,'');
+          const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+          const matches=(s)=>anchors.map(([len,h],i)=>{
+            for(let j=0;j<=s.length-len;j++)if(hash(s.slice(j,j+len))===h)return i+1;
+            return null;
+          }).filter(Boolean);
+          (async()=>{
+            let free=null;
+            try{
+              const r=await fetch('https://note.com/api/v3/notes/n478c71ef20db',{signal:AbortSignal.timeout(15000)});
+              console.log('Public metadata API HTTP',r.status);
+              if(r.ok){
+                const j=await r.json(),d=j.data;
+                if(d&&typeof d==='object'){
+                  const evidence={price:d.price??null,isPaid:d.isPaid??null,isLimited:d.isLimited??null};
+                  console.log('Public price flags',JSON.stringify(evidence));
+                  free=(evidence.price===0||evidence.price==='0')&&evidence.isPaid!==true&&evidence.isLimited!==true;
+                }
+              }
+            }catch(e){console.log('Public API evidence unavailable',e.name)}
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const context=await browser.newContext({viewport:{width:1280,height:900}});
+              const page=await context.newPage();
+              const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+              assert(response&&response.ok(),'Anonymous article HTTP unavailable');
+              const body=page.locator('.note-common-styles__textnote-body, .note-common-styles__textnote-body-v2, [data-testid="note-body"]').first();
+              await body.waitFor({state:'visible',timeout:15000});
+              const visible=norm(await body.innerText());
+              const found=matches(visible);
+              console.log('Anonymous visible normalized characters',visible.length,'manuscript anchors',found.length,'of',anchors.length,'matched anchors',found.join(','));
+              const cover=await page.locator('meta[property="og:image"]').getAttribute('content');
+              if(cover){
+                const u=new URL(cover);assert.equal(u.origin,'https://assets.st-note.com');
+                const info=await page.evaluate(async src=>{const im=new Image();im.src=src;await im.decode();return {width:im.naturalWidth,height:im.naturalHeight}},cover);
+                console.log('Public cover decoded',JSON.stringify(info));
+                assert(info.width>0&&info.height>0);
+              }
+              assert.equal(found.length,anchors.length,'Adopted manuscript section evidence incomplete');
+              assert(free===true,'Explicit free-access evidence not confirmed');
+              console.log('All 23 section anchors, six final questions and answer key visible to anonymous visitor and free metadata confirmed; not full byte equality or adopted-cover identity.');
+              await context.close();
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE

@@ -16,7 +16,10 @@ const pathOf=r=>JSON.stringify([r.major,r.display_chapter,r.display_section]);
 const key=r=>r.lesson_id||r.article_id;
 assert.equal(new Set(rows.map(key)).size,rows.length);
 assert.equal(new Set(rows.map(pathOf)).size,rows.length);
-const counts=rows.map((_,i)=>[8,31,0,12,30][Math.min(i,4)]);
+const candidate=rows.find(r=>r.lesson_id==='LESSON-HIS-0021');
+assert(candidate&&candidate.display_chapter==='原始・古代'&&candidate.display_section==='古代文明と交流');
+for(const id of ["LESSON-HIS-0021","EDIT-0002","EDIT-0003","LESSON-HIS-0001","LESSON-HIS-0002","LESSON-HIS-0003","LESSON-HIS-0004","LESSON-HIS-0005","LESSON-HIS-0018","LESSON-HIS-0019","EDIT-0001","LESSON-HIS-0006","LESSON-HIS-0007","LESSON-HIS-0008","LESSON-HIS-0009","LESSON-HIS-0020","LESSON-HIS-0010","LESSON-HIS-0011","LESSON-HIS-0012","LESSON-HIS-0013","LESSON-HIS-0014","LESSON-HIS-0015","LESSON-HIS-0016","LESSON-HIS-0017"])assert(rows.some(r=>key(r)===id),'published unit missing '+id);
+const counts=rows.map((r,i)=>r===candidate?9:[8,31,0,12,30][Math.min(rows.filter((x,j)=>j<i&&x!==candidate).length,4)]);
 const questions=rows.flatMap((r,i)=>Array.from({length:counts[i]},(_,j)=>({id:'fixture-'+i+'-'+j,subject:r.subject,major:r.major,minor:r.display_section,display_chapter:r.display_chapter,display_section:r.display_section})));
 const missing={display_chapter:'検証用章',display_section:'未掲載の検証単元'};
 questions.push({id:'fixture-missing',subject:'社会',major:'歴史',minor:missing.display_section,...missing});
@@ -102,6 +105,16 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    assert(await fit(),'detail overflow '+width+' '+r.display_section);
    assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  // Unpublished note associations keep basic knowledge and drills, but never expose links or embeds.
+  for(const r of rows.filter(r=>r.article_id!==null&&!r.article_published)){
+   await open(r);await drillReady();assert.equal(await note().count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.equal(await page.locator('.note-embed').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/);assert(await page.locator('#basics').isVisible());assert(await page.locator('#drill').isVisible());
+  }
+  // The article title is independent of the basic lesson title. All links in this fixture are mocked existing associations.
+  const separateTitle='検証用｜基礎解説とは異なる記事見出し';
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_title:separateTitle,article_published:true}:r)};
+  await open(genko);await drillReady();assert.equal(await page.locator('#page-title').innerText(),genko.display_section);assert.equal(await page.locator('#editorial h3').innerText(),separateTitle);assert.equal(await note().getAttribute('href'),genko.note_url);
+  // Published state is explicitly simulated; never require actual note publication for base lessons.
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true}:r)};
   // Primary image, original fallback, then text fallback. Test real error events with mocked requests.
   await open(genko);await loadCover();
   await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});
@@ -114,10 +127,10 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await note().count(),1);
   failLight=failOriginal=false;
   for(const invalid of ['https://example.com/cover.png',original.replace('https://','http://'),original+'&token=unapproved']){
-   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_url:invalid}:r)};
+   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_url:invalid}:r)};
    await open(genko);assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
   }
-  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_web_url:'https://example.com/unapproved.webp'}:r)};
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_web_url:'https://example.com/unapproved.webp'}:r)};
   await open(genko);assert.equal(await page.locator('.article-cover img').getAttribute('src'),original);
   lessons=source;
   // Missing but catalogued unit, unknown unit, and explicitly disabled unit.
@@ -139,7 +152,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   }
   // Preserve fail-closed association, ID and path checks.
   const changed=fields=>source.lessons.map(r=>r===independent?{...r,...fields}:r);
-  for(const invalidRows of [changed({lesson_id:undefined}),changed({article_published:true}),changed({note_url:genko.note_url}),changed({cover_url:original}),changed({cover_web_url:genko.cover_web_url}),changed({article_id:genko.article_id,note_url:genko.note_url}),changed({display_chapter:genko.display_chapter,display_section:genko.display_section}),[...source.lessons,{...independent,...missing}],source.lessons.map(r=>r===genko?{...r,note_url:'javascript:alert(1)'}:r)]){
+  for(const invalidRows of [changed({article_title:'孤立した記事タイトル'}),source.lessons.map(r=>r===genko?{...r,article_title:''}:r),source.lessons.map(r=>r===genko?{...r,article_title:'a'.repeat(181)}:r),changed({lesson_id:undefined}),changed({article_published:true}),changed({note_url:genko.note_url}),changed({cover_url:original}),changed({cover_web_url:genko.cover_web_url}),changed({article_id:genko.article_id,note_url:genko.note_url}),changed({display_chapter:genko.display_chapter,display_section:genko.display_section}),[...source.lessons,{...independent,...missing}],source.lessons.map(r=>r===genko?{...r,note_url:'javascript:alert(1)'}:r)]){
    lessons={...source,lessons:invalidRows};await open(independent);assert.match(await page.locator('#status').innerText(),/取得できません/);assert.equal(await note().count(),0);assert.equal(await page.locator('a[href^="javascript:"]').count(),0);
   }
   lessons={...source,lessons:[]};await page.goto(origin+'/lessons.html');await ready();assert.match(await page.locator('#status').innerText(),/準備中/);
