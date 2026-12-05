@@ -283,9 +283,15 @@ function currentQuestion(id,r,index){
 
 // BEGIN SOCIAL SECTION MODEL
 function socialSectionKey(q){return JSON.stringify([q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"])}
+// Legacy links for the reviewed regional IDs only.
+const SOCIAL_REGIONAL_LEGACY={"SC-SOC-GEO-GAP13-000014":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000012":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000014":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP18-000044":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000015":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000009":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000010":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP18-000034":["日本の地域的特色","自然環境"],"SC-SOC-GAP49-000011":["日本の諸地域","四国地方"],"SC-SOC-GEO-000310":["日本の地域的特色","自然環境"],"SC-SOC-GEO-GAP18-000059":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP16-000007":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP16-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000008":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000013":["日本の諸地域","四国地方"]};
+function socialLegacySection(q){
+  return q.display_section==="中国・四国地方"&&q.display_chapter==="日本の諸地域"&&Object.hasOwn(SOCIAL_REGIONAL_LEGACY,q.id)?SOCIAL_REGIONAL_LEGACY[q.id]:null;
+}
 function socialRangeMatch(q,sections,chapters,legacyMinor){
-  if(sections.length)return sections.includes(socialSectionKey(q));
-  if(chapters.length)return chapters.includes("all")||chapters.includes(q.display_chapter||"その他（分類確認中）");
+  const legacy=socialLegacySection(q);
+  if(sections.length)return sections.includes(socialSectionKey(q))||(legacy!==null&&sections.includes(JSON.stringify(legacy)));
+  if(chapters.length)return chapters.includes("all")||chapters.includes(q.display_chapter||"その他（分類確認中）")||(legacy!==null&&chapters.includes(legacy[0]));
   return legacyMinor==="all"||(q.topic_name||q.minor)===legacyMinor;
 }
 function sectionGroups(pool,order){
