@@ -399,7 +399,7 @@
       "terms": [
         {
           "term": "聖徳太子（厩戸皇子）",
-          "meaning": "推古天皇のもとで政治に関わった皇族。593年に摂政となったと伝えられる。"
+          "meaning": "推古天皇（歴史上最初の女性天皇）のもとで政治に関わった皇族。593年に摂政となったと伝えられる。蘇我馬子も政治に関わった。"
         },
         {
           "term": "冠位十二階",
@@ -411,7 +411,7 @@
         },
         {
           "term": "遣隋使",
-          "meaning": "隋に派遣された使節。607年には小野妹子が派遣された。"
+          "meaning": "隋に派遣された使節。607年には小野妹子が派遣された。『隋書』は倭の国書を伝える。外交に加え、制度・仏教・文化を学ぶ役割もあった。"
         },
         {
           "term": "乙巳の変・大化の改新",
@@ -423,7 +423,7 @@
         },
         {
           "term": "白村江の戦い",
-          "meaning": "663年、百済の復興を支援した倭の軍が唐・新羅の連合軍に敗れた戦い。"
+          "meaning": "663年、百済の復興を支援した倭の軍が唐・新羅の連合軍に敗れた戦い。翌664年には九州北部に防衛施設の水城が築かれた。"
         },
         {
           "term": "壬申の乱",
@@ -439,27 +439,40 @@
         },
         {
           "term": "飛鳥文化",
-          "meaning": "仏教を中心に栄えた文化。法隆寺や飛鳥寺などが代表的。"
+          "meaning": "推古朝を中心に仏教とともに栄えた文化。飛鳥寺などが代表的。天武・持統朝を中心とする後期の美術・文化は白鳳文化とも呼ばれる。"
         },
         {
           "term": "法隆寺",
-          "meaning": "奈良県斑鳩町にある寺院。現存する西院伽藍は世界最古級の木造建築群。"
+          "meaning": "奈良県斑鳩町にある寺院。西院伽藍は世界最古級の木造建築群。国宝の百済観音が伝わるが、名称だけで制作地は断定できない。"
         }
       ],
       "exam_points": [
+        "6世紀に百済から仏教が公伝（538年説・552年説）。蘇我馬子と物部守屋の対立、飛鳥寺の造営を関連付ける。",
         "603年冠位十二階、604年十七条の憲法、607年小野妹子の遣隋使を区別する。",
-        "645年の乙巳の変と、それに続く大化の改新を関連付ける。",
-        "中大兄皇子は後の天智天皇、中臣鎌足は藤原氏の祖。",
-        "663年の白村江の戦いで倭は唐・新羅連合軍に敗れた。",
-        "672年の壬申の乱で大海人皇子が勝利し、後に天武天皇となった。",
-        "694年藤原京、701年大宝律令、710年平城京の順を押さえる。",
-        "飛鳥文化と仏教、法隆寺を関連付ける。",
-        "律令国家の成立は一度の改革で完成したのではなく、段階的に進んだことを理解する。"
+        "645年の乙巳の変と、それに続く大化の改新を関連付ける。中大兄皇子は後の天智天皇、中臣鎌足は藤原氏の祖。",
+        "663年白村江の戦い、664年水城、667年近江大津宮への遷都の順に、外交・国防の変化を理解する。",
+        "670年庚午年籍、672年壬申の乱（大海人皇子が勝利し、後に天武天皇）、689年飛鳥浄御原令の順を押さえる。",
+        "690年庚寅年籍、694年藤原京、701年大宝律令、710年平城京を整理し、律令国家の形成が段階的に進んだことを理解する。",
+        "飛鳥文化・法隆寺・飛鳥寺と仏教を結び付け、飛鳥時代後半の白鳳文化と区別する。",
+        "飛鳥池遺跡で作られた7世紀後半の富本銭は、708年の和同開珎に先行する鋳造貨幣である。"
       ],
       "sources": [
         "https://www.town.ikaruga.nara.jp/0000000319.html",
         "https://www.nabunken.go.jp/fujiwara/",
-        "https://www.nabunken.go.jp/org/tojo/"
+        "https://www.nabunken.go.jp/org/tojo/",
+        "https://www.nabunken.go.jp/news/2025/03/20250321press.html",
+        "https://www.imes.boj.or.jp/cm/history/content/",
+        "https://www.city.dazaifu.lg.jp/site/kanko/16943.html",
+        "https://www.rekihaku.otsu.shiga.jp/event/jyousetsu/theme_6.html",
+        "https://www.asukamura.jp/gyosei_bunkazai_shitei_7.html",
+        "https://www.kyuhaku.jp/exhibition/exhibition_s41.html",
+        "https://manyo-hyakka.pref.nara.jp/db/detailLink?cls=db_yougo3&pkey=16",
+        "https://www.narahaku.go.jp/collection/871-0.html",
+        "https://www.thm.pref.miyagi.jp/kenkyusyo/scope_ibutu.html",
+        "https://kunishitei.bunka.go.jp/heritage/detail/201/182",
+        "https://japanknowledge.com/introduction/keyword.html?i=1949",
+        "https://inori.nara-kankou.or.jp/inori/special/32shotokutaishi/",
+        "https://kotobank.jp/word/%E9%A3%9B%E9%B3%A5%E6%99%82%E4%BB%A3-25460"
       ]
     },
     {
