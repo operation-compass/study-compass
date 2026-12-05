@@ -347,8 +347,8 @@ jobs:
           const assert=require('node:assert/strict');
           const {chromium}=require(process.env.PLAYWRIGHT_CORE);
           const url='https://note.com/shirunoera/n/n478c71ef20db';
-          // Section anchors derived from the adopted Notion manuscript. Log counts only, never private text.
-          const anchors=[[35,'2b04c535'],[42,'a9e28752'],[46,'ecec9fbb'],[25,'e2d10fb5'],[48,'fa55253f'],[60,'c2114583'],[42,'8e64eeb7'],[29,'b03ba17a'],[44,'35dabebc'],[29,'fec52929'],[55,'b0104779'],[27,'58663383'],[39,'3647a8b1'],[21,'1ab920b7'],[49,'3c83a82e'],[57,'cc8e496e'],[39,'614f2fe7'],[38,'18903d96'],[23,'51df8fb5'],[28,'154ddf79'],[27,'264366dd'],[33,'cdeb7e31'],[29,'62fa2b22'],[27,'4c8a3873']];
+          // 23 section anchors plus all six final questions and answer key, omitting Markdown list numerals (not DOM text). Log counts only, never private text.
+          const anchors=[[35,'2b04c535'],[42,'a9e28752'],[46,'ecec9fbb'],[25,'e2d10fb5'],[48,'fa55253f'],[60,'c2114583'],[42,'8e64eeb7'],[29,'b03ba17a'],[44,'35dabebc'],[29,'fec52929'],[55,'b0104779'],[27,'58663383'],[39,'3647a8b1'],[21,'1ab920b7'],[49,'3c83a82e'],[57,'cc8e496e'],[39,'614f2fe7'],[38,'18903d96'],[23,'51df8fb5'],[28,'154ddf79'],[27,'264366dd'],[33,'cdeb7e31'],[29,'62fa2b22'],[25,'9c52ab22'],[38,'443ca81d'],[23,'6b7b8bd0'],[33,'85aa7a27'],[33,'ef211c49'],[37,'caec837f'],[159,'aa190364']];
           const norm=s=>s.normalize('NFKC').replace(/[\s\u200b\uFEFF]/gu,'');
           const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
           const matches=(s)=>anchors.map(([len,h],i)=>{
@@ -379,7 +379,7 @@ jobs:
               await body.waitFor({state:'visible',timeout:15000});
               const visible=norm(await body.innerText());
               const found=matches(visible);
-              console.log('Anonymous visible normalized characters',visible.length,'section anchors',found.length,'of',anchors.length,'matched sections',found.join(','));
+              console.log('Anonymous visible normalized characters',visible.length,'manuscript anchors',found.length,'of',anchors.length,'matched anchors',found.join(','));
               const cover=await page.locator('meta[property="og:image"]').getAttribute('content');
               if(cover){
                 const u=new URL(cover);assert.equal(u.origin,'https://assets.st-note.com');
@@ -389,7 +389,7 @@ jobs:
               }
               assert.equal(found.length,anchors.length,'Adopted manuscript section evidence incomplete');
               assert(free===true,'Explicit free-access evidence not confirmed');
-              console.log('All section anchors visible to anonymous visitor and free metadata confirmed; not full byte equality or adopted-cover identity.');
+              console.log('All 23 section anchors, six final questions and answer key visible to anonymous visitor and free metadata confirmed; not full byte equality or adopted-cover identity.');
               await context.close();
             }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
