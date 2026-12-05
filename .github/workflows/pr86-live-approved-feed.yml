@@ -1,0 +1,105 @@
+name: PR86 approved feed live preflight (read only)
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  live-approved-feed:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 86 && github.head_ref == 'fix/public-csv-capacity-20261205' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch actual approved CSV and run exact candidate parser
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const source=fs.readFileSync('worker.js','utf8');
+          const api=await import('data:text/javascript;base64,'+Buffer.from(source+'\nexport { PUBLIC_URL, MAX_PUBLIC_CSV_CHARS, parsePublicCsv };').toString('base64'));
+          assert.equal(api.PUBLIC_URL,'https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822');
+          assert.equal(api.MAX_PUBLIC_CSV_CHARS,2097152);
+          const start=performance.now();
+          const response=await fetch(api.PUBLIC_URL,{signal:AbortSignal.timeout(20000)});
+          console.log('Approved CSV HTTP',response.status);
+          assert(response.ok);
+          const csv=await response.text();
+          console.log('Actual CSV UTF-16 units',csv.length,'UTF-8 bytes',Buffer.byteLength(csv),'fetch ms',Math.round(performance.now()-start));
+          assert(csv.length<=api.MAX_PUBLIC_CSV_CHARS,'Candidate bound exceeded');
+          const parsed=api.parsePublicCsv(csv);
+          assert(parsed.length>=4630,'Unexpectedly low approved feed count');
+          assert.equal(new Set(parsed.map(q=>q.id)).size,parsed.length);
+          for(const subject of ['国語','数学','英語','理科','社会']){
+            const count=parsed.filter(q=>q.subject===subject).length;
+            console.log(subject,count);
+            assert(count>0);
+          }
+          console.log('Actual CSV candidate parse passed',parsed.length);
+          NODE
+      - name: Exercise actual Worker locally using the live approved feed
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pr86-runtime" --no-save --no-package-lock wrangler@4.148.0
+          stage="$RUNNER_TEMP/pr86-stage"
+          mkdir -p "$stage/site" "$stage/worker"
+          git archive HEAD | tar -x -C "$stage/site"
+          cp worker.js "$stage/worker/worker.js"
+          node - "$stage" <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const stage=process.argv[2],cfg=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          cfg.assets.directory='../site';
+          fs.writeFileSync(path.join(stage,'worker','wrangler.jsonc'),JSON.stringify(cfg));
+          NODE
+          "$RUNNER_TEMP/pr86-runtime/node_modules/.bin/wrangler" dev --config "$stage/worker/wrangler.jsonc" --local --ip 127.0.0.1 --port 8787 --persist-to "$RUNNER_TEMP/pr86-state" > "$RUNNER_TEMP/pr86.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..45}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:8787/lessons.html -o /dev/null; then break; fi
+            if [ "$i" -eq 45 ]; then exit 1; fi
+            sleep 1
+          done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const origin='http://127.0.0.1:8787';
+          async function get(path){
+            const start=performance.now();
+            const r=await fetch(origin+path,{signal:AbortSignal.timeout(20000)});
+            console.log(path.split('?')[0],r.status,'ms',Math.round(performance.now()-start));
+            return r;
+          }
+          const c=await get('/api/question-catalog.json?display=1');
+          assert.equal(c.status,200);
+          const catalog=await c.json();
+          assert.equal(catalog.schema,1);
+          assert(catalog.questions.length>=4630);
+          assert.equal(new Set(catalog.questions.map(q=>q.id)).size,catalog.questions.length);
+          for(const subject of ['国語','数学','英語','理科','社会']){
+            assert(catalog.questions.some(q=>q.subject===subject));
+            const r=await get('/study.html?'+new URLSearchParams({subject,major:'all',unit:'all',count:'5',mode:'normal'}));
+            assert.equal(r.status,200);
+            const html=await r.text();
+            assert(html.includes('id="quiz"'));
+          }
+          const kofun=catalog.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_chapter==='原始・古代'&&q.display_section==='古墳時代');
+          console.log('Kofun catalog count',kofun.length);
+          assert(kofun.length>=30);
+          const lesson=await get('/lessons.html?'+new URLSearchParams({chapter:'原始・古代',section:'古墳時代'}));
+          assert.equal(lesson.status,200);
+          const data=await get('/assets/editorial/lessons.json');
+          assert.equal(data.status,200);
+          assert.deepEqual(await data.json(),JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')));
+          const legacy=await get('/legacy-study.html');
+          assert.equal(legacy.status,404);
+          console.log('Isolated local runtime passed; no Cloudflare upload. Browser interaction and formal preview remain separate.');
+          NODE
