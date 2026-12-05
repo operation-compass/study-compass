@@ -76,7 +76,7 @@ async function checkNote(r){
   const image=await fetch(candidate,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'image/*'}});
   const ct=image.headers.get('content-type')||'';
   console.log('KOFUN cover HTTP',image.status,'type',ct);
-  assert(image.ok&&/^image\/(jpeg|png|webp|avif)(;|$)/i.test(ct),'Kofun CDN image response invalid');
+  assert(image.ok&&/^image\/(jpeg|jpg|png|webp|avif)(;|$)/i.test(ct),'Kofun CDN image response invalid');
   const bytes=await image.arrayBuffer();assert(bytes.byteLength>1024&&bytes.byteLength<8*1024*1024);
   const response=await fetch('https://note.com/api/v3/notes/n478c71ef20db',{signal:AbortSignal.timeout(15000)});
   assert(response.ok);const d=(await response.json()).data;assert((d.price===0||d.price==='0')&&d.isPaid!==true&&d.isLimited!==true);
