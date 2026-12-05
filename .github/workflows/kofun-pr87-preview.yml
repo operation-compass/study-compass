@@ -20,18 +20,9 @@ jobs:
       - name: Verify article and browser regression
         run: |
           set -euo pipefail
-          node tests/editorial-live-links.test.cjs --kofun-only
+          node tests/editorial-live-links.test.cjs
           npm install --prefix "$RUNNER_TEMP/kofun-browser" --no-save --no-package-lock playwright-core@1.56.1
           PLAYWRIGHT_CORE="$RUNNER_TEMP/kofun-browser/node_modules/playwright-core" node tests/editorial-lessons-browser.test.cjs
-      - name: Check unrelated existing article links without masking results
-        run: |
-          set -euo pipefail
-          # Report the pre-existing external links independently; do not edit them in this PR.
-          if node tests/editorial-live-links.test.cjs; then
-            echo 'All existing article links passed.'
-          else
-            echo '::warning::Full external article check failed; see UNVERIFIED entries. Kofun target and actual browser verification remain mandatory.'
-          fi
       - name: Create isolated Preview only
         id: preview
         env:
@@ -85,6 +76,7 @@ jobs:
           const base=process.env.PREVIEW_URL;
           const rows=JSON.parse(fs.readFileSync('assets/editorial/lessons.json','utf8')).lessons;
           assert.equal(rows.length,23);
+          assert.deepEqual(rows.filter(x=>x.article_published).map(x=>x.article_id),['EDIT-0010']);
           const r=rows.find(x=>x.lesson_id==='LESSON-HIS-0002');
           const url=base+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
           (async()=>{
