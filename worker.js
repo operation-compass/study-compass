@@ -1,6 +1,10 @@
 const PUBLIC_HEADER = "question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url";
 const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
 
+// Bounded temporary headroom for the growing approved-only publication feed.
+// Limit is UTF-16 string code units (not UTF-8 bytes); keep strict parsing and fail-closed behavior.
+const MAX_PUBLIC_CSV_CHARS = 2 * 1024 * 1024;
+
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
   const rows = [], row = []; let cell = "", quoted = false;
@@ -74,7 +78,7 @@ async function addPublishedQuestions(html, maxQuestions = Infinity) {
   const upstream = await fetch(PUBLIC_URL, { signal: AbortSignal.timeout(3500) });
   if (!upstream.ok) return html;
   const csv = await upstream.text();
-  if (csv.length > 1024 * 1024) return html;
+  if (csv.length > MAX_PUBLIC_CSV_CHARS) return html;
   const incoming = parsePublicCsv(csv).slice(0, maxQuestions);
   if (!incoming.length) return html;
   const known = new Set(existing.map(x=>x.id));
@@ -1954,7 +1958,7 @@ export default {
         const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>1024*1024)throw Error("Public data too large");
+        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
         const approved=parsePublicCsv(csv);
         recordTraffic(request,env,url,"quiz");
         return new Response(approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
@@ -1974,7 +1978,7 @@ export default {
         const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>1024*1024)throw Error("Public data too large");
+        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
         const approved=parsePublicCsv(csv);
         if(url.pathname==="/api/question-catalog.csv"){
           const columns=["id","subject","major","minor","display_chapter","display_section","priority"];
