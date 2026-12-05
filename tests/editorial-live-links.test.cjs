@@ -38,7 +38,7 @@ async function checkNote(r){
  function attr(tag,name){return tag.match(new RegExp('\\b'+name+'=["\x27]([^"\x27]*)["\x27]','i'))?.[1]||''}
  const tag=metas.find(m=>attr(m,'property')==='og:title');
  const title=tag?attr(tag,'content'):'';
- assert(title&&normalize(title).includes(normalize(r.title)),'Article title not confirmed: '+r.article_id);
+ assert(title&&normalize(title).includes(normalize(r.article_title||r.title)),'Article title not confirmed: '+r.article_id);
  const og=metas.find(m=>attr(m,'property')==='og:url');
  if(og)assert.equal(attr(og,'content'),r.note_url,'unexpected canonical article');
  // Retrieve the exact published cover candidate for the existing Genko article.
@@ -66,6 +66,16 @@ async function checkNote(r){
     console.log('GENKO COVER FETCH:',ct,bytes.length,'bytes',width+'x'+height);
    }
   }else console.log('GENKO PUBLIC COVER CANDIDATE: none');
+ }
+ if(r.article_id==='EDIT-0010'){
+  const candidate=attr(metas.find(m=>attr(m,'property')==='og:image')||'','content').replace(/&amp;/g,'&');
+  assert.equal(candidate,r.cover_url,'Kofun cover must be actual note cover');
+  const image=await fetch(candidate,{redirect:'error',signal:AbortSignal.timeout(15000)});
+  assert(image.ok&&/^image\/(jpeg|png|webp)(;|$)/i.test(image.headers.get('content-type')||''));
+  const bytes=await image.arrayBuffer();assert(bytes.byteLength>1024&&bytes.byteLength<8*1024*1024);
+  const response=await fetch('https://note.com/api/v3/notes/n478c71ef20db',{signal:AbortSignal.timeout(15000)});
+  assert(response.ok);const d=(await response.json()).data;assert((d.price===0||d.price==='0')&&d.isPaid!==true&&d.isLimited!==true);
+  console.log('KOFUN actual note cover and zero price verified',bytes.byteLength,'bytes');
  }
  // A title and successful HTTP response do not prove the full article is free.
  // Free status must be confirmed separately by editorial management.
