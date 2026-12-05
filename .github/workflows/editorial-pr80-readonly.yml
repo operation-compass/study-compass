@@ -221,7 +221,7 @@ jobs:
             exit 1
           fi
           case "$GITHUB_HEAD_REF" in
-            test/editorial-ancient-civilizations-20261204) export PREVIEW_NAME=editorial-ancient-pr80 ;; 
+            test/editorial-ancient-civilizations-20261204) export PREVIEW_NAME=editorial-pr80-v${GITHUB_RUN_ID} ;; 
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -253,10 +253,21 @@ jobs:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
         run: |
           set -euo pipefail
-          curl -fsSL --retry 4 --retry-delay 2 --max-time 20 "$PREVIEW_URL/lessons.html" -o "$RUNNER_TEMP/preview-lessons.html"
-          cmp "$RUNNER_TEMP/preview-lessons.html" lessons.html
-          curl -fsSL --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json" -o "$RUNNER_TEMP/preview-lessons.json"
-          cmp "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json
+          # Wait for the exact candidate bytes; never accept a stale Preview.
+          for attempt in {1..8}; do
+            if curl -fsSL --max-time 20 "$PREVIEW_URL/lessons.html?check=$GITHUB_SHA" -o "$RUNNER_TEMP/preview-lessons.html" &&
+               curl -fsSL --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json?check=$GITHUB_SHA" -o "$RUNNER_TEMP/preview-lessons.json" &&
+               cmp -s "$RUNNER_TEMP/preview-lessons.html" lessons.html &&
+               cmp -s "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json; then
+              echo 'Preview HTML and JSON exact bytes verified'
+              break
+            fi
+            if [ "$attempt" -eq 8 ]; then
+              sha256sum "$RUNNER_TEMP/preview-lessons.html" lessons.html "$RUNNER_TEMP/preview-lessons.json" assets/editorial/lessons.json
+              exit 1
+            fi
+            sleep 3
+          done
           curl -fsSL --max-time 20 "$PREVIEW_URL/high-school" -o "$RUNNER_TEMP/preview-home.html"
           grep -q 'href="/lessons.html"' "$RUNNER_TEMP/preview-home.html"
           curl -fsSL --max-time 20 "$PREVIEW_URL/api/question-catalog.json?display=1" -o "$RUNNER_TEMP/preview-catalog.json"
@@ -324,5 +335,62 @@ jobs:
               console.log('KOFUN NOTE COVER CANDIDATE',JSON.stringify(u.href));
             }
             console.log('Metadata verified; full body, free access and adopted cover require separate editorial confirmation. Publication flag unchanged.');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+
+      - name: Anonymous article body and free access evidence
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/kofun-note-browser" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/kofun-note-browser/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const url='https://note.com/shirunoera/n/n478c71ef20db';
+          // Section anchors derived from the adopted Notion manuscript. Log counts only, never private text.
+          const anchors=[[35,'2b04c535'],[42,'a9e28752'],[46,'ecec9fbb'],[25,'e2d10fb5'],[48,'fa55253f'],[60,'c2114583'],[42,'8e64eeb7'],[29,'b03ba17a'],[44,'35dabebc'],[29,'fec52929'],[55,'b0104779'],[27,'58663383'],[39,'3647a8b1'],[21,'1ab920b7'],[49,'3c83a82e'],[57,'cc8e496e'],[39,'614f2fe7'],[38,'18903d96'],[23,'51df8fb5'],[28,'154ddf79'],[27,'264366dd'],[33,'cdeb7e31'],[29,'62fa2b22'],[27,'4c8a3873']];
+          const norm=s=>s.normalize('NFKC').replace(/[\s\u200b\uFEFF]/gu,'');
+          const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+          const matches=(s)=>anchors.map(([len,h],i)=>{
+            for(let j=0;j<=s.length-len;j++)if(hash(s.slice(j,j+len))===h)return i+1;
+            return null;
+          }).filter(Boolean);
+          (async()=>{
+            let free=null;
+            try{
+              const r=await fetch('https://note.com/api/v3/notes/n478c71ef20db',{signal:AbortSignal.timeout(15000)});
+              console.log('Public metadata API HTTP',r.status);
+              if(r.ok){
+                const j=await r.json(),d=j.data;
+                if(d&&typeof d==='object'){
+                  const evidence={price:d.price??null,isPaid:d.isPaid??null,isLimited:d.isLimited??null};
+                  console.log('Public price flags',JSON.stringify(evidence));
+                  free=(evidence.price===0||evidence.price==='0')&&evidence.isPaid!==true&&evidence.isLimited!==true;
+                }
+              }
+            }catch(e){console.log('Public API evidence unavailable',e.name)}
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const context=await browser.newContext({viewport:{width:1280,height:900}});
+              const page=await context.newPage();
+              const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+              assert(response&&response.ok(),'Anonymous article HTTP unavailable');
+              const body=page.locator('.note-common-styles__textnote-body, .note-common-styles__textnote-body-v2, [data-testid="note-body"]').first();
+              await body.waitFor({state:'visible',timeout:15000});
+              const visible=norm(await body.innerText());
+              const found=matches(visible);
+              console.log('Anonymous visible normalized characters',visible.length,'section anchors',found.length,'of',anchors.length,'matched sections',found.join(','));
+              const cover=await page.locator('meta[property="og:image"]').getAttribute('content');
+              if(cover){
+                const u=new URL(cover);assert.equal(u.origin,'https://assets.st-note.com');
+                const info=await page.evaluate(async src=>{const im=new Image();im.src=src;await im.decode();return {width:im.naturalWidth,height:im.naturalHeight}},cover);
+                console.log('Public cover decoded',JSON.stringify(info));
+                assert(info.width>0&&info.height>0);
+              }
+              assert.equal(found.length,anchors.length,'Adopted manuscript section evidence incomplete');
+              assert(free===true,'Explicit free-access evidence not confirmed');
+              console.log('All section anchors visible to anonymous visitor and free metadata confirmed; not full byte equality or adopted-cover identity.');
+              await context.close();
+            }finally{await browser.close()}
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           NODE
