@@ -334,3 +334,9 @@ test('combined Chugoku Shikoku section counts each ID once and preserves old lin
  assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の地域的特色","自然環境"]])).length',ctx),2);
  assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国地方"],["地理","日本の諸地域","中国・四国地方"]])).length',ctx),30);
 });
+
+test('reviewed civic disaster preparedness IDs belong to local self-government',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'民主政治',display_section:'地方自治'});
+ assert.deepEqual(api.socialDisplay({id:'other-civic-id',subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'その他（分類確認中）',display_section:''});
+});
