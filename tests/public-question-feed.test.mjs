@@ -265,3 +265,26 @@ test('pilot image is a fixed same-origin SVG and added Jomon priority is availab
  const lines=(await res.text()).trim().split('\n');
  assert.equal(lines.length,2);assert.ok(lines[1].includes('SC-SOC-YAYOI-DRAFT-20261011-014'));assert.ok(lines[1].endsWith('"原始・古代","弥生時代","2"'));
  });
+
+test('explicit new social unit aliases preserve existing links and unknown broad units',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const q=(field_name,topic_name,id='new-social-alias')=>({subject:'社会',id,field_name,topic_name});
+ const cases=[
+  ['歴史','ヨーロッパの変化と大航海時代','近世','ヨーロッパの変化と大航海時代'],
+  ['地理','地図・縮尺','世界と日本の姿','地球儀と地図'],
+  ['地理','日本の位置と領域','世界と日本の姿','日本の位置と領域'],
+  ['地理','世界の姿','世界と日本の姿','世界の姿'],
+  ['地理','世界の気候','世界の気候と生活','世界の気候'],
+  ['地理','アジア州','世界の諸地域','アジア'],
+  ['地理','ヨーロッパ州','世界の諸地域','ヨーロッパ'],
+  ['地理','北海道地方','日本の諸地域','北海道'],
+  ['地理','アフリカ州','世界の諸地域','アフリカ']
+ ];
+ for(const [f,u,c,s] of cases)assert.deepEqual(api.socialDisplay(q(f,u)),{display_chapter:c,display_section:s});
+ for(let i=19;i<=24;i++)assert.deepEqual(api.socialDisplay(q('歴史','近世','SC-SOC-HIS-EXT-'+String(i).padStart(6,'0'))),{display_chapter:'近世',display_section:'ヨーロッパの変化と大航海時代'});
+ assert.deepEqual(api.socialDisplay(q('地理','世界','SC-SOC-GEO-000038')),{display_chapter:'世界と日本の姿',display_section:'地球儀と地図'});
+ assert.deepEqual(api.socialDisplay(q('歴史','近世')),{display_chapter:'その他（分類確認中）',display_section:''});
+ assert.deepEqual(api.socialDisplay(q('地理','中国・四国地方')),{display_chapter:'その他（分類確認中）',display_section:''});
+ assert.deepEqual(api.socialDisplay(q('公民','国際・社会')),{display_chapter:'その他（分類確認中）',display_section:''});
+ assert.deepEqual(api.socialDisplay(q('歴史','江戸時代','SC-SOC-HIS-GAP10-000001')),{display_chapter:'原始・古代',display_section:'奈良時代'});
+});
