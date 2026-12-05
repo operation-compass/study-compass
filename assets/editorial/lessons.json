@@ -284,12 +284,12 @@
       "subject": "社会",
       "major": "歴史",
       "display_chapter": "原始・古代",
-      "article_id": null,
-      "note_url": null,
-      "article_published": false,
+      "article_id": "EDIT-0010",
+      "note_url": "https://note.com/shirunoera/n/n478c71ef20db",
+      "article_published": true,
       "web_enabled": true,
-      "cover_url": "",
-      "cover_alt": "",
+      "cover_url": "https://assets.st-note.com/production/uploads/images/344924475/rectangle_large_type_2_707ab67db2dcc315e348076b7828fb73.jpg?fit=bounds&quality=85&width=1280",
+      "cover_alt": "SHIRUNOERA EDITORIAL｜古墳時代のnote記事表紙（歴史を題材としたイメージ）",
       "video_url": "",
       "display_section": "古墳時代",
       "title": "巨大な墓が語る、王たちの時代。",
@@ -367,7 +367,8 @@
         "https://www.pref.osaka.lg.jp/o180150/bunkazaihogo/bunkazai/sekaiisan.html",
         "https://www.pref.saitama.lg.jp/g2210/news/page/news2026020501.html",
         "https://emuseum.nich.go.jp/detail?content_base_id=100199&content_part_id=18&content_pict_id=0&langId=ja&webView=0"
-      ]
+      ],
+      "article_title": "なぜ、人々は王のために巨大な山を造ったのか。｜古墳時代"
     },
     {
       "lesson_id": "LESSON-HIS-0003",
