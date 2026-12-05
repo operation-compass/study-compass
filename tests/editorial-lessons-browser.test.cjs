@@ -8,6 +8,7 @@ const rows=source.lessons.filter(r=>r.web_enabled);
 const genko=rows.find(r=>r.article_id==='EDIT-0001');
 const kofun=rows.find(r=>r.lesson_id==='LESSON-HIS-0002');
 assert(kofun.article_published&&kofun.article_id==='EDIT-0010'&&kofun.cover_url&&kofun.article_title);
+assert.deepEqual(rows.filter(r=>r.article_published).map(r=>r.article_id),['EDIT-0010']);
 const independent=rows.find(r=>r.article_id===null);
 const videoRow=rows.find(r=>r.video_url);
 assert(rows.length>=23,'protect existing published units');
@@ -82,7 +83,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    assert.equal(await page.locator('.unit-nav a').count(),(i>0?1:0)+(i<rows.length-1?1:0));
    if(r.article_id===null){assert.equal(await note().count(),0);assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/)}
    else if(r.article_published){assert.equal(await note().count(),1);assert.equal(await note().getAttribute('href'),r.note_url);assert.equal(await note().getAttribute('target'),'_blank');assert.equal(await note().getAttribute('rel'),'noopener noreferrer')}
-   else {assert.equal(await note().count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
+   else {assert.equal(await note().count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
    if(r===kofun){assert.equal(await page.locator('#editorial h3').innerText(),r.article_title);await loadCover();await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});}
    assert.equal(await page.locator('iframe').count(),0);
    if(r.video_url){
@@ -106,6 +107,8 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    assert(await fit(),'detail overflow '+width+' '+r.display_section);
    assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   }
+  // Use a hypothetical published Genko fixture only for fallback regression, never production data.
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true}:r)};
   // Primary image, original fallback, then text fallback. Test real error events with mocked requests.
   await open(genko);await loadCover();
   await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});
@@ -118,10 +121,10 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await note().count(),1);
   failLight=failOriginal=false;
   for(const invalid of ['https://example.com/cover.png',original.replace('https://','http://'),original+'&token=unapproved']){
-   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_url:invalid}:r)};
+   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_url:invalid}:r)};
    await open(genko);assert.equal(await page.locator('.article-cover').count(),0);assert.equal(await page.locator('.editorial-mark').count(),1);
   }
-  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,cover_web_url:'https://example.com/unapproved.webp'}:r)};
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true,cover_web_url:'https://example.com/unapproved.webp'}:r)};
   await open(genko);assert.equal(await page.locator('.article-cover img').getAttribute('src'),original);
   lessons=source;
   // Missing but catalogued unit, unknown unit, and explicitly disabled unit.
