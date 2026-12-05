@@ -38,6 +38,16 @@ assert.equal(vm.runInContext('selectionCount(selectionTree(multi,"社会"),new S
 assert.equal(vm.runInContext('JSON.stringify(compactSelection(selectionTree(multi,"社会"),new Set(leafNodes(selectionTree(multi,"社会")).filter(n=>n.path[0]==="歴史").map(n=>selectionKey(n.path)))))',ctx),'[["歴史"]]');
 assert.equal(vm.runInContext('selectionCount(selectionTree(multi,"英語"),new Set([selectionKey(["文法","過去形"]),selectionKey(["語彙","動詞"])]))',ctx),2);
 const worker=fs.readFileSync('worker.js','utf8');
+// New explicitly named ancient civilization questions must route to their own section.
+const exactMapText=worker.split('const SOCIAL_EXACT_UNIT = Object.freeze(')[1].split(');')[0];
+const exactMap=JSON.parse(exactMapText);
+assert.deepEqual(exactMap['歴史 / 古代文明と交流'],['原始・古代','古代文明と交流']);
+assert.deepEqual(exactMap["歴史 / 宗教の成立と交流（古代）"],["原始・古代","宗教の成立と交流"]);
+assert.deepEqual(exactMap["歴史 / 宗教の成立と交流（中世）"],["中世","宗教の成立と交流"]);
+assert.deepEqual(exactMap["歴史 / 戦後世界と日本"],["戦後・現代","戦後世界と日本"]);
+assert.deepEqual(exactMap["歴史 / 欧米の近代化"],["近代","欧米の近代化"]);
+assert.deepEqual(exactMap['歴史 / 旧石器時代'],['原始・古代','旧石器時代']);
+assert.deepEqual(exactMap['歴史 / 戦後の日本'],['戦後・現代','戦後の日本']);
 const matcher=worker.slice(worker.indexOf('  function selectedRangeMatch('),worker.indexOf('  const params=new URLSearchParams(location.search);'));
 vm.runInContext(matcher,ctx);
 assert.equal(vm.runInContext('selectedRangeMatch({subject:"社会",field_name:"地理",display_chapter:"世界の諸地域",display_section:"アジア"},[["歴史"],["地理","世界の諸地域","アジア"]])',ctx),true);
