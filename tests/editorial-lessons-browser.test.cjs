@@ -109,6 +109,10 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   for(const r of rows.filter(r=>r.article_id!==null&&!r.article_published)){
    await open(r);await drillReady();assert.equal(await note().count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.equal(await page.locator('.note-embed').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/);assert(await page.locator('#basics').isVisible());assert(await page.locator('#drill').isVisible());
   }
+  // The article title is independent of the basic lesson title. All links in this fixture are mocked existing associations.
+  const separateTitle='検証用｜基礎解説とは異なる記事見出し';
+  lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_title:separateTitle,article_published:true}:r)};
+  await open(genko);await drillReady();assert.equal(await page.locator('#page-title').innerText(),genko.display_section);assert.equal(await page.locator('#editorial h3').innerText(),separateTitle);assert.equal(await note().getAttribute('href'),genko.note_url);
   // Published state is explicitly simulated; never require actual note publication for base lessons.
   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:true}:r)};
   // Primary image, original fallback, then text fallback. Test real error events with mocked requests.
@@ -148,7 +152,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   }
   // Preserve fail-closed association, ID and path checks.
   const changed=fields=>source.lessons.map(r=>r===independent?{...r,...fields}:r);
-  for(const invalidRows of [changed({lesson_id:undefined}),changed({article_published:true}),changed({note_url:genko.note_url}),changed({cover_url:original}),changed({cover_web_url:genko.cover_web_url}),changed({article_id:genko.article_id,note_url:genko.note_url}),changed({display_chapter:genko.display_chapter,display_section:genko.display_section}),[...source.lessons,{...independent,...missing}],source.lessons.map(r=>r===genko?{...r,note_url:'javascript:alert(1)'}:r)]){
+  for(const invalidRows of [changed({article_title:'孤立した記事タイトル'}),source.lessons.map(r=>r===genko?{...r,article_title:''}:r),source.lessons.map(r=>r===genko?{...r,article_title:'a'.repeat(181)}:r),changed({lesson_id:undefined}),changed({article_published:true}),changed({note_url:genko.note_url}),changed({cover_url:original}),changed({cover_web_url:genko.cover_web_url}),changed({article_id:genko.article_id,note_url:genko.note_url}),changed({display_chapter:genko.display_chapter,display_section:genko.display_section}),[...source.lessons,{...independent,...missing}],source.lessons.map(r=>r===genko?{...r,note_url:'javascript:alert(1)'}:r)]){
    lessons={...source,lessons:invalidRows};await open(independent);assert.match(await page.locator('#status').innerText(),/取得できません/);assert.equal(await note().count(),0);assert.equal(await page.locator('a[href^="javascript:"]').count(),0);
   }
   lessons={...source,lessons:[]};await page.goto(origin+'/lessons.html');await ready();assert.match(await page.locator('#status').innerText(),/準備中/);

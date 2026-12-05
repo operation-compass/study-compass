@@ -30,17 +30,20 @@ async function checkCatalog(){
 async function checkNote(r){
  if(r.article_id===null){
   assert(/^LESSON-HIS-\d{4,}$/.test(r.lesson_id||'')&&r.note_url===null&&r.article_published===false&&!r.cover_url&&!r.cover_alt,'Invalid independent lesson association');
+  assert(r.article_title===undefined,'Independent lesson must not have an article title');
   console.log('NOTE',r.lesson_id,'not yet published; no URL registered');return;
  }
  assert(/^https:\/\/note\.com\/shirunoera\/n\/n[a-z0-9]+$/.test(r.note_url));
  assert(typeof r.article_published==='boolean','invalid publication flag');
+ if(r.article_title!==undefined)assert(typeof r.article_title==='string'&&r.article_title.trim()===r.article_title&&r.article_title.length>0&&r.article_title.length<=180&&normalize(r.article_title),'invalid article title');
  if(!r.article_published){console.log('NOTE',r.article_id,'pending publication; live article check not applicable');return;}
  const html=await get(r.note_url,'text/html');
  const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]);
  function attr(tag,name){return tag.match(new RegExp('\\b'+name+'=["\x27]([^"\x27]*)["\x27]','i'))?.[1]||''}
  const tag=metas.find(m=>attr(m,'property')==='og:title');
  const title=tag?attr(tag,'content'):'';
- assert(title&&normalize(title).includes(normalize(r.title)),'Article title not confirmed: '+r.article_id);
+ const expected=r.article_title??r.title;
+ assert(title&&normalize(title).includes(normalize(expected)),'Article title not confirmed: '+r.article_id);
  const og=metas.find(m=>attr(m,'property')==='og:url');
  if(og)assert.equal(attr(og,'content'),r.note_url,'unexpected canonical article');
  // Retrieve the exact published cover candidate for the existing Genko article.
