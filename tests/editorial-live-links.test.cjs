@@ -70,8 +70,12 @@ async function checkNote(r){
  if(r.article_id==='EDIT-0010'){
   const candidate=attr(metas.find(m=>attr(m,'property')==='og:image')||'','content').replace(/&amp;/g,'&');
   assert.equal(candidate,r.cover_url,'Kofun cover must be actual note cover');
-  const image=await fetch(candidate,{redirect:'error',signal:AbortSignal.timeout(15000)});
-  assert(image.ok&&/^image\/(jpeg|png|webp)(;|$)/i.test(image.headers.get('content-type')||''));
+  // The actual Cloudflare Preview must decode this exact image in a real browser.
+  // CDN fetch behavior varies with request headers; report HTTP evidence separately.
+  const image=await fetch(candidate,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'image/*'}});
+  const ct=image.headers.get('content-type')||'';
+  console.log('KOFUN cover HTTP',image.status,'type',ct);
+  assert(image.ok&&/^image\/(jpeg|png|webp|avif)(;|$)/i.test(ct),'Kofun CDN image response invalid');
   const bytes=await image.arrayBuffer();assert(bytes.byteLength>1024&&bytes.byteLength<8*1024*1024);
   const response=await fetch('https://note.com/api/v3/notes/n478c71ef20db',{signal:AbortSignal.timeout(15000)});
   assert(response.ok);const d=(await response.json()).data;assert((d.price===0||d.price==='0')&&d.isPaid!==true&&d.isLimited!==true);
@@ -82,8 +86,10 @@ async function checkNote(r){
  console.log('NOTE',r.article_id,'HTTP 200, expected og:title matched; free status not independently determined');
 }
 (async()=>{
- const results=await Promise.allSettled([checkCatalog(),...rows.map(checkNote)]);
- let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':(rows[i-1].lesson_id||rows[i-1].article_id),String(results[i].reason?.message||results[i].reason).slice(0,250))}
+ const selected=process.argv.includes('--kofun-only')?rows.filter(r=>r.article_id==='EDIT-0010'):rows;
+ if(process.argv.includes('--kofun-only'))assert.equal(selected.length,1);
+ const results=await Promise.allSettled([checkCatalog(),...selected.map(checkNote)]);
+ let errors=0;for(let i=0;i<results.length;i++)if(results[i].status==='rejected'){errors++;console.log('UNVERIFIED',i===0?'catalog':(selected[i-1].lesson_id||selected[i-1].article_id),String(results[i].reason?.message||results[i].reason).slice(0,250))}
  if(errors)throw Error(errors+' live checks unverified; keep publication gate closed');
  console.log('All live catalog and note URL/title checks passed.');
 })().catch(e=>{console.error(e.message);process.exitCode=1});
