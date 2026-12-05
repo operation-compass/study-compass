@@ -103,3 +103,126 @@ jobs:
           assert.equal(legacy.status,404);
           console.log('Isolated local runtime passed; no Cloudflare upload. Browser interaction and formal preview remain separate.');
           NODE
+
+  isolated-capacity-preview:
+    needs: live-approved-feed
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 86 && github.head_ref == 'fix/public-csv-capacity-20261205' && github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate existing asset configuration
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const path='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(path,'utf8'));
+          assert.equal(cfg.name,'shirunoera');assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(path,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated named Preview only
+        id: preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test "$GITHUB_HEAD_REF" = 'fix/public-csv-capacity-20261205'
+          export PREVIEW_NAME=capacity-pr86-v1
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/pr86-preview.json"
+          node - "$RUNNER_TEMP/pr86-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          const expected='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev';
+          let url=null;
+          for(let s=raw.indexOf('{');s>=0;s=raw.indexOf('{',s+1)){
+            for(let e=raw.lastIndexOf('}');e>s;e=raw.lastIndexOf('}',e-1)){
+              let p;try{p=JSON.parse(raw.slice(s,e+1))}catch{continue}
+              for(const v of p?.preview?.urls??[]){
+                if(typeof v!=='string')continue;
+                let u;try{u=new URL(v)}catch{continue}
+                if(u.origin===expected&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named isolated Preview URL missing');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'url='+url+'\n');
+          console.log('Isolated Preview',url);
+          NODE
+      - name: Verify actual Preview and browser interactions (no credentials)
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+        run: |
+          set -euo pipefail
+          test "$PREVIEW_URL" = 'https://capacity-pr86-v1-shirunoera.occompass-info.workers.dev'
+          curl -fsS --retry 4 --retry-delay 2 --max-time 20 "$PREVIEW_URL/lessons.html" -o "$RUNNER_TEMP/pr86-lessons.html"
+          cmp "$RUNNER_TEMP/pr86-lessons.html" lessons.html
+          curl -fsS --max-time 20 "$PREVIEW_URL/assets/editorial/lessons.json" -o "$RUNNER_TEMP/pr86-lessons.json"
+          cmp "$RUNNER_TEMP/pr86-lessons.json" assets/editorial/lessons.json
+          npm install --prefix "$RUNNER_TEMP/pr86-browser" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/pr86-browser/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base=process.env.PREVIEW_URL;
+          (async()=>{
+            const start=performance.now();
+            const res=await fetch(base+'/api/question-catalog.json?display=1',{signal:AbortSignal.timeout(20000)});
+            assert.equal(res.status,200);
+            const c=await res.json();assert.equal(c.schema,1);assert(c.questions.length>=4630);
+            assert.equal(new Set(c.questions.map(q=>q.id)).size,c.questions.length);
+            console.log('Preview catalog',c.questions.length,'ms',Math.round(performance.now()-start));
+            const kofun=c.questions.filter(q=>q.subject==='社会'&&q.major==='歴史'&&q.display_chapter==='原始・古代'&&q.display_section==='古墳時代');
+            assert(kofun.length>=30);console.log('Kofun',kofun.length);
+            assert.equal((await fetch(base+'/legacy-study.html')).status,404);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [390,1280]){
+                const ctx=await browser.newContext({viewport:{width,height:850}});
+                const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+                for(const subject of ['国語','数学','英語','理科','社会']){
+                  const allowed=new Set(c.questions.filter(q=>q.subject===subject).map(q=>q.id));assert(allowed.size>0);
+                  await page.goto(base+'/study.html?'+new URLSearchParams({subject,major:'all',unit:'all',count:'5',mode:'normal'}));
+                  await page.locator('#quiz').waitFor({state:'visible'});
+                  assert.equal(await page.locator('#choices button').count(),4);
+                  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                  await page.locator('#skip-question').click();
+                  assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);
+                  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before);
+                  await page.locator('#next').click();
+                  await page.locator('#choices button').first().click();
+                  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                  const prev=JSON.parse(before||'{"answers":{}}').answers||{};
+                  const changed=Object.keys(after.answers).filter(id=>JSON.stringify(after.answers[id])!==JSON.stringify(prev[id]));
+                  assert(changed.length===1&&allowed.has(changed[0]));
+                  console.log('Preview learning interaction',width,subject,'passed');
+                }
+                await page.goto(base+'/lessons.html?'+new URLSearchParams({chapter:'原始・古代',section:'古墳時代'}));
+                await page.locator('.practice-choices').waitFor();
+                await page.locator('.practice-choices a').filter({hasText:/^5問$/}).click();
+                await page.locator('#quiz').waitFor({state:'visible'});
+                const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+                await page.locator('#choices button').first().click();
+                const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
+                const prev=JSON.parse(before||'{"answers":{}}').answers||{};
+                const changed=Object.keys(after.answers).filter(id=>JSON.stringify(after.answers[id])!==JSON.stringify(prev[id]));
+                assert(changed.length===1&&kofun.some(q=>q.id===changed[0]));
+                assert.deepEqual(errors,[]);
+                console.log('Kofun Preview drill',width,'passed');
+                await ctx.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+          echo 'Isolated preview verified. No production deployment performed.'
