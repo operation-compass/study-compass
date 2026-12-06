@@ -7,7 +7,7 @@ const MAX_PUBLIC_CSV_CHARS = 2 * 1024 * 1024;
 
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
-  const rows = [], row = []; let cell = "", quoted = false;
+  const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
   for (let i = 0; i < csv.length; i++) {
     const c = csv[i];
     if (quoted) {
@@ -20,12 +20,12 @@ function parsePublicRows(csv) {
     } else if (c === ",") { row.push(cell); cell = ""; }
     else if (c === "\n" || c === "\r") {
       if (c === "\r" && csv[i + 1] === "\n") i++;
-      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice());
+      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
       row.length = 0; cell = "";
     } else cell += c;
   }
   if (quoted) throw Error("Unclosed CSV quote");
-  row.push(cell); if (row.some(x => x !== "")) rows.push(row);
+  row.push(cell); if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
   const legacy = PUBLIC_HEADER.split(",");
   if (!rows.length) throw Error("Unexpected public schema");
   const actual = rows[0].map((v,i)=>i===0?v.replace(/^\uFEFF/,""):v);
@@ -33,11 +33,12 @@ function parsePublicRows(csv) {
   const header = hasPriority ? [...legacy,"priority"] : legacy;
   if (actual.length!==header.length || actual.some((v,i)=>v!==header[i])) throw Error("Unexpected public schema");
   if(rows.slice(1).some(cells=>cells.length!==header.length)) throw Error("Bad public question row");
-  return {header, rows:rows.slice(1), hasPriority};
+  return {header, rows:rows.slice(1), hasPriority, hasEmptyRecord};
 }
 function legacyPublicCsv(csv){
   const parsed=parsePublicRows(csv);
-  if(!parsed.hasPriority)return csv;
+  // Sheet exports can contain fully empty comma-delimited rows; do not expose phantom question IDs.
+  if(!parsed.hasPriority&&!parsed.hasEmptyRecord)return csv;
   const escape=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   return PUBLIC_HEADER+"\n"+parsed.rows.map(cells=>cells.slice(0,15).map(escape).join(",")).join("\n")+"\n";
 }
