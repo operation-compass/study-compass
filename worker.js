@@ -1175,6 +1175,13 @@ const PUBLISHED_EXPLANATIONS = Object.freeze({});
 // Exact explicit units only. Never infer broad periods, regions or concepts from keywords.
 // ID-specific reviewed mapping always takes precedence; unknown items remain visible in the review bucket.
 const SOCIAL_EXACT_UNIT = Object.freeze({
+  "公民 / 国民生活と財政": ["経済と生活","財政と租税"],
+  "公民 / 社会保障と労働": ["経済と生活","社会保障と労働"],
+  "公民 / 国際協力": ["国際社会","国際協力"],
+  "公民 / 国際社会の仕組み": ["国際社会","国際社会の仕組み"],
+  "公民 / 地球規模の課題": ["持続可能な社会","地球規模の課題"],
+  "地理 / 自然環境": ["日本の地域的特色","自然環境"],
+  "地理 / 産業": ["日本の地域的特色","産業"],
   "地理 / 中国・四国地方": ["日本の諸地域","中国・四国地方"],
   "歴史 / ヨーロッパの変化と大航海時代": ["近世","ヨーロッパの変化と大航海時代"],
   "地理 / 地図・縮尺": ["世界と日本の姿","地球儀と地図"],

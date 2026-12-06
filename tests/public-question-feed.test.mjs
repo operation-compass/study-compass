@@ -377,3 +377,22 @@ test('Japanese v2 has 183 unique reviewed IDs and keeps v1 catalog and approved 
   assert.deepEqual((await v2.json()).questions,[{...original,display_major:'語彙',display_minor:'四字熟語・意味',legacy_display_major:'語彙',legacy_display_minor:'四字熟語'}]);
   assert.deepEqual(api.japaneseDisplay({subject:'数学',id:original.id}),{});
 });
+
+
+test('reviewed seven social aliases classify new IDs and preserve ID overrides',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const cases=[
+ ['公民','国民生活と財政','経済と生活','財政と租税'],
+ ['公民','社会保障と労働','経済と生活','社会保障と労働'],
+ ['公民','国際協力','国際社会','国際協力'],
+ ['公民','国際社会の仕組み','国際社会','国際社会の仕組み'],
+ ['公民','地球規模の課題','持続可能な社会','地球規模の課題'],
+ ['地理','自然環境','日本の地域的特色','自然環境'],
+ ['地理','産業','日本の地域的特色','産業']
+ ];
+ for(const [field_name,topic_name,display_chapter,display_section] of cases){
+   assert.deepEqual(api.socialDisplay({id:'new-reviewed-unit',subject:'社会',field_name,topic_name}),{display_chapter,display_section});
+ }
+ assert.deepEqual(api.socialDisplay({id:'SC-SOC-GEO-GAP18-000049',subject:'社会',field_name:'地理',topic_name:'産業'}),{display_chapter:'日本の諸地域',display_section:'九州地方'});
+ assert.deepEqual(api.socialDisplay({id:'unknown-unit',subject:'社会',field_name:'地理',topic_name:'世界'}),{display_chapter:'その他（分類確認中）',display_section:''});
+});
