@@ -340,3 +340,23 @@ test('reviewed civic disaster preparedness IDs belong to local self-government',
  for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'民主政治',display_section:'地方自治'});
  assert.deepEqual(api.socialDisplay({id:'other-civic-id',subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'その他（分類確認中）',display_section:''});
 });
+
+
+test('Japanese display aliases preserve raw catalog and approved payload',async()=>{
+  const rows=[
+    ['SC-JPN-GAP46-000055','1','国語','中1','ことわざ','意味・用法','4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org'],
+    ['SC-JPN-CLS-000025','1','国語','中1','古典','古文・漢文','4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org'],
+    ['test-english','1','英語','中1','文法','過去形','4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org']
+  ];
+  const csv=HEADER+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n';
+  const raw=await (await probe(new Response(csv),'/api/question-catalog.json')).json();
+  const display=await (await probe(new Response(csv),'/api/question-catalog.json?display=1')).json();
+  assert.deepEqual(raw.questions[0],{id:rows[0][0],subject:'国語',major:'ことわざ',minor:'意味・用法'});
+  assert.deepEqual(display.questions[0],{...raw.questions[0],display_major:'語彙',display_minor:'ことわざ'});
+  assert.deepEqual(display.questions[1],{...raw.questions[1],display_major:'古典',display_minor:'古語・歴史的仮名遣い'});
+  assert.deepEqual(display.questions[2],raw.questions[2]);
+  const vm=await import('node:vm');
+  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { approvedOnlyHtml, parsePublicCsv };').toString('base64'));
+  const html=api.approvedOnlyHtml(api.parsePublicCsv(csv));
+  for(const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
+});
