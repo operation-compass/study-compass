@@ -1675,6 +1675,15 @@ const CHIPPED_STONE_IMAGE_PATH = "/media/learning/chipped-stone-tool.svg";
 const CHIPPED_STONE_DIAGRAM = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 460\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">打製石器の模式図</title><desc id=\"desc\">石を打ち欠いて形を整えた石器の一例。実物の写真ではない。</desc><rect width=\"640\" height=\"460\" fill=\"#fffdf9\"/><g stroke=\"#51483d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M322 40 L287 78 254 129 225 193 209 258 228 326 265 382 318 411 369 384 405 328 428 265 411 201 380 138 349 81 Z\" fill=\"#80776b\"/><path d=\"M322 40 287 78 254 129 279 153 321 127 349 81Z\" fill=\"#b6aa98\"/><path d=\"M322 40 349 81 380 138 355 169 321 127Z\" fill=\"#918575\"/><path d=\"M254 129 225 193 209 258 258 248 279 153Z\" fill=\"#9e9383\"/><path d=\"M279 153 321 127 355 169 332 225 258 248Z\" fill=\"#c3b7a5\"/><path d=\"M355 169 380 138 411 201 428 265 384 251 332 225Z\" fill=\"#6c665d\"/><path d=\"M209 258 228 326 265 382 286 326 258 248Z\" fill=\"#776d60\"/><path d=\"M258 248 332 225 384 251 349 312 286 326Z\" fill=\"#a79b88\"/><path d=\"M384 251 428 265 405 328 369 384 349 312Z\" fill=\"#948776\"/><path d=\"M286 326 349 312 369 384 318 411 265 382Z\" fill=\"#b0a38f\"/></g><g fill=\"none\" stroke=\"#e0d6c5\" stroke-width=\"2\" opacity=\".65\"><path d=\"M287 85Q302 98 307 120M239 193Q255 200 266 222M295 164Q304 179 315 188M363 185Q380 203 389 224M286 267Q308 274 329 291M239 287Q251 310 266 322M365 331Q378 345 379 360M291 353Q307 369 318 386\"/></g><g font-family=\"sans-serif\" fill=\"#403b35\"><text x=\"320\" y=\"440\" font-size=\"16\" text-anchor=\"middle\">打製石器の一例（模式図・実物写真ではありません）</text></g></svg>";
 function answerImage(q){if(q.id==="SC-SOC-HIS-000170")return {answer_image_url:"/assets/learning/chipped-stone-tool.webp",answer_image_alt:"石を打ち欠いて形を整えた打製石器の一例。AI生成の参考イメージで、実物写真ではありません。",answer_image_caption:"SHIRUNOERA 作成・AI生成参考イメージ（実物写真ではありません）",answer_image_width:800,answer_image_height:600};return q.id===ANSWER_IMAGE_ID?{answer_image_url:ANSWER_IMAGE_PATH,answer_image_alt:"同じ地形で海面が低下すると浅い海底の一部が陸地になる模式図"}:{};}
 function questionPriority(q){return [1,2,3].includes(q.priority)?q.priority:Object.hasOwn(ADDED_PUBLIC_PRIORITY,q.id)?ADDED_PUBLIC_PRIORITY[q.id]:Object.hasOwn(PUBLIC_PRIORITY,q.id)?PUBLIC_PRIORITY[q.id]:null;}
+// Japanese display-only classification. Raw approved CSV and learning records remain unchanged.
+const JPN_DISPLAY_ALIASES = Object.freeze({"ことわざ / 意味・用法":["語彙","ことわざ"],"四字熟語 / 語彙・用法":["語彙","四字熟語"],"慣用句 / 意味・用法":["語彙","慣用句"],"漢字 / 読み":["漢字","漢字の読み"],"漢字 / 漢字の書き":["漢字","書き取り・文脈"],"語彙 / 同音異義語":["漢字","同音異義語"],"文法 / 接続詞":["文法","接続語"],"文法 / 接続詞・接続関係":["文法","接続語"],"文法 / 敬語":["文法","敬語・語法"],"敬語 / 尊敬語":["文法","敬語・語法"],"敬語 / 尊敬語・謙譲語":["文法","敬語・語法"],"敬語 / 意味・用法":["文法","敬語・語法"],"敬語 / 用法":["文法","敬語・語法"],"敬語 / 謙譲語":["文法","敬語・語法"],"古文 / 主語の把握":["古典","古文読解"],"文法 / 主述":["文法","文節・文の成分"],"文法 / 助詞":["文法","品詞"],"文法 / 文の成分":["文法","文節・文の成分"],"文法 / 文節":["文法","文節・文の成分"],"文法 / 連体修飾":["文法","文節・文の成分"],"読解 / 主張と根拠":["読解","説明文・論説文"],"読解 / 論理構成":["読解","説明文・論説文"],"表現 / 意見文":["表現","理由・根拠記述"]});
+const JPN_DISPLAY_IDS = Object.freeze({"SC-JPN-CLS-000025":["古典","古語・歴史的仮名遣い"],"SC-JPN-CLS-000026":["古典","古語・歴史的仮名遣い"],"SC-JPN-CLS-000030":["古典","古語・歴史的仮名遣い"],"SC-JPN-CLS-000027":["古典","古文文法"],"SC-JPN-CLS-000028":["古典","漢文"],"SC-JPN-CLS-000029":["古典","漢文"],"SC-JPN-CLS-000040":["古典","漢文"],"SC-JPN-CLS-000039":["古典","古文"],"SC-JPN-GAP-STD-000016":["古典","古文"],"SC-JPN-GRA-000062":["文法","文節・文の成分"],"SC-JPN-GRA-000071":["文法","文節・文の成分"],"SC-JPN-GRA-000072":["文法","文節・文の成分"],"SC-JPN-GRA-000074":["文法","文節・文の成分"],"SC-JPN-GRA-000070":["文法","接続語"],"SC-JPN-GRA-GAP19-000001":["文法","文節・文の成分"],"SC-JPN-GRA-GAP19-000002":["文法","文節・文の成分"],"SC-JPN-GRA-GAP19-000003":["文法","文節・文の成分"],"SC-JPN-GRA-GAP19-000004":["文法","文節・文の成分"],"SC-JPN-GRA-GAP19-000005":["文法","文節・文の成分"],"SC-JPN-GRA-GAP19-000006":["文法","接続語"],"SC-JPN-GRA-GAP19-000010":["文法","接続語"],"SC-JPN-GRA-GAP19-000011":["文法","接続語"],"SC-JPN-GAP24-000001":["文法","文節・文の成分"],"SC-JPN-GAP24-000002":["文法","文節・文の成分"],"SC-JPN-GAP24-000003":["文法","文節・文の成分"],"SC-JPN-GAP24-000004":["文法","文節・文の成分"],"SC-JPN-GAP24-000005":["文法","文節・文の成分"],"SC-JPN-GAP46-000091":["文法","文節・文の成分"],"SC-JPN-GAP46-000092":["文法","文節・文の成分"],"SC-JPN-GAP46-000093":["文法","文節・文の成分"],"SC-JPN-GAP46-000095":["文法","文節・文の成分"],"SC-JPN-GAP46-000108":["文法","文節・文の成分"],"SC-JPN-GAP46-000109":["文法","文節・文の成分"],"SC-JPN-GAP46-000110":["文法","文節・文の成分"],"SC-JPN-GAP46-000094":["文法","接続語"]});
+function japaneseDisplay(q){
+  if(q.subject!=="国語")return {};
+  const key=q.field_name+" / "+q.topic_name;
+  const pair=Object.hasOwn(JPN_DISPLAY_IDS,q.id)?JPN_DISPLAY_IDS[q.id]:Object.hasOwn(JPN_DISPLAY_ALIASES,key)?JPN_DISPLAY_ALIASES[key]:[q.field_name,q.topic_name];
+  return {display_major:pair[0],display_minor:pair[1]};
+}
 function socialDisplay(q){
   if(q.subject!=="社会")return {};
   const key=q.field_name+" / "+q.topic_name;
@@ -1688,7 +1697,7 @@ function publishedExplanation(q){
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
-  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
@@ -1837,6 +1846,13 @@ function modeMatch(q,mode,data){
       for(const field of fields){const pool=subset.filter(q=>q.field_name===field);container.appendChild(makeButton(field+"（"+pool.length+"問）",()=>chooseSocialField(field,pool)))}
       return;
     }
+    if(subject==="国語"){
+      const groups=new Map();
+      for(const q of subset){const key=JSON.stringify([q.display_major||q.field_name,q.display_minor||q.topic_name]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(q)}
+      container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
+      for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).join(" / ")+"（"+list.length+"問）",()=>begin(list)));
+      return;
+    }
     const units=[...new Set(subset.map(q=>q.topic_name||q.unit||"総合"))];
     container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
     for(const unit of units){const list=subset.filter(q=>(q.topic_name||q.unit||"総合")===unit);container.appendChild(makeButton(unit+"（"+list.length+"問）",()=>begin(list)))}
@@ -1896,7 +1912,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   el("review-wrong").onclick=()=>{const wrongIds=new Set(sessionAnswers.filter(x=>!x.correct).map(x=>x.id));begin(selected.filter(q=>wrongIds.has(q.id)))};
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase);
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+q.field_name+" / "+(q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";el("question").textContent=q.q;el("question-priority").textContent=q.priority?"重要度 "+"★".repeat(q.priority):"重要度 未評価";
+  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.display_major||q.field_name)+" / "+(q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";el("question").textContent=q.q;el("question-priority").textContent=q.priority?"重要度 "+"★".repeat(q.priority):"重要度 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     q.options.forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct)score++;sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
@@ -1940,10 +1956,10 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   }
 
   // Explicit range filters are additive, and never fall back to all on malformed input.
-  function selectedRangeMatch(q,ranges){
+  function selectedRangeMatch(q,ranges,japaneseDisplayMode=false){
     const path=q.subject==="社会"?[q.field_name,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.field_name,q.topic_name];
     const legacy=q.subject==="社会"?socialLegacySection(q):null;
-    const paths=legacy?[path,[q.field_name,...legacy]]:[path];
+    const paths=q.subject==="国語"&&japaneseDisplayMode?[[q.display_major||q.field_name,q.display_minor||q.topic_name]]:legacy?[path,[q.field_name,...legacy]]:[path];
     return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&paths.some(p=>prefix.length<=p.length&&prefix.every((v,i)=>typeof v==="string"&&v===p[i])));
   }
   const params=new URLSearchParams(location.search);
@@ -1954,7 +1970,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const chapters=params.getAll("chapter"),sections=params.getAll("section");
     const ranges=params.getAll("range").map(value=>{try{return JSON.parse(value)}catch(e){return null}});
     const mode=params.get("mode")||"normal",data=modeData(mode);
-    const pool=questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&(params.has("range")?selectedRangeMatch(q,ranges):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
+    const pool=questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&(params.has("range")?selectedRangeMatch(q,ranges,params.get("classification")==="jp-v1"):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
     if(limit>0)begin(count==="all"?pool:selectQuizQuestions(pool,limit));
     else if(params.has("mode")||params.has("range")){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
@@ -2005,7 +2021,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display")==="1";
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display?socialDisplay(q):{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display?{...socialDisplay(q),...japaneseDisplay(q)}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
