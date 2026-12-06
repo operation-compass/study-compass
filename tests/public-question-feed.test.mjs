@@ -444,3 +444,23 @@ test('reviewed geography consolidation removes sparse display sections while ret
    assert.deepEqual(api.socialDisplay({id:'new-regional-question',subject:'社会',field_name:'地理',topic_name}),{display_chapter:'日本の諸地域',display_section:section});
  }
 });
+
+
+test('ritsuryo theme rename preserves former Asuka-Nara learning links',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const vm=await import('node:vm'),ctx=vm.createContext({});
+ vm.runInContext(src.split('// BEGIN SOCIAL SECTION MODEL')[1].split('// END SOCIAL SECTION MODEL')[0],ctx);
+ vm.runInContext(src.slice(src.indexOf('  function selectedRangeMatch('),src.indexOf('  const params=new URLSearchParams(location.search);')),ctx);
+ for(const [id,topic_name] of [['SC-SOC-HIS-000024','古代'],['SC-SOC-HIS-GAP10-000003','律令・軍事'],['new-old-label','飛鳥〜奈良時代'],['new-new-label','律令国家の成立と大陸交流']]){
+   const q={id,subject:'社会',field_name:'歴史',topic_name};
+   const display=api.socialDisplay(q);
+   assert.deepEqual(display,{display_chapter:'原始・古代',display_section:'律令国家の成立と大陸交流'});
+   ctx.item={...q,...display};
+   for(const section of ['飛鳥〜奈良時代','律令国家の成立と大陸交流']){
+     ctx.path=['歴史','原始・古代',section];ctx.section=['原始・古代',section];
+     assert.equal(vm.runInContext('selectedRangeMatch(item,[path])',ctx),true);
+     assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(section)],[],"all")',ctx),true);
+   }
+ }
+ for(const section of ['飛鳥時代','奈良時代'])assert.deepEqual(api.socialDisplay({id:'new-era',subject:'社会',field_name:'歴史',topic_name:section}),{display_chapter:'原始・古代',display_section:section});
+});
