@@ -252,7 +252,8 @@ const subjects=["国語","数学","英語","理科","社会"];
 let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10";
 // BEGIN CATALOG MODEL
 const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
-function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.minor}
+function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.major}
+function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.subject==="国語"?(q.display_minor||q.minor):q.minor}
 function chapterEntries(minors,major){const order=socialChapterOrder[major]||[];return Object.entries(minors||{}).sort((a,b)=>(order.includes(a[0])?order.indexOf(a[0]):999)-(order.includes(b[0])?order.indexOf(b[0]):999)||a[0].localeCompare(b[0],"ja"))}
 function buildCatalog(payload){
   if(!payload||payload.schema!==1||!Array.isArray(payload.questions))throw Error("invalid catalog");
@@ -263,7 +264,7 @@ function buildCatalog(payload){
     byQuestion.set(q.id,q);
     if(!subjects.includes(q.subject))continue;
     if(q.major==="all"||q.minor==="all")throw Error("reserved classification");
-    const major=units[q.subject][q.major]??=Object.create(null);
+    const major=units[q.subject][displayMajor(q)]??=Object.create(null);
     const minor=displayMinor(q);major[minor]=(major[minor]||0)+1;
   }
   return {units,byQuestion};
@@ -324,14 +325,15 @@ function selectionTree(pool,s){
   const groups=new Map();
   for(const q of pool){
     if(q.subject!==s)continue;
-    if(!groups.has(q.major))groups.set(q.major,[]);
-    groups.get(q.major).push(q);
+    const major=displayMajor(q);
+    if(!groups.has(major))groups.set(major,[]);
+    groups.get(major).push(q);
   }
   return [...groups].map(([major,items])=>{
     const make=(path,count,children=[])=>({path,count,children});
     const children=s==="社会"?sectionGroups(items,socialChapterOrder[major]||[]).map(([chapter,sections])=>
       make([major,chapter],sections.reduce((n,x)=>n+x[1],0),sections.map(([section,count])=>make([major,chapter,section],count)))):
-      [...items.reduce((m,q)=>m.set(q.minor,(m.get(q.minor)||0)+1),new Map())].map(([minor,count])=>make([major,minor],count));
+      [...items.reduce((m,q)=>m.set(displayMinor(q),(m.get(displayMinor(q))||0)+1),new Map())].map(([minor,count])=>make([major,minor],count));
     return make([major],items.length,children);
   });
 }
@@ -368,7 +370,7 @@ function modeMatch(q,mode,data){
 let tree=[],chosen=new Set(),rangeControls=[],mode="normal";
 const modeLabels={normal:"通常",wrong:"間違い",unseen:"未回答",marked:"チェック"};
 const modeNotes={normal:"未回答や間違えた問題を優先して出題します。",wrong:"最後の回答が不正解だった問題だけ。",unseen:"まだ回答したことのない問題だけ。",marked:"問題画面でチェックした問題だけ。"};
-function questionPath(q){return q.subject==="社会"?[q.major,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.major,q.minor]}
+function questionPath(q){return q.subject==="社会"?[q.major,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[displayMajor(q),displayMinor(q)]}
 function eligibleQuestions(){const data=modeData(mode);return [...catalogById.values()].filter(q=>q.subject===subject&&modeMatch(q,mode,data))}
 function unitProgress(questions,history){
   const out=new Map();
@@ -383,13 +385,16 @@ function unitProgress(questions,history){
   return out;
 }
 
-const rangeStorageKey=()=> "shirunoera.range.v1."+subject;
+const rangeStorageKey=()=> "shirunoera.range."+(subject==="国語"?"jp-v1":"v1")+"."+subject;
+let japaneseRangeNeedsReview=false;
 function saveRange(){
   try{localStorage.setItem(rangeStorageKey(),JSON.stringify({ranges:compactSelection(tree,chosen),amount,mode,all:chosen.size===leafNodes(tree).length}))}catch(e){}
 }
 function restoreRange(){
   const leaves=leafNodes(tree);
   let saved=null;try{saved=JSON.parse(localStorage.getItem(rangeStorageKey())||"null")}catch(e){}
+  japaneseRangeNeedsReview=false;
+  if(subject==="国語"&&!saved){try{const old=JSON.parse(localStorage.getItem("shirunoera.range.v1.国語")||"null");if(old&&Array.isArray(old.ranges)){saved={...old,ranges:old.all===true?old.ranges:[]};japaneseRangeNeedsReview=old.all!==true}}catch(e){}}
   const valid=saved&&Array.isArray(saved.ranges);
   chosen=new Set(leaves.filter(l=>!valid||saved.all===true||saved.ranges.some(p=>pathPrefix(p,l.path))).map(l=>selectionKey(l.path)));
   amount=valid&&["5","10","20","all"].includes(saved.amount)?saved.amount:"10";
@@ -435,7 +440,8 @@ function refreshCount(){
     progress.append(bar,done,accuracy);
   }
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
-  byId("mode-note").textContent=modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
+  if(chosen.size>0)japaneseRangeNeedsReview=false;
+  byId("mode-note").textContent=japaneseRangeNeedsReview?"国語の単元分類が更新されました。学習範囲を選び直してください。":modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
   byId("available").textContent=catalogState==="ready"?"選択中："+count+"問 ／ 公開済み："+totalFor(taxonomy,subject)+"問":"公開問題数を確認できません。";
   for(const btn of document.querySelectorAll("[data-n]")){const n=btn.dataset.n;btn.disabled=catalogState!=="ready"||count===0||(n!=="all"&&Number(n)>count);btn.title=btn.disabled?"選択できる問題数を超えています":""}
   const current=document.querySelector('[data-n="'+amount+'"]');
@@ -473,7 +479,7 @@ byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).m
 byId("range-none").addEventListener("click",()=>{chosen.clear();refreshCount();saveRange()});
 byId("back").addEventListener("click",()=>{byId("configure").classList.remove("active");byId("home").classList.remove("hidden");subject="";const url=new URL(location.href);if(url.searchParams.has("subject")){url.searchParams.delete("subject");history.replaceState(null,"",url)}window.scrollTo(0,0)});
 document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=btn.dataset.n;refreshCount();saveRange()}));
-byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
+byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
 byId("catalog-retry").addEventListener("click",loadCatalog);
 loadCatalog();
 </script>
@@ -521,7 +527,7 @@ function render(){
   const entries=Object.entries(read()).filter(([id,r])=>r&&typeof r==="object"&&typeof r.correct==="boolean"&&subjectOrder.includes(r.subject)&&typeof r.major==="string"&&typeof r.minor==="string");
   const done={};for(const s of subjectOrder)done[s]=new Set();
   const weak={};let correct=0,incorrect=0;
-  for(const [id,r] of entries){correct+=r.correct?1:0;incorrect+=r.correct?0:1;if(catalogState!=="ready"||!currentQuestion(id,r,catalogById))continue;done[r.subject].add(id);const k=[r.subject,r.major,displayMinor(catalogById.get(id))].join(" / ");weak[k]??={total:0,correct:0};weak[k].total++;weak[k].correct+=r.correct?1:0}
+  for(const [id,r] of entries){correct+=r.correct?1:0;incorrect+=r.correct?0:1;if(catalogState!=="ready"||!currentQuestion(id,r,catalogById))continue;done[r.subject].add(id);const k=[r.subject,displayMajor(catalogById.get(id)),displayMinor(catalogById.get(id))].join(" / ");weak[k]??={total:0,correct:0};weak[k].total++;weak[k].correct+=r.correct?1:0}
   byId("answered").textContent=entries.length?entries.length+"問":"—";
   byId("accuracy").textContent=entries.length?Math.round(correct/entries.length*100)+"%":"—";
   byId("mistakes").textContent=entries.length?incorrect+"問":"—";
@@ -546,7 +552,7 @@ function render(){
   const list=Object.entries(weak).filter(([,s])=>s.total>=5&&s.correct<s.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total||b[1].total-a[1].total).slice(0,5);
   const node=byId("weak-units");node.replaceChildren();
   if(!list.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":"5問以上回答し、間違いが残っている単元はありません。";node.append(li)}
-  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:{})}).toString();a.textContent=k+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",k+"の間違えた問題を復習");li.append(a);node.append(li)}
+  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v1",range:selectionKey([major,minor])}:{})}).toString();a.textContent=k+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",k+"の間違えた問題を復習");li.append(a);node.append(li)}
 }
 byId("reset-learning").addEventListener("click",()=>{
   if(!window.confirm("この端末の全5教科の一問一答の解答履歴・正答率・学習進捗をリセットします。チェックした問題は残ります。元に戻せません。実行しますか？"))return;
