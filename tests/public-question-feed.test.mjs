@@ -360,3 +360,29 @@ test('Japanese display aliases preserve raw catalog and approved payload',async(
   const html=api.approvedOnlyHtml(api.parsePublicCsv(csv));
   for(const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
 });
+
+test('approved social unit labels classify exactly without changing raw catalog or prior overrides',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const cases=[
+  ['公民','国民生活と財政','経済と生活','財政と租税'],
+  ['公民','社会保障と労働','経済と生活','社会保障と労働'],
+  ['公民','国際協力','国際社会','国際協力'],
+  ['公民','国際社会の仕組み','国際社会','国際社会の仕組み'],
+  ['公民','地球規模の課題','持続可能な社会','地球規模の課題'],
+  ['地理','自然環境','日本の地域的特色','自然環境'],
+  ['地理','産業','日本の地域的特色','産業']
+ ];
+ const rows=cases.map(([f,u],i)=>['social-exact-test-'+i,'1','社会','中3',f,u,'4択','検証用問題','正解','誤答1','誤答2','誤答3','A','検証用解説','https://example.org']);
+ const csv=HEADER+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n';
+ const raw=await (await probe(new Response(csv),'/api/question-catalog.json')).json();
+ const display=await (await probe(new Response(csv),'/api/question-catalog.json?display=1')).json();
+ assert.equal(raw.questions.length,cases.length);
+ assert.equal(display.questions.length,cases.length);
+ for(const [i,[f,u,c,s]] of cases.entries()){
+  assert.deepEqual(raw.questions[i],{id:rows[i][0],subject:'社会',major:f,minor:u});
+  assert.deepEqual(display.questions[i],{...raw.questions[i],display_chapter:c,display_section:s});
+ }
+ assert.deepEqual(api.socialDisplay({id:'unreviewed',subject:'社会',field_name:'公民',topic_name:'産業'}),{display_chapter:'その他（分類確認中）',display_section:''});
+ assert.deepEqual(api.socialDisplay({id:'unreviewed',subject:'社会',field_name:'地理',topic_name:'国際協力'}),{display_chapter:'その他（分類確認中）',display_section:''});
+ assert.deepEqual(api.socialDisplay({id:'SC-SOC-CIV-GAP15-000054',subject:'社会',field_name:'公民',topic_name:'国際協力'}),{display_chapter:'民主政治',display_section:'地方自治'});
+});
