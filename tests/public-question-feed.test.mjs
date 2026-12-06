@@ -361,11 +361,19 @@ test('Japanese display aliases preserve raw catalog and approved payload',async(
   for(const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
 });
 
-test('Japanese v2 has 183 unique reviewed IDs and keeps v1 catalog and approved raw identity',async()=>{
+test('Japanese v2 has 189 unique reviewed IDs and keeps v1 catalog and approved raw identity',async()=>{
   const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { japaneseDisplay,JPN_V2_IDS };').toString('base64'));
   const counts={};for(const pair of Object.values(api.JPN_V2_IDS)){const key=pair.join('/');counts[key]=(counts[key]||0)+1;}
-  assert.equal(Object.keys(api.JPN_V2_IDS).length,183);
-  assert.deepEqual(counts,{'漢字/熟語の読み':58,'漢字/文脈で読む漢字':39,'語彙/故事成語':1,'語彙/四字熟語・意味':45,'語彙/四字熟語・実践':40});
+  assert.equal(Object.keys(api.JPN_V2_IDS).length,189);
+  assert.deepEqual(counts,{'漢字/熟語の読み':58,'漢字/文脈で読む漢字':39,'語彙/故事成語':1,'語彙/四字熟語・意味':50,'語彙/四字熟語・実践':41});
+  const finalCases=[['SC-JPN-YOJ-20261206-F01','語彙','四字熟語','四字熟語・意味'],['SC-JPN-YOJ-20261206-F02','語彙','四字熟語','四字熟語・意味'],['SC-JPN-YOJ-20261206-F03','語彙','四字熟語','四字熟語・実践'],['SC-JPN-YOJ-20261206-F04','語彙','四字熟語','四字熟語・意味'],['SC-JPN-GAP46-000024','四字熟語','意味・用法','四字熟語・意味'],['SC-JPN-GAP48-000092','四字熟語','語彙・用法','四字熟語・意味']];
+  for(const [id,field_name,topic_name,minor] of finalCases){
+    const q={id,subject:'国語',field_name,topic_name};
+    const legacy=api.japaneseDisplay(q,1);
+    assert.deepEqual(api.JPN_V2_IDS[id],['語彙',minor]);
+    assert.deepEqual(api.japaneseDisplay(q,2),{display_major:'語彙',display_minor:minor,legacy_display_major:legacy.display_major,legacy_display_minor:legacy.display_minor});
+    assert.deepEqual(q,{id,subject:'国語',field_name,topic_name});
+  }
   const row=['SC-JPN-YOJ-000001','1','国語','中1','語彙','四字熟語','4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org'].join(',');
   const csv=HEADER+'\n'+row+'\n';
   const raw=await probe(new Response(csv),'/api/question-catalog.json');
