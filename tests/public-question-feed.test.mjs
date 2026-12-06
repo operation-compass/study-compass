@@ -464,3 +464,32 @@ test('ritsuryo theme rename preserves former Asuka-Nara learning links',async()=
  }
  for(const section of ['飛鳥時代','奈良時代'])assert.deepEqual(api.socialDisplay({id:'new-era',subject:'社会',field_name:'歴史',topic_name:section}),{display_chapter:'原始・古代',display_section:section});
 });
+
+
+test('Showa sections separate reviewed prewar questions and preserve old study links',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const vm=await import('node:vm'),ctx=vm.createContext({});
+ vm.runInContext(src.split('// BEGIN SOCIAL SECTION MODEL')[1].split('// END SOCIAL SECTION MODEL')[0],ctx);
+ vm.runInContext(src.slice(src.indexOf('  function selectedRangeMatch('),src.indexOf('  const params=new URLSearchParams(location.search);')),ctx);
+ const chapter='二つの世界大戦',pre='世界恐慌と戦争への道',war='日中戦争と第二次世界大戦';
+ const cases=[
+ ...[1,2,3,4,5,8,9,10,15,20].map(n=>['SHR-HS-HIS-20261129-SHO-'+String(n).padStart(3,'0'),'昭和戦前・戦中',pre,'昭和戦前・戦中']),
+ ['SHR-HS-HIS-20261129-SHO-006','昭和戦前・戦中',war,'昭和戦前・戦中'],
+ ['SC-SOC-HIS-000126','古代',pre,'昭和戦前'],
+ ['new-pre','昭和戦前',pre,'昭和戦前'],
+ ['new-war','昭和戦前・戦中',war,'昭和戦前・戦中'],
+ ['new-pre-label',pre,pre,'昭和戦前'],
+ ['new-war-label',war,war,'昭和戦前・戦中']
+ ];
+ for(const [id,topic_name,section,legacy] of cases){
+   const q={id,subject:'社会',field_name:'歴史',topic_name};
+   const display=api.socialDisplay(q);
+   assert.deepEqual(display,{display_chapter:chapter,display_section:section});
+   ctx.item={...q,...display};
+   for(const label of [section,legacy]){
+     ctx.path=['歴史',chapter,label];ctx.section=[chapter,label];
+     assert.equal(vm.runInContext('selectedRangeMatch(item,[path])',ctx),true);
+     assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(section)],[],"all")',ctx),true);
+   }
+ }
+});
