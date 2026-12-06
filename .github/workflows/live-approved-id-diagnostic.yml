@@ -1,0 +1,50 @@
+name: Live approved question ID consistency (read only)
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'diagnostic/live-id-consistency-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare live public feed, catalog and embedded quiz snapshots
+        run: |
+          python3 - <<'PY'
+          import urllib.request, csv, io, json, re, time
+          base='https://shirunoera.occompass-info.workers.dev'
+          def get(path):
+              req=urllib.request.Request(base+path, headers={'User-Agent':'SHIRUNOERA-readonly-diagnostic','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read().decode('utf-8-sig')
+          def feed():
+              rows=list(csv.DictReader(io.StringIO(get('/api/questions.csv'))))
+              ids={r['question_id'] for r in rows}
+              assert len(ids)==len(rows),'duplicate feed ID'
+              return ids
+          stable=False
+          for attempt in range(3):
+              before=feed()
+              cat=json.loads(get('/api/question-catalog.json?display=1'))['questions']
+              ids={q['id'] for q in cat}
+              assert len(ids)==len(cat),'duplicate catalog ID'
+              html=get('/study.html')
+              match=re.search(r'const questions\s*=\s*',html)
+              assert match,'embedded questions unavailable'
+              quiz,_=json.JSONDecoder().raw_decode(html[match.end():])
+              qids={q['id'] for q in quiz}
+              assert len(qids)==len(quiz),'duplicate quiz ID'
+              after=feed()
+              social=[q for q in cat if q['subject']=='社会']
+              other=[q['id'] for q in social if not q.get('display_section') or q.get('display_chapter')=='その他（分類確認中）']
+              report=dict(attempt=attempt+1,feed_before=len(before),feed_after=len(after),catalog=len(ids),quiz=len(qids),social=len(social),unclassified=other,feed_changed=sorted(before^after),missing_catalog=sorted((before&after)-ids),missing_quiz=sorted((before&after)-qids),extra_catalog=sorted(ids-(before|after)),extra_quiz=sorted(qids-(before|after)),catalog_quiz_difference=sorted(ids^qids))
+              print(json.dumps(report,ensure_ascii=False),flush=True)
+              if before==after==ids==qids and not other:
+                  stable=True
+                  break
+              time.sleep(3)
+          assert stable,'No fully consistent, classified snapshot observed'
+          PY
