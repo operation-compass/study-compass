@@ -590,20 +590,24 @@ jobs:
                   assert response.status==200
                   return response.read().decode('utf-8-sig')
           for attempt in range(3):
-              raw=list(csv.DictReader(io.StringIO(read('/api/questions.csv'))))
+              parsed=list(csv.DictReader(io.StringIO(read('/api/questions.csv'))))
+              raw=[r for r in parsed if any(str(v or '').strip() for v in r.values())]
+              assert all(str(r.get('question_id') or '').strip() for r in raw), 'Nonempty CSV row missing question_id'
+              print('CSV nonempty rows:',len(raw),'blank rows:',len(parsed)-len(raw))
               display=json.loads(read('/api/question-catalog.json?display=1'))
               assert display['schema']==1
               src={r['question_id']:(r['subject'],r['unit_major'],r['unit_minor']) for r in raw if r['question_id']}
               cat={r['id']:(r['subject'],r['major'],r['minor']) for r in display['questions']}
-              assert len(src)==len(raw) and len(cat)==len(display['questions'])
+              assert len(src)==len(raw), 'Duplicate CSV IDs'
+              assert len(cat)==len(display['questions']), 'Duplicate catalog IDs'
               if src==cat: break
               time.sleep(2)
           assert src==cat, 'Live feed/catalog changed during read or mismatched'
           j=[r for r in display['questions'] if r['subject']=='国語']
-          assert len(j)==1201
+          assert len(j)==1202, f'Japanese count differs from 2026-12-06 audited DB snapshot: {len(j)}'
           assert 'SC-JPN-YOJ-000005' in src and 'SC-JPN-KOT-000013' not in src
           counts=collections.Counter((r['display_major'],r['display_minor']) for r in j)
-          assert len(counts)==35 and min(counts.values())>=30
+          assert len(counts)==35 and min(counts.values())>=30, f'Catalog unit count/minimum: {len(counts)}/{min(counts.values())}'
           assert counts[('語彙','四字熟語')]==86 and counts[('語彙','故事成語')]==30
           assert sum('臥薪嘗胆' in r['question_text'] for r in raw if r['subject']=='国語')==1
           home=read('/high-school')
