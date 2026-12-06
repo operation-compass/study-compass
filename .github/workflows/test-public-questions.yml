@@ -573,3 +573,61 @@ jobs:
           console.log('Production editorial assets and public schema verified.');
           NODE
           echo "Production verification complete; this job did not deploy or modify production."
+
+  verify-japanese-production-readonly:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.head_ref == 'japanese-live-verify-20261206'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live Japanese v2 catalog and approved feed without deployment
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv,io,json,urllib.request,collections,time
+          base='https://shirunoera.occompass-info.workers.dev'
+          def read(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'SHIRUNOERA-readonly-v2-audit'})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  assert response.status==200
+                  return response.read().decode('utf-8-sig')
+          def feed():
+              parsed=list(csv.DictReader(io.StringIO(read('/api/questions.csv'))))
+              rows=[r for r in parsed if any(str(v or '').strip() for v in r.values())]
+              assert all(r['question_id'] for r in rows),'Nonempty row missing ID'
+              src={r['question_id']:(r['subject'],r['unit_major'],r['unit_minor']) for r in rows}
+              assert len(src)==len(rows),'Duplicate CSV ID'
+              return src,len(parsed)-len(rows)
+          def catalog(version):
+              d=json.loads(read('/api/question-catalog.json?display='+str(version)))
+              assert d['schema']==1
+              rows=d['questions']
+              raw={q['id']:(q['subject'],q['major'],q['minor']) for q in rows}
+              assert len(raw)==len(rows),'Duplicate catalog ID'
+              return rows,raw
+          for attempt in range(4):
+              src,blanks=feed()
+              old,raw1=catalog(1)
+              new,raw2=catalog(2)
+              html=read('/study.html?subject=%E5%9B%BD%E8%AA%9E&classification=jp-v2&count=all')
+              embedded=json.JSONDecoder().raw_decode(html.split('const questions=',1)[1].lstrip())[0]
+              actual={q['id']:(q['subject'],q['field_name'],q['topic_name']) for q in embedded}
+              assert len(actual)==len(embedded),'Duplicate study ID'
+              end,_=feed()
+              if src==raw1==raw2==actual==end: break
+              time.sleep(2)
+          assert src==raw1==raw2==actual==end, f'Live IDs/raw classes differ: CSV={len(src)}, v1={len(raw1)}, v2={len(raw2)}, study={len(actual)}, ending CSV={len(end)}'
+          oldJ={q['id']:q for q in old if q['subject']=='国語'}
+          newJ={q['id']:q for q in new if q['subject']=='国語'}
+          assert len(oldJ)==len(newJ)==1202
+          oldCounts=collections.Counter((q['display_major'],q['display_minor']) for q in oldJ.values())
+          newCounts=collections.Counter((q['display_major'],q['display_minor']) for q in newJ.values())
+          assert len(oldCounts)==35 and len(newCounts)==36 and min(newCounts.values())>=30
+          for k,n in {('語彙','四字熟語・意味'):45,('語彙','四字熟語・実践'):40,('語彙','故事成語'):31,('漢字','熟語の読み'):58,('漢字','文脈で読む漢字'):39}.items(): assert newCounts[k]==n,(k,newCounts[k],n)
+          assert sum((q['display_major'],q['display_minor'])!=(oldJ[i]['display_major'],oldJ[i]['display_minor']) for i,q in newJ.items())==183
+          assert all((q['legacy_display_major'],q['legacy_display_minor'])==(oldJ[i]['display_major'],oldJ[i]['display_minor']) for i,q in newJ.items())
+          assert 'SC-JPN-YOJ-000005' in src and 'SC-JPN-KOT-000013' not in src
+          assert {q['id']:q for q in old if q['subject']!='国語'}=={q['id']:q for q in new if q['subject']!='国語'}
+          home=read('/high-school')
+          assert 'question-catalog.json?display=2' in home and 'jp-v2' in home
+          print('LIVE PASS: CSV blank rows',blanks,'all-subject ID/raw-class equality',len(src),'Japanese',len(newJ),'units',len(newCounts),'min',min(newCounts.values()),'changed IDs 183')
+          for (major,minor),n in sorted(newCounts.items()): print(major,minor,n)
+          PY
