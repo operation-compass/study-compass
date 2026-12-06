@@ -416,3 +416,31 @@ test('fully empty export records never become phantom approved IDs',async()=>{
  for(const id of ids)assert(html.includes('"id":"'+id+'"'));
  assert.throws(()=>api.parsePublicCsv(HEADER+'\n'+make('')+'\n'),/Bad public question/);
 });
+
+
+test('reviewed geography consolidation removes sparse display sections while retaining old ranges',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
+ const vm=await import('node:vm'),ctx=vm.createContext({});
+ vm.runInContext(src.split('// BEGIN SOCIAL SECTION MODEL')[1].split('// END SOCIAL SECTION MODEL')[0],ctx);
+ vm.runInContext(src.slice(src.indexOf('  function selectedRangeMatch('),src.indexOf('  const params=new URLSearchParams(location.search);')),ctx);
+ const cases=[
+ ['SC-SOC-GAP49-000007','中国',['日本の諸地域','中国地方'],['日本の諸地域','中国・四国地方']],
+ ['SC-SOC-GEO-GAP16-000009','沖縄地方',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
+ ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
+ ['SC-SOC-GEO-000244','世界',['世界と日本の姿','地理の基礎'],['世界の諸地域','人口と社会']],
+ ['SC-SOC-GEO-000064','世界',['世界と日本の姿','地理の基礎'],['世界と日本の姿','世界の姿']]
+ ];
+ for(const [id,topic_name,oldSection,newSection] of cases){
+   const q={id,subject:'社会',field_name:'地理',topic_name};
+   const display=api.socialDisplay(q);
+   assert.deepEqual(display,{display_chapter:newSection[0],display_section:newSection[1]});
+   ctx.item={...q,...display};ctx.oldSection=oldSection;ctx.newSection=newSection;
+   assert.equal(vm.runInContext('selectedRangeMatch(item,[["地理",...oldSection]])',ctx),true);
+   assert.equal(vm.runInContext('selectedRangeMatch(item,[["地理",...newSection]])',ctx),true);
+   assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(oldSection)],[],"all")',ctx),true);
+   assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(newSection)],[],"all")',ctx),true);
+ }
+ for(const [topic_name,section] of [['中国地方','中国・四国地方'],['四国地方','中国・四国地方'],['沖縄地方','九州地方']]){
+   assert.deepEqual(api.socialDisplay({id:'new-regional-question',subject:'社会',field_name:'地理',topic_name}),{display_chapter:'日本の諸地域',display_section:section});
+ }
+});
