@@ -56,3 +56,21 @@ assert.equal(vm.runInContext('selectedRangeMatch({subject:"英語",field_name:"�
 assert.equal(vm.runInContext('selectedRangeMatch({subject:"英語",field_name:"語彙",topic_name:"過去形"},[["文法","過去形"]])',ctx),false);
 for(const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
 console.log('PASS live catalog counts, new units, current ID matching, empty/error/duplicate cases and script syntax');
+
+
+// Japanese display selection must not change raw learning-history identity.
+ctx.japanese=[
+ {id:'jp1',subject:'国語',major:'ことわざ',minor:'意味・用法',display_major:'語彙',display_minor:'ことわざ'},
+ {id:'jp2',subject:'国語',major:'語彙',minor:'ことわざ',display_major:'語彙',display_minor:'ことわざ'}
+];
+vm.runInContext('var jpCatalog=buildCatalog({schema:1,questions:japanese})',ctx);
+assert.equal(vm.runInContext('totalFor(jpCatalog.units,"国語","語彙","ことわざ")',ctx),2);
+assert.equal(vm.runInContext('selectionCount(selectionTree(japanese,"国語"),new Set([selectionKey(["語彙","ことわざ"])]))',ctx),2);
+assert.equal(vm.runInContext('currentQuestion("jp1",{subject:"国語",major:"ことわざ",minor:"意味・用法"},jpCatalog.byQuestion)',ctx),true);
+assert.equal(vm.runInContext('currentQuestion("jp1",{subject:"国語",major:"語彙",minor:"ことわざ"},jpCatalog.byQuestion)',ctx),false);
+ctx.quizJapanese={subject:'国語',field_name:'ことわざ',topic_name:'意味・用法',display_major:'語彙',display_minor:'ことわざ'};
+assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[["語彙","ことわざ"]],true)',ctx),true);
+assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[["ことわざ","意味・用法"]])',ctx),true);
+assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[["ことわざ","意味・用法"]],true)',ctx),false);
+assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[null,[]],true)',ctx),false);
+console.log('PASS Japanese display-only selection, legacy range and history identity');
