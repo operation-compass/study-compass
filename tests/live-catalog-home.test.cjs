@@ -29,7 +29,7 @@ assert.throws(()=>vm.runInContext('buildCatalog({schema:1,questions:[payload.que
 assert.throws(()=>vm.runInContext('buildCatalog({schema:2,questions:[]})',ctx));
 assert.equal(vm.runInContext('totalFor(buildCatalog({schema:1,questions:[]}).units,"社会")',ctx),0);
 assert(html.includes('const KEY="shirunoera.learning.v1"'));
-assert(html.includes('fetch("/api/question-catalog.json?display=1"'));
+assert(html.includes('fetch("/api/question-catalog.json?display=2"'));
 assert(!html.includes("2026年11月23日時点"));
 
 ctx.multi=[...ctx.payload.questions,{...question('q5','社会','地理','世界'),display_chapter:'世界の諸地域',display_section:'アジア'},{...question('q6','社会','歴史','古代'),display_chapter:'原始・古代',display_section:'弥生時代'},question('q7','英語','文法','未来形'),question('q8','英語','語彙','動詞')];
@@ -74,3 +74,11 @@ assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[["ことわざ","
 assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[["ことわざ","意味・用法"]],true)',ctx),false);
 assert.equal(vm.runInContext('selectedRangeMatch(quizJapanese,[null,[]],true)',ctx),false);
 console.log('PASS Japanese display-only selection, legacy range and history identity');
+
+// v1 saved/linked classification is retained while v2 uses reviewed display names.
+ctx.splitJapanese={subject:'国語',field_name:'語彙',topic_name:'四字熟語',display_major:'語彙',display_minor:'四字熟語・意味',legacy_display_major:'語彙',legacy_display_minor:'四字熟語'};
+assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語"]],"jp-v1")',ctx),true);
+assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語"]],"jp-v2")',ctx),false);
+assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語・意味"]],"jp-v2")',ctx),true);
+assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語・実践"]],"jp-v2")',ctx),false);
+assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語"]])',ctx),true);
