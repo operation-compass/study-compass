@@ -151,7 +151,7 @@ const SOCIAL_DISPLAY = {
   ],
   "SC-SOC-HIS-000024": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000027": [
     "中世",
@@ -487,11 +487,11 @@ const SOCIAL_DISPLAY = {
   ],
   "SC-SOC-HIS-000130": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000131": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000132": [
     "原始・古代",
@@ -499,7 +499,7 @@ const SOCIAL_DISPLAY = {
   ],
   "SC-SOC-HIS-000133": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000134": [
     "原始・古代",
@@ -671,11 +671,11 @@ const SOCIAL_DISPLAY = {
   ],
   "SC-SOC-HIS-000178": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000179": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-000180": [
     "原始・古代",
@@ -1143,7 +1143,7 @@ const SOCIAL_DISPLAY = {
   ],
   "SC-SOC-HIS-GAP10-000003": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "SC-SOC-HIS-GAP10-000006": [
     "原始・古代",
@@ -1226,9 +1226,10 @@ const SOCIAL_EXACT_UNIT = Object.freeze({
     "原始・古代",
     "平安時代"
   ],
+  "歴史 / 律令国家の成立と大陸交流": ["原始・古代","律令国家の成立と大陸交流"],
   "歴史 / 飛鳥〜奈良時代": [
     "原始・古代",
-    "飛鳥〜奈良時代"
+    "律令国家の成立と大陸交流"
   ],
   "歴史 / 鎌倉時代": [
     "中世",
@@ -1880,6 +1881,7 @@ function socialSectionKey(q){return JSON.stringify([q.display_chapter||"その�
 const SOCIAL_REGIONAL_LEGACY={"SC-SOC-GEO-GAP13-000014":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000012":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000014":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP18-000044":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000015":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000009":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000010":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP18-000034":["日本の地域的特色","自然環境"],"SC-SOC-GAP49-000011":["日本の諸地域","四国地方"],"SC-SOC-GEO-000310":["日本の地域的特色","自然環境"],"SC-SOC-GEO-GAP18-000059":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP16-000007":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP16-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000008":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000013":["日本の諸地域","四国地方"]};
 const SOCIAL_CONSOLIDATED_LEGACY={"SC-SOC-GAP49-000007":[["日本の諸地域","中国地方"],["日本の諸地域","中国・四国地方"]],"SC-SOC-GEO-GAP16-000009":[["日本の諸地域","沖縄地方"],["日本の諸地域","九州地方"]],"SC-SOC-GAP49-000017":[["日本の諸地域","沖縄地方"],["日本の諸地域","九州地方"]],"SC-SOC-GEO-000244":[["世界と日本の姿","地理の基礎"],["世界の諸地域","人口と社会"]],"SC-SOC-GEO-000064":[["世界と日本の姿","地理の基礎"],["世界と日本の姿","世界の姿"]]};
 function socialLegacySection(q){
+  if(q.field_name==="歴史"&&q.display_chapter==="原始・古代"&&q.display_section==="律令国家の成立と大陸交流")return ["原始・古代","飛鳥〜奈良時代"];
   const moved=Object.hasOwn(SOCIAL_CONSOLIDATED_LEGACY,q.id)?SOCIAL_CONSOLIDATED_LEGACY[q.id]:null;
   if(moved&&q.display_chapter===moved[1][0]&&q.display_section===moved[1][1])return moved[0];
   return q.display_section==="中国・四国地方"&&q.display_chapter==="日本の諸地域"&&Object.hasOwn(SOCIAL_REGIONAL_LEGACY,q.id)?SOCIAL_REGIONAL_LEGACY[q.id]:null;
@@ -1894,7 +1896,7 @@ function sectionGroups(pool,order){
   const map=new Map();
   for(const q of pool){const [chapter,section]=JSON.parse(socialSectionKey(q));if(!map.has(chapter))map.set(chapter,new Map());const m=map.get(chapter);m.set(section,(m.get(section)||0)+1)}
   const rank=(a,list)=>list.includes(a)?list.indexOf(a):999;
-  const secOrder=["旧石器時代","古代文明と交流","宗教の成立と交流","縄文時代","弥生時代","古墳時代","飛鳥時代","飛鳥〜奈良時代","奈良時代","平安時代","原始・古代のまとめ","鎌倉時代","室町時代","戦国時代","安土桃山時代","江戸時代","幕末・開国","明治時代","大正時代","昭和戦前","昭和戦前・戦中","戦後の日本","高度経済成長","分類確認中"];
+  const secOrder=["旧石器時代","古代文明と交流","宗教の成立と交流","縄文時代","弥生時代","古墳時代","飛鳥時代","律令国家の成立と大陸交流","奈良時代","平安時代","原始・古代のまとめ","鎌倉時代","室町時代","戦国時代","安土桃山時代","江戸時代","幕末・開国","明治時代","大正時代","昭和戦前","昭和戦前・戦中","戦後の日本","高度経済成長","分類確認中"];
   return [...map].sort((a,b)=>rank(a[0],order)-rank(b[0],order)||a[0].localeCompare(b[0],"ja")).map(([chapter,m])=>[chapter,[...m].sort((a,b)=>rank(a[0],secOrder)-rank(b[0],secOrder)||a[0].localeCompare(b[0],"ja"))]);
 }
 // END SOCIAL SECTION MODEL
