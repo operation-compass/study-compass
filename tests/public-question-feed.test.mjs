@@ -396,3 +396,23 @@ test('reviewed seven social aliases classify new IDs and preserve ID overrides',
  assert.deepEqual(api.socialDisplay({id:'SC-SOC-GEO-GAP18-000049',subject:'社会',field_name:'地理',topic_name:'産業'}),{display_chapter:'日本の諸地域',display_section:'九州地方'});
  assert.deepEqual(api.socialDisplay({id:'unknown-unit',subject:'社会',field_name:'地理',topic_name:'世界'}),{display_chapter:'その他（分類確認中）',display_section:''});
 });
+
+
+test('fully empty export records never become phantom approved IDs',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { parsePublicCsv, parsePublicRows };').toString('base64'));
+ const make=id=>[id,'1','社会','中1','歴史','縄文時代','4択','検証問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org'].join(',');
+ const csv=HEADER+'\n'+make('empty-row-before')+'\n'+','.repeat(14)+'\n'+make('empty-row-after')+'\n'+Array(15).fill('""').join(',')+'\n';
+ const response=await probe(new Response(csv,{status:200}));
+ assert.equal(response.status,200);
+ const clean=await response.text();
+ assert.equal(api.parsePublicRows(clean).hasEmptyRecord,false);
+ const ids=api.parsePublicCsv(clean).map(q=>q.id);
+ assert.deepEqual(ids,['empty-row-before','empty-row-after']);
+ assert.equal(clean.split('\n').filter(Boolean).length,3);
+ const catalog=await probe(new Response(csv),'/api/question-catalog.json?display=1');
+ assert.deepEqual((await catalog.json()).questions.map(q=>q.id),ids);
+ const quiz=await probe(new Response(csv),'/study.html');
+ const html=await quiz.text();
+ for(const id of ids)assert(html.includes('"id":"'+id+'"'));
+ assert.throws(()=>api.parsePublicCsv(HEADER+'\n'+make('')+'\n'),/Bad public question/);
+});
