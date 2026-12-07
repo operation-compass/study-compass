@@ -2205,6 +2205,28 @@ export default {
       return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
+    // Compact live lesson counts; keep the exact global approved-only validation.
+    if (request.method === "GET" && url.pathname === "/api/lesson-counts.json") {
+      const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+      try {
+        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        if(!upstream.ok)throw Error("Public data unavailable");
+        const csv=await upstream.text();
+        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
+        const approved=parsePublicCsv(csv),counts=new Map();
+        for(const q of approved){
+          if(q.subject!=="社会"||q.field_name!=="歴史")continue;
+          const d=socialDisplay(q);
+          if(typeof d.display_chapter!=="string"||!d.display_chapter.trim()||d.display_chapter.length>80||typeof d.display_section!=="string"||!d.display_section.trim()||d.display_section.length>80)continue;
+          const key=JSON.stringify([q.field_name,d.display_chapter,d.display_section]);
+          counts.set(key,(counts.get(key)||0)+1);
+        }
+        return new Response(JSON.stringify({schema:1,counts:[...counts].map(([key,count])=>({path:JSON.parse(key),count}))}),{headers});
+      }catch(_){
+        return new Response(JSON.stringify({error:"Published lesson counts unavailable"}),{status:503,headers});
+      }
+    }
+
     // Public catalog for live subject/unit counts and exact learning-coverage denominators.
     // Use the same strict parser as the approved-only quiz. Do not expose private sheets.
     if (request.method === "GET" && ["/api/question-catalog.json","/api/question-catalog.csv"].includes(url.pathname)) {
