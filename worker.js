@@ -1858,6 +1858,23 @@ function publishedExplanation(q){
   try{const u=new URL(PUBLISHED_EXPLANATIONS[q.id]);if(u.protocol==="https:"&&["www.youtube.com","youtube.com","youtu.be"].includes(u.hostname))return {video_url:u.href}}catch(_){}
   return {};
 }
+// Opt-in preview only. Never interpret display labels as raw source-unit keys.
+function previewStudyScope(params){
+  if(!params.has("scope_preview"))return null;
+  const one=k=>params.getAll(k).length===1?params.get(k):null;
+  const valid=v=>typeof v==="string"&&v.length>0&&v.length<=128&&v===v.trim()&&v!=="all";
+  const kind=one("scope_preview"),subject=one("subject");
+  if(!["subject","unit"].includes(kind)||!["国語","数学","英語","理科","社会"].includes(subject))throw Error("Invalid preview scope");
+  if(kind==="subject")return {kind,subject};
+  const grade=one("grade"),major=one("major"),minor=one("unit");
+  if(![grade,major,minor].every(valid)||["range","chapter","section","classification"].some(k=>params.has(k)))throw Error("Invalid raw unit preview scope");
+  return {kind,subject,grade,major,minor};
+}
+function filterPreviewStudy(approved,scope){
+  if(!scope)return approved;
+  return approved.filter(q=>q.subject===scope.subject&&(scope.kind==="subject"||
+    (q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)));
+}
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
   const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
@@ -2094,7 +2111,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   function renderAnswer(q,label){const panel=el("answer");panel.replaceChildren();const headline=document.createElement("strong");headline.textContent=label+"　正解："+q.answer;panel.append(headline);if(q.ex){const detail=document.createElement("div");detail.textContent=q.ex;detail.style.marginTop="10px";panel.append(detail)}if(q.answer_image_url){const fig=document.createElement("figure");fig.className="answer-figure";const image=document.createElement("img");image.src=q.answer_image_url;image.alt=q.answer_image_alt;image.width=q.answer_image_width||640;image.height=q.answer_image_height||460;const caption=document.createElement("figcaption");caption.textContent=q.answer_image_caption||"SHIRUNOERA 作成・解説用模式図";image.addEventListener("error",()=>fig.remove(),{once:true});fig.append(image,caption);panel.append(fig)}}
   el("skip-question").onclick=()=>{if(el("quiz").hidden||el("skip-question").hidden)return;const q=selected[current];if(!q)return;sessionSkipped.push(q.id);el("skip-question").hidden=true;for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}renderAnswer(q,"未回答・スキップ");el("next").hidden=false;el("next").textContent=current===selected.length-1?"結果を見る":"次の問題へ"};
   el("next").onclick=advance;
-  el("back").onclick=()=>{if(params.get("from")==="configure"&&groups.includes(requested)){location.assign("/high-school?"+new URLSearchParams({subject:requested}));return}el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=true;el("selector").hidden=false};
+  el("back").onclick=()=>{if((params.get("from")==="configure"||params.has("scope_preview"))&&groups.includes(requested)){location.assign("/high-school?"+new URLSearchParams({subject:requested}));return}el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=true;el("selector").hidden=false};
   if(!groups.length){el("empty").hidden=false}
   for(const subject of groups){const count=questions.filter(q=>q.subject===subject).length;el("subjects").appendChild(makeButton(subject+"（"+count+"問）",()=>chooseSubject(subject)))}
   // Mix new questions with recent mistakes; avoid always serving the first ten rows.
@@ -2159,14 +2176,27 @@ export default {
     // Block direct access to the old unreviewed embedded question bank.
     if (url.pathname === "/legacy-study.html") return new Response("Not found", {status:404,headers:{"Cache-Control":"no-store"}});
     if (request.method === "GET" && url.pathname === "/study.html") {
+      let previewScope;
+      try{previewScope=previewStudyScope(url.searchParams)}catch(_){
+        return new Response("学習範囲の指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+      }
       try {
         const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
         if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
         const approved=parsePublicCsv(csv);
-        recordTraffic(request,env,url,"quiz");
-        return new Response(approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        // The normal home configuration always chooses one subject and returns to the
+        // full catalog on Back. Keep all of that subject's questions for range aliases,
+        // multi-unit selections, unseen/wrong/marked modes and the existing quiz picker.
+        // Old direct links, ambiguous parameters and empty subjects keep the old behavior.
+        const params=url.searchParams;
+        const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
+        const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        const scoped=filterPreviewStudy(approved,deliveryScope);
+        if(previewScope&&!scoped.length)return new Response("指定された範囲に公開問題がありません。",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+        if(!previewScope)recordTraffic(request,env,url,"quiz");
+        return new Response(deliveryScope?approvedOnlyHtml(scoped):approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
       } catch (_) {
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
@@ -2196,6 +2226,32 @@ export default {
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
+      }
+    }
+
+    // Phase 1: exact source-unit JSON. Existing study routes are unchanged.
+    // Upstream remains a single approved CSV; this endpoint reduces client payload only.
+    if (request.method === "GET" && url.pathname === "/api/unit-questions.json") {
+      const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+      const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
+      const keys=["subject","grade","major","minor"];
+      const scope=Object.fromEntries(keys.map(k=>[k,url.searchParams.get(k)]));
+      if(keys.some(k=>url.searchParams.getAll(k).length!==1||!scope[k]||scope[k].length>128||scope[k]!==scope[k].trim()) ||
+         !["国語","数学","英語","理科","社会"].includes(scope.subject)){
+        return reply({error:"Specify one exact subject, grade, major and minor"},400);
+      }
+      try {
+        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        if(!upstream.ok)throw Error("Public data unavailable");
+        const csv=await upstream.text();
+        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
+        // Validate every row before filtering; an invalid unrelated row must also fail closed.
+        const approved=parsePublicCsv(csv);
+        const questions=approved.filter(q=>q.subject===scope.subject&&q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)
+          .map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}));
+        return reply({schema:1,scope,questions});
+      } catch (_) {
+        return reply({error:"Published unit unavailable"},503);
       }
     }
 

@@ -493,3 +493,140 @@ test('Showa sections separate reviewed prewar questions and preserve old study l
    }
  }
 });
+
+
+test('exact unit feed returns only the requested approved raw unit and keeps existing routes unchanged',async()=>{
+  const make=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const csv=HEADER+'\n'+[
+    make('unit-1','社会','中1','歴史','旧石器時代'),
+    make('unit-2','社会','中1','歴史','旧石器時代'),
+    make('unit-3','社会','中1','歴史','縄文時代'),
+    make('unit-4','社会','中2','歴史','旧石器時代'),
+    make('unit-5','理科','中1','生物','植物')
+  ].join('\n')+'\n';
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const res=await probe(new Response(csv),'/api/unit-questions.json?'+query);
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  assert.equal(new URL(lastUpstreamUrl).searchParams.get('gid'),'343531822');
+  const data=await res.json();
+  assert.equal(data.schema,1);
+  assert.deepEqual(data.questions.map(q=>q.id),['unit-1','unit-2']);
+  assert.equal(data.questions[0].answer,'正解');
+  assert.equal(data.questions[0].ex,'説明');
+  const catalog=await probe(new Response(csv),'/api/question-catalog.json');
+  assert.equal((await catalog.json()).questions.length,5);
+  const study=await probe(new Response(csv),'/study.html');
+  assert.equal(study.status,200);
+  assert.match(await study.text(),/unit-5/);
+  query.set('minor','存在しない単元');
+  const empty=await probe(new Response(csv),'/api/unit-questions.json?'+query);
+  assert.equal(empty.status,200);
+  assert.deepEqual((await empty.json()).questions,[]);
+});
+test('exact unit feed rejects missing or ambiguous scopes without upstream access',async()=>{
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const original=globalThis.fetch;
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;throw Error('unexpected fetch')};
+  try{
+    for(const path of ['/api/unit-questions.json','/api/unit-questions.json?'+query+'&minor=other']){
+      const res=await worker.fetch(new Request('https://study.example'+path),env);
+      assert.equal(res.status,400);
+    }
+    assert.equal(calls,0);
+  }finally{globalThis.fetch=original}
+});
+test('exact unit feed fails closed even when the invalid row is outside the requested scope',async()=>{
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const row=['unit-1','1','社会','中1','歴史','旧石器時代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const invalid=['unit-2','1','理科','中1','生物','植物','4択','問題','正解','誤答1','誤答2','誤答3','A','','https://example.org'].join(',');
+  const path='/api/unit-questions.json?'+query;
+  for(const response of [new Response(HEADER+'\n'+row+'\n'+invalid+'\n'),new Response(HEADER+'\n'+row+'\n'+row+'\n'),new Response('denied',{status:403}),new Response('x'.repeat(4*1024*1024+1))]){
+    const res=await probe(response,path);
+    assert.equal(res.status,503);
+    assert.deepEqual(await res.json(),{error:'Published unit unavailable'});
+  }
+});
+
+
+test('opt-in scoped study preserves exact question data and reduces HTML payload without altering default routes',async()=>{
+  const make=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明'.repeat(60),'https://example.org'].join(',');
+  const rows=[...Array.from({length:30},(_,i)=>make('scope-unit-'+i,'社会','中1','歴史','旧石器時代')),
+    ...Array.from({length:170},(_,i)=>make('scope-other-social-'+i,'社会','中2','歴史','旧石器時代')),
+    ...Array.from({length:800},(_,i)=>make('scope-other-'+i,'理科','中1','生物','植物'))];
+  const csv=HEADER+'\n'+rows.join('\n')+'\n';
+  const base=new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',count:'all',mode:'normal'});
+  const get=async params=>{const res=await probe(new Response(csv),'/study.html?'+params);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const html=await res.text();const match=html.match(/const questions=(\[.*?\]);const socialOrder=/s);assert.ok(match);return {html,questions:JSON.parse(match[1])}};
+  const full=await get(base);
+  const subject=await get(new URLSearchParams({...Object.fromEntries(base),scope_preview:'subject'}));
+  const unit=await get(new URLSearchParams({...Object.fromEntries(base),scope_preview:'unit',grade:'中1'}));
+  assert.equal(full.questions.length,1000);
+  assert.deepEqual(subject.questions,full.questions.filter(q=>q.subject==='社会'));
+  assert.deepEqual(unit.questions,full.questions.filter(q=>q.subject==='社会'&&q.grade==='中1'&&q.field_name==='歴史'&&q.topic_name==='旧石器時代'));
+  assert.equal(unit.questions.length,30);
+  assert(Buffer.byteLength(unit.html)<Buffer.byteLength(full.html)*0.25);
+  assert(Buffer.byteLength(subject.html)<Buffer.byteLength(full.html)*0.5);
+  for(const result of [full,subject,unit]){
+    assert.match(result.html,/shirunoera\.learning\.v1/);
+    assert.match(result.html,/shirunoera\.bookmarks\.v1/);
+    assert.match(result.html,/id="skip-question"/);
+    assert.match(result.html,/id="review-wrong"/);
+  }
+  assert.match(unit.html,/params\.has\("scope_preview"\)/);
+  const api=await probe(new Response(csv),'/api/unit-questions.json?'+new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'}));
+  assert.deepEqual((await api.json()).questions,unit.questions);
+});
+test('scoped study fails closed for invalid scopes and invalid unrelated rows',async()=>{
+  const base=new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',scope_preview:'unit',grade:'中1'});
+  const row=['scope-good','1','社会','中1','歴史','旧石器時代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const invalid=['scope-bad','1','理科','中1','生物','植物','4択','問題','正解','誤答1','誤答2','誤答3','A','','https://example.org'].join(',');
+  for(const query of ['scope_preview=unit','scope_preview=unknown&subject=社会',base+'&range=%5B%5D',base+'&grade=中2']){
+    const result=await probe(new Response(HEADER+'\n'+row+'\n'),'/study.html?'+query);
+    assert.equal(result.status,400);
+  }
+  const missing=new URLSearchParams(base);missing.set('unit','存在しない単元');
+  assert.equal((await probe(new Response(HEADER+'\n'+row+'\n'),'/study.html?'+missing)).status,404);
+  assert.equal((await probe(new Response(HEADER+'\n'+row+'\n'+invalid+'\n'),'/study.html?'+base)).status,503);
+});
+
+
+test('configured normal navigation scopes all five subjects without changing question metadata or analytics',async()=>{
+  const subjects=['国語','数学','英語','理科','社会'];
+  const csv=HEADER+'\n'+subjects.flatMap((subject,i)=>[1,2].map(n=>[
+    'configured-'+i+'-'+n,'1',subject,'中1',subject==='社会'?'歴史':'分野',subject==='社会'?'旧石器時代':'単元'+n,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'
+  ].join(','))).join('\n')+'\n';
+  const data=async qs=>{
+    const res=await probe(new Response(csv),'/study.html?'+qs);
+    assert.equal(res.status,200);
+    const html=await res.text(),match=html.match(/const questions=(\[.*?\]);const socialOrder=/s);
+    assert(match);return JSON.parse(match[1]);
+  };
+  const full=await data('');
+  assert.equal(full.length,10);
+  for(const subject of subjects){
+    const qs=new URLSearchParams({subject,from:'configure',major:'all',unit:'all',count:'all',mode:'normal'});
+    qs.append('range',JSON.stringify(['分野','単元1']));
+    assert.deepEqual(await data(qs),full.filter(q=>q.subject===subject));
+  }
+  for(const qs of ['subject=社会','subject=社会&from=configure&from=other','subject=社会&subject=理科&from=configure','subject=unknown&from=configure']){
+    assert.deepEqual(await data(qs),full);
+  }
+  const original=globalThis.fetch,points=[];
+  try{
+    globalThis.fetch=async()=>new Response(csv);
+    const query=new URLSearchParams({subject:'英語',from:'configure',count:'all'});
+    const request=()=>new Request('https://study.example/study.html?'+query);
+    const binding={...env,TRAFFIC_ANALYTICS:{writeDataPoint:p=>points.push(p)}};
+    assert.equal((await worker.fetch(request(),binding)).status,200);
+    assert.equal(points.length,1);
+    assert.equal(points[0].blobs[2],'英語');
+    query.set('scope_preview','subject');
+    assert.equal((await worker.fetch(request(),binding)).status,200);
+    assert.equal(points.length,1);
+    globalThis.fetch=async()=>new Response(csv+csv.split('\n')[1]+'\n');
+    query.delete('scope_preview');
+    assert.equal((await worker.fetch(request(),binding)).status,503);
+    assert.equal(points.length,1);
+  }finally{globalThis.fetch=original}
+});

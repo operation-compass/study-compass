@@ -6,6 +6,7 @@ on:
       - 'worker.js'
       - 'tests/public-question-feed.test.mjs'
       - 'tests/multi-unit-browser.test.cjs'
+      - 'scripts/benchmark-scoped-feed.cjs'
       - 'home-v2.html'
       - 'lessons.html'
       - 'assets/editorial/lessons.json'
@@ -60,6 +61,10 @@ jobs:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Check Google CSV endpoint (headers only, no data logging)
         shell: bash
         run: |
@@ -74,6 +79,7 @@ jobs:
           actual="$(head -n 1 "$csv_file" | tr -d '\r' | sed 's/^\xef\xbb\xbf//')"
           [[ "$actual" == "$expected" ]] || { echo 'Public CSV schema does not match expected 15 columns'; exit 1; }
           echo 'Public CSV header verified (15 columns).'
+          if [ -f scripts/benchmark-scoped-feed.cjs ]; then node scripts/benchmark-scoped-feed.cjs "$csv_file"; fi
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
