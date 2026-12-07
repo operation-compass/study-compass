@@ -548,3 +548,44 @@ test('exact unit feed fails closed even when the invalid row is outside the requ
     assert.deepEqual(await res.json(),{error:'Published unit unavailable'});
   }
 });
+
+
+test('opt-in scoped study preserves exact question data and reduces HTML payload without altering default routes',async()=>{
+  const make=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明'.repeat(60),'https://example.org'].join(',');
+  const rows=[...Array.from({length:30},(_,i)=>make('scope-unit-'+i,'社会','中1','歴史','旧石器時代')),
+    ...Array.from({length:170},(_,i)=>make('scope-other-social-'+i,'社会','中2','歴史','旧石器時代')),
+    ...Array.from({length:800},(_,i)=>make('scope-other-'+i,'理科','中1','生物','植物'))];
+  const csv=HEADER+'\n'+rows.join('\n')+'\n';
+  const base=new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',count:'all',mode:'normal'});
+  const get=async params=>{const res=await probe(new Response(csv),'/study.html?'+params);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');const html=await res.text();const match=html.match(/const questions=(\[.*?\]);const socialOrder=/s);assert.ok(match);return {html,questions:JSON.parse(match[1])}};
+  const full=await get(base);
+  const subject=await get(new URLSearchParams({...Object.fromEntries(base),scope_preview:'subject'}));
+  const unit=await get(new URLSearchParams({...Object.fromEntries(base),scope_preview:'unit',grade:'中1'}));
+  assert.equal(full.questions.length,1000);
+  assert.deepEqual(subject.questions,full.questions.filter(q=>q.subject==='社会'));
+  assert.deepEqual(unit.questions,full.questions.filter(q=>q.subject==='社会'&&q.grade==='中1'&&q.field_name==='歴史'&&q.topic_name==='旧石器時代'));
+  assert.equal(unit.questions.length,30);
+  assert(Buffer.byteLength(unit.html)<Buffer.byteLength(full.html)*0.25);
+  assert(Buffer.byteLength(subject.html)<Buffer.byteLength(full.html)*0.5);
+  for(const result of [full,subject,unit]){
+    assert.match(result.html,/shirunoera\.learning\.v1/);
+    assert.match(result.html,/shirunoera\.bookmarks\.v1/);
+    assert.match(result.html,/id="skip-question"/);
+    assert.match(result.html,/id="review-wrong"/);
+  }
+  assert.match(unit.html,/params\.has\("scope_preview"\)/);
+  const api=await probe(new Response(csv),'/api/unit-questions.json?'+new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'}));
+  assert.deepEqual((await api.json()).questions,unit.questions);
+});
+test('scoped study fails closed for invalid scopes and invalid unrelated rows',async()=>{
+  const base=new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',scope_preview:'unit',grade:'中1'});
+  const row=['scope-good','1','社会','中1','歴史','旧石器時代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const invalid=['scope-bad','1','理科','中1','生物','植物','4択','問題','正解','誤答1','誤答2','誤答3','A','','https://example.org'].join(',');
+  for(const query of ['scope_preview=unit','scope_preview=unknown&subject=社会',base+'&range=%5B%5D',base+'&grade=中2']){
+    const result=await probe(new Response(HEADER+'\n'+row+'\n'),'/study.html?'+query);
+    assert.equal(result.status,400);
+  }
+  const missing=new URLSearchParams(base);missing.set('unit','存在しない単元');
+  assert.equal((await probe(new Response(HEADER+'\n'+row+'\n'),'/study.html?'+missing)).status,404);
+  assert.equal((await probe(new Response(HEADER+'\n'+row+'\n'+invalid+'\n'),'/study.html?'+base)).status,503);
+});
