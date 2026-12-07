@@ -2186,10 +2186,17 @@ export default {
         const csv=await upstream.text();
         if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
         const approved=parsePublicCsv(csv);
-        const scoped=filterPreviewStudy(approved,previewScope);
+        // The normal home configuration always chooses one subject and returns to the
+        // full catalog on Back. Keep all of that subject's questions for range aliases,
+        // multi-unit selections, unseen/wrong/marked modes and the existing quiz picker.
+        // Old direct links, ambiguous parameters and empty subjects keep the old behavior.
+        const params=url.searchParams;
+        const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
+        const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        const scoped=filterPreviewStudy(approved,deliveryScope);
         if(previewScope&&!scoped.length)return new Response("指定された範囲に公開問題がありません。",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
         if(!previewScope)recordTraffic(request,env,url,"quiz");
-        return new Response(previewScope?approvedOnlyHtml(scoped):approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        return new Response(deliveryScope?approvedOnlyHtml(scoped):approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
       } catch (_) {
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
