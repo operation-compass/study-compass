@@ -301,9 +301,14 @@ function validateLessons(payload){
   const k=pathOf(r);if(paths.has(k))throw Error("duplicate lesson path");paths.add(k);ids.add(id);return r;
  });
 }
-function validateCatalog(payload){
- if(!payload||payload.schema!==1||!Array.isArray(payload.questions))throw Error("invalid catalog");
- const counts=new Map(),ids=new Set();for(const q of payload.questions){if(!q||!exactText(q.id,200)||ids.has(q.id))throw Error("invalid question id");ids.add(q.id);if(q.subject==="社会"&&q.major==="歴史"&&exactText(q.display_chapter,80)&&exactText(q.display_section,80)){const k=pathOf(q);counts.set(k,(counts.get(k)||0)+1)}}return counts;
+function validateLessonCounts(payload){
+ if(!payload||payload.schema!==1||!Array.isArray(payload.counts))throw Error("invalid lesson counts");
+ const counts=new Map();
+ for(const row of payload.counts){
+  if(!row||!Array.isArray(row.path)||row.path.length!==3||row.path[0]!=="歴史"||!exactText(row.path[1],80)||!exactText(row.path[2],80)||!Number.isSafeInteger(row.count)||row.count<=0)throw Error("invalid count");
+  const key=JSON.stringify(row.path);if(counts.has(key))throw Error("duplicate lesson count");counts.set(key,row.count);
+ }
+ return counts;
 }
 async function loadJson(path){const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("unavailable");return r.json()}
 function lessonUrl(chapter,section){return "/lessons.html?"+new URLSearchParams({chapter,section})}
@@ -358,7 +363,7 @@ function list(rows,counts){
  }
 }
 async function init(){
- const catalog=loadJson("/api/question-catalog.json?display=1").then(validateCatalog).catch(()=>null);
+ const catalog=loadJson("/api/lesson-counts.json").then(validateLessonCounts).catch(()=>null);
  let allRows;
  try{allRows=await loadJson("/assets/editorial/lessons.json").then(validateLessons)}
  catch{$("status").textContent="解説データを取得できません。";$("lessons").append(link("一問一答へ","/high-school"));return}

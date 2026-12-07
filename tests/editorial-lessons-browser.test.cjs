@@ -29,6 +29,8 @@ const missing={display_chapter:'検証用章',display_section:'未掲載の検�
 questions.push({id:'fixture-missing',subject:'社会',major:'歴史',minor:missing.display_section,...missing});
 assert(questions.every(q=>['id','subject','major','minor'].every(k=>typeof q[k]==='string'&&q[k].trim())),'fixture must satisfy home catalog contract');
 const catalog={schema:1,questions};
+const countFixture={schema:1,counts:[...rows.map((r,i)=>({path:JSON.parse(pathOf(r)),count:counts[i]})).filter(r=>r.count>0),{path:["歴史",missing.display_chapter,missing.display_section],count:1}]};
+
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+WefkAAAAASUVORK5CYII=','base64');
 const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_web_url,origin).href;
 (async()=>{
@@ -39,7 +41,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   const page=await context.newPage(),errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>requests.push(r.url()));
-  let lessons=source,feed=catalog,lessonStatus=200,feedStatus=200,failLight=false,failOriginal=false;
+  let lessons=source,feed=countFixture,lessonStatus=200,feedStatus=200,failLight=false,failOriginal=false,holdCounts=null;
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.href===kofun.cover_url||u.href===paleolithic.cover_url)return route.fulfill({contentType:'image/png',body:pixel});
@@ -51,7 +53,8 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
    if(u.pathname==='/assets/editorial/lessons.json')return route.fulfill({status:lessonStatus,json:lessons});
-   if(u.pathname==='/api/question-catalog.json')return route.fulfill({status:feedStatus,json:feed});
+   if(u.pathname==='/api/question-catalog.json')return route.fulfill({status:200,json:catalog});
+   if(u.pathname==='/api/lesson-counts.json'){if(holdCounts)await holdCounts;return route.fulfill({status:feedStatus,json:feed})}
    return route.fulfill({status:404,body:''});
   });
   const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
@@ -61,6 +64,16 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   const loadCover=async()=>{await page.locator('#editorial').scrollIntoViewIfNeeded();await page.locator('.article-cover img').scrollIntoViewIfNeeded()};
   const quiz=()=>page.locator('a[href^="/study.html?"]');
   const note=()=>page.locator('a[href^="https://note.com/"]');
+  // The lesson itself must remain usable even while counts are held back.
+  let releaseCounts;holdCounts=new Promise(resolve=>{releaseCounts=resolve});
+  await page.goto(url(rows[0]),{waitUntil:'domcontentloaded'});await ready();
+  assert.equal(await page.locator('#page-title').innerText(),rows[0].display_section);
+  assert(await page.locator('#basics').isVisible());
+  assert.match(await page.locator('#drill').innerText(),/公開問題数を確認中/);
+  assert.equal(await quiz().count(),0);
+  assert(!requests.some(u=>new URL(u).pathname==='/api/question-catalog.json'));
+  releaseCounts();holdCounts=null;await drillReady();
+  assert.match(await page.locator('#drill').innerText(),/公開問題 8問/);
   await page.goto(origin+'/lessons.html');await ready();
   assert.equal(await page.locator('.card').count(),rows.length);
   assert.deepEqual(await page.locator('.card .unit-title').allTextContents(),rows.map(r=>r.display_section));
@@ -166,8 +179,8 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   }
   lessons={...source,lessons:[]};await page.goto(origin+'/lessons.html');await ready();assert.match(await page.locator('#status').innerText(),/準備中/);
   lessons=source;feedStatus=503;await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
-  feedStatus=200;feed={...catalog,questions:[...catalog.questions,catalog.questions[0]]};await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
-  feed=catalog;lessonStatus=503;await open(rows[0]);assert.match(await page.locator('#status').innerText(),/解説データを取得できません/);
+  feedStatus=200;feed={...countFixture,counts:[...countFixture.counts,countFixture.counts[0]]};await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
+  feed=countFixture;lessonStatus=503;await open(rows[0]);assert.match(await page.locator('#status').innerText(),/解説データを取得できません/);
   lessonStatus=200;
   await page.goto(origin+'/high-school');await page.locator('[data-subject="社会"]').click();
   await page.getByRole('button',{name:'歴史の単元を展開',exact:true}).click();

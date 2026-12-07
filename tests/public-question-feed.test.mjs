@@ -630,3 +630,23 @@ test('configured normal navigation scopes all five subjects without changing que
     assert.equal(points.length,1);
   }finally{globalThis.fetch=original}
 });
+
+
+test('lesson counts match existing display catalog exactly with no question IDs',async()=>{
+ const make=(id,subject,major,minor)=>[id,'1',subject,'中1',major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org'].join(',');
+ const csv=HEADER+'\n'+[make('counts-1','社会','歴史','旧石器時代'),make('counts-2','社会','歴史','旧石器時代'),make('counts-3','社会','歴史','縄文時代'),make('counts-4','社会','地理','九州地方'),make('counts-5','英語','文法','過去形')].join('\n')+'\n';
+ const catalog=await (await probe(new Response(csv),'/api/question-catalog.json?display=1')).json();
+ const expected=new Map();
+ for(const q of catalog.questions){if(q.subject==='社会'&&q.major==='歴史'&&q.display_chapter?.trim()&&q.display_section?.trim()){const key=JSON.stringify([q.major,q.display_chapter,q.display_section]);expected.set(key,(expected.get(key)||0)+1)}}
+ const res=await probe(new Response(csv),'/api/lesson-counts.json');
+ assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+ const actual=await res.json();
+ assert.deepEqual(actual,{schema:1,counts:[...expected].map(([key,count])=>({path:JSON.parse(key),count}))});
+ assert.equal(actual.counts.reduce((n,x)=>n+x.count,0),3);
+ assert(!JSON.stringify(actual).includes('counts-1'));
+ const empty=await probe(new Response(HEADER+'\n'),'/api/lesson-counts.json');assert.deepEqual(await empty.json(),{schema:1,counts:[]});
+ const broken=csv+make('counts-5','英語','文法','過去形')+'\n';
+ assert.equal((await probe(new Response(broken),'/api/lesson-counts.json')).status,503);
+ assert.equal((await probe(new Response('unavailable',{status:503}),'/api/lesson-counts.json')).status,503);
+ assert.equal((await probe(new Response('x'.repeat(4*1024*1024+1)),'/api/lesson-counts.json')).status,503);
+});
