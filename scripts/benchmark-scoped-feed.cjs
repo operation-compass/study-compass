@@ -34,12 +34,23 @@ const {performance}=require('node:perf_hooks');
   const base={subject,major,unit:minor,count:'all',mode:'normal'};
   const full=await probe(base);
   const bySubject=await probe({...base,scope_preview:'subject'});
+  const configured=await probe({...base,from:'configure'});
+  assert.deepEqual(configured.questions,bySubject.questions);
+  assert.equal(configured.bytes,bySubject.bytes);
   const byUnit=await probe({...base,scope_preview:'unit',grade});
   assert.equal(full.questions.length,rows.length);
   assert.deepEqual(bySubject.questions,full.questions.filter(q=>q.subject===subject));
   assert.deepEqual(byUnit.questions,full.questions.filter(q=>q.subject===subject&&q.grade===grade&&q.field_name===major&&q.topic_name===minor));
   assert(byUnit.bytes<bySubject.bytes&&bySubject.bytes<full.bytes);
   const summary=x=>({questions:x.questions.length,htmlBytes:x.bytes,localMilliseconds:x.localMilliseconds});
+  const configuredBySubject=[];
+  for(const [name,n] of subjects){
+    const page=await probe({subject:name,from:'configure',major:'all',unit:'all',count:'10',mode:'normal'});
+    assert.deepEqual(page.questions,full.questions.filter(q=>q.subject===name));
+    assert.equal(page.questions.length,n);
+    configuredBySubject.push({subject:name,...summary(page),reductionPercent:Math.round((1-page.bytes/full.bytes)*1000)/10});
+  }
+  console.log('CONFIGURED_SUBJECT_BENCHMARK '+JSON.stringify({full:summary(full),subjects:configuredBySubject}));
   console.log('SCOPED_FEED_BENCHMARK '+JSON.stringify({csvBytes:Buffer.byteLength(csv),csvUtf16Units:csv.length,subject,unit:{grade,major,minor},full:summary(full),subjectOnly:summary(bySubject),unitOnly:summary(byUnit),note:'Local Worker rendering, not production network latency; no question content logged.'}));
  }finally{globalThis.fetch=originalFetch}
 })().catch(e=>{console.error('Scoped benchmark failed:',e.name, e.code||'');process.exitCode=1});
