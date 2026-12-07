@@ -493,3 +493,58 @@ test('Showa sections separate reviewed prewar questions and preserve old study l
    }
  }
 });
+
+
+test('exact unit feed returns only the requested approved raw unit and keeps existing routes unchanged',async()=>{
+  const make=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const csv=HEADER+'\n'+[
+    make('unit-1','社会','中1','歴史','旧石器時代'),
+    make('unit-2','社会','中1','歴史','旧石器時代'),
+    make('unit-3','社会','中1','歴史','縄文時代'),
+    make('unit-4','社会','中2','歴史','旧石器時代'),
+    make('unit-5','理科','中1','生物','植物')
+  ].join('\n')+'\n';
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const res=await probe(new Response(csv),'/api/unit-questions.json?'+query);
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  assert.equal(new URL(lastUpstreamUrl).searchParams.get('gid'),'343531822');
+  const data=await res.json();
+  assert.equal(data.schema,1);
+  assert.deepEqual(data.questions.map(q=>q.id),['unit-1','unit-2']);
+  assert.equal(data.questions[0].answer,'正解');
+  assert.equal(data.questions[0].ex,'説明');
+  const catalog=await probe(new Response(csv),'/api/question-catalog.json');
+  assert.equal((await catalog.json()).questions.length,5);
+  const study=await probe(new Response(csv),'/study.html');
+  assert.equal(study.status,200);
+  assert.match(await study.text(),/unit-5/);
+  query.set('minor','存在しない単元');
+  const empty=await probe(new Response(csv),'/api/unit-questions.json?'+query);
+  assert.equal(empty.status,200);
+  assert.deepEqual((await empty.json()).questions,[]);
+});
+test('exact unit feed rejects missing or ambiguous scopes without upstream access',async()=>{
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const original=globalThis.fetch;
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;throw Error('unexpected fetch')};
+  try{
+    for(const path of ['/api/unit-questions.json','/api/unit-questions.json?'+query+'&minor=other']){
+      const res=await worker.fetch(new Request('https://study.example'+path),env);
+      assert.equal(res.status,400);
+    }
+    assert.equal(calls,0);
+  }finally{globalThis.fetch=original}
+});
+test('exact unit feed fails closed even when the invalid row is outside the requested scope',async()=>{
+  const query=new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'});
+  const row=['unit-1','1','社会','中1','歴史','旧石器時代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const invalid=['unit-2','1','理科','中1','生物','植物','4択','問題','正解','誤答1','誤答2','誤答3','A','','https://example.org'].join(',');
+  const path='/api/unit-questions.json?'+query;
+  for(const response of [new Response(HEADER+'\n'+row+'\n'+invalid+'\n'),new Response(HEADER+'\n'+row+'\n'+row+'\n'),new Response('denied',{status:403}),new Response('x'.repeat(4*1024*1024+1))]){
+    const res=await probe(response,path);
+    assert.equal(res.status,503);
+    assert.deepEqual(await res.json(),{error:'Published unit unavailable'});
+  }
+});
