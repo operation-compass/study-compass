@@ -306,6 +306,60 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.goto('https://test.invalid/study.html?'+legacy.toString());
   assert.match(await page.locator('#progress').innerText(),/1 \/ 3/);
   assert(await fit(),'Japanese v2 horizontal overflow at '+width);
+
+  // Exercise the actual scoped Worker route, not pre-rendered HTML.
+  const scopeHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+  const scopedRow=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',');
+  const scopedCsv=scopeHeader+'\n'+[
+    scopedRow('preview-1','社会','中1','歴史','旧石器時代'),
+    scopedRow('preview-2','社会','中1','歴史','旧石器時代'),
+    scopedRow('preview-3','社会','中1','歴史','縄文時代'),
+    scopedRow('preview-4','社会','中2','歴史','旧石器時代'),
+    scopedRow('preview-5','理科','中1','生物','植物')
+  ].join('\n')+'\n';
+  await page.route(/\/study\.html(?:\?|$)/,async route=>{
+    const originalFetch=globalThis.fetch;
+    let res;
+    try {
+      globalThis.fetch=async()=>new Response(scopedCsv);
+      res=await api.default.fetch(new Request(route.request().url()),{});
+    } finally {globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const previewUrl=(scope,mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',scope_preview:scope,grade:'中1',major:'歴史',unit:'旧石器時代',count:'all',mode});
+  await page.goto(previewUrl('unit'));
+  assert.match(await page.locator('#progress').innerText(),/1 \/ 2/);
+  assert.equal(await page.locator('#question').innerText(),'preview-1');
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id)),['preview-1','preview-2']);
+  await page.locator('#mark-question').click();
+  await page.locator('#choices button').nth(1).click();
+  assert.match(await page.locator('#answer').innerText(),/不正解/);
+  await page.locator('#next').click();
+  assert.equal(await page.locator('#question').innerText(),'preview-2');
+  await page.locator('#skip-question').click();
+  await page.locator('#next').click();
+  assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 1問/s);
+  assert(await fit(),'scoped results overflow '+width);
+  await page.locator('#review-wrong').click();
+  assert.equal(await page.locator('#question').innerText(),'preview-1');
+  assert.equal(await page.locator('#mark-question').getAttribute('aria-pressed'),'true');
+  const scopedHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers);
+  assert.equal(scopedHistory['preview-1'].correct,false);
+  assert.equal(scopedHistory['preview-2'],undefined);
+  await page.locator('#back').click();
+  await page.waitForURL('**/high-school?*');
+  await page.goto(previewUrl('subject','wrong'));
+  assert.equal(await page.locator('#question').innerText(),'preview-1');
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id)),['preview-1','preview-2','preview-3','preview-4']);
+  assert.match(await page.locator('#progress').innerText(),/1 \/ 1/);
+  await page.locator('#choices button').first().click();
+  await page.goto(previewUrl('unit','marked'));
+  assert.equal(await page.locator('#question').innerText(),'preview-1');
+  await page.locator('#mark-question').click();
+  assert.equal(await page.locator('#mark-question').getAttribute('aria-pressed'),'false');
+  assert(await fit(),'scoped quiz overflow '+width);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['preview-1'].correct),true);
+  console.log('PASS actual scoped Worker quiz route, history, skip, review, bookmark and payload isolation at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
