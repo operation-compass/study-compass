@@ -8,6 +8,7 @@ on:
       - 'tests/multi-unit-browser.test.cjs'
       - 'scripts/benchmark-scoped-feed.cjs'
       - 'scripts/probe-approved-feed-partitions.cjs'
+      - 'scripts/probe-direct-subject-query.cjs'
       - 'home-v2.html'
       - 'lessons.html'
       - 'assets/editorial/lessons.json'
@@ -82,6 +83,7 @@ jobs:
           echo 'Public CSV header verified (15 columns).'
           if [ -f scripts/benchmark-scoped-feed.cjs ]; then node scripts/benchmark-scoped-feed.cjs "$csv_file"; fi
           if [ -f scripts/probe-approved-feed-partitions.cjs ]; then node scripts/probe-approved-feed-partitions.cjs "$csv_file"; fi
+          if [ -f scripts/probe-direct-subject-query.cjs ]; then node scripts/probe-direct-subject-query.cjs "$csv_file"; fi
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
