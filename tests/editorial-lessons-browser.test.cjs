@@ -42,12 +42,18 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>requests.push(r.url()));
   let lessons=source,feed=countFixture,lessonStatus=200,feedStatus=200,failLight=false,failOriginal=false,holdCounts=null;
+  let holdFonts=null,fontFails=false;
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.href===kofun.cover_url||u.href===paleolithic.cover_url)return route.fulfill({contentType:'image/png',body:pixel});
    if(u.href===light||u.href===original){
     if(u.href===light?failLight:failOriginal)return route.abort();
     return route.fulfill({contentType:'image/png',body:pixel});
+   }
+   if(u.hostname==='fonts.googleapis.com'){
+    if(holdFonts)await holdFonts;
+    if(fontFails)return route.abort();
+    return route.fulfill({contentType:'text/css',body:'/* simulated nonblocking font CSS */'});
    }
    if(u.origin!==origin)return route.abort();
    if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
@@ -64,6 +70,21 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   const loadCover=async()=>{await page.locator('#editorial').scrollIntoViewIfNeeded();await page.locator('.article-cover img').scrollIntoViewIfNeeded()};
   const quiz=()=>page.locator('a[href^="/study.html?"]');
   const note=()=>page.locator('a[href^="https://note.com/"]');
+  // Deliberately hold the remote stylesheet: fallback text and lesson links
+  // must render before the font CSS arrives. Verify eventual media activation.
+  let releaseFonts;holdFonts=new Promise(resolve=>{releaseFonts=resolve});
+  await page.goto(origin+'/lessons.html',{waitUntil:'domcontentloaded'});await ready();
+  assert.equal(await page.locator('.card').count(),rows.length);
+  assert(await page.locator('.card-body .button').first().isVisible());
+  assert.equal(await page.locator('#editorial-fonts').getAttribute('media'),'print');
+  releaseFonts();holdFonts=null;
+  await page.waitForFunction(()=>document.querySelector('#editorial-fonts').media==='all');
+  fontFails=true;
+  await page.goto(url(rows[0]),{waitUntil:'domcontentloaded'});await ready();await drillReady();
+  assert(await page.locator('#basics').isVisible());
+  assert(await fit(),'fallback font overflow '+width);
+  fontFails=false;
+  console.log('PASS nonblocking remote stylesheet and font failure fallback at '+width+'px');
   // The lesson itself must remain usable even while counts are held back.
   let releaseCounts;holdCounts=new Promise(resolve=>{releaseCounts=resolve});
   await page.goto(url(rows[0]),{waitUntil:'domcontentloaded'});await ready();
