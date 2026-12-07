@@ -3,7 +3,7 @@ const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB
 
 // Bounded temporary headroom for the growing approved-only publication feed.
 // Limit is UTF-16 string code units (not UTF-8 bytes); keep strict parsing and fail-closed behavior.
-const MAX_PUBLIC_CSV_CHARS = 2 * 1024 * 1024;
+const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
 
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
