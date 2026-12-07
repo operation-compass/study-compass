@@ -267,9 +267,9 @@ test('pilot image is a fixed same-origin SVG and added Jomon priority is availab
  });
 
 test('larger approved publication feed remains bounded and preserves fail-closed checks',async()=>{
-  const oldLimit=1024*1024,newLimit=2*oldLimit;
+  const oldLimit=2*1024*1024,newLimit=2*oldLimit;
   const make=(id)=>[id,'1','社会','中1','歴史','古墳時代','4択','検証用問題','正解','誤答1','誤答2','誤答3','A','検証用説明'.repeat(40),'https://example.org'].join(',');
-  const rows=Array.from({length:5000},(_,i)=>make('capacity-test-'+i));
+  const rows=Array.from({length:10000},(_,i)=>make('capacity-test-'+i));
   const csv=HEADER+'\n'+rows.join('\n')+'\n';
   assert(csv.length>oldLimit&&csv.length<newLimit,'fixture must exceed old guard but fit new guard');
   const catalog=await probe(new Response(csv),'/api/question-catalog.json?display=1');
@@ -277,14 +277,14 @@ test('larger approved publication feed remains bounded and preserves fail-closed
   const data=await catalog.json();
   assert.equal(data.questions.length,rows.length);
   assert.equal(new Set(data.questions.map(q=>q.id)).size,rows.length);
-  assert.equal(data.questions.at(-1).id,'capacity-test-4999');
+  assert.equal(data.questions.at(-1).id,'capacity-test-9999');
   const study=await probe(new Response(csv),'/study.html?subject=社会');
   assert.equal(study.status,200);
-  assert.match(await study.text(),/capacity-test-4999/);
+  assert.match(await study.text(),/capacity-test-9999/);
   const invalid=csv+rows[0]+'\n';
   assert.equal((await probe(new Response(invalid),'/api/question-catalog.json')).status,503);
   assert.equal((await probe(new Response(invalid),'/study.html')).status,503);
-  const oversized=HEADER+'\n'+Array.from({length:10000},(_,i)=>make('over-limit-'+i)).join('\n')+'\n';
+  const oversized=HEADER+'\n'+Array.from({length:18000},(_,i)=>make('over-limit-'+i)).join('\n')+'\n';
   assert(oversized.length>newLimit);
   assert.equal((await probe(new Response(oversized),'/api/question-catalog.json')).status,503);
   assert.equal((await probe(new Response(oversized),'/study.html')).status,503);
