@@ -50,6 +50,17 @@ const {performance}=require('node:perf_hooks');
     assert.equal(page.questions.length,n);
     configuredBySubject.push({subject:name,...summary(page),reductionPercent:Math.round((1-page.bytes/full.bytes)*1000)/10});
   }
+  const catalogResponse=await api.default.fetch(new Request('https://benchmark.invalid/api/question-catalog.json?display=1'),{});
+  const countsResponse=await api.default.fetch(new Request('https://benchmark.invalid/api/lesson-counts.json'),{});
+  assert.equal(catalogResponse.status,200);assert.equal(countsResponse.status,200);
+  const catalogText=await catalogResponse.text(),countsText=await countsResponse.text(),expected=new Map();
+  for(const q of JSON.parse(catalogText).questions){
+    if(q.subject!=='社会'||q.major!=='歴史'||typeof q.display_chapter!=='string'||!q.display_chapter.trim()||q.display_chapter.length>80||typeof q.display_section!=='string'||!q.display_section.trim()||q.display_section.length>80)continue;
+    const key=JSON.stringify([q.major,q.display_chapter,q.display_section]);expected.set(key,(expected.get(key)||0)+1);
+  }
+  const compact=JSON.parse(countsText);
+  assert.deepEqual(compact,{schema:1,counts:[...expected].map(([key,count])=>({path:JSON.parse(key),count}))});
+  console.log('LESSON_COUNTS_BENCHMARK '+JSON.stringify({fullBytes:Buffer.byteLength(catalogText),compactBytes:Buffer.byteLength(countsText),units:expected.size,historyQuestions:[...expected.values()].reduce((a,b)=>a+b,0),reductionPercent:Math.round((1-Buffer.byteLength(countsText)/Buffer.byteLength(catalogText))*1000)/10}));
   console.log('CONFIGURED_SUBJECT_BENCHMARK '+JSON.stringify({full:summary(full),subjects:configuredBySubject}));
   console.log('SCOPED_FEED_BENCHMARK '+JSON.stringify({csvBytes:Buffer.byteLength(csv),csvUtf16Units:csv.length,subject,unit:{grade,major,minor},full:summary(full),subjectOnly:summary(bySubject),unitOnly:summary(byUnit),note:'Local Worker rendering, not production network latency; no question content logged.'}));
  }finally{globalThis.fetch=originalFetch}
