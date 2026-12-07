@@ -15,16 +15,46 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
  for(const width of [320,360,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:800}});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  let holdCatalog=null,catalogStatus=200;
+  const catalogReady=()=>page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
    if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:lessons});
    if(u.pathname==='/assets/editorial/lessons.json')return route.fulfill({contentType:'application/json',body:fs.readFileSync('assets/editorial/lessons.json','utf8')});
-   if(u.pathname==='/api/question-catalog.json')return route.fulfill({json:catalog});
+   if(u.pathname==='/api/question-catalog.json'){if(holdCatalog)await holdCatalog;return route.fulfill({status:catalogStatus,json:catalog})}
    if(u.pathname==='/study.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:quiz});
    return route.fulfill({status:404,body:''});
   });
-  await page.goto('https://test.invalid/high-school');
+  // Artificially delayed response: subject navigation must work before any counts arrive.
+  let releaseCatalog;holdCatalog=new Promise(resolve=>{releaseCatalog=resolve});
+  await page.goto('https://test.invalid/high-school',{waitUntil:'domcontentloaded'});
+  await page.locator('[data-subject="英語"]').click();
+  assert.equal(await page.locator('#subject-title').innerText(),'英語の一問一答');
+  assert.match(await page.locator('#available').innerText(),/読み込んでいます/);
+  assert(await page.locator('#start').isDisabled());
+  assert(await page.locator('#range-all').isDisabled());
+  assert.equal(await page.locator('#range-tree input').count(),0);
+  await page.locator('#back').click();
+  await page.locator('[data-subject="社会"]').click();
+  assert.equal(await page.locator('#subject-title').innerText(),'社会の一問一答');
+  releaseCatalog();holdCatalog=null;await catalogReady();
+  assert.match(await page.locator('#available').innerText(),/選択中：5問/);
+  assert(!(await page.locator('#start').isDisabled()));
+  // Failure while configuring keeps history/ranges untouched and permits retry.
+  const oldRange=await page.evaluate(()=>{localStorage.setItem('shirunoera.range.v1.英語',JSON.stringify({ranges:[['文法','過去形']],amount:'all',mode:'normal',all:false}));return localStorage.getItem('shirunoera.range.v1.英語')});
+  catalogStatus=503;
+  await page.goto('https://test.invalid/high-school?subject=英語');
+  await page.waitForFunction(()=>document.querySelector('#catalog-status').dataset.state==='error');
+  assert(await page.locator('#configure-retry').isVisible());
+  assert(await page.locator('#start').isDisabled());
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語')),oldRange);
+  catalogStatus=200;await page.locator('#configure-retry').click();await catalogReady();
+  assert.match(await page.locator('#available').innerText(),/選択中：1問/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語')),oldRange);
+  await page.evaluate(()=>localStorage.removeItem('shirunoera.range.v1.英語'));
+  console.log('PASS early subject navigation, delayed counts, switch/back and safe retry at '+width+'px');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   const guide=page.locator('.study-guide-link');
   assert.equal(await guide.getAttribute('href'),'/lessons.html');
   assert.equal(await guide.getAttribute('aria-labelledby'),'study-guide-title study-guide-action');
@@ -40,7 +70,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(await guide.evaluate(e=>document.activeElement===e));
   await page.keyboard.press('Enter');
   await page.waitForURL('**/lessons.html');
-  await page.goto('https://test.invalid/high-school');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   await page.locator('[data-subject="社会"]').click();
   assert.match(await page.locator('#available').innerText(),/選択中：5問/);
   assert.match(await page.locator('#range-tree .range-node').first().locator('.unit-progress').first().innerText(),/学習 0\/3問.*未学習/s);
@@ -90,7 +120,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.locator('#question').innerText(),'g1');
   await page.locator('#back').click();
   await page.waitForURL('**/high-school?*');
-  await page.locator('#configure.active').waitFor();
+  await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：2問/);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers.h1.correct),true);
   const historyProgress=page.locator('#range-tree > .range-node').filter({has:page.getByRole('checkbox',{name:'歴史',exact:true})}).locator('.unit-progress').first();
@@ -112,7 +142,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#choices button').first().click();
   await page.locator('#next').click();
   assert.equal(await page.locator('#question').innerText(),'e3');
-  await page.goto('https://test.invalid/high-school');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   await page.locator('[data-subject="社会"]').click();
   await page.locator('#range-all').click();
   await page.locator('[data-mode="wrong"]').click();
@@ -133,7 +163,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   for(const selector of ['#choices button.ok','#choices button.bad','#answer','#next'])await contrast(selector);
   await page.locator('#back').click();
   await page.waitForURL('**/high-school?*');
-  await page.locator('#configure.active').waitFor();
+  await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：3問/);
   await page.locator('[data-mode="wrong"]').click();
   assert.match(await page.locator('#available').innerText(),/選択中：1問/);
@@ -143,7 +173,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#choices button').first().click();
   await page.locator('#back').click();
   await page.waitForURL('**/high-school?*');
-  await page.locator('#configure.active').waitFor();
+  await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：0問/);
   await page.locator('[data-mode="marked"]').click();
   assert.match(await page.locator('#available').innerText(),/選択中：1問/);
@@ -156,13 +186,13 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.locator('#mark-question').getAttribute('aria-pressed'),'false');
   await page.locator('#back').click();
   await page.waitForURL('**/high-school?*');
-  await page.locator('#configure.active').waitFor();
+  await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：0問/);
   assert(await page.locator('#start').isDisabled());
   await page.goto('https://test.invalid/study.html?subject=社会&mode=marked&count=all');
   assert(await page.locator('#mode-empty').isVisible());
   assert(await page.locator('#quiz').isHidden());
-  await page.goto('https://test.invalid/high-school');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   for(const subject of ['国語','数学','理科']){
     await page.locator('[data-subject="'+subject+'"]').click();
     assert.match(await page.locator('#available').innerText(),/選択中：1問/);
@@ -175,7 +205,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     data.answers.stale={subject:'社会',major:'歴史',minor:'弥生時代',correct:true};
     localStorage.setItem('shirunoera.learning.v1',JSON.stringify(data));
   });
-  await page.goto('https://test.invalid/high-school');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   await page.locator('[data-subject="社会"]').click();
   assert.match(await page.locator('#range-tree .range-node').first().locator('.unit-progress').first().innerText(),/学習 2\/3問.*正答率 50%/s);
   assert(await fit());
@@ -261,7 +291,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.match(await page.locator('.answer-figure figcaption').innerText(),/実物写真ではありません/);
   assert(await fit(),'AI image answer overflow at '+width);
   // Reset cancellation and confirmation: only the current learning-record key is deleted.
-  await page.goto('https://test.invalid/high-school');
+  await page.goto('https://test.invalid/high-school');await catalogReady();
   const stored=await page.evaluate(()=>{localStorage.setItem('shirunoera.bookmarks.v1',JSON.stringify({schema:1,items:{h1:true}}));localStorage.setItem('unrelated-test-key','keep');return {history:localStorage.getItem('shirunoera.learning.v1'),bookmarks:localStorage.getItem('shirunoera.bookmarks.v1')}});
   assert(stored.history);
   page.once('dialog',d=>d.dismiss());
@@ -285,7 +315,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const oldKey='shirunoera.range.jp-v1.国語',newKey='shirunoera.range.jp-v2.国語';
   await page.evaluate(({oldKey,newKey})=>{localStorage.removeItem(newKey);localStorage.setItem(oldKey,JSON.stringify({ranges:[['漢字','漢字の読み']],amount:'all',mode:'normal',all:false}));}, {oldKey,newKey});
   await page.goto('https://test.invalid/high-school?subject=国語');
-  await page.locator('#configure.active').waitFor();
+  await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：2問/);
   await page.locator('#start').click();await page.waitForURL('**/study.html?*');
   assert.equal(new URL(page.url()).searchParams.get('classification'),'jp-v2');
@@ -294,11 +324,11 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#choices button').first().click();
   const jpHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['SC-JPN-KAN-000001']);
   assert.equal(jpHistory.major,'漢字');assert.equal(jpHistory.minor,'漢字の読み');assert.equal(jpHistory.correct,true);
-  await page.locator('#back').click();await page.waitForURL('**/high-school?*');await page.locator('#configure.active').waitFor();
+  await page.locator('#back').click();await page.waitForURL('**/high-school?*');await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：2問/);
   assert.match(await page.locator('#range-tree').innerText(),/学習 1\/2問/);
   await page.evaluate(({oldKey,newKey})=>{localStorage.removeItem(newKey);localStorage.setItem(oldKey,JSON.stringify({ranges:[['語彙','四字熟語']],amount:'all',mode:'normal',all:false}));}, {oldKey,newKey});
-  await page.goto('https://test.invalid/high-school?subject=国語');await page.locator('#configure.active').waitFor();
+  await page.goto('https://test.invalid/high-school?subject=国語');await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#mode-note').innerText(),/選び直してください/);
   assert.match(await page.locator('#available').innerText(),/選択中：0問/);
   assert(await page.locator('#start').isDisabled());
