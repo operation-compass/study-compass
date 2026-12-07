@@ -493,3 +493,34 @@ test('Showa sections separate reviewed prewar questions and preserve old study l
    }
  }
 });
+
+
+test('capacity health reports exact upstream UTF-16 chars and approved count without raw questions',async()=>{
+  const row=['capacity-health-1','1','社会','中1','歴史','古代','4択','非公開にする必要のない公開問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  const csv=HEADER+'\n'+row+'\n';
+  const res=await probe(new Response(csv),'/api/question-capacity.json');
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  const data=await res.json();
+  assert.deepEqual(data,{schema:1,csv_chars:csv.length,limit_chars:4194304,warning_ratio:0.8,utilization:csv.length/4194304,status:'ok',question_count:1});
+  assert(!JSON.stringify(data).includes('capacity-health-1'));
+});
+test('capacity health warns at 80 percent and fails closed over the limit',async()=>{
+  const limit=4194304;
+  const row=['capacity-warning','1','社会','中1','歴史','古代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明'.repeat(Math.ceil(limit*0.82/2)),'https://example.org'].join(',');
+  const csv=HEADER+'\n'+row+'\n';
+  assert(csv.length>=limit*0.8&&csv.length<limit);
+  const warn=await probe(new Response(csv),'/api/question-capacity.json');
+  assert.equal(warn.status,200);assert.equal((await warn.json()).status,'warning');
+  const over=await probe(new Response(csv+'x'.repeat(limit-csv.length+1)),'/api/question-capacity.json');
+  assert.equal(over.status,503);
+  const data=await over.json();
+  assert.equal(data.status,'over_limit');assert.equal(data.csv_chars,limit+1);assert.equal(data.question_count,null);
+});
+test('capacity health rejects malformed, duplicated and unavailable upstream data',async()=>{
+  const row=['capacity-duplicate','1','社会','中1','歴史','古代','4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'].join(',');
+  for(const upstream of [new Response('invalid'),new Response(HEADER+'\n'+row+'\n'+row+'\n'),new Response('denied',{status:403})]){
+    const res=await probe(upstream,'/api/question-capacity.json');
+    assert.equal(res.status,503);assert.deepEqual(await res.json(),{schema:1,status:'unavailable'});
+  }
+});
