@@ -359,6 +359,25 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.locator('#mark-question').getAttribute('aria-pressed'),'false');
   assert(await fit(),'scoped quiz overflow '+width);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['preview-1'].correct),true);
+
+  // Normal configured entry now scopes delivery automatically; the client still
+  // owns the display-range matching and history-based question selection.
+  const configured=new URLSearchParams({subject:'社会',from:'configure',major:'all',unit:'all',count:'all',mode:'normal'});
+  configured.append('range',JSON.stringify(['歴史','原始・古代','旧石器時代']));
+  configured.append('range',JSON.stringify(['歴史','原始・古代','縄文時代']));
+  await page.goto('https://test.invalid/study.html?'+configured);
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id)),['preview-1','preview-2','preview-3','preview-4']);
+  assert.match(await page.locator('#progress').innerText(),/1 \/ 4/);
+  assert.equal(await page.locator('#question').innerText(),'preview-1');
+  await page.locator('#back').click();
+  await page.waitForURL('**/high-school?*');
+  assert.equal(new URL(page.url()).searchParams.get('subject'),'社会');
+  configured.set('mode','unseen');
+  await page.goto('https://test.invalid/study.html?'+configured);
+  assert.match(await page.locator('#progress').innerText(),/1 \/ 3/);
+  assert.equal(await page.locator('#question').innerText(),'preview-2');
+  assert(await fit(),'configured subject quiz overflow '+width);
+  console.log('PASS configured subject delivery, multi-range and unseen history at '+width+'px');
   console.log('PASS actual scoped Worker quiz route, history, skip, review, bookmark and payload isolation at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
