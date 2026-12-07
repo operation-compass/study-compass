@@ -14,7 +14,8 @@ assert.equal(paleolithic.note_url,'https://note.com/shirunoera/n/nd18549cbf263')
 assert.deepEqual(rows.filter(r=>r.article_published).map(r=>r.article_id).sort(),['EDIT-0002','EDIT-0010']);
 const independent=rows.find(r=>r.article_id===null);
 const videoRow=rows.find(r=>r.video_url);
-assert(rows.length>=23,'protect existing published units');
+assert(rows.length>=27,'protect existing and newly added published units');
+for(const id of ['LESSON-HIS-0021','LESSON-HIS-0022','LESSON-HIS-0023','LESSON-HIS-0024'])assert(rows.some(r=>r.lesson_id===id),'new lesson missing '+id);
 assert(genko&&genko.cover_url&&genko.cover_web_url&&independent&&videoRow);
 const origin='https://test.invalid';
 const url=r=>origin+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
@@ -77,16 +78,22 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
    assert.equal(await page.locator('.points li').count(),r.points.length);
    assert.equal(await page.locator('.terms dt').count(),r.terms.length);
    assert.equal(await page.locator('.exam li').count(),r.exam_points.length);
-   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),['01 / BASIC KNOWLEDGE','02 / STUDY DRILL','03 / EDITORIAL','04 / WEB LESSON']);
-   assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['#basics','#drill','#editorial','#video']);
-   assert.deepEqual(await page.locator('.detail-layout>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['basics','drill','editorial','video']);
+   const hasArticle=!!r.article_published,hasVideo=!!r.video_url;
+   const mediaIds=[...(hasVideo?['video']:[]),...(hasArticle?['editorial']:[])];
+   assert.deepEqual(await page.locator('.panel .section-label').allTextContents(),[...(hasVideo?['WATCH / WEB LESSON']:[]),...(hasArticle?['READ / EDITORIAL']:[]),'01 / BASIC KNOWLEDGE','02 / STUDY DRILL']);
+   assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),[...mediaIds.map(id=>'#'+id),'#basics','#drill']);
+   assert.deepEqual(await page.locator('.detail-layout>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['basics','drill']);
+   assert.equal(await page.locator('.detail-layout>.media-lead').count(),mediaIds.length?1:0);
+   assert.deepEqual(await page.locator('.media-lead>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),mediaIds);
+   if(mediaIds.length)assert(await page.evaluate(()=>document.querySelector('.media-lead').compareDocumentPosition(document.querySelector('#basics'))&Node.DOCUMENT_POSITION_FOLLOWING),'media must precede basics');
+   assert.equal(await page.locator('.supplement-pending').count(),0);
+   if(mediaIds.length)assert(await page.evaluate(()=>document.querySelector('.media-lead').getBoundingClientRect().bottom<=document.querySelector('#basics').getBoundingClientRect().top+1),'media must visually precede basics '+width);
    assert.equal(await page.locator('.detail-layout').evaluate(e=>getComputedStyle(e).display),width<=700?'flex':'grid');
    for(const b of await page.locator('.section-nav a, .practice-choices a').evaluateAll(nodes=>nodes.map(a=>({height:a.getBoundingClientRect().height,width:a.getBoundingClientRect().width}))))assert(b.height>=44&&b.width>=44,'small tap target '+width);
    await page.locator('.section-nav a[href="#drill"]').click();assert.equal(new URL(page.url()).hash,'#drill');
    assert.equal(await page.locator('.unit-nav a').count(),(i>0?1:0)+(i<rows.length-1?1:0));
-   if(r.article_id===null){assert.equal(await note().count(),0);assert.match(await page.locator('#editorial').innerText(),/特集記事は準備中/)}
-   else if(r.article_published){assert.equal(await note().count(),1);assert.equal(await note().getAttribute('href'),r.note_url);assert.equal(await note().getAttribute('target'),'_blank');assert.equal(await note().getAttribute('rel'),'noopener noreferrer')}
-   else {assert.equal(await note().count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.match(await page.locator('#editorial').innerText(),/掲載確認中/)}
+   if(hasArticle){assert.equal(await note().count(),1);assert.equal(await note().getAttribute('href'),r.note_url);assert.equal(await note().getAttribute('target'),'_blank');assert.equal(await note().getAttribute('rel'),'noopener noreferrer')}
+   else {assert.equal(await note().count(),0);assert.equal(await page.locator('#editorial').count(),0);assert.equal(await page.locator('.article-cover img').count(),0);assert.equal(await page.locator('.section-nav a[href="#editorial"]').count(),0)}
    if(r===kofun||r===paleolithic){assert.equal(await page.locator('#editorial h3').innerText(),r.article_title||r.title);await loadCover();await page.waitForFunction(()=>{const p=document.querySelector('.article-cover img');return p&&p.complete&&p.naturalWidth>0});}
    assert.equal(await page.locator('iframe').count(),0);
    if(r.video_url){
@@ -95,13 +102,13 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
     const embed='https://www.youtube-nocookie.com/embed/'+new URL(r.video_url).searchParams.get('v');
     assert.equal(await page.locator('.video-frame').getAttribute('src'),embed);
     assert(!requests.slice(0,before).some(v=>v===embed),'embed requested before click');
-   }else assert.match(await page.locator('#video').innerText(),/動画解説は準備中/);
+   }else {assert.equal(await page.locator('#video').count(),0);assert.equal(await page.locator('.section-nav a[href="#video"]').count(),0)}
    if(r.cover_url&&r.article_published){
     assert.equal(await page.locator('.article-cover img').getAttribute('src'),new URL(r.cover_web_url||r.cover_url,origin).href);
     assert.equal(await page.locator('.article-cover img').getAttribute('alt'),r.cover_alt);
     assert.equal(await page.locator('.article-cover img').getAttribute('referrerpolicy'),'no-referrer');
     assert.equal(await page.locator('.article-cover figcaption').count(),1);
-   }else if(r.article_id!==null)assert.equal(await page.locator('.editorial-mark').count(),1);
+   }else assert.equal(await page.locator('.editorial-mark').count(),hasArticle?1:0);
    const links=await quiz().evaluateAll(nodes=>nodes.map(a=>{const u=new URL(a.href);return [u.searchParams.get('count'),u.searchParams.get('range'),u.searchParams.get('subject')]}));
    const expected=n?[...[5,10,20].filter(k=>n>=k).map(String),'all']:[];
    assert.deepEqual(links,expected.map(k=>[k,pathOf(r),'社会']));
@@ -136,7 +143,12 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   lessons={...source,lessons:source.lessons.map(r=>r===rows[0]?{...r,web_enabled:false}:r)};
   await open(rows[0]);assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await note().count(),0);assert.equal(await quiz().count(),0);
   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:false}:r)};
-  await open(genko);assert.equal(await note().count(),0);assert.match(await page.locator('.unavailable').innerText(),/掲載確認中/);
+  await open(genko);assert.equal(await note().count(),0);assert.equal(await page.locator('#editorial').count(),0);assert.equal(await page.locator('.section-nav a[href="#editorial"]').count(),0);
+  // Both media types must be ordered video first, then article, then basics.
+  lessons={...source,lessons:source.lessons.map(r=>r===paleolithic?{...r,video_url:videoRow.video_url}:r)};
+  await open(paleolithic);assert.deepEqual(await page.locator('.media-lead>.panel').evaluateAll(nodes=>nodes.map(a=>a.id)),['video','editorial']);
+  assert.deepEqual(await page.locator('.section-nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),['#video','#editorial','#basics','#drill']);
+  assert.equal(await page.locator('iframe').count(),0);assert(await fit(),'dual media overflow '+width);
   // An independent video can be added without an article.
   const videoId='abcdefghijk';
   lessons={...source,lessons:source.lessons.map(r=>r===independent?{...r,video_url:'https://www.youtube.com/watch?v='+videoId}:r)};
