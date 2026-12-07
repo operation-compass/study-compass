@@ -169,7 +169,7 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
         <span class="study-guide-kicker" lang="en">STUDY GUIDE</span>
         <h2 id="study-guide-title">単元別解説</h2>
         <p id="study-guide-copy">読む。理解する。問題を解く。</p>
-        <p id="study-guide-scope">掲載中：社会・歴史</p>
+        <p id="study-guide-scope">掲載中：社会・歴史／地理・公民（一部）</p>
       </div>
       <span class="study-guide-action" id="study-guide-action">解説一覧へ <span aria-hidden="true">→</span></span>
     </a>
@@ -429,7 +429,7 @@ function renderRange(){
     const progress=document.createElement("div");progress.className="unit-progress";rangeControls.push({input,keys,count,node,progress});
     input.addEventListener("change",()=>{for(const key of keys)input.checked?chosen.add(key):chosen.delete(key);refreshCount();saveRange()});
     block.append(row,progress);
-    if(subject==="社会"&&node.path.length===3&&node.path[0]==="歴史"&&node.path[2]!=="分類確認中"&&node.path[1]!=="その他（分類確認中）"){const a=document.createElement("a");a.href="/lessons.html?"+new URLSearchParams({chapter:node.path[1],section:node.path[2]});a.textContent="単元解説へ →";a.setAttribute("aria-label",node.path[2]+"の解説へ");a.style.cssText="display:inline-flex;align-items:center;min-height:44px;margin-left:32px;color:var(--wine);font-size:13px;font-weight:650";block.append(a)}
+    if(subject==="社会"&&node.path.length===3&&(node.path[0]==="歴史"||JSON.stringify(node.path)===JSON.stringify(["地理","世界と日本の姿","地球儀と地図"])||JSON.stringify(node.path)===JSON.stringify(["公民","民主政治","国会"]))&&node.path[2]!=="分類確認中"&&node.path[1]!=="その他（分類確認中）"){const a=document.createElement("a");const p=new URLSearchParams({chapter:node.path[1],section:node.path[2]});if(node.path[0]!=="歴史")p.set("major",node.path[0]);a.href="/lessons.html?"+p;a.textContent="単元解説へ →";a.setAttribute("aria-label",node.path[2]+"の解説へ");a.style.cssText="display:inline-flex;align-items:center;min-height:44px;margin-left:32px;color:var(--wine);font-size:13px;font-weight:650";block.append(a)}
     if(node.children.length){
       const children=document.createElement("div");children.className="range-children";children.hidden=true;
       const toggle=document.createElement("button");toggle.type="button";toggle.className="range-toggle";toggle.textContent="＋";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label",name.textContent+"の単元を展開");

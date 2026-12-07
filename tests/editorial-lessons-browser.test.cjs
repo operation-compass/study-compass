@@ -14,11 +14,13 @@ assert.equal(paleolithic.note_url,'https://note.com/shirunoera/n/nd18549cbf263')
 assert.deepEqual(rows.filter(r=>r.article_published).map(r=>r.article_id).sort(),['EDIT-0002','EDIT-0010']);
 const independent=rows.find(r=>r.article_id===null);
 const videoRow=rows.find(r=>r.video_url);
-assert(rows.length>=27,'protect existing and newly added published units');
+assert(rows.length>=29,'protect history and new social lessons');
+const geo=rows.find(r=>r.lesson_id==="LESSON-GEO-0001"),civ=rows.find(r=>r.lesson_id==="LESSON-CIV-0001");
+assert(geo?.major==="地理"&&civ?.major==="公民");
 for(const id of ['LESSON-HIS-0021','LESSON-HIS-0022','LESSON-HIS-0023','LESSON-HIS-0024'])assert(rows.some(r=>r.lesson_id===id),'new lesson missing '+id);
 assert(genko&&genko.cover_url&&genko.cover_web_url&&independent&&videoRow);
 const origin='https://test.invalid';
-const url=r=>origin+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section});
+const url=r=>origin+'/lessons.html?'+new URLSearchParams({chapter:r.display_chapter,section:r.display_section,...(r.major&&r.major!=="歴史"?{major:r.major}:{})});
 const pathOf=r=>JSON.stringify([r.major,r.display_chapter,r.display_section]);
 const key=r=>r.lesson_id||r.article_id;
 assert.equal(new Set(rows.map(key)).size,rows.length);
@@ -66,7 +68,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   assert.deepEqual(await page.locator('.card .unit-title').allTextContents(),rows.map(r=>r.display_section));
   assert.deepEqual(await page.locator('.card-index').allTextContents(),rows.map((_,i)=>String(i+1).padStart(2,'0')));
   assert.equal(await page.locator('.card-body .button').count(),rows.length);
-  assert.equal(await page.locator('.chapter-nav a').count(),new Set(rows.map(r=>r.display_chapter)).size);
+  assert.equal(await page.locator('.chapter-nav a').count(),new Set(rows.map(r=>JSON.stringify([r.major,r.display_chapter]))).size);
   for(const grid of await page.locator('.grid').all())assert.equal(await grid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width<=540?1:2);
   assert(await fit(),'list overflow '+width);
   await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1','{"answers":{"existing":{"correct":true}}}'));
@@ -140,6 +142,8 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   // Missing but catalogued unit, unknown unit, and explicitly disabled unit.
   await open(missing);await quiz().first().waitFor();assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await quiz().count(),1);
   await open({...missing,display_section:'存在しない単元'});assert.equal(await quiz().count(),0);
+  await open({...geo,major:"公民"});assert.match(await page.locator("#page-title").innerText(),/準備中/);assert.equal(await quiz().count(),0);
+  await open({...civ,major:"地理"});assert.match(await page.locator("#page-title").innerText(),/準備中/);assert.equal(await quiz().count(),0);
   lessons={...source,lessons:source.lessons.map(r=>r===rows[0]?{...r,web_enabled:false}:r)};
   await open(rows[0]);assert.match(await page.locator('#page-title').innerText(),/準備中/);assert.equal(await note().count(),0);assert.equal(await quiz().count(),0);
   lessons={...source,lessons:source.lessons.map(r=>r===genko?{...r,article_published:false}:r)};
@@ -174,6 +178,15 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   await page.getByRole('button',{name:'原始・古代の単元を展開',exact:true}).click();
   await page.getByRole('link',{name:'縄文時代の解説へ',exact:true}).click();await ready();
   assert.equal(await page.locator('#page-title').innerText(),'縄文時代');
+  for(const r of [geo,civ]){
+   await page.goto(origin+'/high-school');await page.locator('[data-subject="社会"]').click();
+   await page.getByRole('button',{name:r.major+'の単元を展開',exact:true}).click();
+   await page.getByRole('button',{name:r.display_chapter+'の単元を展開',exact:true}).click();
+   await page.getByRole('link',{name:r.display_section+'の解説へ',exact:true}).click();await ready();await drillReady();
+   assert.equal(await page.locator('#page-title').innerText(),r.display_section);
+   assert.equal(new URL(page.url()).searchParams.get('major'),r.major);
+   assert.deepEqual(await quiz().evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('range'))),[pathOf(r),pathOf(r),pathOf(r),pathOf(r)]);
+  }
   assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),history);
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS '+width+'px: '+rows.length+' lessons and failure fixtures');
