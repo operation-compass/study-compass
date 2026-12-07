@@ -2199,6 +2199,32 @@ export default {
       }
     }
 
+    // Phase 1: exact source-unit JSON. Existing study routes are unchanged.
+    // Upstream remains a single approved CSV; this endpoint reduces client payload only.
+    if (request.method === "GET" && url.pathname === "/api/unit-questions.json") {
+      const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+      const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
+      const keys=["subject","grade","major","minor"];
+      const scope=Object.fromEntries(keys.map(k=>[k,url.searchParams.get(k)]));
+      if(keys.some(k=>url.searchParams.getAll(k).length!==1||!scope[k]||scope[k].length>128||scope[k]!==scope[k].trim()) ||
+         !["国語","数学","英語","理科","社会"].includes(scope.subject)){
+        return reply({error:"Specify one exact subject, grade, major and minor"},400);
+      }
+      try {
+        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        if(!upstream.ok)throw Error("Public data unavailable");
+        const csv=await upstream.text();
+        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
+        // Validate every row before filtering; an invalid unrelated row must also fail closed.
+        const approved=parsePublicCsv(csv);
+        const questions=approved.filter(q=>q.subject===scope.subject&&q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)
+          .map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}));
+        return reply({schema:1,scope,questions});
+      } catch (_) {
+        return reply({error:"Published unit unavailable"},503);
+      }
+    }
+
     // Only the separately reviewed WEB QUESTIONS publication sheet is readable here.
     if (request.method === "GET" && url.pathname === "/api/questions.csv") {
       const urlCsv = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
