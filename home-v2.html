@@ -231,7 +231,7 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
       <button type="button" data-mode="normal" aria-pressed="true">通常</button><button type="button" data-mode="wrong" aria-pressed="false">間違い</button><button type="button" data-mode="unseen" aria-pressed="false">未回答</button><button type="button" data-mode="marked" aria-pressed="false">チェック</button>
     </div><p id="mode-note" class="note"></p>
     <div class="range-toolbar"><strong>分野・単元を選ぶ</strong><div><button type="button" id="range-all">全選択</button><button type="button" id="range-none">全解除</button></div></div>
-    <p class="note" id="available" aria-live="polite"></p><p id="unit-progress-note" class="note">学習済み・正答率はこの端末の最新回答から集計します。</p>
+    <p class="note" id="available" aria-live="polite"></p><button id="configure-retry" type="button" class="back" hidden>公開問題を再取得</button><p id="unit-progress-note" class="note">学習済み・正答率はこの端末の最新回答から集計します。</p>
     <div id="range-tree" aria-label="出題範囲"></div>
     <p class="hint">分野を開いて単元を複数選択できます。回答結果はこの端末に記録されます。</p>
     <div class="startbar"><div class="startbar-inner">
@@ -388,6 +388,7 @@ function unitProgress(questions,history){
 const rangeStorageKey=()=> "shirunoera.range."+(subject==="国語"?"jp-v2":"v1")+"."+subject;
 let japaneseRangeNeedsReview=false;
 function saveRange(){
+  if(catalogState!=="ready"||!subject)return;
   try{localStorage.setItem(rangeStorageKey(),JSON.stringify({ranges:compactSelection(tree,chosen),amount,mode,all:chosen.size===leafNodes(tree).length}))}catch(e){}
 }
 function restoreRange(){
@@ -473,22 +474,46 @@ function updateCatalogUI(){
   const total=subjects.reduce((n,s)=>n+totalFor(taxonomy,s),0);
   status.textContent=catalogState==="ready"?"公開済みの5教科："+total+"問":catalogState==="loading"?"最新の公開問題を確認しています…":"公開問題数を取得できませんでした。学習記録は保持されています。";
   retry.hidden=catalogState!=="error";fallback.hidden=catalogState!=="error";
-  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState!=="ready"||n===0;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?n+"問":"準備中"):"—"});
+  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?n+"問":"準備中"):"—"});
 }
+function updateConfiguredSubject(){
+  if(!subject)return;
+  const ready=catalogState==="ready",retry=byId("configure-retry");
+  retry.hidden=catalogState!=="error";
+  for(const control of document.querySelectorAll("[data-mode],#range-all,#range-none"))control.disabled=!ready;
+  if(ready){
+    tree=selectionTree([...catalogById.values()],subject);
+    restoreRange();renderRange();return;
+  }
+  tree=[];chosen=new Set();rangeControls=[];
+  byId("range-tree").replaceChildren();
+  byId("mode-note").textContent="公開問題を確認してから出題条件を選べます。";
+  byId("available").textContent=catalogState==="loading"?"最新の公開問題を読み込んでいます…":"公開問題数を取得できませんでした。再取得してください。";
+  byId("sticky-count").textContent="公開問題数：未確認";
+  for(const btn of document.querySelectorAll("[data-n]")){btn.disabled=true;btn.setAttribute("aria-pressed","false")}
+  byId("start").disabled=true;
+  byId("start").textContent=catalogState==="loading"?"公開問題を確認中…":"公開問題を再取得してください";
+}
+function openSubject(value){
+  if(!subjects.includes(value))return;
+  subject=value;amount="10";mode="normal";
+  byId("home").classList.add("hidden");byId("configure").classList.add("active");byId("subject-title").textContent=subject+"の一問一答";
+  updateConfiguredSubject();window.scrollTo(0,0);
+}
+let catalogRequestInFlight=false;
 async function loadCatalog(){
-  catalogState="loading";updateCatalogUI();
+  if(catalogRequestInFlight)return;
+  catalogRequestInFlight=true;catalogState="loading";updateCatalogUI();updateConfiguredSubject();
   try{
     const res=await fetch("/api/question-catalog.json?display=2",{cache:"no-store",signal:AbortSignal.timeout(10000)});
     if(!res.ok)throw Error("catalog unavailable");
     const next=buildCatalog(await res.json());taxonomy=next.units;catalogById=next.byQuestion;catalogState="ready";
   }catch(e){catalogState="error";taxonomy=Object.create(null);catalogById=new Map()}
-  updateCatalogUI();document.dispatchEvent(new Event("shirunoera-catalog"));
-  if(catalogState==="ready"){const requested=new URLSearchParams(location.search).get("subject");if(subjects.includes(requested)&&!subject){const btn=[...document.querySelectorAll("[data-subject]")].find(b=>b.dataset.subject===requested);if(btn&&!btn.disabled)btn.click()}}
+  finally{catalogRequestInFlight=false}
+  updateCatalogUI();updateConfiguredSubject();document.dispatchEvent(new Event("shirunoera-catalog"));
 }
 document.querySelectorAll("[data-subject]").forEach(btn=>btn.addEventListener("click",()=>{
- if(btn.disabled||catalogState!=="ready")return;
- subject=btn.dataset.subject;amount="10";mode="normal";byId("home").classList.add("hidden");byId("configure").classList.add("active");byId("subject-title").textContent=subject+"の一問一答";
- tree=selectionTree([...catalogById.values()],subject);restoreRange();renderRange();window.scrollTo(0,0)
+ if(btn.disabled)return;openSubject(btn.dataset.subject)
 }));
 document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{mode=btn.dataset.mode;refreshCount();saveRange()}));
 byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).map(l=>selectionKey(l.path)));refreshCount();saveRange()});
@@ -497,6 +522,9 @@ byId("back").addEventListener("click",()=>{byId("configure").classList.remove("a
 document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=btn.dataset.n;refreshCount();saveRange()}));
 byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
 byId("catalog-retry").addEventListener("click",loadCatalog);
+byId("configure-retry").addEventListener("click",loadCatalog);
+const requestedSubject=new URLSearchParams(location.search).get("subject");
+if(subjects.includes(requestedSubject))openSubject(requestedSubject);
 loadCatalog();
 </script>
 <script>
