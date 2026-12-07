@@ -182,7 +182,7 @@ const original=new URL(genko.cover_url,origin).href,light=new URL(genko.cover_we
   feedStatus=200;feed={...countFixture,counts:[...countFixture.counts,countFixture.counts[0]]};await open(rows[0]);await drillReady();assert.match(await page.locator('#drill').innerText(),/公開問題数を確認できません/);assert.equal(await quiz().count(),0);
   feed=countFixture;lessonStatus=503;await open(rows[0]);assert.match(await page.locator('#status').innerText(),/解説データを取得できません/);
   lessonStatus=200;
-  await page.goto(origin+'/high-school');await page.locator('[data-subject="社会"]').click();
+  await page.goto(origin+'/high-school');await page.locator('[data-subject="社会"]').click();await page.waitForFunction(()=>document.querySelector('#catalog-status').dataset.state==='ready');
   await page.getByRole('button',{name:'歴史の単元を展開',exact:true}).click();
   await page.getByRole('button',{name:'原始・古代の単元を展開',exact:true}).click();
   await page.getByRole('link',{name:'縄文時代の解説へ',exact:true}).click();await ready();
