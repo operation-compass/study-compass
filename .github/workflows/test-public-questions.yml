@@ -8,6 +8,7 @@ on:
       - 'tests/multi-unit-browser.test.cjs'
       - 'scripts/benchmark-scoped-feed.cjs'
       - 'scripts/audit-public-page-performance.cjs'
+      - 'scripts/audit-public-browser-performance.cjs'
       - 'home-v2.html'
       - 'lessons.html'
       - 'assets/editorial/lessons.json'
@@ -93,6 +94,11 @@ jobs:
           node-version: '22'
       - name: Measure public resources without changing production
         run: node scripts/audit-public-page-performance.cjs
+      - name: Measure browser readiness on public pages
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/shirunoera-perf" --no-save --no-package-lock playwright-core@1.56.1
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-perf/node_modules/playwright-core" node scripts/audit-public-browser-performance.cjs
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
