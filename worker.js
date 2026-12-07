@@ -2175,6 +2175,25 @@ export default {
       return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
+    // Read-only capacity health for the approved feed. No private rows, identifiers or content.
+    if (request.method === "GET" && url.pathname === "/api/question-capacity.json") {
+      const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+      try {
+        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        if(!upstream.ok)throw Error("Public data unavailable");
+        const csv=await upstream.text();
+        const chars=csv.length;
+        const limit=MAX_PUBLIC_CSV_CHARS;
+        const utilization=chars/limit;
+        const metrics={schema:1,csv_chars:chars,limit_chars:limit,warning_ratio:0.8,utilization};
+        if(chars>limit)return new Response(JSON.stringify({...metrics,status:"over_limit",question_count:null}),{status:503,headers});
+        const approved=parsePublicCsv(csv);
+        return new Response(JSON.stringify({...metrics,status:utilization>=0.8?"warning":"ok",question_count:approved.length}),{headers});
+      } catch (_) {
+        return new Response(JSON.stringify({schema:1,status:"unavailable"}),{status:503,headers});
+      }
+    }
+
     // Public catalog for live subject/unit counts and exact learning-coverage denominators.
     // Use the same strict parser as the approved-only quiz. Do not expose private sheets.
     if (request.method === "GET" && ["/api/question-catalog.json","/api/question-catalog.csv"].includes(url.pathname)) {
