@@ -1,0 +1,1669 @@
+{
+  "schema": 1,
+  "release": "draft",
+  "scope": "暫定の照合対象のみ。正式全範囲の分母ではない。登録数は台帳値で本番公開数ではない。完全一致と要確認の別名のみ、意味の重複・未登録0問範囲は未監査。",
+  "counts": {
+    "数学": {
+      "total": 24,
+      "exact": 19,
+      "alias": 0,
+      "unwritten": 5
+    },
+    "理科": {
+      "total": 24,
+      "exact": 21,
+      "alias": 0,
+      "unwritten": 3
+    },
+    "英語": {
+      "total": 32,
+      "exact": 12,
+      "alias": 1,
+      "unwritten": 19
+    },
+    "国語": {
+      "total": 36,
+      "exact": 13,
+      "alias": 0,
+      "unwritten": 23
+    },
+    "公民": {
+      "total": 15,
+      "exact": 9,
+      "alias": 0,
+      "unwritten": 6
+    },
+    "地理": {
+      "total": 26,
+      "exact": 8,
+      "alias": 0,
+      "unwritten": 18
+    },
+    "歴史": {
+      "total": 27,
+      "exact": 27,
+      "alias": 0,
+      "unwritten": 0
+    }
+  },
+  "rows": [
+    {
+      "key": "数学｜データ｜データの活用",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-016",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜データ｜標本調査",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-017",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜三平方の定理",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-007",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜円",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-010",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜合同と証明",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-019",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜平面図形",
+      "registered": 58,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-013",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜相似",
+      "registered": 31,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-008",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜図形｜空間図形",
+      "registered": 32,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-014",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜数と式｜展開・因数分解",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-006",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜数と式｜平方根",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-005",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜数と式｜正負の数・文字式",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-012",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜数と式｜規則性",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "数学｜方程式｜一次方程式",
+      "registered": 39,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-001",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜方程式｜二次方程式",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-004",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜方程式｜割合",
+      "registered": 36,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "数学｜方程式｜文章題",
+      "registered": 32,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "数学｜方程式｜連立方程式",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-002",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜確率｜基本確率",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-011",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜確率｜場合の数",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-015",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜確率｜樹形図",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "数学｜関数｜一次関数",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-003",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜関数｜二次関数",
+      "registered": 31,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-009",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜関数｜反比例",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "MAT-018",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "数学｜関数｜比例・反比例",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "理科｜化学｜イオン・中和",
+      "registered": 32,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-007",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜化学｜元素・化学式",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-021",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜化学｜化学変化",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-004",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜化学｜気体",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-008",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜化学｜濃度",
+      "registered": 36,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-005",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜化学｜物質の性質",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "理科｜化学｜電気分解",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-018",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜地層",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-011",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜地震",
+      "registered": 37,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-002",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜天体",
+      "registered": 37,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-006",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜気象",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-016",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜火山",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-010",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜地学｜火成岩",
+      "registered": 37,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-017",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜物理｜光・音",
+      "registered": 36,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-013",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜物理｜力・運動",
+      "registered": 41,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-012",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜物理｜浮力",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-014",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜物理｜電流",
+      "registered": 34,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-003",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜物理｜電流・回路",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "理科｜物理｜電熱",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-019",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜生物｜人体・消化循環",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-015",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜生物｜植物・光合成",
+      "registered": 36,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-001",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜生物｜植物分類",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-020",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "理科｜生物｜生態系・分類",
+      "registered": 33,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "理科｜生物｜細胞・遺伝",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "SCI-009",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜be動詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-009",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜there is",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-008",
+        "status": "draft"
+      },
+      "state": "alias-review"
+    },
+    {
+      "key": "英語｜文法｜一般動詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-010",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜不定詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-013",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜不規則動詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-003",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜代名詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜仮定法",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜分詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-005",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜前置詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-004",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜助動詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜動名詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜受動態",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-002",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜名詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-007",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜命令文",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜接続詞",
+      "registered": 40,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜未来表現",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜比較",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-012",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜混合・基礎標準",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜現在完了",
+      "registered": 40,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜現在完了進行形",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜現在進行形",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-001",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜疑問詞",
+      "registered": 40,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜文法｜過去形",
+      "registered": 40,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-011",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜間接疑問",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": {
+        "id": "ENG-006",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "英語｜文法｜関係代名詞",
+      "registered": 35,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜英単語｜入試語彙",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜英単語｜入試頻出動詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜英単語｜副詞・接続詞・前置詞",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜英単語｜語彙・意味",
+      "registered": 229,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜英熟語｜基本熟語・表現",
+      "registered": 114,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜長文読解｜内容一致",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "英語｜長文読解｜時刻・資料読み取り",
+      "registered": 30,
+      "source": "4教科ID照合 S:U 30以上",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜古典｜古文",
+      "registered": 36,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜古典｜古文文法",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜古典｜古文読解",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-005",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜古典｜古語・歴史的仮名遣い",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-013",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜古典｜漢文",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-006",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜文法｜品詞",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-001",
+        "status": "candidate"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜文法｜接続語",
+      "registered": 40,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜文法｜敬語・語法",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-003",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜文法｜文法基礎",
+      "registered": 40,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜文法｜文節・文の成分",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-002",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜漢字｜入試対策漢字",
+      "registered": 50,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜漢字｜同訓異字",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜漢字｜同音異義語",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-012",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜漢字｜書き取り・文脈",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜漢字｜漢字の読み",
+      "registered": 65,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜漢字｜過去問実出題漢字",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜漢字｜頻出熟語・読み",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜表現｜文章構成",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜表現｜条件作文",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜表現｜理由・根拠記述",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜表現｜表現技法",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜表現｜要約・記述",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜ことわざ",
+      "registered": 40,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜四字熟語・実践",
+      "registered": 3,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-010",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜語彙｜四字熟語・意味",
+      "registered": 3,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-009",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜語彙｜慣用句",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜故事成語",
+      "registered": 39,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜熟語の構成",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜語句・熟語",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜読解頻出語",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜語彙｜類義語・対義語",
+      "registered": 31,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-004",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜読解｜小説・物語",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-008",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜読解｜詩・短歌・俳句",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-011",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜読解｜説明文・論説文",
+      "registered": 35,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": {
+        "id": "JPN-007",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "国語｜読解｜読解基礎",
+      "registered": 40,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "国語｜読解｜資料読解",
+      "registered": 30,
+      "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜国際社会｜国際協力",
+      "registered": 7,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜国際社会｜国際社会の仕組み",
+      "registered": 3,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜国際社会｜国際連合",
+      "registered": 34,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-009",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜持続可能な社会｜地球規模の課題",
+      "registered": 11,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜日本国憲法と人権｜基本的人権",
+      "registered": 39,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-001",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜日本国憲法と人権｜憲法の基本原則",
+      "registered": 5,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜民主政治｜三権分立",
+      "registered": 3,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜民主政治｜内閣",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-004",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜民主政治｜国会",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-003",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜民主政治｜地方自治",
+      "registered": 34,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-002",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜民主政治｜裁判所",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-005",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜経済と生活｜市場経済",
+      "registered": 34,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-006",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜経済と生活｜社会保障と労働",
+      "registered": 12,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜公民｜経済と生活｜財政と租税",
+      "registered": 8,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-007",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜公民｜経済と生活｜金融と経済",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "CIV-008",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜世界と日本の姿｜世界の姿",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界と日本の姿｜地球儀と地図",
+      "registered": 36,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-008",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜世界と日本の姿｜地理の基礎",
+      "registered": 2,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界と日本の姿｜日本の位置と領域",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の気候と生活｜世界の気候",
+      "registered": 35,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜アジア",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜アフリカ",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜オセアニア",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜ヨーロッパ",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜世界の産業と貿易",
+      "registered": 8,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜人口と社会",
+      "registered": 9,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜北アメリカ",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜世界の諸地域｜南アメリカ",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の地域的特色｜人口・都市",
+      "registered": 7,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の地域的特色｜産業",
+      "registered": 23,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の地域的特色｜自然災害・防災",
+      "registered": 9,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の地域的特色｜自然環境",
+      "registered": 27,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜中国・四国地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-007",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜中国地方",
+      "registered": 1,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜中部地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-005",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜九州地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-001",
+        "status": "published"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜北海道",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-003",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜東北地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-004",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜沖縄地方",
+      "registered": 2,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": null,
+      "state": "unwritten"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜近畿地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-006",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜地理｜日本の諸地域｜関東地方",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "GEO-002",
+        "status": "draft"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜中世｜宗教の成立と交流",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0023",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜中世｜室町時代",
+      "registered": 32,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0006",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜中世｜戦国時代",
+      "registered": 36,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0007",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜中世｜鎌倉時代",
+      "registered": 33,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "EDIT-0001",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜二つの世界大戦｜大正時代",
+      "registered": 43,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0012",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜二つの世界大戦｜昭和戦前",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0013",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜二つの世界大戦｜昭和戦前・戦中",
+      "registered": 40,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0014",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜原始・古代のまとめ",
+      "registered": 1,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0019",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜古代文明と交流",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0021",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜古墳時代",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0002",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜奈良時代",
+      "registered": 41,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0004",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜宗教の成立と交流",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0022",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜平安時代",
+      "registered": 36,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0005",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜弥生時代",
+      "registered": 36,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0001",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜旧石器時代",
+      "registered": 40,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "EDIT-0002",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜縄文時代",
+      "registered": 40,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "EDIT-0003",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜飛鳥〜奈良時代",
+      "registered": 31,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0018",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜原始・古代｜飛鳥時代",
+      "registered": 35,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0003",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜戦後・現代｜戦後の日本",
+      "registered": 32,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0015",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜戦後・現代｜戦後世界と日本",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0017",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜戦後・現代｜高度経済成長",
+      "registered": 33,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0016",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近世｜ヨーロッパの変化と大航海時代",
+      "registered": 30,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0024",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近世｜安土桃山時代",
+      "registered": 41,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0008",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近世｜江戸時代",
+      "registered": 45,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0009",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近代｜幕末・開国",
+      "registered": 40,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0010",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近代｜明治時代",
+      "registered": 57,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0011",
+        "status": "published-history"
+      },
+      "state": "exact"
+    },
+    {
+      "key": "社会｜歴史｜近代｜欧米の近代化",
+      "registered": 35,
+      "source": "社会ID照合 BK:BN（分類保留除外）",
+      "guide": {
+        "id": "LESSON-HIS-0020",
+        "status": "published-history"
+      },
+      "state": "exact"
+    }
+  ]
+}
