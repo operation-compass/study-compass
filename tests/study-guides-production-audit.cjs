@@ -17,6 +17,7 @@ const expected=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf
   for(const width of [390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:850}});
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const auditErrors=[];
    const goto=async path=>{const r=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});assert(r&&r.ok(),path+' HTTP '+r?.status())};
    const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
    await goto('/high-school');
@@ -40,14 +41,29 @@ const expected=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf
     assert(await fits(),'overflow '+width+' '+g.id);
     // Read-only learning check: open the scoped quiz, do not answer or save history.
     if(width===390){
-     await links.first().click();await page.locator('#quiz').waitFor({state:'visible',timeout:25000});
-     assert((await page.locator('#question').innerText()).trim().length>0,'empty question '+g.id);
-     const p=new URL(page.url()).searchParams;assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));
+     const href=await links.first().getAttribute('href');
+     let success=false;
+     for(let attempt=1;attempt<=3;attempt++){
+      const before=errors.length;
+      try{
+       const response=await page.goto(origin+href,{waitUntil:'domcontentloaded',timeout:45000});
+       const status=response?.status();
+       console.log('QUIZ_HTTP',g.id,attempt,status);
+       if(status===503||status===429){console.log('QUIZ_TRANSIENT',g.id,attempt,(await page.locator('body').innerText()).slice(0,160));if(attempt<3)await new Promise(r=>setTimeout(r,1000*attempt));continue}
+       assert(response?.ok(),'quiz HTTP '+status);
+       await page.locator('#quiz').waitFor({state:'visible',timeout:15000});
+       assert((await page.locator('#question').innerText()).trim().length>0,'empty question '+g.id);
+       const p=new URL(page.url()).searchParams;assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));
+       success=true;break;
+      }catch(e){console.log('QUIZ_DIAGNOSTIC',g.id,attempt,JSON.stringify({error:String(e).slice(0,400),url:page.url(),body:(await page.locator('body').innerText().catch(()=>'' )).slice(0,260),pageErrors:errors.slice(before)}));break}
+     }
+     if(!success)auditErrors.push(g.id);
     }
-    console.log('PASS LIVE',width,g.id,n);
+    console.log('GUIDE CHECK',width,g.id,n,auditErrors.includes(g.id)?'QUIZ FAIL':'PASS');
    }
    assert.deepEqual(errors,[],'browser page errors '+width);await ctx.close();
+   if(auditErrors.length){console.log('FAILED QUIZ UNITS',auditErrors.join(','));process.exitCode=1;}
   }
  }finally{await browser.close()}
- console.log('PASS all 18 production guides and mobile quiz entry checks');
+ if(!process.exitCode)console.log('PASS all production guides and mobile quiz entry checks');
 })().catch(e=>{console.error(e);process.exitCode=1});
