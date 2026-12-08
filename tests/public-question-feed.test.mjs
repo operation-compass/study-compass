@@ -597,7 +597,7 @@ test('scoped study fails closed for invalid scopes and invalid unrelated rows',a
 });
 
 
-test('configured normal navigation scopes all five subjects without changing question metadata or analytics',async()=>{
+test('configured normal navigation scopes all five subjects without changing question metadata or collecting traffic',async()=>{
   const subjects=['国語','数学','英語','理科','社会'];
   const csv=HEADER+'\n'+subjects.flatMap((subject,i)=>[1,2].map(n=>[
     'configured-'+i+'-'+n,'1',subject,'中1',subject==='社会'?'歴史':'分野',subject==='社会'?'旧石器時代':'単元'+n,'4択','問題','正解','誤答1','誤答2','誤答3','A','説明','https://example.org'
@@ -625,15 +625,14 @@ test('configured normal navigation scopes all five subjects without changing que
     const request=()=>new Request('https://study.example/study.html?'+query);
     const binding={...env,TRAFFIC_ANALYTICS:{writeDataPoint:p=>points.push(p)}};
     assert.equal((await worker.fetch(request(),binding)).status,200);
-    assert.equal(points.length,1);
-    assert.equal(points[0].blobs[2],'英語');
+    assert.equal(points.length,0);
     query.set('scope_preview','subject');
     assert.equal((await worker.fetch(request(),binding)).status,200);
-    assert.equal(points.length,1);
+    assert.equal(points.length,0);
     globalThis.fetch=async()=>new Response(csv+csv.split('\n')[1]+'\n');
     query.delete('scope_preview');
     assert.equal((await worker.fetch(request(),binding)).status,503);
-    assert.equal(points.length,1);
+    assert.equal(points.length,0);
   }finally{globalThis.fetch=original}
 });
 
