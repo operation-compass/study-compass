@@ -82,3 +82,12 @@ assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四�
 assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語・意味"]],"jp-v2")',ctx),true);
 assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語・実践"]],"jp-v2")',ctx),false);
 assert.equal(vm.runInContext('selectedRangeMatch(splitJapanese,[["語彙","四字熟語"]])',ctx),true);
+
+// Exact labels for six remaining social sections. No fuzzy matching or ID changes.
+assert.deepEqual(exactMap["地理 / 人口と社会"],["世界の諸地域","人口と社会"]);
+assert.deepEqual(exactMap["地理 / 世界の産業と貿易"],["世界の諸地域","世界の産業と貿易"]);
+assert.deepEqual(exactMap["地理 / 自然災害・防災"],["日本の地域的特色","自然災害・防災"]);
+assert.deepEqual(exactMap["公民 / 憲法の基本原則"],["日本国憲法と人権","憲法の基本原則"]);
+assert.deepEqual(exactMap["公民 / 三権分立"],["民主政治","三権分立"]);
+assert.deepEqual(exactMap["歴史 / 原始・古代のまとめ"],["原始・古代","原始・古代のまとめ"]);
+console.log('PASS six explicit social section aliases');
