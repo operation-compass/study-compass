@@ -21,6 +21,7 @@ assert.equal(u.pathname,'/study.html');
 assert.equal(u.searchParams.get('subject'),'数学');
 assert.equal(u.searchParams.get('range'),JSON.stringify(g.path));
 assert.equal(u.searchParams.get('count'),'5');
+assert.equal(u.searchParams.get('from'),'configure');
 assert.equal(u.searchParams.get('major'),'all');
 assert.equal(u.searchParams.get('unit'),'all');
 assert.equal(new URL(ctx.quizUrl(g,'all'),'https://test.invalid').searchParams.get('count'),'all');
@@ -31,7 +32,7 @@ assert.throws(()=>ctx.validate({...data,release:'public'}));
 const social={subject:'社会',path:['歴史','原始・古代','旧石器時代']};
 assert.equal(ctx.countFor({schema:1,questions:[{...q('s','社会','歴史','旧石器時代'),display_chapter:'原始・古代',display_section:'旧石器時代'}]},social),1);
 // Minimal DOM harness: exercise the real drill renderer, including failure and zero-count paths.
-class Element {constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.className='';}append(...nodes){this.children.push(...nodes)}}
+class Element {constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.className='';this.style={};}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(){}}
 ctx.document={createElement:tag=>new Element(tag)};
 const descendants=n=>[n,...n.children.flatMap(descendants)];
 const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
@@ -45,13 +46,21 @@ async function check(){
    ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>fixture('q'+i)),unrelated]})});
    const root=new Element('div');await ctx.drill(guide,root);
    assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0,guide.id);
-   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject)}
+   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject);assert.equal(p.get('from'),'configure')}
   }
   for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[fixture('dup'),fixture('dup')]})})]){
    ctx.fetch=fetcher;const root=new Element('div');await ctx.drill(guide,root);
    assert.equal(links(root).length,0,guide.id);assert(descendants(root).some(n=>n.textContent.includes('公開問題数を取得できません')));
   }
  }
+ let requests=0;
+ ctx.fetch=async()=>{requests++;if(requests===1)return {ok:false};return {ok:true,json:async()=>source}};
+ const retryRoot=new Element('div');await ctx.drill(g,retryRoot);
+ assert.equal(links(retryRoot).length,0);
+ const retry=descendants(retryRoot).find(n=>n.tag==='button'&&n.textContent==='問題数を再取得');assert(retry);
+ retry.onclick();await new Promise(r=>setImmediate(r));
+ assert.equal(links(retryRoot).length,1);assert.equal(requests,2);
+ assert(!descendants(retryRoot).some(n=>n.tag==='button'&&n.textContent==='問題数を再取得'));
  const root=new Element('div');await ctx.drill({subject:'国語',path:['古典','古文']},root);assert.equal(links(root).length,0);
  console.log('PASS study guides: schema, isolation, exact range, counts, fallback');
 }

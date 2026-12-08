@@ -309,7 +309,7 @@ function countFor(data,g){
   if(q.subject===g.subject&&JSON.stringify(path)===JSON.stringify(g.path))count++;
  }return count;
 }
-function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count)});p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
+function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
 function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
 function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
 function index(rows){
@@ -320,12 +320,20 @@ function index(rows){
  const grid=el("div",undefined,"guide-unit-list");for(const g of subset){const c=el("article",undefined,"panel");c.append(el("p",g.path.slice(0,-1).join(" / "),"small"),el("h3",g.path.at(-1)),el("p",g.title),link("単元解説を開く",guideUrl(g)));grid.append(c)}block.append(grid);root.append(block)}
 }
 async function drill(g,root){
- const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");p.append(status);root.append(p);
- try{if(g.subject==="国語")throw Error("display mapping not yet supported");const n=countFor(await get("/api/question-catalog.json?display=2"),g);
- status.textContent=n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。";
- if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));links.append(link("ALL（"+n+"問）",quizUrl(g,"all")));p.append(links)}
- }catch{status.textContent="公開問題数を取得できません。登録件数は表示せず、出題条件を選び直してください。"}
- p.append(link("高校入試の出題条件を選ぶ","/high-school"));
+ const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
+ async function refresh(){
+  status.textContent="公開問題数を確認中です。";actions.replaceChildren();
+  if(g.subject==="国語"){status.textContent="公開問題数を取得できません。分類対応の完了まで出題条件を選び直してください。";return}
+  try{
+   const n=countFor(await get("/api/question-catalog.json?display=2"),g);
+   status.textContent=n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。";
+   if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));links.append(link("ALL（"+n+"問）",quizUrl(g,"all")));actions.append(links)}
+  }catch{
+   status.textContent="公開問題数を取得できません。登録件数は表示せず、再取得または出題条件を選び直してください。";
+   const retry=el("button","問題数を再取得","button secondary");retry.type="button";retry.style.cursor="pointer";retry.onclick=()=>{retry.disabled=true;refresh()};actions.append(retry);
+  }
+ }
+ await refresh();
 }
 function detail(g){
  $("heading").textContent=g.path.at(-1);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path].join(" / ");document.title=g.path.at(-1)+"｜単元別解説｜SHIRUNOERA";
