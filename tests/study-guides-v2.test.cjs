@@ -26,6 +26,7 @@ assert.equal(u.searchParams.get('unit'),'all');
 assert.equal(new URL(ctx.quizUrl(g,'all'),'https://test.invalid').searchParams.get('count'),'all');
 assert.throws(()=>ctx.validate({...data,guides:[...rows,rows[0]]}));
 assert.throws(()=>ctx.validate({...data,guides:[{...rows[0],checks:[]}]}));
+assert.throws(()=>ctx.validate({...data,release:'draft'}));
 assert.throws(()=>ctx.validate({...data,release:'public'}));
 const social={subject:'社会',path:['歴史','原始・古代','旧石器時代']};
 assert.equal(ctx.countFor({schema:1,questions:[{...q('s','社会','歴史','旧石器時代'),display_chapter:'原始・古代',display_section:'旧石器時代'}]},social),1);
