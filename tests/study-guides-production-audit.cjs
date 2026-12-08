@@ -1,0 +1,53 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
+const origin='https://shirunoera.occompass-info.workers.dev';
+const expected=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
+(async()=>{
+ const get=async path=>{const r=await fetch(origin+path,{signal:AbortSignal.timeout(30000),redirect:'error',cache:'no-store'});assert(r.ok,path+' HTTP '+r.status);return r};
+ const live=await (await get('/assets/editorial/guides-v2.json')).json();
+ assert.deepEqual(live,expected,'deployed guide data mismatch');
+ const catalog=await (await get('/api/question-catalog.json?display=2')).json();
+ assert.equal(catalog.schema,1);assert(Array.isArray(catalog.questions));
+ const ids=new Set();for(const q of catalog.questions){assert(q.id&&!ids.has(q.id));ids.add(q.id)}
+ const counts=new Map(expected.guides.map(g=>[g.id,catalog.questions.filter(q=>q.subject===g.subject&&JSON.stringify([q.major,q.minor])===JSON.stringify(g.path)).length]));
+ console.log('LIVE_COUNTS',JSON.stringify(Object.fromEntries(counts)));
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ try{
+  for(const width of [390,1280]){
+   const ctx=await browser.newContext({viewport:{width,height:850}});
+   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const goto=async path=>{const r=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});assert(r&&r.ok(),path+' HTTP '+r?.status())};
+   const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+   await goto('/high-school');
+   const entry=page.locator('#shared-guide-entry');assert(await entry.isVisible());
+   assert(await page.locator('a.study-guide-link[href="/lessons.html"]').isVisible());
+   await entry.click();await page.locator('.guide-unit-list article').first().waitFor();
+   assert.equal(await page.locator('.guide-unit-list article').count(),expected.guides.length);
+   assert(await fits(),'index overflow '+width);
+   for(const g of expected.guides){
+    await goto('/study-guides.html?'+new URLSearchParams({id:g.id}));
+    await page.locator('#basics').waitFor();
+    await page.waitForFunction(()=>{const p=document.querySelector('#practice');return p&&!p.innerText.includes('公開問題数を確認中')},{},{timeout:25000});
+    assert.equal(await page.locator('#heading').innerText(),g.path.at(-1));
+    assert.equal(await page.locator('#drill details').count(),5);
+    const n=counts.get(g.id);assert(n>=30,'approved count below 30 '+g.id);
+    assert.match(await page.locator('#practice').innerText(),new RegExp('公開問題 '+n+'問'));
+    const links=page.locator('a[href^="/study.html?"]');assert.equal(await links.count(),4);
+    for(const href of await links.evaluateAll(a=>a.map(x=>x.href))){const p=new URL(href).searchParams;assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path))}
+    await page.locator('#drill details summary').first().click();
+    assert(await page.locator('#drill details p').first().isVisible());
+    assert(await fits(),'overflow '+width+' '+g.id);
+    // Read-only learning check: open the scoped quiz, do not answer or save history.
+    if(width===390){
+     await links.first().click();await page.locator('#quiz').waitFor({state:'visible',timeout:25000});
+     assert((await page.locator('#question').innerText()).trim().length>0,'empty question '+g.id);
+     const p=new URL(page.url()).searchParams;assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));
+    }
+    console.log('PASS LIVE',width,g.id,n);
+   }
+   assert.deepEqual(errors,[],'browser page errors '+width);await ctx.close();
+  }
+ }finally{await browser.close()}
+ console.log('PASS all 18 production guides and mobile quiz entry checks');
+})().catch(e=>{console.error(e);process.exitCode=1});
