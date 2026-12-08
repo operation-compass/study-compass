@@ -44,7 +44,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     assert.equal(await quiz().count(),g.subject==='国語'?0:4);
     for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
      const p=new URL(href).searchParams;
-     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));
+     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');
     }
     const first=page.locator('#drill details').first();
     assert.equal(await first.getAttribute('open'),null);
