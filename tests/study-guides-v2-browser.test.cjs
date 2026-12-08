@@ -1,0 +1,64 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
+const html=fs.readFileSync('study-guides.html','utf8');
+const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
+const origin='https://test.invalid';
+const rows=source.guides;
+const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
+const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:{})})))};
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+ try{
+  for(const width of [320,360,390,768,1280]){
+   const context=await browser.newContext({viewport:{width,height:850}});
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   let feedStatus=200,dataStatus=200,feed=catalog,hold=null;
+   await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.hostname==='fonts.googleapis.com')return route.fulfill({contentType:'text/css',body:'/* fallback font */'});
+    if(u.origin!==origin)return route.abort();
+    if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
+    if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
+    if(u.pathname==='/api/question-catalog.json'){if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
+    return route.fulfill({status:404,body:''});
+   });
+   const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+   const quiz=()=>page.locator('a[href^="/study.html?"]');
+   const ready=()=>page.waitForFunction(()=>document.querySelector('#status').textContent!=='解説を取得しています。');
+   const drillReady=()=>page.waitForFunction(()=>{const p=document.querySelector('#practice');return p&&!p.innerText.includes('公開問題数を確認中')});
+   await page.goto(origin+'/study-guides.html');await ready();
+   assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
+   assert(await fit(),'index overflow '+width);
+   for(const g of rows){
+    await page.goto(url(g));await ready();await drillReady();
+    assert.equal(await page.locator('#heading').innerText(),g.path.at(-1));
+    assert.equal(await page.locator('#drill details').count(),5);
+    assert.equal(await quiz().count(),g.subject==='国語'?0:4);
+    for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
+     const p=new URL(href).searchParams;
+     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));
+    }
+    const first=page.locator('#drill details').first();
+    assert.equal(await first.getAttribute('open'),null);
+    await first.locator('summary').click();
+    assert(await first.locator('p').first().isVisible());
+    assert(await fit(),'detail overflow '+width+' '+g.id);
+    const box=await first.locator('summary').boundingBox();assert(box&&box.height>=44);
+   }
+   let release;hold=new Promise(resolve=>{release=resolve});
+   await page.goto(url(rows[0]),{waitUntil:'domcontentloaded'});await ready();
+   assert(await page.locator('#basics').isVisible());assert.equal(await quiz().count(),0);
+   release();hold=null;await drillReady();
+   for(const status of [503,200]){
+    feedStatus=status;feed={schema:1,questions:[]};
+    await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(await quiz().count(),0);
+   }
+   await page.goto(origin+'/study-guides.html?id=unknown');await ready();assert.equal(await quiz().count(),0);
+   dataStatus=503;await page.goto(origin+'/study-guides.html');await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
+   assert.deepEqual(errors,[],'page errors '+width);
+   await context.close();console.log('PASS guide browser '+width+'px');
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
