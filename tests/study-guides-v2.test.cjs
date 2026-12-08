@@ -6,8 +6,8 @@ const ctx=vm.createContext({URLSearchParams,AbortSignal});
 vm.runInContext(script,ctx);
 const data=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const rows=ctx.validate(data);
-assert(rows.length>=9);
-for(const id of ['MAT-001','MAT-002','MAT-003','MAT-004','MAT-005','MAT-006','SCI-001','SCI-002','SCI-003'])assert(rows.some(g=>g.id===id),'missing guide '+id);
+assert(rows.length>=12);
+for(const id of ['MAT-001','MAT-002','MAT-003','MAT-004','MAT-005','MAT-006','SCI-001','SCI-002','SCI-003','SCI-004','SCI-005','SCI-006'])assert(rows.some(g=>g.id===id),'missing guide '+id);
 const q=(id,subject,major,minor)=>({id,subject,major,minor});
 const g=rows.find(x=>x.id==='MAT-001');
 const source={schema:1,questions:[q('a','数学','方程式','一次方程式'),q('b','数学','方程式','一次方程式'),q('c','数学','方程式','連立方程式'),q('d','理科','方程式','一次方程式')]};
@@ -35,14 +35,21 @@ ctx.document={createElement:tag=>new Element(tag)};
 const descendants=n=>[n,...n.children.flatMap(descendants)];
 const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
 async function check(){
- for(const count of [0,1,4,5,10,20,35]){
-  ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:Array.from({length:count},(_,i)=>q('q'+i,'数学','方程式','一次方程式'))})});
-  const root=new Element('div');await ctx.drill(g,root);
-  assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0);
-  for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('subject'),g.subject)}
- }
- for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[source.questions[0],source.questions[0]]})})]){
-  ctx.fetch=fetcher;const root=new Element('div');await ctx.drill(g,root);assert.equal(links(root).length,0);assert(descendants(root).some(n=>n.textContent.includes('公開問題数を取得できません')));
+ for(const guide of rows){
+  if(guide.subject==="国語")continue;
+  const [major,minor]=guide.path;
+  const fixture=(id)=>guide.subject==="社会"?{...q(id,guide.subject,major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:q(id,guide.subject,major,minor);
+  for(const count of [0,1,4,5,10,20,35]){
+   const unrelated=q('other','英語','無関係','無関係');
+   ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>fixture('q'+i)),unrelated]})});
+   const root=new Element('div');await ctx.drill(guide,root);
+   assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0,guide.id);
+   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject)}
+  }
+  for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[fixture('dup'),fixture('dup')]})})]){
+   ctx.fetch=fetcher;const root=new Element('div');await ctx.drill(guide,root);
+   assert.equal(links(root).length,0,guide.id);assert(descendants(root).some(n=>n.textContent.includes('公開問題数を取得できません')));
+  }
  }
  const root=new Element('div');await ctx.drill({subject:'国語',path:['古典','古文']},root);assert.equal(links(root).length,0);
  console.log('PASS study guides: schema, isolation, exact range, counts, fallback');
