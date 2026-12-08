@@ -61,6 +61,12 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     feedStatus=status;feed={schema:1,questions:[]};
     await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(await quiz().count(),0);
    }
+   feedStatus=503;feed=catalog;
+   await page.goto(url(rows[0]));await ready();await drillReady();
+   assert.equal(await quiz().count(),0);
+   const retry=page.getByRole('button',{name:'問題数を再取得'});assert(await retry.isVisible());
+   feedStatus=200;await retry.click();await drillReady();assert.equal(await quiz().count(),4);
+   assert.equal(await retry.count(),0);
    await page.goto(origin+'/study-guides.html?id=unknown');await ready();assert.equal(await quiz().count(),0);
    dataStatus=503;await page.goto(origin+'/study-guides.html');await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
    assert.deepEqual(errors,[],'page errors '+width);
