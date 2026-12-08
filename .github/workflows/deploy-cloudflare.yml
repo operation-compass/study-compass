@@ -78,25 +78,23 @@ jobs:
             exit 1
           fi
 
-      - name: Configure optional traffic analytics
+      - name: Disable optional traffic analytics
         shell: bash
-        env:
-          ANALYTICS_ENABLED: ${{ vars.SHIRUNOERA_ANALYTICS_ENABLED }}
         run: |
           set -euo pipefail
-          if [ "$ANALYTICS_ENABLED" != "false" ]; then
-            python3 - <<'PY'
+          python3 - <<'PY'
           import json
           from pathlib import Path
           p=Path("wrangler.jsonc")
           c=json.loads(p.read_text())
-          c["analytics_engine_datasets"]=[{"binding":"TRAFFIC_ANALYTICS","dataset":"shirunoera_traffic_v1"}]
+          datasets=[d for d in c.get("analytics_engine_datasets", []) if d.get("binding")!="TRAFFIC_ANALYTICS" and d.get("dataset")!="shirunoera_traffic_v1"]
+          if datasets:
+              c["analytics_engine_datasets"]=datasets
+          else:
+              c.pop("analytics_engine_datasets",None)
           p.write_text(json.dumps(c,indent=2)+"\n")
           PY
-            echo "Traffic analytics binding enabled."
-          else
-            echo "Traffic analytics disabled; core learning service deploys independently."
-          fi
+          echo "Traffic analytics disabled; core learning service deploys independently."
 
       - name: Deploy with Wrangler
         shell: bash
