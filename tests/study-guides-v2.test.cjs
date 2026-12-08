@@ -1,0 +1,49 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const raw=fs.readFileSync('study-guides.html','utf8');
+const script=raw.split('<script>').at(-1).split('</script>')[0].replace(/\binit\(\);\s*$/,'');
+const ctx=vm.createContext({URLSearchParams,AbortSignal});
+vm.runInContext(script,ctx);
+const data=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
+const rows=ctx.validate(data);
+assert.equal(rows.length,6);
+const q=(id,subject,major,minor)=>({id,subject,major,minor});
+const g=rows.find(x=>x.id==='MAT-001');
+const source={schema:1,questions:[q('a','数学','方程式','一次方程式'),q('b','数学','方程式','一次方程式'),q('c','数学','方程式','連立方程式'),q('d','理科','方程式','一次方程式')]};
+assert.equal(ctx.countFor(source,g),2);
+assert.equal(ctx.countFor({schema:1,questions:[]},g),0);
+assert.throws(()=>ctx.countFor({schema:1,questions:[...source.questions,source.questions[0]]},g));
+assert.throws(()=>ctx.countFor({schema:1,questions:[...source.questions,q('e','数学','','一次方程式')]},g));
+assert.throws(()=>ctx.countFor({schema:2,questions:[]},g));
+const u=new URL(ctx.quizUrl(g,5),'https://test.invalid');
+assert.equal(u.pathname,'/study.html');
+assert.equal(u.searchParams.get('subject'),'数学');
+assert.equal(u.searchParams.get('range'),JSON.stringify(g.path));
+assert.equal(u.searchParams.get('count'),'5');
+assert.equal(u.searchParams.get('major'),'all');
+assert.equal(u.searchParams.get('unit'),'all');
+assert.equal(new URL(ctx.quizUrl(g,'all'),'https://test.invalid').searchParams.get('count'),'all');
+assert.throws(()=>ctx.validate({...data,guides:[...rows,rows[0]]}));
+assert.throws(()=>ctx.validate({...data,guides:[{...rows[0],checks:[]}]}));
+assert.throws(()=>ctx.validate({...data,release:'public'}));
+const social={subject:'社会',path:['歴史','原始・古代','旧石器時代']};
+assert.equal(ctx.countFor({schema:1,questions:[{...q('s','社会','歴史','旧石器時代'),display_chapter:'原始・古代',display_section:'旧石器時代'}]},social),1);
+// Minimal DOM harness: exercise the real drill renderer, including failure and zero-count paths.
+class Element {constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.className='';}append(...nodes){this.children.push(...nodes)}}
+ctx.document={createElement:tag=>new Element(tag)};
+const descendants=n=>[n,...n.children.flatMap(descendants)];
+const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
+async function check(){
+ for(const count of [0,1,4,5,10,20,35]){
+  ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:Array.from({length:count},(_,i)=>q('q'+i,'数学','方程式','一次方程式'))})});
+  const root=new Element('div');await ctx.drill(g,root);
+  assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0);
+  for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('subject'),g.subject)}
+ }
+ for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[source.questions[0],source.questions[0]]})})]){
+  ctx.fetch=fetcher;const root=new Element('div');await ctx.drill(g,root);assert.equal(links(root).length,0);assert(descendants(root).some(n=>n.textContent.includes('公開問題数を取得できません')));
+ }
+ const root=new Element('div');await ctx.drill({subject:'国語',path:['古典','古文']},root);assert.equal(links(root).length,0);
+ console.log('PASS study guides: schema, isolation, exact range, counts, fallback');
+}
+check().catch(e=>{console.error(e);process.exitCode=1});
