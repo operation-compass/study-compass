@@ -1,0 +1,41 @@
+name: Study guide draft verification
+on:
+  push:
+    branches:
+      - draft/study-guide-math-linear-equations-20261208
+    paths:
+      - 'study-guides.html'
+      - 'home-v2.html'
+      - 'assets/editorial/guides-v2.json'
+      - 'tests/study-guides-v2*.cjs'
+      - '.github/workflows/study-guides-draft-verification.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'study-guides.html'
+      - 'home-v2.html'
+      - 'assets/editorial/guides-v2.json'
+      - 'tests/study-guides-v2*.cjs'
+      - '.github/workflows/study-guides-draft-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guide-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Schema and link isolation
+        run: node tests/study-guides-v2.test.cjs
+      - name: Browser tests (mock catalog, no deployment)
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/shirunoera-guide-test" --no-save --no-package-lock playwright-core@1.56.1
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-guide-test/node_modules/playwright-core" node tests/study-guides-v2-browser.test.cjs
+
+      - name: Live approved catalog preflight (read only)
+        run: node tests/study-guides-v2-live.test.cjs
