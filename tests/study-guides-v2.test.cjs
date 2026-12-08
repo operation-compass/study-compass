@@ -21,6 +21,7 @@ assert.equal(u.pathname,'/study.html');
 assert.equal(u.searchParams.get('subject'),'数学');
 assert.equal(u.searchParams.get('range'),JSON.stringify(g.path));
 assert.equal(u.searchParams.get('count'),'5');
+assert.equal(u.searchParams.get('from'),'configure');
 assert.equal(u.searchParams.get('major'),'all');
 assert.equal(u.searchParams.get('unit'),'all');
 assert.equal(new URL(ctx.quizUrl(g,'all'),'https://test.invalid').searchParams.get('count'),'all');
@@ -45,7 +46,7 @@ async function check(){
    ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>fixture('q'+i)),unrelated]})});
    const root=new Element('div');await ctx.drill(guide,root);
    assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0,guide.id);
-   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject)}
+   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject);assert.equal(p.get('from'),'configure')}
   }
   for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[fixture('dup'),fixture('dup')]})})]){
    ctx.fetch=fetcher;const root=new Element('div');await ctx.drill(guide,root);
