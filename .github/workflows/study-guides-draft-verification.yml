@@ -5,6 +5,7 @@ on:
       - draft/study-guide-math-linear-equations-20261208
     paths:
       - 'study-guides.html'
+      - 'home-v2.html'
       - 'assets/editorial/guides-v2.json'
       - 'tests/study-guides-v2*.cjs'
       - '.github/workflows/study-guides-draft-verification.yml'
