@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#622b45"><title>単元別解説｜SHIRUNOERA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="editorial-fonts" rel="stylesheet" media="print" onload="this.media='all';this.onload=null" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Sans+JP:wght@400..700&amp;family=Noto+Serif+JP:wght@600..700&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Sans+JP:wght@400..700&amp;family=Noto+Serif+JP:wght@600..700&amp;display=swap"></noscript>
+<style>
+:root{--wine:#622b45;--ink:#352b2f;--muted:#66525a;--paper:#fffaf4;--line:#cdbbb0;--gold:#b59162}*{box-sizing:border-box}body{margin:0;background:#f2e7dc;color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif;line-height:1.8}a{color:var(--wine)}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}header{border-top:4px solid var(--wine);background:#f1d9d8;border-bottom:1px solid var(--line)}.wrap{width:min(100%,1000px);margin:auto;padding:20px 24px}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:500 clamp(19px,4vw,28px) Georgia,serif;letter-spacing:.12em;text-decoration:none}.small{font-size:13px;color:var(--muted)}.hero{background:linear-gradient(115deg,#462335,#763c50);color:#fff6ec;padding:34px 28px;margin:16px 0 22px;border-top:3px solid var(--gold)}.kicker{font:12px Georgia,serif;letter-spacing:.2em}.hero h1{font-size:clamp(29px,6vw,44px);line-height:1.4;margin:8px 0}.hero p{margin:0}.trail{font-size:13px;color:var(--muted);margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--wine);padding:20px;min-width:0}.card h2,.panel h2{line-height:1.5;margin:8px 0 12px;font-size:23px}.card h3{font-size:18px;margin:10px 0}.panel{margin:16px 0}.panel p,.card p{margin:8px 0}.button{display:block;text-align:center;min-height:44px;padding:10px 12px;margin-top:14px;border:1px solid var(--wine);background:var(--wine);color:#fff;text-decoration:none;font-weight:650}.secondary{background:transparent;color:var(--wine)}.unavailable{display:block;padding:10px 12px;border:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:12px}.points{padding-left:22px}.cover{display:block;width:100%;height:auto;aspect-ratio:1280/670;object-fit:cover;margin:10px 0}.editorial-mark{background:#f0ded9;padding:20px 12px;color:var(--wine);font:15px Georgia,serif;letter-spacing:.12em;text-align:center}.footer{margin-top:32px;padding:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}#status:empty{display:none}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:16px}.hero{padding:24px 18px}.panel,.card{padding:17px}} 
+ .section-label{color:var(--wine);font:12px Georgia,serif;letter-spacing:.16em}.terms{margin:14px 0}.terms dt{font-weight:700;color:var(--wine);margin-top:10px}.terms dd{margin:0 0 8px;line-height:1.65}.exam{background:#f5e8dd;border-left:3px solid var(--gold);padding:12px 16px;margin-top:16px}.exam h3{margin:0}.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#372735}.video-pending{display:grid;place-content:center;text-align:center;min-height:100px;padding:16px;background:#f0ded9;color:var(--wine)}button.button{width:100%;font:inherit;font-weight:650;cursor:pointer}.unit-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.unit-nav a{flex:1 1 200px;margin:0}.points{margin:8px 0}.practice-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.practice-choices .button{display:flex;align-items:center;justify-content:center;margin-top:0;padding:10px 5px;overflow-wrap:anywhere}@media(max-width:480px){.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* EDITORIAL V3 — existing wine, paper and gold palette; editorial web typography. */
+:root{--canvas:#f2e7dc;--blush:#f1d9d8;--wine-dark:#462335;--serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",Georgia,serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:15px;line-height:1.85}
+.wrap{width:min(100%,1160px);padding:24px 32px}
+header .wrap{padding-top:17px;padding-bottom:17px;gap:14px}
+.brand{font-size:clamp(18px,3.6vw,29px);letter-spacing:.13em}
+header a.small{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;text-align:right;flex-shrink:0}
+header a.small:hover{text-decoration:underline}
+.trail{font-size:12px;margin:4px 0 16px;overflow-wrap:anywhere}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:208px;padding:34px 36px 38px;margin:0 0 26px;background:linear-gradient(115deg,#462335,#763c50);border-top:3px solid var(--gold);display:flex;flex-direction:column;justify-content:center}
+.hero::after{content:"";position:absolute;z-index:-1;right:-42px;top:50%;width:310px;height:310px;border:1px solid #fff6ec29;border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 23px #fff6ec0a,0 0 0 50px #fff6ec0a,0 0 0 78px #fff6ec08;pointer-events:none}
+.hero .kicker{display:flex;align-items:center;gap:10px;letter-spacing:.18em;font-size:11px}
+.hero .kicker::before{content:"";width:25px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:650;letter-spacing:.025em;font-size:clamp(30px,5vw,54px);line-height:1.25;margin:15px 0 12px}
+.hero p{font-size:14px;max-width:35em;color:#fff6ec;line-height:1.8}
+.section-label{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;margin-bottom:13px;line-height:1.5}
+.section-label::after{content:"";height:1px;flex:1;background:var(--line)}
+.list-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px;padding-bottom:11px;border-bottom:1px solid var(--wine)}
+.list-heading h2{font-size:21px;margin:0;font-family:var(--serif);color:var(--wine)}
+.list-heading p{margin:0;text-align:right}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card,.panel{border:1px solid var(--line);border-top:2px solid var(--wine);padding:26px;box-shadow:0 8px 22px #4623350a;min-width:0}
+.card{display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,.65fr) minmax(0,1.65fr);column-gap:30px;align-items:center;padding:30px}
+.card-index{font:400 55px/.95 Georgia,serif;color:var(--wine);letter-spacing:-.05em;display:flex;flex-direction:column;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.card-index .small{font:600 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--muted)}
+.card:first-child .card-index{font-size:clamp(64px,10vw,104px);padding:26px 14px 26px 0;margin:0;border-bottom:0;border-right:1px solid var(--line)}
+.card-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.card h2,.panel h2{font-family:var(--serif);font-weight:700;color:var(--wine);font-size:clamp(23px,3vw,30px);letter-spacing:.015em;line-height:1.45;margin:0 0 12px;overflow-wrap:anywhere}
+.card h3,.panel h3{font-size:17px;font-weight:650;line-height:1.65}
+.card h3{margin:0 0 8px}
+.card p{margin:0 0 13px}
+.card .card-meta{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.card-meta::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--wine)}
+.card .button{width:100%;margin-top:10px;text-align:left;display:flex;align-items:center;justify-content:space-between}
+.card .button::after{content:"→";font-size:19px;line-height:1;margin-left:10px}
+.button{border-radius:2px;transition:background .15s ease,color .15s ease;line-height:1.45;padding:12px 14px;display:flex;align-items:center;justify-content:center}
+.button:hover{background:#462335;color:#fff}
+.button.secondary:hover{background:#f1d9d8;color:var(--wine)}
+.back-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;text-decoration:none;justify-self:start}
+.back-link:hover{text-decoration:underline}
+.section-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 4px;background:#fffaf485}
+.section-nav a{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.35;border-right:1px solid var(--line);overflow-wrap:anywhere}
+.section-nav a:last-child{border-right:0}
+.section-nav a:hover{background:var(--blush)}
+.section-nav .nav-number{font:12px Georgia,serif;letter-spacing:.1em;color:var(--muted)}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.detail-layout>.back-link,.detail-layout>.section-nav,.detail-layout>.unit-nav,.detail-layout>#drill{grid-column:1/-1}
+.detail-layout>.panel{margin:0;scroll-margin-top:18px}
+.detail-layout>#basics{grid-column:1;grid-row:3/span 2;align-self:stretch}
+.detail-layout>#editorial,.detail-layout>#video{grid-column:2}
+.panel p{margin:9px 0;overflow-wrap:anywhere}
+#basics>p{font-size:16px;line-height:1.9}
+#basics h3{margin:21px 0 9px}
+.points{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
+.points li{font-size:12px;padding:6px 11px;border:1px solid var(--line);color:var(--wine);background:#f5e8dd;line-height:1.45;font-weight:650}
+.terms{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:10px 0 24px;border-top:1px solid var(--line)}
+.terms dt{margin:0;padding:13px 0 4px;font-weight:700;line-height:1.5}
+.terms dd{margin:0;padding:0 0 13px;border-bottom:1px solid var(--line);line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+.exam{border:0;border-left:3px solid var(--gold);padding:16px 18px;margin:0}
+#basics .exam h3{margin:0 0 7px;color:var(--wine);font-size:16px}
+.exam ul{margin:0;padding-left:1.2em;font-size:14px;line-height:1.8}
+.exam li+li{margin-top:8px}
+.editorial-mark{position:relative;display:flex;align-items:center;justify-content:center;min-height:110px;margin:16px 0;background:#f0ded9;color:var(--wine);border:1px solid var(--line);font-size:clamp(13px,2vw,17px);letter-spacing:.1em;padding:22px 10px;text-align:center}
+.editorial-mark::before,.editorial-mark::after{content:"";height:1px;position:absolute;left:15%;right:15%;background:var(--gold)}
+.editorial-mark::before{top:14px}.editorial-mark::after{bottom:14px}
+.video-pending{min-height:112px;border:1px dashed var(--line);background:#f0ded9;font-size:14px;line-height:1.65}
+.video-pending::before{content:"";width:0;height:0;margin:0 auto 12px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid var(--wine);opacity:.55}
+#drill{border-top:3px solid var(--wine);background:var(--paper)}
+.practice-choices{gap:12px;margin:18px 0 0}
+.practice-choices .button{min-height:54px;white-space:normal}
+.unit-nav{margin-top:0;gap:12px}
+.unit-nav a{min-height:48px}
+.footer{padding:25px 18px;margin-top:36px}
+@media(max-width:800px){
+ .wrap{padding:18px 24px}
+ .detail-layout{display:block}
+ .detail-layout>.panel{margin:0 0 18px}
+ .detail-layout>.back-link{margin-bottom:8px}
+ .detail-layout>.section-nav{margin-bottom:18px}
+ .hero{min-height:174px;padding:27px 26px 30px}
+ .hero::after{right:-100px;width:270px;height:270px}
+ .card,.panel{padding:22px}
+}
+@media(max-width:540px){
+ .wrap{padding:14px 16px}
+ header .wrap{padding-top:10px;padding-bottom:10px;gap:8px}
+ header a.small{font-size:11px}
+ .brand{font-size:18px;letter-spacing:.08em}
+ .trail{margin:4px 0 12px;font-size:11px}
+ .hero{min-height:165px;padding:24px 20px;margin-bottom:21px}
+ .hero h1{font-size:clamp(29px,8vw,39px)}
+ .hero p{font-size:13px}
+ .hero::after{right:-136px;opacity:.75}
+ .grid{grid-template-columns:1fr;gap:14px}
+ .card,.card:first-child{display:flex;grid-column:auto;padding:20px}
+ .card .card-index,.card:first-child .card-index{font-size:36px;flex-direction:row;align-items:center;gap:12px;padding:0 0 12px;margin:0 0 13px;border-right:0;border-bottom:1px solid var(--line);width:100%}
+ .card-body{width:100%}
+ .card h2,.panel h2{font-size:25px}
+ .section-nav a{padding:8px 6px;font-size:11px;min-height:60px}
+ .section-label{font-size:10px;letter-spacing:.1em}
+ .panel{padding:19px}
+ .practice-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .unit-nav{margin-top:2px}
+ .list-heading h2{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.button{transition:none}}
+/* Approved typography: display serif, Japanese serif and readable sans. */
+:root{--logo:"Bodoni Moda",Georgia,serif;--latin:"Cormorant Garamond",Georgia,serif}
+.brand{font-family:var(--logo);font-weight:500;letter-spacing:.1em}
+.hero .kicker,.section-label,.editorial-mark,.section-nav .nav-number{font-family:var(--latin);font-weight:600}
+.card-index{font-family:var(--latin);font-weight:500}
+.card h3,#editorial h3{font-family:var(--serif);font-weight:600}
+@media(max-width:540px){.brand{letter-spacing:.055em}}
+.article-cover{margin:16px 0 19px}.article-cover .cover{margin:0;object-fit:contain;background:#f0ded9;border:1px solid var(--line)}.article-cover figcaption{font-size:11px;line-height:1.65;margin-top:7px}
+.note-embed{display:block;width:100%;height:420px;border:0;margin:14px 0 0}
+
+/* EDITORIAL V5 — an editorial reading experience, not a dashboard. */
+:root{--canvas:#f6f1e9;--paper:#fffcf7;--ink:#30282b;--muted:#6c5a60;--wine:#622b45;--wine-dark:#432133;--line:#d9cdc2;--gold:#aa8656;--blush:#eee2df}
+body{background:var(--canvas);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+.wrap{width:min(100%,1120px);padding:28px 36px}
+header{background:var(--canvas);border-top:4px solid var(--wine);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:20px;padding-bottom:20px}
+.brand{font-size:clamp(21px,3.3vw,31px);letter-spacing:.085em;line-height:1.1}
+header a.small{font-size:12px;font-weight:600}
+.trail{font-size:12px;line-height:1.6;margin:0 0 22px}
+.hero{min-height:0;display:block;background:transparent;color:var(--wine);border:0;border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);margin:0 0 34px;padding:33px 0 34px;isolation:auto;overflow:visible}
+.hero::after{display:none}
+.hero .kicker{font-family:var(--latin);font-size:15px;font-weight:600;letter-spacing:.14em;line-height:1.4}
+.hero .kicker::before{width:24px;background:var(--gold)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:600;letter-spacing:.055em;line-height:1.35;margin:14px 0 12px}
+.hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:48em}
+.list-heading{align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-color:var(--line)}
+.list-heading h2{font-size:23px;letter-spacing:.035em}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.chapter-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none;font-weight:650;border-bottom:1px solid transparent}
+.chapter-nav a:hover{border-color:var(--wine)}
+.chapter{margin:0 0 44px;scroll-margin-top:20px}
+.chapter-head{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;padding:0 0 13px;margin-bottom:18px;border-bottom:1px solid var(--wine);color:var(--wine)}
+.chapter-no{font:500 34px/1 var(--latin);font-variant-numeric:lining-nums}
+.chapter-head h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:.05em}
+.chapter-head .small{font-size:12px;white-space:nowrap}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.card,.card:first-child{display:grid;grid-column:auto;grid-template-columns:52px minmax(0,1fr);gap:17px;align-items:start;border:0;border-bottom:1px solid var(--line);padding:23px 0 25px;background:transparent;box-shadow:none;overflow:visible;min-width:0}
+.card .card-index,.card:first-child .card-index{font-size:43px;line-height:1;letter-spacing:-.04em;font-weight:500;padding:4px 0 0;margin:0;border:0;width:auto;display:block;color:var(--wine)}
+.card-index .small{display:none}
+.card-body{min-width:0;width:100%;align-items:stretch}
+.card h2{font-size:clamp(21px,2.5vw,27px);font-weight:650;line-height:1.5;letter-spacing:.035em;margin:0 0 9px}
+.card h3{font-size:14px;line-height:1.75;font-weight:600;color:var(--ink);margin:0 0 7px}
+.card p{font-size:14px;color:var(--muted);line-height:1.8;margin:0 0 9px}
+.card .card-meta{padding-top:3px;margin-top:auto;font-size:12px}
+.card .button{width:auto;min-height:44px;align-self:flex-start;background:transparent;color:var(--wine);border:0;border-bottom:1px solid var(--wine);border-radius:0;padding:5px 0;gap:16px;margin-top:4px;font-size:13px}
+.card .button:hover{background:transparent;color:var(--wine-dark);border-bottom-width:2px}
+.card .button::after{font-size:17px;margin:0}
+.detail-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:23px}
+.detail-layout>#basics{align-self:start}
+.detail-layout>.panel{scroll-margin-top:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--wine);padding:28px;box-shadow:none}
+.panel h2{font-weight:650;font-size:clamp(23px,3vw,31px);letter-spacing:.025em;line-height:1.55;margin:0 0 17px}
+.section-label{font-size:14px;letter-spacing:.115em;margin-bottom:16px;line-height:1.4}
+.section-nav{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:3px}
+.section-nav a{min-height:65px;padding:9px 15px;font-size:13px}
+.section-nav .nav-number{font-size:17px;line-height:1}
+#basics>p{font-size:16px;line-height:2.05;letter-spacing:.015em}
+#basics h3{font-family:var(--serif);color:var(--wine);font-size:18px;letter-spacing:.035em;margin-top:27px}
+.points{gap:7px;margin-bottom:22px}
+.points li{background:transparent;border-color:var(--line);font-weight:600;padding:6px 9px}
+.terms{margin:12px 0 27px}
+.terms dt{font-family:var(--sans);font-size:15px;padding-top:15px}
+.terms dd{font-size:14px;line-height:1.95;padding-bottom:15px;color:var(--ink)}
+.exam{background:#f3ebe2;border-left:2px solid var(--gold);padding:20px}
+.exam ul{line-height:1.9}
+.editorial-mark{background:var(--blush);font-size:17px;min-height:100px;letter-spacing:.1em}
+.video-pending{background:transparent;min-height:100px;color:var(--muted)}
+#editorial h3{font-size:17px;line-height:1.8}
+#editorial>p,#video>p{font-size:14px;line-height:1.85}
+.button{border-radius:0;font-size:14px}
+.practice-choices{gap:10px}
+.practice-choices .button{font-variant-numeric:tabular-nums}
+.footer{background:transparent;border-color:var(--line);letter-spacing:.04em;margin-top:45px}
+@media(max-width:800px){.wrap{padding:20px 24px}.hero{padding:28px 0 29px;margin-bottom:27px}.detail-layout{display:block}.panel{padding:24px}.grid{gap:0 22px}.card,.card:first-child{grid-template-columns:42px minmax(0,1fr);gap:12px}.card .card-index,.card:first-child .card-index{font-size:35px}.detail-layout>.panel{margin-bottom:18px}.detail-layout>.section-nav{margin-bottom:18px}}
+@media(max-width:540px){.wrap{padding:16px 19px}header .wrap{padding-top:13px;padding-bottom:13px}.brand{font-size:21px;letter-spacing:.045em}header a.small{font-size:11px}.trail{font-size:11px;margin-bottom:16px}.hero{padding:24px 0 26px;margin-bottom:26px}.hero h1{font-size:clamp(34px,9vw,43px);margin:10px 0 9px}.hero .kicker{font-size:12px}.hero p{font-size:14px}.chapter-nav{gap:0 15px;margin-bottom:25px;padding-bottom:9px}.chapter{margin-bottom:32px}.chapter-head{gap:10px;margin-bottom:2px;padding-bottom:10px}.chapter-no{font-size:29px}.chapter-head h3{font-size:23px}.grid{grid-template-columns:1fr;gap:0}.card,.card:first-child{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:21px 0}.card .card-index,.card:first-child .card-index{font-size:35px}.card h2{font-size:24px}.card h3{font-size:14px}.panel{padding:19px}.panel h2{font-size:25px}.section-label{font-size:12px}.section-nav a{font-size:11px;padding:8px 6px;min-height:58px}.section-nav .nav-number{font-size:15px}#basics>p{font-size:16px;line-height:1.95}.exam{padding:16px 14px}.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.note-embed{height:360px}}
+@media(max-width:350px){.wrap{padding-left:14px;padding-right:14px}.brand{font-size:18px}.chapter-head{gap:8px}.chapter-head h3{font-size:20px}.chapter-head .small{font-size:11px}.section-nav a{font-size:10px}}
+
+
+/* EDITORIAL V5.1 — accessible contents hierarchy and narrow-screen refinements. */
+.card .unit-title{font-family:var(--serif);font-size:clamp(21px,2.5vw,27px);font-weight:650;line-height:1.5;letter-spacing:.035em;color:var(--wine);margin:0 0 9px;overflow-wrap:anywhere}
+.card .unit-deck{font-family:var(--serif);font-size:14px;line-height:1.75;font-weight:600;color:var(--ink);margin:0 0 7px;overflow-wrap:anywhere}
+.card .unit-summary{overflow-wrap:anywhere}
+.chapter-head h3{min-width:0;overflow-wrap:anywhere}
+.chapter-nav a{max-width:100%;overflow-wrap:anywhere}
+.section-nav{min-width:0}
+.section-nav a{min-width:0}
+header .wrap{min-width:0}
+.brand{min-width:0;overflow-wrap:anywhere}
+.note-embed{max-width:100%}
+@media(max-width:540px){.card .unit-title{font-size:24px}.card .unit-deck{font-size:14px}}
+@media(max-width:360px){header .wrap{gap:8px}.brand{font-size:18px;letter-spacing:.025em}header a.small{font-size:11px;max-width:90px;white-space:normal}.section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.section-nav a:nth-child(2){border-right:0}.section-nav a:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-nav a{min-height:52px;font-size:12px;padding:8px 10px}}
+
+
+/* EDITORIAL V5.2 — readable features, compact supplementary material. */
+.detail-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.detail-layout>#basics{grid-column:1/-1;grid-row:auto}
+.detail-layout>#editorial,.detail-layout>#video{grid-column:auto;grid-row:auto}
+.detail-layout>.panel{margin:0}
+.detail-layout>#basics{padding:clamp(22px,4vw,42px)}
+#basics>p{max-width:56em;margin:0 auto 26px;font-size:clamp(16px,1.8vw,18px);line-height:2.05}
+#basics .points{margin-bottom:27px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:12px 0 29px;border:0}
+.term-entry{min-width:0;border-top:1px solid var(--line);padding:14px 0 15px}
+.terms .term-entry dt{padding:0 0 7px;margin:0;font-size:15px;line-height:1.65}
+.terms .term-entry dd{padding:0;border:0;margin:0;font-size:14px;line-height:1.9}
+#basics .exam{padding:20px 24px}
+#basics .exam h3{margin:0 0 10px}
+.exam li+li{margin-top:9px}
+.detail-layout>.supplement-pending{padding:20px 24px;border:1px solid var(--line);background:transparent}
+.supplement-pending .section-label{margin-bottom:8px}
+.supplement-pending h2{font-size:20px;margin:0 0 9px}
+.supplement-pending>p{margin:0;font-size:13px;line-height:1.8;color:var(--muted)}
+.detail-layout>#drill{padding:28px clamp(20px,4vw,36px)}
+@media(max-width:700px){.detail-layout{display:flex;flex-direction:column;gap:18px}.detail-layout>*{width:100%;min-width:0}.detail-layout>.back-link{width:auto;margin-bottom:0}.detail-layout>.section-nav{margin:0}.detail-layout>.panel{margin:0}.terms{grid-template-columns:1fr;gap:0}.term-entry{padding:13px 0 14px}#basics>p{margin-bottom:20px;line-height:1.95}#basics .exam{padding:16px 14px}.detail-layout>.supplement-pending{padding:18px 19px}}
+
+
+/* EDITORIAL V5.3 — make the reading-to-practice journey explicit. */
+.detail-layout>#drill{grid-column:1/-1;grid-row:auto;border:1px solid var(--wine);border-top:3px solid var(--wine);background:var(--paper)}
+.detail-layout>#drill h2{margin-bottom:14px}
+.drill-intro{display:flex;align-items:center;gap:18px;padding:14px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.drill-number{font:500 clamp(42px,7vw,68px)/1 var(--latin);color:var(--wine);font-variant-numeric:lining-nums tabular-nums;flex-shrink:0}
+.drill-copy{min-width:0}
+.drill-copy .drill-count{font-size:15px;font-weight:650;color:var(--wine);margin:0 0 4px}
+.drill-copy .small{font-size:13px;line-height:1.7;margin:0}
+#drill .practice-choices{margin-top:18px}
+.section-nav a[href="#drill"]{color:var(--wine);font-weight:700}
+.section-nav a[href="#drill"] .nav-number{color:var(--wine)}
+@media(max-width:700px){.drill-intro{gap:13px;padding:12px 0 15px}.drill-number{font-size:44px}.drill-copy .small{font-size:12px}.detail-layout>#drill{padding:22px 19px}}
+
+/* EDITORIAL V5.4 — unobtrusive research references. */
+.lesson-sources{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}
+.lesson-sources summary{color:var(--wine);font-size:14px;font-weight:650;cursor:pointer;min-height:44px;padding:9px 0;line-height:1.8}
+.lesson-sources summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.lesson-sources ul{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.lesson-sources li{border-top:1px solid var(--line);min-width:0}
+.lesson-sources a{display:block;padding:11px 0;min-height:44px;overflow-wrap:anywhere;font-size:13px;text-underline-offset:3px}
+.lesson-sources>p{font-size:12px;line-height:1.8}
+@media(max-width:700px){.lesson-sources ul{grid-template-columns:1fr}.lesson-sources{margin-top:22px}}
+/* EDITORIAL V5.5 — reveal each unit's editorial headline and clarify content hierarchy. */
+.hero #subtitle{font-family:var(--serif);font-weight:600;font-size:clamp(15px,2.4vw,21px);line-height:1.85;letter-spacing:.025em;overflow-wrap:anywhere}
+.detail-layout>#basics .points+ h3{margin-top:24px}
+@media(max-width:700px){.hero #subtitle{font-size:15px;line-height:1.85}}
+/* V5.3: only published media, compact lead before the independent learning panels. */
+.detail-layout>.media-lead{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;min-width:0}
+.media-lead>.panel{margin:0;padding:16px 20px;min-width:0}
+.media-lead .section-label{margin-bottom:6px}
+.media-lead h2{font-size:clamp(18px,2.1vw,23px);margin:0 0 8px}
+.media-lead .article-cover{margin:8px 0}
+.media-lead .article-cover .cover{width:min(100%,220px);height:auto;aspect-ratio:1280/670;object-fit:contain}
+.media-lead .article-cover figcaption{font-size:10px}
+.media-lead #editorial h3{font-size:15px;margin:8px 0}
+.media-lead .editorial-mark{min-height:54px;margin:8px 0;padding:10px;font-size:12px}
+.media-lead .button{min-height:44px;margin-top:8px}
+.detail-layout>.section-nav{display:flex;flex-wrap:wrap}
+.detail-layout>.section-nav a{flex:1 1 100px;min-height:44px;padding:8px 10px;border:0;justify-content:center}
+.detail-layout>.section-nav a:last-child{border:0}
+@media(max-width:540px){.detail-layout>.media-lead{grid-template-columns:1fr;gap:10px}.media-lead>.panel{padding:14px}.media-lead .article-cover .cover{width:min(100%,180px)}}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;color:var(--wine);overflow-wrap:anywhere}details{border-bottom:1px solid var(--line);padding:4px 0}details p{padding:0 0 10px}section{scroll-margin-top:16px} .section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-panel{margin:18px 0}.guide-panel summary{white-space:normal}.guide-panel p,.guide-panel li{overflow-wrap:anywhere}.guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}.guide-links .button{margin:0}.guide-unit-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.guide-unit-list .panel{margin:0}.guide-unit-list h3{color:var(--wine)}.guide-subject{margin:24px 0}.guide-subject h2{font-family:var(--serif);color:var(--wine)}@media(max-width:360px){.section-nav a{padding:8px 5px;font-size:11px}}</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="/high-school">SHIRUNOERA</a><a class="small" href="/high-school">高校入試</a></div></header>
+<main class="wrap"><nav class="trail" id="trail" aria-label="パンくず">高校受験 / 単元別解説</nav>
+<div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="heading">単元別解説</h1><p id="subtitle">読む。理解する。問題を解く。</p></div>
+<p class="small">制作プレビュー｜本番未公開</p><p id="status" role="status">解説を取得しています。</p><div id="content"></div>
+<noscript>解説の表示にはJavaScriptが必要です。<a href="/lessons.html">歴史の解説へ</a></noscript></main><footer class="footer">SHIRUNOERA / STUDY GUIDE</footer>
+<script>
+"use strict";
+const subjects=["国語","数学","理科","社会","英語"];
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const link=(label,href,cls="button secondary")=>{const a=el("a",label,cls);a.href=href;return a};
+const valid=(s,max=600)=>typeof s==="string"&&s.trim()===s&&s.length>0&&s.length<=max;
+const tuple=(a,len,max=600)=>Array.isArray(a)&&a.length===len&&a.every(x=>valid(x,max));
+const key=g=>JSON.stringify([g.subject,...g.path]);
+const guideUrl=g=>"/study-guides.html?"+new URLSearchParams({id:g.id});
+function validate(data){
+ if(!data||data.schema!==2||data.release!=="draft"||!Array.isArray(data.guides)||data.guides.length>500)throw Error("invalid data");
+ const ids=new Set(),paths=new Set();
+ for(const g of data.guides){
+  if(!g||!valid(g.id,60)||!subjects.includes(g.subject)||!tuple(g.path,g.subject==="社会"?3:2,80)||!valid(g.title,180)||!valid(g.overview,1000)||!Array.isArray(g.points)||!g.points.length||g.points.length>12||!g.points.every(x=>valid(x,100))||!Array.isArray(g.terms)||!g.terms.length||g.terms.length>16||!g.terms.every(x=>tuple(x,2))||!Array.isArray(g.exam)||!g.exam.length||g.exam.length>12||!g.exam.every(x=>valid(x))||!Array.isArray(g.examples)||!g.examples.length||g.examples.length>8||!g.examples.every(x=>tuple(x,3))||!Array.isArray(g.checks)||g.checks.length!==5||!g.checks.every(x=>tuple(x,3))||ids.has(g.id)||paths.has(key(g)))throw Error("invalid guide");
+  ids.add(g.id);paths.add(key(g));
+ }return data.guides;
+}
+async function get(path){const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("unavailable");return r.json()}
+function countFor(data,g){
+ if(data?.schema!==1||!Array.isArray(data.questions))throw Error("invalid catalog");
+ const seen=new Set();let count=0;
+ for(const q of data.questions){
+  if(!q||!valid(q.id,200)||!subjects.includes(q.subject)||!valid(q.major,128)||!valid(q.minor,128)||seen.has(q.id))throw Error("invalid question");
+  seen.add(q.id);
+  // Japanese display aliases require an explicit mapping; don't enable direct links until verified.
+  if(g.subject==="国語")continue;
+  const path=q.subject==="社会"?[q.major,q.display_chapter,q.display_section]:[q.major,q.minor];
+  if(q.subject===g.subject&&JSON.stringify(path)===JSON.stringify(g.path))count++;
+ }return count;
+}
+function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count)});p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
+function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
+function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
+function index(rows){
+ const root=$("content");
+ root.append(link("社会・歴史の既存解説一覧","/lessons.html"));
+ for(const s of subjects){const subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"guide-subject");block.append(el("h2",s));
+ if(!subset.length){block.append(el("p",s==="社会"?"歴史の既存解説をご利用ください。":"この教科の解説は準備中です。","small"));root.append(block);continue}
+ const grid=el("div",undefined,"guide-unit-list");for(const g of subset){const c=el("article",undefined,"panel");c.append(el("p",g.path.slice(0,-1).join(" / "),"small"),el("h3",g.path.at(-1)),el("p",g.title),link("単元解説を開く",guideUrl(g)));grid.append(c)}block.append(grid);root.append(block)}
+}
+async function drill(g,root){
+ const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");p.append(status);root.append(p);
+ try{if(g.subject==="国語")throw Error("display mapping not yet supported");const n=countFor(await get("/api/question-catalog.json?display=2"),g);
+ status.textContent=n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。";
+ if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));links.append(link("ALL（"+n+"問）",quizUrl(g,"all")));p.append(links)}
+ }catch{status.textContent="公開問題数を取得できません。登録件数は表示せず、出題条件を選び直してください。"}
+ p.append(link("高校入試の出題条件を選ぶ","/high-school"));
+}
+function detail(g){
+ $("heading").textContent=g.path.at(-1);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path].join(" / ");document.title=g.path.at(-1)+"｜単元別解説｜SHIRUNOERA";
+ const root=$("content");root.append(link("← 解説一覧","/study-guides.html","back-link"));const nav=el("nav",undefined,"section-nav");nav.setAttribute("aria-label","ページ内の目次");for(const [label,id] of [["基礎知識","basics"],["例題","examples"],["確認問題","drill"]])nav.append(link(label,"#"+id,""));root.append(nav);
+ const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms)dl.append(el("dt",term),el("dd",meaning));const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
+ const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{examples.append(el("h3","例題"+(i+1)+"｜"+label),el("p",q),el("p",a))});root.append(examples);
+ const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root);
+}
+async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("既存の歴史解説へ","/lessons.html"),link("高校入試へ","/high-school"))}}
+init();
+</script></body></html>
