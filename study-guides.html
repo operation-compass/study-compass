@@ -276,7 +276,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650;color:var(
 <header><div class="wrap"><a class="brand" href="/high-school">SHIRUNOERA</a><a class="small" href="/high-school">高校入試</a></div></header>
 <main class="wrap"><nav class="trail" id="trail" aria-label="パンくず">高校受験 / 単元別解説</nav>
 <div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="heading">単元別解説</h1><p id="subtitle">読む。理解する。問題を解く。</p></div>
-<p class="small">制作プレビュー｜本番未公開</p><p id="status" role="status">解説を取得しています。</p><div id="content"></div>
+<p class="small">基礎から確認問題まで、単元ごとに学習できます。</p><p id="status" role="status">解説を取得しています。</p><div id="content"></div>
 <noscript>解説の表示にはJavaScriptが必要です。<a href="/lessons.html">歴史の解説へ</a></noscript></main><footer class="footer">SHIRUNOERA / STUDY GUIDE</footer>
 <script>
 "use strict";
@@ -289,7 +289,7 @@ const tuple=(a,len,max=600)=>Array.isArray(a)&&a.length===len&&a.every(x=>valid(
 const key=g=>JSON.stringify([g.subject,...g.path]);
 const guideUrl=g=>"/study-guides.html?"+new URLSearchParams({id:g.id});
 function validate(data){
- if(!data||data.schema!==2||data.release!=="draft"||!Array.isArray(data.guides)||data.guides.length>500)throw Error("invalid data");
+ if(!data||data.schema!==2||data.release!=="ready"||!Array.isArray(data.guides)||data.guides.length>500)throw Error("invalid data");
  const ids=new Set(),paths=new Set();
  for(const g of data.guides){
   if(!g||!valid(g.id,60)||!subjects.includes(g.subject)||!tuple(g.path,g.subject==="社会"?3:2,80)||!valid(g.title,180)||!valid(g.overview,1000)||!Array.isArray(g.points)||!g.points.length||g.points.length>12||!g.points.every(x=>valid(x,100))||!Array.isArray(g.terms)||!g.terms.length||g.terms.length>16||!g.terms.every(x=>tuple(x,2))||!Array.isArray(g.exam)||!g.exam.length||g.exam.length>12||!g.exam.every(x=>valid(x))||!Array.isArray(g.examples)||!g.examples.length||g.examples.length>8||!g.examples.every(x=>tuple(x,3))||!Array.isArray(g.checks)||g.checks.length!==5||!g.checks.every(x=>tuple(x,3))||ids.has(g.id)||paths.has(key(g)))throw Error("invalid guide");
