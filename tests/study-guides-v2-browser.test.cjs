@@ -2,6 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const html=fs.readFileSync('study-guides.html','utf8');
+const home=fs.readFileSync('home-v2.html','utf8');
 const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const origin='https://test.invalid';
 const rows=source.guides;
@@ -19,6 +20,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     const u=new URL(route.request().url());
     if(u.hostname==='fonts.googleapis.com')return route.fulfill({contentType:'text/css',body:'/* fallback font */'});
     if(u.origin!==origin)return route.abort();
+    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
     if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
     if(u.pathname==='/api/question-catalog.json'){if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
@@ -28,7 +30,11 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
    const quiz=()=>page.locator('a[href^="/study.html?"]');
    const ready=()=>page.waitForFunction(()=>document.querySelector('#status').textContent!=='解説を取得しています。');
    const drillReady=()=>page.waitForFunction(()=>{const p=document.querySelector('#practice');return p&&!p.innerText.includes('公開問題数を確認中')});
-   await page.goto(origin+'/study-guides.html');await ready();
+   await page.goto(origin+'/high-school');
+   const entry=page.locator('#shared-guide-entry');
+   assert(await entry.isVisible());assert(await page.locator('a.study-guide-link[href="/lessons.html"]').isVisible());
+   assert(await fit(),'home overflow '+width);
+   await entry.click();await ready();
    assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
    assert(await fit(),'index overflow '+width);
    for(const g of rows){
