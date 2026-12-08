@@ -5,27 +5,27 @@
   "counts": {
     "数学": {
       "total": 24,
-      "exact": 19,
+      "exact": 20,
       "alias": 0,
-      "unwritten": 5
+      "unwritten": 4
     },
     "理科": {
       "total": 24,
-      "exact": 21,
+      "exact": 22,
       "alias": 0,
-      "unwritten": 3
+      "unwritten": 2
     },
     "英語": {
       "total": 32,
-      "exact": 12,
+      "exact": 17,
       "alias": 1,
-      "unwritten": 19
+      "unwritten": 14
     },
     "国語": {
       "total": 36,
-      "exact": 13,
+      "exact": 16,
       "alias": 0,
-      "unwritten": 23
+      "unwritten": 20
     },
     "公民": {
       "total": 15,
@@ -35,9 +35,9 @@
     },
     "地理": {
       "total": 26,
-      "exact": 8,
+      "exact": 10,
       "alias": 0,
-      "unwritten": 18
+      "unwritten": 16
     },
     "歴史": {
       "total": 27,
@@ -161,8 +161,11 @@
       "key": "数学｜数と式｜規則性",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "MAT-020",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "数学｜方程式｜一次方程式",
@@ -326,8 +329,11 @@
       "key": "理科｜化学｜物質の性質",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "SCI-022",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "理科｜化学｜電気分解",
@@ -557,8 +563,11 @@
       "key": "英語｜文法｜代名詞",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-014",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜仮定法",
@@ -591,15 +600,21 @@
       "key": "英語｜文法｜助動詞",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-015",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜動名詞",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-016",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜受動態",
@@ -639,8 +654,11 @@
       "key": "英語｜文法｜未来表現",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-017",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜比較",
@@ -663,8 +681,11 @@
       "key": "英語｜文法｜現在完了",
       "registered": 40,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-018",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜現在完了進行形",
@@ -824,8 +845,11 @@
       "key": "国語｜文法｜接続語",
       "registered": 40,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-014",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜文法｜敬語・語法",
@@ -865,8 +889,11 @@
       "key": "国語｜漢字｜同訓異字",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-015",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜漢字｜同音異義語",
@@ -945,8 +972,11 @@
       "key": "国語｜語彙｜ことわざ",
       "registered": 40,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-016",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜四字熟語・実践",
@@ -1193,8 +1223,11 @@
       "key": "社会｜地理｜世界と日本の姿｜世界の姿",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-009",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界と日本の姿｜地球儀と地図",
@@ -1224,8 +1257,11 @@
       "key": "社会｜地理｜世界の気候と生活｜世界の気候",
       "registered": 35,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-010",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜アジア",
