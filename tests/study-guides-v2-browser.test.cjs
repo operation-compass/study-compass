@@ -7,7 +7,7 @@ const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'
 const origin='https://test.invalid';
 const rows=source.guides;
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
-const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:{})})))};
+const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
@@ -16,7 +16,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    let feedStatus=200,dataStatus=200,feed=catalog,hold=null,catalogRequests=0;
-   const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v1'));
+   const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v2'));
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());
     if(u.hostname==='fonts.googleapis.com')return route.fulfill({contentType:'text/css',body:'/* fallback font */'});
@@ -43,10 +43,10 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     await page.goto(url(g));await ready();await drillReady();
     assert.equal(await page.locator('#heading').innerText(),g.path.at(-1));
     assert.equal(await page.locator('#drill details').count(),5);
-    assert.equal(await quiz().count(),g.subject==='国語'?0:4);
+    assert.equal(await quiz().count(),4);
     for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
      const p=new URL(href).searchParams;
-     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');
+     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');assert.equal(p.get('classification'),g.subject==='国語'?'jp-v2':null);
     }
     const first=page.locator('#drill details').first();
     assert.equal(await first.getAttribute('open'),null);
@@ -61,7 +61,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
    feedStatus=503;await cached.click();await drillReady();
    assert.equal(await quiz().count(),0,'forced refresh cannot use stale count');
    feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),4);
-   await page.evaluate(()=>{const k='shirunoera.guide-counts.v1',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
+   await page.evaluate(()=>{const k='shirunoera.guide-counts.v2',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
    const expiredBefore=catalogRequests;await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(catalogRequests,expiredBefore+1);
    await clearCache();
    let release;hold=new Promise(resolve=>{release=resolve});
