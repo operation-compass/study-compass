@@ -624,7 +624,13 @@
       "evidence": "書写・行書の語がない。実技として一問一答と区別",
       "grade": "中1-3",
       "sourcePage": "国語節 知識及び技能",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-japanese-001.json",
+        "exerciseId": "JPN-SKILL-001",
+        "scope": "課題・採点基準保存。手本画像・音声・画面実装・独立監査未完了",
+        "implementation": "一問一答と別の技能教材"
+      }
     },
     {
       "id": "AUD-032",
@@ -636,7 +642,13 @@
       "evidence": "聞き取り・話し合い・スピーチの語がない",
       "grade": "中1-3",
       "sourcePage": "国語節 A",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-japanese-001.json",
+        "exerciseId": "JPN-SKILL-002",
+        "scope": "課題・採点基準保存。手本画像・音声・画面実装・独立監査未完了",
+        "implementation": "一問一答と別の技能教材"
+      }
     },
     {
       "id": "AUD-033",
@@ -648,7 +660,13 @@
       "evidence": "引用・情報の信頼性の語がない",
       "grade": "中1-3",
       "sourcePage": "国語節 情報の扱い方",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "JPN-037",
+        "artifact": "data/staging/study-guides-batch-022.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-034",
@@ -859,7 +877,13 @@
       "evidence": "時代別タイトル照合のみ。本文・史料問題の検証が必要",
       "grade": "中1-3",
       "sourcePage": "47-49",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "HIS-028",
+        "artifact": "data/staging/study-guides-batch-022.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-046",
@@ -871,7 +895,13 @@
       "evidence": "時代別27分類は揃うが横断的考察は未監査",
       "grade": "中1-3",
       "sourcePage": "歴史的分野",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "HIS-029",
+        "artifact": "data/staging/study-guides-batch-022.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-047",
@@ -904,18 +934,24 @@
       "grade": "中1-3",
       "sourcePage": "外国語編 p137",
       "sourceUrl": "https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf",
-      "status": "review_required",
-      "origin": "2026-12-09 英語詳細監査で追加"
+      "status": "draft_prepared",
+      "origin": "2026-12-09 英語詳細監査で追加",
+      "resolution": {
+        "guideId": "ENG-036",
+        "artifact": "data/staging/study-guides-batch-022.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     }
   ],
   "progress": {
-    "draft_prepared": 38,
-    "skill_draft_prepared": 4,
-    "review_required": 6,
+    "draft_prepared": 42,
+    "skill_draft_prepared": 6,
+    "review_required": 0,
     "originalBaseline": 184,
     "originalAuditCandidates": 46,
     "additionalAuditCandidates": 2,
-    "additionalDrafts": 38,
+    "additionalDrafts": 42,
     "formalScopeConfirmed": false
   }
 }
