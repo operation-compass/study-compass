@@ -5593,6 +5593,129 @@
           "継続期間を尋ねる。"
         ]
       ]
+    },
+    {
+      "id": "ENG-007",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "名詞"
+      ],
+      "title": "数えられる名詞と数えられない名詞を使い分ける。",
+      "overview": "名詞は人・物・場所・考えなどの名前を表します。可算名詞には単数形と複数形があり、単数の普通名詞には通常a/an、the、myなどの限定詞が必要です。不可算名詞は通常a/anや複数の-sを付けず、量や単位で数えます。意味によって数え方が変わる名詞もあります。名詞の数に合わせて動詞や数量を表す語を選びましょう。",
+      "points": [
+        "可算名詞と不可算名詞",
+        "単数・複数形の規則と例外",
+        "a/anとthe",
+        "many・much・few・little",
+        "容器・単位で数える",
+        "所有を表すアポストロフィ",
+        "news・glassesと動詞の一致"
+      ],
+      "terms": [
+        [
+          "可算名詞",
+          "一つ、二つと数えられる名詞。"
+        ],
+        [
+          "不可算名詞",
+          "通常、個数で直接数えない名詞。"
+        ],
+        [
+          "複数形",
+          "複数のものを表す名詞の形。"
+        ],
+        [
+          "冠詞",
+          "a、an、theなど、名詞につく語。"
+        ],
+        [
+          "所有格",
+          "名詞に'sまたは'を付け、所有や関係を表す形。"
+        ],
+        [
+          "数量表現",
+          "数や量の多少を表す語句。名詞の数え方に応じて選ぶ。"
+        ]
+      ],
+      "exam": [
+        "a/anは単数可算名詞に用い、次の音で選ぶ。an hour・a university。話し手と聞き手が特定できる対象にはtheを使う。",
+        "通常-s、box–boxes、city–cities、toy–toys。child–children、foot–feet、tooth–teeth、woman–women、mouse–miceは不規則変化。sheepは単複同形。",
+        "water・information・homework・advice・bread・furnitureは通常不可算。two pieces of adviceなど、単位を表す語で数える。",
+        "many・(a) fewは可算名詞の複数形、much・(a) littleは不可算名詞。a lot ofは両方に使える。",
+        "a few・a littleは少しはある、few・littleはほとんどないという意味合い。",
+        "Ken's bag・students' desks・children's booksのように、複数形がsで終わる場合とそうでない場合を区別する。",
+        "newsは通常単数扱い、眼鏡のglassesは複数扱い。a pair of glassesならpairが単数なのでis。"
+      ],
+      "examples": [
+        [
+          "複数形",
+          "boxの複数形は？",
+          "boxes。"
+        ],
+        [
+          "不規則変化",
+          "childの複数形は？",
+          "children。"
+        ],
+        [
+          "冠詞",
+          "appleの前にa/anのどちらを置く？",
+          "an。母音で始まる音だから。"
+        ],
+        [
+          "不可算名詞",
+          "コップ2杯の水を英語で表すと？",
+          "two glasses of water。"
+        ],
+        [
+          "数量",
+          "「数枚の切手」と「少しの牛乳」を英語に。",
+          "a few stamps / a little milk。"
+        ],
+        [
+          "数える単位",
+          "「3つの助言」を表すと？",
+          "three pieces of advice。数えるのはpieces。"
+        ],
+        [
+          "所有格",
+          "「子どもたちの靴」を英語に。",
+          "children's shoes。childrenはsで終わらない複数形。"
+        ],
+        [
+          "動詞の一致",
+          "The news (is/are) good. / My glasses (is/are) new.",
+          "is / are。newsは通常単数扱い、眼鏡のglassesは複数扱い。"
+        ]
+      ],
+      "checks": [
+        [
+          "cityの複数形は？",
+          "cities",
+          "子音字＋yをiに変えて-es。"
+        ],
+        [
+          "childの複数形は？",
+          "children",
+          "不規則変化。"
+        ],
+        [
+          "an hourとa hourのどちらが正しい？",
+          "an hour",
+          "hを発音せず母音の音で始まる。"
+        ],
+        [
+          "「少しの水」はa few waterとa little waterのどちら？",
+          "a little water",
+          "waterは通常不可算名詞。"
+        ],
+        [
+          "「二人の生徒のかばん」はtwo students' bagsとtwo student's bagsのどちら？",
+          "two students' bags",
+          "studentsはsで終わる複数形なので末尾に'を付ける。"
+        ]
+      ]
     }
   ]
 }
