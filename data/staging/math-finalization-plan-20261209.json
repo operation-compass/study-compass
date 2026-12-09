@@ -1,0 +1,3019 @@
+{
+  "schema": 1,
+  "release": "draft",
+  "date": "2026-12-09",
+  "source": {
+    "idAuditSha": "bff6110cf0142bbbdc9b1d5e501b6b5cf25bca06",
+    "starAuditSha": "08da9085fe6d8045840c3cb735a094328155e6dd"
+  },
+  "scope": "数学の正本承認・重要度不整合と分類候補を保存。正式再分類・承認変更は未実施。",
+  "priority": {
+    "approvalMismatch": 42,
+    "invalidStar": 180,
+    "overlap": 30,
+    "uniqueExceptions": 192,
+    "invalidStarValues": {
+      "mcq": 163,
+      "空欄": 17
+    },
+    "groupsWithoutBasic": 70
+  },
+  "approvalMismatch": [
+    {
+      "id": "SC-MAT-NUM-000072",
+      "row": 281,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜文字式"
+    },
+    {
+      "id": "SC-MAT-EQU-000074",
+      "row": 283,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000075",
+      "row": 284,
+      "star": "★★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-FUN-000005",
+      "row": 66,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-DAT-000009",
+      "row": 70,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜データ｜平均"
+    },
+    {
+      "id": "SC-MAT-PRI66-000001",
+      "row": 5041,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似と体積比"
+    },
+    {
+      "id": "SC-MAT-PRI74-000001",
+      "row": 5128,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜資料の活用｜標本調査の推定"
+    },
+    {
+      "id": "SC-MAT-PRI75-000001",
+      "row": 5137,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似と面積"
+    },
+    {
+      "id": "SC-MAT-PRI76-000001",
+      "row": 5149,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜一次関数・料金比較"
+    },
+    {
+      "id": "SC-MAT-PRI73-000001",
+      "row": 5116,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数・変化の割合"
+    },
+    {
+      "id": "SC-MAT-PRI67-000001",
+      "row": 5053,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜連立と交点"
+    },
+    {
+      "id": "SC-MAT-PRI68-000001",
+      "row": 5065,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数と直線"
+    },
+    {
+      "id": "SC-MAT-PRI62-000002",
+      "row": 4995,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜データの活用｜箱ひげ図"
+    },
+    {
+      "id": "SC-MAT-PRI63-000001",
+      "row": 5009,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜一次関数の式"
+    },
+    {
+      "id": "SC-MAT-PRI65-000001",
+      "row": 5032,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数の値域"
+    },
+    {
+      "id": "SC-MAT-EQU-000076",
+      "row": 856,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000078",
+      "row": 858,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000005",
+      "row": 2130,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000008",
+      "row": 2133,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-NUM-000080",
+      "row": 860,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000081",
+      "row": 861,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000083",
+      "row": 863,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000084",
+      "row": 864,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000085",
+      "row": 865,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000086",
+      "row": 866,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000087",
+      "row": 867,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-EQU-000088",
+      "row": 868,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000089",
+      "row": 869,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000091",
+      "row": 871,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-GEO-000136",
+      "row": 916,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000122",
+      "row": 902,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-EQU-000176",
+      "row": 956,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000188",
+      "row": 968,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式文章題"
+    },
+    {
+      "id": "SC-MAT-GEO-000095",
+      "row": 875,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000096",
+      "row": 876,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000097",
+      "row": 877,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000164",
+      "row": 944,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜円"
+    },
+    {
+      "id": "SC-MAT-DAT-000101",
+      "row": 881,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜データ｜標本調査"
+    },
+    {
+      "id": "SC-MAT-DAT-000132",
+      "row": 912,
+      "star": "★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜データ｜標本調査"
+    },
+    {
+      "id": "SC-MAT-GEO-000124",
+      "row": 904,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似証明"
+    },
+    {
+      "id": "SC-MAT-PRO-000181",
+      "row": 961,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜確率｜確率×場合の数"
+    },
+    {
+      "id": "SC-MAT-DAT-000211",
+      "row": 991,
+      "star": "★★",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜データ｜標本調査応用"
+    }
+  ],
+  "invalidStar": [
+    {
+      "id": "SC-MAT-NUM-000197",
+      "row": 977,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜正負の数"
+    },
+    {
+      "id": "SC-MAT-EQU-000292",
+      "row": 1072,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜文字式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000002",
+      "row": 2127,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000003",
+      "row": 2128,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000004",
+      "row": 2129,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000001",
+      "row": 2126,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜一次方程式"
+    },
+    {
+      "id": "SC-MAT-FUN-000105",
+      "row": 885,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000013",
+      "row": 2138,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-FUN-000226",
+      "row": 1006,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-GAP25-000004",
+      "row": 3196,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-FUN-000166",
+      "row": 946,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-FUN-000169",
+      "row": 949,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000012",
+      "row": 2137,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-GAP2-STD-000007",
+      "row": 2194,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数"
+    },
+    {
+      "id": "SC-MAT-GEO-000257",
+      "row": 1037,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜三平方の定理"
+    },
+    {
+      "id": "SC-MAT-GEO-000126",
+      "row": 906,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜三平方の定理"
+    },
+    {
+      "id": "SC-MAT-GAP2-STD-000004",
+      "row": 2191,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜三平方の定理"
+    },
+    {
+      "id": "SC-MAT-PRO-000010",
+      "row": 71,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率"
+    },
+    {
+      "id": "SC-MAT-GAP26-000004",
+      "row": 3219,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率"
+    },
+    {
+      "id": "SC-MAT-PRO-000117",
+      "row": 897,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率"
+    },
+    {
+      "id": "SC-MAT-PRO-000182",
+      "row": 962,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000029",
+      "row": 2154,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率"
+    },
+    {
+      "id": "SC-MAT-FUN-000113",
+      "row": 893,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数"
+    },
+    {
+      "id": "SC-MAT-FUN-000191",
+      "row": 971,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数"
+    },
+    {
+      "id": "SC-MAT-GAP3-APP-000001",
+      "row": 2202,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000025",
+      "row": 2150,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平面図形"
+    },
+    {
+      "id": "SHR-WEB-20261124-001",
+      "row": 5223,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平面図形"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000030",
+      "row": 2155,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜データの活用"
+    },
+    {
+      "id": "SC-MAT-PRI66-000001",
+      "row": 5041,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似と体積比"
+    },
+    {
+      "id": "SC-MAT-PRI74-000001",
+      "row": 5128,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜資料の活用｜標本調査の推定"
+    },
+    {
+      "id": "SC-MAT-PRI75-000001",
+      "row": 5137,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似と面積"
+    },
+    {
+      "id": "SC-MAT-PRI76-000001",
+      "row": 5149,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜一次関数・料金比較"
+    },
+    {
+      "id": "SC-MAT-PRI73-000001",
+      "row": 5116,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数・変化の割合"
+    },
+    {
+      "id": "SC-MAT-PRI67-000001",
+      "row": 5053,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜連立と交点"
+    },
+    {
+      "id": "SC-MAT-PRI68-000001",
+      "row": 5065,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数と直線"
+    },
+    {
+      "id": "SC-MAT-GAP29-000004",
+      "row": 3358,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データの活用｜箱ひげ図"
+    },
+    {
+      "id": "SC-MAT-PRI63-000001",
+      "row": 5009,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜一次関数の式"
+    },
+    {
+      "id": "SC-MAT-PRI65-000001",
+      "row": 5032,
+      "star": null,
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜関数｜二次関数の値域"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000005",
+      "row": 2130,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000008",
+      "row": 2133,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000007",
+      "row": 2132,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜連立方程式"
+    },
+    {
+      "id": "SC-MAT-NUM-000081",
+      "row": 861,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000083",
+      "row": 863,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000082",
+      "row": 862,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000021",
+      "row": 2146,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜平方根"
+    },
+    {
+      "id": "SC-MAT-NUM-000084",
+      "row": 864,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000085",
+      "row": 865,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000086",
+      "row": 866,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-NUM-000087",
+      "row": 867,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000023",
+      "row": 2148,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜展開・因数分解"
+    },
+    {
+      "id": "SC-MAT-EQU-000088",
+      "row": 868,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000089",
+      "row": 869,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000091",
+      "row": 871,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-EQU-000090",
+      "row": 870,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000018",
+      "row": 2143,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-NUM-000186",
+      "row": 966,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-NUM-000187",
+      "row": 967,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000017",
+      "row": 2142,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式"
+    },
+    {
+      "id": "SC-MAT-GEO-000136",
+      "row": 916,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000122",
+      "row": 902,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000137",
+      "row": 917,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000123",
+      "row": 903,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜証明"
+    },
+    {
+      "id": "SC-MAT-EQU-000176",
+      "row": 956,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜連立方程式文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000177",
+      "row": 957,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜連立方程式文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000178",
+      "row": 958,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜連立方程式文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000188",
+      "row": 968,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜方程式｜二次方程式文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000189",
+      "row": 969,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式文章題"
+    },
+    {
+      "id": "SC-MAT-GEO-000095",
+      "row": 875,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000096",
+      "row": 876,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000097",
+      "row": 877,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000205",
+      "row": 985,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GAP3-APP-000003",
+      "row": 2204,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000206",
+      "row": 986,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000207",
+      "row": 987,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜空間図形"
+    },
+    {
+      "id": "SC-MAT-GEO-000164",
+      "row": 944,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜円"
+    },
+    {
+      "id": "SC-MAT-GEO-000100",
+      "row": 880,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円"
+    },
+    {
+      "id": "SC-MAT-GEO-000163",
+      "row": 943,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円"
+    },
+    {
+      "id": "SC-MAT-GEO-000124",
+      "row": 904,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜図形｜相似証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000138",
+      "row": 918,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000175",
+      "row": 955,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似証明"
+    },
+    {
+      "id": "SC-MAT-PRO-000181",
+      "row": 961,
+      "star": "mcq",
+      "flags": [
+        "FALSE",
+        "FALSE",
+        "FALSE",
+        "FALSE"
+      ],
+      "key": "数学｜確率｜確率×場合の数"
+    },
+    {
+      "id": "SC-MAT-PRO-000179",
+      "row": 959,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜確率×場合の数"
+    },
+    {
+      "id": "SC-MAT-FUN-000094",
+      "row": 874,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-FUN-000092",
+      "row": 872,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-FUN-000093",
+      "row": 873,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-FUN-000146",
+      "row": 926,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-FUN-000148",
+      "row": 928,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000010",
+      "row": 2135,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000011",
+      "row": 2136,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜比例・反比例"
+    },
+    {
+      "id": "SC-MAT-DAT-000131",
+      "row": 911,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜箱ひげ図"
+    },
+    {
+      "id": "SC-MAT-DAT-000104",
+      "row": 884,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜箱ひげ図"
+    },
+    {
+      "id": "SC-MAT-EQU-000106",
+      "row": 886,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜文章題"
+    },
+    {
+      "id": "SC-MAT-GAP3-APP-000005",
+      "row": 2206,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜文章題"
+    },
+    {
+      "id": "SC-MAT-EQU-000108",
+      "row": 888,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜文章題"
+    },
+    {
+      "id": "SC-MAT-FUN-000110",
+      "row": 890,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数文章題"
+    },
+    {
+      "id": "SC-MAT-FUN-000111",
+      "row": 891,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数文章題"
+    },
+    {
+      "id": "SC-MAT-FUN-000112",
+      "row": 892,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜一次関数文章題"
+    },
+    {
+      "id": "SC-MAT-FUN-000114",
+      "row": 894,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数融合"
+    },
+    {
+      "id": "SC-MAT-FUN-000115",
+      "row": 895,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数融合"
+    },
+    {
+      "id": "SC-MAT-NUM-000120",
+      "row": 900,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000161",
+      "row": 941,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000183",
+      "row": 963,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000184",
+      "row": 964,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000185",
+      "row": 965,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000119",
+      "row": 899,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-NUM-000160",
+      "row": 940,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜規則性"
+    },
+    {
+      "id": "SC-MAT-GEO-000121",
+      "row": 901,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同"
+    },
+    {
+      "id": "SC-MAT-GEO-000204",
+      "row": 984,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同"
+    },
+    {
+      "id": "SC-MAT-GEO-000128",
+      "row": 908,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜動点"
+    },
+    {
+      "id": "SC-MAT-FUN-000130",
+      "row": 910,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜動点・面積"
+    },
+    {
+      "id": "SC-MAT-FUN-000171",
+      "row": 951,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜動点・面積"
+    },
+    {
+      "id": "SC-MAT-NUM-000133",
+      "row": 913,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の性質"
+    },
+    {
+      "id": "SC-MAT-NUM-000134",
+      "row": 914,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の性質"
+    },
+    {
+      "id": "SC-MAT-NUM-000216",
+      "row": 996,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の性質"
+    },
+    {
+      "id": "SC-MAT-NUM-000135",
+      "row": 915,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の証明"
+    },
+    {
+      "id": "SC-MAT-NUM-000162",
+      "row": 942,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の証明"
+    },
+    {
+      "id": "SC-MAT-NUM-000299",
+      "row": 1079,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000139",
+      "row": 919,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似応用"
+    },
+    {
+      "id": "SC-MAT-GEO-000220",
+      "row": 1000,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似応用"
+    },
+    {
+      "id": "SC-MAT-GEO-000140",
+      "row": 920,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜三平方応用"
+    },
+    {
+      "id": "SC-MAT-GEO-000141",
+      "row": 921,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜三平方応用"
+    },
+    {
+      "id": "SC-MAT-FUN-000142",
+      "row": 922,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜関数×図形"
+    },
+    {
+      "id": "SC-MAT-FUN-000147",
+      "row": 927,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜動点"
+    },
+    {
+      "id": "SC-MAT-EQU-000149",
+      "row": 929,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜速さ・割合・濃度"
+    },
+    {
+      "id": "SC-MAT-EQU-000150",
+      "row": 930,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜速さ・割合・濃度"
+    },
+    {
+      "id": "SC-MAT-EQU-000152",
+      "row": 932,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜割合"
+    },
+    {
+      "id": "SC-MAT-EQU-000154",
+      "row": 934,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜濃度"
+    },
+    {
+      "id": "SC-MAT-PRO-000156",
+      "row": 936,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜樹形図"
+    },
+    {
+      "id": "SC-MAT-PRO-000158",
+      "row": 938,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜場合の数"
+    },
+    {
+      "id": "SC-MAT-GAP2-STD-000005",
+      "row": 2192,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜場合の数"
+    },
+    {
+      "id": "SC-MAT-FUN-000165",
+      "row": 945,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数応用"
+    },
+    {
+      "id": "SC-MAT-FUN-000190",
+      "row": 970,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数応用"
+    },
+    {
+      "id": "SC-MAT-FUN-000192",
+      "row": 972,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜二次関数応用"
+    },
+    {
+      "id": "SC-MAT-FUN-000172",
+      "row": 952,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜動点・グラフ"
+    },
+    {
+      "id": "SC-MAT-GEO-000174",
+      "row": 954,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜証明穴埋め"
+    },
+    {
+      "id": "SC-MAT-NUM-000196",
+      "row": 976,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜正負の数応用"
+    },
+    {
+      "id": "SC-MAT-NUM-000198",
+      "row": 978,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜正負の数応用"
+    },
+    {
+      "id": "SC-MAT-NUM-000199",
+      "row": 979,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜正負の数応用"
+    },
+    {
+      "id": "SC-MAT-GEO-000202",
+      "row": 982,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平行線・角"
+    },
+    {
+      "id": "SC-MAT-GEO-000201",
+      "row": 981,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平行線・角"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000024",
+      "row": 2149,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平行線・角"
+    },
+    {
+      "id": "SC-MAT-GEO-000098",
+      "row": 878,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000026",
+      "row": 2151,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似"
+    },
+    {
+      "id": "SC-MAT-GAP3-APP-000002",
+      "row": 2203,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜相似"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000020",
+      "row": 2145,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜平方根・展開・規則性"
+    },
+    {
+      "id": "SC-MAT-GAP-STD-000022",
+      "row": 2147,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜展開"
+    },
+    {
+      "id": "SC-MAT-NUM-000296",
+      "row": 1076,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜展開"
+    },
+    {
+      "id": "SC-MAT-GAP4-STD-000001",
+      "row": 2217,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜交点"
+    },
+    {
+      "id": "SC-MAT-GAP4-STD-000003",
+      "row": 2219,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜応用計算"
+    },
+    {
+      "id": "SC-MAT-PRO-000118",
+      "row": 898,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜複合確率"
+    },
+    {
+      "id": "SC-MAT-PRO-000279",
+      "row": 1059,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜複合確率"
+    },
+    {
+      "id": "SC-MAT-GAP3-APP-000004",
+      "row": 2205,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜複合確率"
+    },
+    {
+      "id": "SC-MAT-GAP4-STD-000002",
+      "row": 2218,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜複合確率"
+    },
+    {
+      "id": "SC-MAT-PRO-000237",
+      "row": 1017,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜複合確率"
+    },
+    {
+      "id": "SC-MAT-GEO-000224",
+      "row": 1004,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円・三平方"
+    },
+    {
+      "id": "SC-MAT-GEO-000225",
+      "row": 1005,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円・三平方"
+    },
+    {
+      "id": "SC-MAT-GEO-000259",
+      "row": 1039,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円・三平方"
+    },
+    {
+      "id": "SC-MAT-GEO-000231",
+      "row": 1011,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同と証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000233",
+      "row": 1013,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同と証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000268",
+      "row": 1048,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同と証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000269",
+      "row": 1049,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同と証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000230",
+      "row": 1010,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜合同と証明"
+    },
+    {
+      "id": "SC-MAT-EQU-000238",
+      "row": 1018,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜連立方程式の利用"
+    },
+    {
+      "id": "SC-MAT-DAT-000289",
+      "row": 1069,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜平均値"
+    },
+    {
+      "id": "SC-MAT-DAT-000288",
+      "row": 1068,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜平均値"
+    },
+    {
+      "id": "SC-MAT-DAT-000291",
+      "row": 1071,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データ｜相対度数"
+    },
+    {
+      "id": "SC-MAT-EQU-000293",
+      "row": 1073,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜方程式｜二次方程式の利用"
+    },
+    {
+      "id": "SC-MAT-FUN-000251",
+      "row": 1031,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜関数｜動点と関数"
+    },
+    {
+      "id": "SC-MAT-GEO-000265",
+      "row": 1045,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜平行四辺形"
+    },
+    {
+      "id": "SC-MAT-NUM-000300",
+      "row": 1080,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜数の性質と証明"
+    },
+    {
+      "id": "SC-MAT-GAP2-STD-000002",
+      "row": 2189,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜根号の計算"
+    },
+    {
+      "id": "SC-MAT-GAP12-000033",
+      "row": 2416,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜多角形"
+    },
+    {
+      "id": "SC-MAT-GAP28-000005",
+      "row": 3339,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜余事象"
+    },
+    {
+      "id": "SC-MAT-GAP29-000002",
+      "row": 3356,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜確率｜反復試行"
+    },
+    {
+      "id": "SC-MAT-GAP28-000003",
+      "row": 3337,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データの活用｜中央値"
+    },
+    {
+      "id": "SC-MAT-GAP29-000003",
+      "row": 3357,
+      "star": null,
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜データの活用｜相対度数"
+    },
+    {
+      "id": "SC-MAT-GEO-000193",
+      "row": 973,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜図形の証明"
+    },
+    {
+      "id": "SC-MAT-GEO-000194",
+      "row": 974,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜図形の証明"
+    },
+    {
+      "id": "SC-MAT-GAP2-STD-000008",
+      "row": 2195,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜図形｜円周角"
+    },
+    {
+      "id": "SC-MAT-NUM-000218",
+      "row": 998,
+      "star": "mcq",
+      "flags": [
+        "TRUE",
+        "TRUE",
+        "TRUE",
+        "TRUE"
+      ],
+      "key": "数学｜数と式｜式の説明"
+    }
+  ],
+  "readyExisting": [
+    {
+      "key": "数学｜数と式｜正負の数・文字式",
+      "guideId": "MAT-012",
+      "count": 30,
+      "stars": {
+        "★": 7,
+        "★★★": 18,
+        "★★": 5
+      }
+    },
+    {
+      "key": "数学｜関数｜反比例",
+      "guideId": "MAT-018",
+      "count": 30,
+      "stars": {
+        "★★★": 11,
+        "★★": 13,
+        "★": 6
+      }
+    }
+  ],
+  "orphanThirty": [
+    {
+      "key": "数学｜データ｜箱ひげ図",
+      "count": 30,
+      "stars": {
+        "★★★": 8,
+        "mcq": 2,
+        "★★": 18,
+        "★": 2
+      },
+      "allFour": 30,
+      "exceptions": 2,
+      "action": "既存原稿の補足説明との重複を精査し、専用解説または関連解説として接続"
+    },
+    {
+      "key": "数学｜確率｜複合確率",
+      "count": 30,
+      "stars": {
+        "mcq": 5,
+        "★★": 15,
+        "★★★": 9,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": 5,
+      "action": "既存原稿の補足説明との重複を精査し、専用解説または関連解説として接続"
+    },
+    {
+      "key": "数学｜データ｜平均値",
+      "count": 30,
+      "stars": {
+        "mcq": 2,
+        "★★★": 10,
+        "★": 6,
+        "★★": 12
+      },
+      "allFour": 30,
+      "exceptions": 2,
+      "action": "既存原稿の補足説明との重複を精査し、専用解説または関連解説として接続"
+    },
+    {
+      "key": "数学｜データ｜相対度数",
+      "count": 30,
+      "stars": {
+        "mcq": 1,
+        "★★★": 8,
+        "★★": 17,
+        "★": 4
+      },
+      "allFour": 30,
+      "exceptions": 1,
+      "action": "既存原稿の補足説明との重複を精査し、専用解説または関連解説として接続"
+    }
+  ],
+  "unmatchedGuideCandidates": [
+    {
+      "guideId": "MAT-025",
+      "key": "数学｜数と式｜素数・素因数分解",
+      "candidates": [
+        {
+          "id": "SC-MAT-NUM-000133",
+          "currentKey": "数学｜数と式｜数の性質",
+          "oldCandidate": [
+            "数と式",
+            "数と式の活用",
+            "数の性質"
+          ],
+          "row": 913,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000134",
+          "currentKey": "数学｜数と式｜数の性質",
+          "oldCandidate": [
+            "数と式",
+            "数と式の活用",
+            "数の性質"
+          ],
+          "row": 914,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000135",
+          "currentKey": "数学｜数と式｜数の証明",
+          "oldCandidate": [
+            "数と式",
+            "数の性質と証明",
+            "数の証明"
+          ],
+          "row": 915,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000162",
+          "currentKey": "数学｜数と式｜数の証明",
+          "oldCandidate": [
+            "数と式",
+            "数の性質と証明",
+            "数の証明"
+          ],
+          "row": 942,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000300",
+          "currentKey": "数学｜数と式｜数の性質と証明",
+          "oldCandidate": [
+            "数と式",
+            "数の性質と証明",
+            "数の性質と証明"
+          ],
+          "row": 1080,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000299",
+          "currentKey": "数学｜数と式｜数の証明",
+          "oldCandidate": [
+            "数と式",
+            "数の性質と証明",
+            "数の証明"
+          ],
+          "row": 1079,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-NUM-000216",
+          "currentKey": "数学｜数と式｜数の性質",
+          "oldCandidate": [
+            "数と式",
+            "数と式の活用",
+            "式の説明"
+          ],
+          "row": 996,
+          "shared": []
+        }
+      ],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-026",
+      "key": "数学｜数と式｜不等式による表現・比例式",
+      "candidates": [],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-027",
+      "key": "数学｜図形｜平行移動・対称移動・回転移動",
+      "candidates": [],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-028",
+      "key": "数学｜図形｜空間の直線・平面",
+      "candidates": [
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-004",
+          "currentKey": "数学｜図形｜空間図形",
+          "oldCandidate": [
+            "図形",
+            "空間図形",
+            "ねじれの位置"
+          ],
+          "row": 6357,
+          "shared": []
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-005",
+          "currentKey": "数学｜図形｜空間図形",
+          "oldCandidate": [
+            "図形",
+            "空間図形",
+            "直線と平面"
+          ],
+          "row": 6358,
+          "shared": []
+        }
+      ],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-029",
+      "key": "数学｜図形｜平行四辺形の性質・条件",
+      "candidates": [
+        {
+          "id": "SC-MAT-GEO-000265",
+          "currentKey": "数学｜図形｜平行四辺形",
+          "oldCandidate": [
+            "図形",
+            "合同と証明",
+            "平行四辺形"
+          ],
+          "row": 1045,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP23-000008",
+          "currentKey": "数学｜図形｜平面図形",
+          "oldCandidate": [
+            "図形",
+            "平面図形",
+            "平行四辺形の対角線"
+          ],
+          "row": 3026,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP23-000009",
+          "currentKey": "数学｜図形｜平面図形",
+          "oldCandidate": [
+            "図形",
+            "平面図形",
+            "平行四辺形になる条件"
+          ],
+          "row": 3027,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP41-000028",
+          "currentKey": "数学｜図形｜平行四辺形",
+          "oldCandidate": [
+            "図形",
+            "平面図形",
+            "平行四辺形"
+          ],
+          "row": 4238,
+          "shared": []
+        }
+      ],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-030",
+      "key": "数学｜データ｜累積度数・度数分布",
+      "candidates": [
+        {
+          "id": "SC-MAT-GAP24-000027",
+          "currentKey": "数学｜データ｜度数分布",
+          "oldCandidate": [
+            "データの活用",
+            "データ",
+            "度数分布"
+          ],
+          "row": 3154,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP24-000028",
+          "currentKey": "数学｜データ｜度数分布",
+          "oldCandidate": [
+            "データの活用",
+            "データ",
+            "度数分布"
+          ],
+          "row": 3155,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP24-000029",
+          "currentKey": "数学｜データ｜度数分布",
+          "oldCandidate": [
+            "データの活用",
+            "データ",
+            "度数分布"
+          ],
+          "row": 3156,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP24-000030",
+          "currentKey": "数学｜データ｜累積度数",
+          "oldCandidate": [
+            "データの活用",
+            "データ",
+            "累積度数"
+          ],
+          "row": 3157,
+          "shared": []
+        },
+        {
+          "id": "SC-MAT-GAP41-000041",
+          "currentKey": "数学｜データ｜データの活用",
+          "oldCandidate": [
+            "データの活用",
+            "データの整理と分析",
+            "度数分布"
+          ],
+          "row": 4251,
+          "shared": []
+        }
+      ],
+      "status": "candidate_only_content_review_required"
+    },
+    {
+      "guideId": "MAT-031",
+      "key": "数学｜図形｜扇形の弧の長さ・面積",
+      "candidates": [],
+      "status": "candidate_only_content_review_required"
+    }
+  ],
+  "distinctCandidateIds": 18,
+  "policy": [
+    "台帳のPUBLICとpublish_flagだけで四承認済みと判断しない。公開フィード実測と照合する。",
+    "mcq/autoの旧値は履歴保存し、本文・正答・選択肢を監査した後に重要度を個別評価する。",
+    "四承認FALSEの行を一括でTRUEにしない。三段階監査と公開承認を個別に実施する。",
+    "候補分類は旧マッピングや分類名に基づく仮候補。本文を見て判定し、ID重複を避ける。",
+    "現行の数学9解説は維持。新規公開は正本監査と本番接続検証後。"
+  ]
+}
