@@ -35,9 +35,9 @@
     },
     "地理": {
       "total": 26,
-      "exact": 16,
+      "exact": 26,
       "alias": 0,
-      "unwritten": 10
+      "unwritten": 0
     },
     "歴史": {
       "total": 27,
@@ -1363,15 +1363,21 @@
       "key": "社会｜地理｜世界と日本の姿｜地理の基礎",
       "registered": 2,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-017",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界と日本の姿｜日本の位置と領域",
       "registered": 31,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-018",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の気候と生活｜世界の気候",
@@ -1427,15 +1433,21 @@
       "key": "社会｜地理｜世界の諸地域｜世界の産業と貿易",
       "registered": 8,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-019",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜人口と社会",
       "registered": 9,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-020",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜北アメリカ",
@@ -1461,29 +1473,41 @@
       "key": "社会｜地理｜日本の地域的特色｜人口・都市",
       "registered": 7,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-021",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の地域的特色｜産業",
       "registered": 23,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-022",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の地域的特色｜自然災害・防災",
       "registered": 9,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-023",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の地域的特色｜自然環境",
       "registered": 27,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-024",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の諸地域｜中国・四国地方",
@@ -1499,8 +1523,11 @@
       "key": "社会｜地理｜日本の諸地域｜中国地方",
       "registered": 1,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-025",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の諸地域｜中部地方",
@@ -1546,8 +1573,11 @@
       "key": "社会｜地理｜日本の諸地域｜沖縄地方",
       "registered": 2,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-026",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の諸地域｜近畿地方",
