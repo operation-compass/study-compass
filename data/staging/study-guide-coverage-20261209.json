@@ -17,15 +17,15 @@
     },
     "英語": {
       "total": 32,
-      "exact": 20,
+      "exact": 24,
       "alias": 1,
-      "unwritten": 11
+      "unwritten": 7
     },
     "国語": {
       "total": 36,
-      "exact": 19,
+      "exact": 23,
       "alias": 0,
-      "unwritten": 17
+      "unwritten": 13
     },
     "公民": {
       "total": 15,
@@ -35,9 +35,9 @@
     },
     "地理": {
       "total": 26,
-      "exact": 10,
+      "exact": 14,
       "alias": 0,
-      "unwritten": 16
+      "unwritten": 12
     },
     "歴史": {
       "total": 27,
@@ -591,8 +591,11 @@
       "key": "英語｜文法｜仮定法",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-022",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜分詞",
@@ -715,8 +718,11 @@
       "key": "英語｜文法｜現在完了進行形",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-023",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜現在進行形",
@@ -732,8 +738,11 @@
       "key": "英語｜文法｜疑問詞",
       "registered": 40,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-024",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜過去形",
@@ -804,8 +813,11 @@
       "key": "英語｜長文読解｜内容一致",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-025",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜長文読解｜時刻・資料読み取り",
@@ -974,15 +986,21 @@
       "key": "国語｜表現｜条件作文",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-020",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜表現｜理由・根拠記述",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-021",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜表現｜表現技法",
@@ -995,8 +1013,11 @@
       "key": "国語｜表現｜要約・記述",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-022",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜ことわざ",
@@ -1120,8 +1141,11 @@
       "key": "国語｜読解｜資料読解",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-023",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜国際社会｜国際協力",
@@ -1303,15 +1327,21 @@
       "key": "社会｜地理｜世界の諸地域｜アジア",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-011",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜アフリカ",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-013",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜オセアニア",
@@ -1324,8 +1354,11 @@
       "key": "社会｜地理｜世界の諸地域｜ヨーロッパ",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-012",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜世界の産業と貿易",
@@ -1345,8 +1378,11 @@
       "key": "社会｜地理｜世界の諸地域｜北アメリカ",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-014",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜南アメリカ",
