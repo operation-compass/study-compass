@@ -381,7 +381,48 @@ jobs:
                   await page.locator('#question').waitFor({state:'visible',timeout:10000});
                   assert.equal(await page.locator('#choices button').count(),4);
                   assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*5/);
-                  console.log('Preview first question verified',subject,width);
+                  const known=new Map();
+                  let score=0;
+                  for(let i=1;i<=5;i++){
+                    assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
+                    const question=await page.locator('#question').innerText();
+                    assert(question.trim());
+                    if(i===1){await page.locator('#skip-question').click();assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);}
+                    else{await page.locator('#choices button').first().click();const correct=await page.locator('#choices button').first().evaluate(b=>b.classList.contains('ok'));if(correct)score++;}
+                    await page.locator('#choices button.ok').waitFor();
+                    known.set(question,await page.locator('#choices button.ok').getAttribute('data-value'));
+                    assert((await page.locator('#answer').innerText()).includes('正解：'));
+                    assert.equal(await page.locator('#choices button:disabled').count(),4);
+                    await page.locator('#next').click();
+                  }
+                  await page.locator('#results').waitFor();
+                  assert.match(await page.locator('#result-score').innerText(),new RegExp('^'+score+' / 4問'));
+                  assert.match(await page.locator('#result-detail').innerText(),/スキップ 1問/);
+                  assert(await page.locator('#review-skipped').isVisible());
+                  await page.locator('#retry-all').click();
+                  for(let i=1;i<=5;i++){
+                    assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
+                    const question=await page.locator('#question').innerText();
+                    const correct=known.get(question);assert(correct,'retry question must belong to original set');
+                    const values=await page.locator('#choices button').evaluateAll(bs=>bs.map(b=>b.dataset.value));
+                    const index=values.findIndex(v=>i===1?v!==correct:v===correct);assert(index>=0);
+                    await page.locator('#choices button').nth(index).click();
+                    assert.match(await page.locator('#answer').innerText(),i===1?/不正解/:/✓ 正解/);
+                    await page.locator('#next').click();
+                  }
+                  await page.locator('#results').waitFor();
+                  assert.equal(await page.locator('#result-score').innerText(),'4 / 5問');
+                  assert.match(await page.locator('#result-detail').innerText(),/間違い 1問/);
+                  await page.locator('#review-wrong').click();
+                  assert.match(await page.locator('#progress').innerText(),/^1\s*\/\s*1/);
+                  const q=await page.locator('#question').innerText();
+                  const values=await page.locator('#choices button').evaluateAll(bs=>bs.map(b=>b.dataset.value));
+                  const idx=values.indexOf(known.get(q));assert(idx>=0);
+                  await page.locator('#choices button').nth(idx).click();
+                  await page.locator('#next').click();
+                  await page.locator('#results').waitFor();
+                  assert.equal(await page.locator('#result-score').innerText(),'1 / 1問');
+                  console.log('Preview full quiz, scoring, skip, retry, wrong review verified',subject,width);
                 }
                 await context.close();
               }
