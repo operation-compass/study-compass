@@ -182,7 +182,13 @@
       "evidence": "溶解度は既出、再結晶・蒸留なし",
       "grade": "中1",
       "sourcePage": "80",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-031",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定"
+      }
     },
     {
       "id": "AUD-008",
@@ -194,7 +200,13 @@
       "evidence": "電池の語がない。電気分解と区別",
       "grade": "中3",
       "sourcePage": "84",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-032",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-009",
@@ -206,7 +218,13 @@
       "evidence": "台帳の化学変化と熱が1件。既存原稿の具体例を確認",
       "grade": "中2",
       "sourcePage": "82",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-033",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-010",
@@ -218,7 +236,13 @@
       "evidence": "顕微鏡の語がない",
       "grade": "中1-2",
       "sourcePage": "88-90",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-034",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-011",
@@ -230,7 +254,13 @@
       "evidence": "蒸散・維管束・根毛の語がない",
       "grade": "中2",
       "sourcePage": "90",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-035",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定"
+      }
     },
     {
       "id": "AUD-012",
@@ -242,7 +272,13 @@
       "evidence": "排出・腎臓の語がない",
       "grade": "中2",
       "sourcePage": "90",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-036",
+        "artifact": "data/staging/study-guides-batch-016.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定"
+      }
     },
     {
       "id": "AUD-013",
@@ -654,10 +690,10 @@
     }
   ],
   "progress": {
-    "draft_prepared": 6,
-    "review_required": 40,
+    "draft_prepared": 12,
+    "review_required": 34,
     "originalBaseline": 184,
-    "additionalDrafts": 6,
+    "additionalDrafts": 12,
     "formalScopeConfirmed": false
   }
 }
