@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "release": "draft",
+  "date": "2026-12-09",
+  "source": "data/staging/study-guide-classification-crosswalk-20261209.json",
+  "sourceSha": "694a8bc0e526f2b115c7082a49d4736fd6d1354c",
+  "scope": "理科の追加18原稿に対する旧分類キーの再割当候補。問題の個別割当は未実施。既存原稿・問題MASTER・公開分類は変更しない。",
+  "rules": [
+    "一つの問題IDにつき正式な主分類は原則一つ。複数の技能・テーマは補助タグ。",
+    "主候補は分類名の語義で選択。大問・混合範囲も含むので設問単位で確認する。",
+    "共有確認候補は複数原稿に対応する可能性がある。重複集計を避けるため件数合算しない。",
+    "主候補なしは未登録や0問の断定ではない。広い分類の本文精査を行う。",
+    "30〜50問の補充は割当と承認済みIDの照合後に計算する。"
+  ],
+  "summary": {
+    "targets": 18,
+    "withSpecificCandidates": 13,
+    "noSpecificCandidates": 5,
+    "distinctPrimaryKeys": 36,
+    "primaryRegisteredCount": 52,
+    "sharedReviewKeys": 23
+  },
+  "rows": [
+    {
+      "guideId": "SCI-025",
+      "guideKey": "理科｜物理｜磁界・電流が受ける力",
+      "primaryCandidates": [
+        {
+          "key": "理科｜物理｜磁界",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜電流とその利用",
+          "registeredCount": 2
+        }
+      ],
+      "primaryRegisteredCount": 1,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-026",
+      "guideKey": "理科｜物理｜電磁誘導・発電",
+      "primaryCandidates": [
+        {
+          "key": "理科｜物理｜電磁誘導",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜電流とその利用",
+          "registeredCount": 2
+        }
+      ],
+      "primaryRegisteredCount": 1,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-027",
+      "guideKey": "理科｜物理｜静電気・電子・放射線",
+      "primaryCandidates": [],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜電流とその利用",
+          "registeredCount": 2
+        }
+      ],
+      "primaryRegisteredCount": 0,
+      "status": "no_specific_key_candidate",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-028",
+      "guideKey": "理科｜物理｜仕事・仕事率",
+      "primaryCandidates": [
+        {
+          "key": "理科｜エネルギー｜仕事の計算",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜物理｜仕事",
+          "registeredCount": 2
+        },
+        {
+          "key": "理科｜物理｜仕事の原理",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜物理｜仕事率",
+          "registeredCount": 2
+        },
+        {
+          "key": "理科｜物理｜仕事率比較",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜仕事・エネルギー",
+          "registeredCount": 30
+        },
+        {
+          "key": "理科｜物理｜仕事エネルギー大問",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜物理｜運動とエネルギー",
+          "registeredCount": 6
+        }
+      ],
+      "primaryRegisteredCount": 7,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-029",
+      "guideKey": "理科｜物理｜力学的エネルギー",
+      "primaryCandidates": [
+        {
+          "key": "理科｜物理｜エネルギー保存",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜エネルギー",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜物理｜仕事・エネルギー",
+          "registeredCount": 30
+        },
+        {
+          "key": "理科｜物理｜仕事エネルギー大問",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜物理｜運動とエネルギー",
+          "registeredCount": 6
+        }
+      ],
+      "primaryRegisteredCount": 1,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-030",
+      "guideKey": "理科｜物理｜力の合成・分解",
+      "primaryCandidates": [],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜力",
+          "registeredCount": 2
+        },
+        {
+          "key": "理科｜物理｜力のつり合い",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜物理｜力と運動",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 0,
+      "status": "no_specific_key_candidate",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-031",
+      "guideKey": "理科｜化学｜溶解度・再結晶・蒸留",
+      "primaryCandidates": [
+        {
+          "key": "理科｜化学｜再結晶",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜化学｜溶解度",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜化学｜蒸留",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜化学｜蒸留実験",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜化学｜溶解度大問",
+          "registeredCount": 3
+        },
+        {
+          "key": "理科｜物質｜実験・水溶液",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 7,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-032",
+      "guideKey": "理科｜化学｜電池・化学エネルギー",
+      "primaryCandidates": [
+        {
+          "key": "理科｜化学｜電池",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜化学｜電池・実験",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜化学｜電池比較",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜化学｜化学変化とイオン",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 6,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-033",
+      "guideKey": "理科｜化学｜発熱・吸熱反応",
+      "primaryCandidates": [
+        {
+          "key": "理科｜化学｜化学変化と熱",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜化学｜現象・しくみの理解",
+          "registeredCount": 20
+        }
+      ],
+      "primaryRegisteredCount": 1,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-034",
+      "guideKey": "理科｜生物｜顕微鏡・観察技能",
+      "primaryCandidates": [
+        {
+          "key": "理科｜生命｜顕微鏡",
+          "registeredCount": 3
+        },
+        {
+          "key": "理科｜生命｜顕微鏡・倍率",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生物｜生物の観察",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 4,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-035",
+      "guideKey": "理科｜生物｜葉・茎・根と蒸散",
+      "primaryCandidates": [
+        {
+          "key": "理科｜生命｜根",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜道管",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜蒸散大問",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生物｜蒸散",
+          "registeredCount": 6
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生命｜植物・生物",
+          "registeredCount": 7
+        },
+        {
+          "key": "理科｜生物｜植物",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 9,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-036",
+      "guideKey": "理科｜生物｜排出・腎臓",
+      "primaryCandidates": [
+        {
+          "key": "理科｜生命｜排出",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜腎臓",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生物｜排出",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生命｜人体",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜人体大問",
+          "registeredCount": 2
+        }
+      ],
+      "primaryRegisteredCount": 3,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-037",
+      "guideKey": "理科｜生物｜刺激・反応・神経・運動器官",
+      "primaryCandidates": [
+        {
+          "key": "理科｜生命｜反射",
+          "registeredCount": 2
+        },
+        {
+          "key": "理科｜生命｜感覚",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜神経",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜神経経路",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生命｜人体",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜生命｜人体大問",
+          "registeredCount": 2
+        }
+      ],
+      "primaryRegisteredCount": 5,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-038",
+      "guideKey": "理科｜生物｜動物の分類",
+      "primaryCandidates": [],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生命｜植物・生物",
+          "registeredCount": 7
+        },
+        {
+          "key": "理科｜生物｜現象・しくみの理解",
+          "registeredCount": 30
+        }
+      ],
+      "primaryRegisteredCount": 0,
+      "status": "no_specific_key_candidate",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-039",
+      "guideKey": "理科｜生物｜進化・生物の変遷",
+      "primaryCandidates": [],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜生物｜現象・しくみの理解",
+          "registeredCount": 30
+        }
+      ],
+      "primaryRegisteredCount": 0,
+      "status": "no_specific_key_candidate",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-040",
+      "guideKey": "理科｜地学｜天気図・観測資料",
+      "primaryCandidates": [
+        {
+          "key": "理科｜地学｜天気図",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地学｜天気資料大問",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地球｜天気図と風",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地学｜前線資料",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地学｜気象データ",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地学｜気象観測",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜地学｜前線",
+          "registeredCount": 5
+        },
+        {
+          "key": "理科｜地学｜前線比較",
+          "registeredCount": 1
+        },
+        {
+          "key": "理科｜地学｜風向",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 6,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-041",
+      "guideKey": "理科｜地学｜金星の運動と見え方",
+      "primaryCandidates": [
+        {
+          "key": "理科｜地学｜金星",
+          "registeredCount": 1
+        }
+      ],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜地学｜現象・しくみの理解",
+          "registeredCount": 30
+        }
+      ],
+      "primaryRegisteredCount": 1,
+      "status": "id_review_required",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    },
+    {
+      "guideId": "SCI-042",
+      "guideKey": "理科｜横断｜エネルギー資源・科学技術・環境",
+      "primaryCandidates": [],
+      "sharedReviewCandidates": [
+        {
+          "key": "理科｜物理｜エネルギー",
+          "registeredCount": 4
+        },
+        {
+          "key": "理科｜生命｜生態系変化",
+          "registeredCount": 1
+        }
+      ],
+      "primaryRegisteredCount": 0,
+      "status": "no_specific_key_candidate",
+      "note": "分類名からの候補。問題本文・正答・ID・所属・重複の確認が必要。登録件数は割当済み問題数ではない。"
+    }
+  ]
+}
