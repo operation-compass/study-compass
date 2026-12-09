@@ -80,31 +80,6 @@ jobs:
           [[ "$actual" == "$expected" ]] || { echo 'Public CSV schema does not match expected 15 columns'; exit 1; }
           echo 'Public CSV header verified (15 columns).'
           if [ -f scripts/benchmark-scoped-feed.cjs ]; then node scripts/benchmark-scoped-feed.cjs "$csv_file"; fi
-      - name: Compare parser CPU on identical approved CSV (PR 146 only)
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 146 && github.head_ref == 'fix/approved-feed-parser-load-20261209'
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch --no-tags --depth=1 origin 5699f15099d025c255235b1fe43e31b49d5864ee
-          git show 5699f15099d025c255235b1fe43e31b49d5864ee:worker.js > "$RUNNER_TEMP/parser-before.js"
-          node - "$RUNNER_TEMP/study-public.csv" "$RUNNER_TEMP/parser-before.js" <<'NODE'
-          const fs=require('node:fs'),assert=require('node:assert/strict');
-          (async()=>{
-            const csv=fs.readFileSync(process.argv[2],'utf8');
-            const load=async path=>(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path,'utf8')+'\nexport {parsePublicCsv};').toString('base64'))).parsePublicCsv;
-            const before=await load(process.argv[3]),after=await load('worker.js');
-            const rows=before(csv);assert.deepEqual(after(csv),rows);
-            assert(rows.length>0);
-            for(let i=0;i<5;i++){before(csv);after(csv);}
-            const times={before:[],after:[]};
-            function measure(fn){const start=process.cpuUsage();for(let i=0;i<5;i++)assert.equal(fn(csv).length,rows.length);const d=process.cpuUsage(start);return (d.user+d.system)/5000;}
-            for(let i=0;i<9;i++){if(i%2===0){times.before.push(measure(before));times.after.push(measure(after));}else{times.after.push(measure(after));times.before.push(measure(before));}}
-            const median=a=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
-            const old=median(times.before),next=median(times.after);
-            console.log('PARSER_CPU_BENCHMARK '+JSON.stringify({rows:rows.length,utf16:csv.length,beforeCpuMs:old,afterCpuMs:next,reductionPct:100*(1-next/old),scope:'Node runner CPU, not Cloudflare CPU; no CSV data logged'}));
-          })().catch(e=>{console.error('Parser benchmark failed:',e.name);process.exit(1)});
-          NODE
-
 
   verify-editorial-live-links:
     runs-on: ubuntu-latest
@@ -254,7 +229,7 @@ jobs:
 
   verify-home-study-guide-preview:
     needs: [verify-public-feed, verify-google-csv-access]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202') || (github.event.pull_request.number == 146 && github.head_ref == 'fix/approved-feed-parser-load-20261209'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -294,7 +269,6 @@ jobs:
           fi
           case "$GITHUB_HEAD_REF" in
             feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
-            fix/approved-feed-parser-load-20261209) export PREVIEW_NAME=parser-load-pr146 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -321,7 +295,6 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify home banner and existing routes on isolated Preview
-        if: github.event.pull_request.number == 76
         shell: bash
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
@@ -358,100 +331,6 @@ jobs:
                 await page.close();
               }
             }finally{await browser.close()}
-          })().catch(err=>{console.error(err);process.exit(1)});
-          NODE
-
-      - name: Verify approved quiz routes on isolated Preview
-        if: github.event.pull_request.number == 146
-        shell: bash
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/shirunoera-parser-preview" --no-save --no-package-lock playwright-core@1.56.1
-          export PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-parser-preview/node_modules/playwright-core"
-          node - <<'NODE'
-          const assert=require('node:assert/strict');
-          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
-          (async()=>{
-            const base=process.env.PREVIEW_URL;
-            assert.equal(base,'https://parser-load-pr146-shirunoera.occompass-info.workers.dev');
-            const r=await fetch(base+'/api/question-catalog.json?display=2',{signal:AbortSignal.timeout(20000)});
-            assert.equal(r.status,200);
-            const data=await r.json();
-            assert.equal(data.schema,1);
-            assert.equal(new Set(data.questions.map(q=>q.id)).size,data.questions.length);
-            const targets=[['国語',['読解','説明文・論説文']]];
-            for(const subject of ['数学','英語','理科','社会']){
-              const counts=new Map();
-              for(const q of data.questions.filter(q=>q.subject===subject)){
-                const path=subject==='社会'?[q.major,q.display_chapter,q.display_section]:[q.major,q.minor];
-                if(path.some(x=>typeof x!=='string'||!x))continue;
-                const key=JSON.stringify(path);counts.set(key,(counts.get(key)||0)+1);
-              }
-              const candidate=[...counts].find(([,count])=>count>=5);
-              assert(candidate,subject+' has no eligible unit');
-              targets.push([subject,JSON.parse(candidate[0])]);
-            }
-            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-            try{
-              for(const width of [390,1280]){
-                const context=await browser.newContext({viewport:{width,height:850}});
-                const page=await context.newPage();
-                for(const [subject,path] of targets){
-                  const p=new URLSearchParams({subject,major:'all',unit:'all',mode:'normal',count:'5',from:'configure',range:JSON.stringify(path)});
-                  if(subject==='国語')p.set('classification','jp-v2');
-                  const res=await page.goto(base+'/study.html?'+p,{waitUntil:'domcontentloaded',timeout:30000});
-                  assert.equal(res.status(),200,subject+' '+width);
-                  await page.locator('#question').waitFor({state:'visible',timeout:10000});
-                  assert.equal(await page.locator('#choices button').count(),4);
-                  assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*5/);
-                  const known=new Map();
-                  let score=0;
-                  for(let i=1;i<=5;i++){
-                    assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
-                    const question=await page.locator('#question').innerText();
-                    assert(question.trim());
-                    if(i===1){await page.locator('#skip-question').click();assert.match(await page.locator('#answer').innerText(),/未回答・スキップ/);}
-                    else{await page.locator('#choices button').first().click();const correct=await page.locator('#choices button').first().evaluate(b=>b.classList.contains('ok'));if(correct)score++;}
-                    await page.locator('#choices button.ok').waitFor();
-                    known.set(question,await page.locator('#choices button.ok').getAttribute('data-value'));
-                    assert((await page.locator('#answer').innerText()).includes('正解：'));
-                    assert.equal(await page.locator('#choices button:disabled').count(),4);
-                    await page.locator('#next').click();
-                  }
-                  await page.locator('#results').waitFor();
-                  assert.match(await page.locator('#result-score').innerText(),new RegExp('^'+score+' / 4問'));
-                  assert.match(await page.locator('#result-detail').innerText(),/スキップ 1問/);
-                  assert(await page.locator('#review-skipped').isVisible());
-                  await page.locator('#retry-all').click();
-                  for(let i=1;i<=5;i++){
-                    assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
-                    const question=await page.locator('#question').innerText();
-                    const correct=known.get(question);assert(correct,'retry question must belong to original set');
-                    const values=await page.locator('#choices button').evaluateAll(bs=>bs.map(b=>b.dataset.value));
-                    const index=values.findIndex(v=>i===1?v!==correct:v===correct);assert(index>=0);
-                    await page.locator('#choices button').nth(index).click();
-                    assert.match(await page.locator('#answer').innerText(),i===1?/不正解/:/✓ 正解/);
-                    await page.locator('#next').click();
-                  }
-                  await page.locator('#results').waitFor();
-                  assert.equal(await page.locator('#result-score').innerText(),'4 / 5問');
-                  assert.match(await page.locator('#result-detail').innerText(),/間違い 1問/);
-                  await page.locator('#review-wrong').click();
-                  assert.match(await page.locator('#progress').innerText(),/^1\s*\/\s*1/);
-                  const q=await page.locator('#question').innerText();
-                  const values=await page.locator('#choices button').evaluateAll(bs=>bs.map(b=>b.dataset.value));
-                  const idx=values.indexOf(known.get(q));assert(idx>=0);
-                  await page.locator('#choices button').nth(idx).click();
-                  await page.locator('#next').click();
-                  await page.locator('#results').waitFor();
-                  assert.equal(await page.locator('#result-score').innerText(),'1 / 1問');
-                  console.log('Preview full quiz, scoring, skip, retry, wrong review verified',subject,width);
-                }
-                await context.close();
-              }
-            }finally{await browser.close();}
           })().catch(err=>{console.error(err);process.exit(1)});
           NODE
 
