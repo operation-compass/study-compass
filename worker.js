@@ -1837,6 +1837,18 @@ function publishedExplanation(q){
   return {};
 }
 // Opt-in preview only. Never interpret display labels as raw source-unit keys.
+// Fixed practice sets contain approved public question IDs only; the current feed is revalidated on each request.
+const JPN_READING_SETS = Object.freeze({"JPN-READ-SET-1":["SC-JPN-GAP22-000002","SC-JPN-GAP22-000014","SC-JPN-KAN-000011","SC-JPN-KAN-GAP20-000001","SC-JPN-KAN-GAP20-000020","SC-JPN-KAN-GAP20-000025","SC-JPN-KAN-GAP20-000029","SC-JPN-KAN-GAP20-000038","SHR-KAN-20261123-005","SC-JPN-GAP22-000001","SC-JPN-GAP22-000004","SC-JPN-GAP22-000006","SC-JPN-GAP22-000009","SC-JPN-GAP22-000012","SC-JPN-GAP22-000017","SC-JPN-GAP22-000019","SC-JPN-KAN-GAP20-000008","SC-JPN-KAN-GAP20-000012","SC-JPN-KAN-GAP20-000014","SC-JPN-KAN-GAP20-000021","SC-JPN-KAN-GAP20-000028","SC-JPN-KAN-GAP20-000031","SC-JPN-KAN-GAP20-000034","SC-JPN-KAN-GAP20-000037","SC-JPN-R2-20261206-001","SC-JPN-GAP22-000011","SC-JPN-GAP22-000020","SC-JPN-KAN-GAP20-000010","SC-JPN-KAN-GAP20-000017","SC-JPN-KAN-GAP20-000032"],"JPN-READ-SET-2":["SC-JPN-GAP22-000007","SC-JPN-KAN-000001","SC-JPN-KAN-000012","SC-JPN-KAN-GAP20-000015","SC-JPN-KAN-GAP20-000024","SC-JPN-KAN-GAP20-000026","SC-JPN-KAN-GAP20-000035","SHR-KAN-20261123-003","SHR-KAN-20261123-006","SC-JPN-GAP22-000003","SC-JPN-GAP22-000005","SC-JPN-GAP22-000008","SC-JPN-GAP22-000010","SC-JPN-GAP22-000015","SC-JPN-GAP22-000018","SC-JPN-KAN-GAP20-000006","SC-JPN-KAN-GAP20-000009","SC-JPN-KAN-GAP20-000013","SC-JPN-KAN-GAP20-000019","SC-JPN-KAN-GAP20-000027","SC-JPN-KAN-GAP20-000030","SC-JPN-KAN-GAP20-000033","SC-JPN-KAN-GAP20-000036","SC-JPN-KAN-GAP20-000039","SC-JPN-R2-20261206-002","SC-JPN-GAP22-000013","SC-JPN-KAN-GAP20-000002","SC-JPN-KAN-GAP20-000016","SC-JPN-KAN-GAP20-000022","SC-JPN-KAN-GAP20-000040"]});
+function japaneseReadingSet(params,approved){
+  if(!params.has("practice_set"))return null;
+  const one=k=>params.getAll(k).length===1?params.get(k):null;
+  const id=one("practice_set");
+  if(!Object.hasOwn(JPN_READING_SETS,id)||one("subject")!=="国語"||one("classification")!=="jp-v2"||one("from")!=="configure"||one("mode")!=="normal"||one("count")!=="all"||one("range")!==JSON.stringify(["漢字","熟語の読み"])||params.has("scope_preview"))throw Error("Invalid practice set");
+  const ids=JPN_READING_SETS[id],byId=new Map(approved.map(q=>[q.id,q]));
+  const rows=ids.map(id=>byId.get(id));
+  if(rows.some(q=>!q||q.subject!=="国語"||japaneseDisplay(q).display_major!=="漢字"||japaneseDisplay(q).display_minor!=="熟語の読み"))return [];
+  return rows;
+}
 function previewStudyScope(params){
   if(!params.has("scope_preview"))return null;
   const one=k=>params.getAll(k).length===1?params.get(k):null;
@@ -2171,6 +2183,12 @@ export default {
         const params=url.searchParams;
         const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
         const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        let readingSet;
+        try{readingSet=japaneseReadingSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
+        if(readingSet!==null){
+          if(readingSet.length!==30)return new Response("現在、この演習セットの全30問を確認できません。解説ページから再確認してください。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          return new Response(approvedOnlyHtml(readingSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        }
         const scoped=filterPreviewStudy(approved,deliveryScope);
         if(previewScope&&!scoped.length)return new Response("指定された範囲に公開問題がありません。",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
         return new Response(deliveryScope?approvedOnlyHtml(scoped):approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});

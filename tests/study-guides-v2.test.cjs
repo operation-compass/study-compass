@@ -43,11 +43,12 @@ async function check(){
  for(const guide of rows){
   const [major,minor]=guide.path;
   const fixture=(id)=>guide.subject==="社会"?{...q(id,guide.subject,major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:guide.subject==="国語"?{...q(id,guide.subject,"原分類","原単元"),display_major:major,display_minor:minor}:q(id,guide.subject,major,minor);
-  for(const count of [0,1,4,5,10,20,35]){
+  for(const count of [0,1,4,5,10,20,35,60]){
    const unrelated=q('other','英語','無関係','無関係');
    ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>fixture('q'+i)),unrelated]})});
    const root=new Element('div');await ctx.drill(guide,root);
-   assert.equal(links(root).length,count?1+[5,10,20].filter(n=>n<=count).length:0,guide.id);
+   assert.equal(links(root).length,count?(guide.id==='JPN-033'?(count===60?2:0):1)+[5,10,20].filter(n=>n<=count).length:0,guide.id);
+   if(guide.id==='JPN-033'){const fixed=links(root).map(a=>new URL(a.href,'https://test.invalid').searchParams.get('practice_set')).filter(Boolean);assert.deepEqual(fixed,count===60?['JPN-READ-SET-1','JPN-READ-SET-2']:[])}
    for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('subject'),guide.subject);assert.equal(p.get('from'),'configure');assert.equal(p.get('classification'),guide.subject==='国語'?'jp-v2':null)}
   }
   for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,questions:[fixture('dup'),fixture('dup')]})})]){

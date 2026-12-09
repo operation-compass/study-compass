@@ -655,3 +655,13 @@ test('lesson counts match existing display catalog exactly with no question IDs'
  assert.equal((await probe(new Response('unavailable',{status:503}),'/api/lesson-counts.json')).status,503);
  assert.equal((await probe(new Response('x'.repeat(4*1024*1024+1)),'/api/lesson-counts.json')).status,503);
 });
+
+
+test('fixed Japanese reading sets preserve exactly 30 approved IDs each and fail closed',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_READING_SETS, japaneseReadingSet };').toString('base64'));
+ const sets=api.JPN_READING_SETS,ids=Object.values(sets).flat();assert.equal(ids.length,60);assert.equal(new Set(ids).size,60);
+ const approved=ids.map(id=>({id,subject:'国語',field_name:'漢字',topic_name:'熟語の読み'}));
+ const params=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',mode:'normal',count:'all',range:JSON.stringify(['漢字','熟語の読み'])});
+ for(const [id,members] of Object.entries(sets)){params.set('practice_set',id);assert.deepEqual(api.japaneseReadingSet(params,approved).map(q=>q.id),members);assert.deepEqual(api.japaneseReadingSet(params,approved.filter(q=>q.id!==members[0])),[]);assert.deepEqual(api.japaneseReadingSet(params,approved.map(q=>q.id===members[0]?{...q,subject:'数学'}:q)),[]);}
+ params.set('practice_set','unknown');assert.throws(()=>api.japaneseReadingSet(params,approved));params.set('practice_set','JPN-READ-SET-1');params.append('practice_set','JPN-READ-SET-2');assert.throws(()=>api.japaneseReadingSet(params,approved));
+});

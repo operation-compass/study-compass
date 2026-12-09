@@ -349,7 +349,7 @@ async function drill(g,root){
   try{
    const {count:n,cached}=await getGuideCount(g,force);
    status.textContent=(n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。")+(cached?"（直近1分以内の取得結果）":"");
-   if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));links.append(link("ALL（"+n+"問）",quizUrl(g,"all")));actions.append(links)}
+   if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));if(g.id==="JPN-033"){if(n===60){for(const i of [1,2])links.append(link("セット"+i+"（30問）",quizUrl(g,"all")+"&practice_set=JPN-READ-SET-"+i))}else{actions.append(el("p","固定30問セットは公開問題の再確認後に利用できます。","small"))}}else{links.append(link("ALL（"+n+"問）",quizUrl(g,"all")))}actions.append(links)}
    if(cached){const update=el("button","最新の問題数を取得","button secondary");update.type="button";update.onclick=()=>refresh(true);actions.append(update)}
   }catch{
    status.textContent="公開問題数を取得できません。登録件数は表示せず、再取得または出題条件を選び直してください。";
