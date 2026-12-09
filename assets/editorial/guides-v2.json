@@ -5840,6 +5840,153 @@
           "willの後ろはbeの原形を使う。"
         ]
       ]
+    },
+    {
+      "id": "ENG-027",
+      "subject": "英語",
+      "path": [
+        "英単語",
+        "入試語彙"
+      ],
+      "title": "単語は意味と使い方をセットで覚える。",
+      "overview": "入試語彙では、日本語の意味だけでなく、動詞の後ろに何が続くかを確認すると、空欄補充や読解で役立ちます。借りる・貸すの方向、決まった前置詞、to不定詞と動名詞、数量の表現を整理しましょう。以下は現行の演習に合わせた学習例であり、出題頻度の順位ではありません。",
+      "points": [
+        "borrowとlendの方向",
+        "動詞と前置詞の組合せ",
+        "reduce byとreduce to",
+        "to不定詞と動名詞",
+        "人＋to不定詞",
+        "形容詞と文脈"
+      ],
+      "terms": [
+        [
+          "borrow A from B",
+          "BからAを借りる。"
+        ],
+        [
+          "lend A to B",
+          "BにAを貸す。過去形はlent。"
+        ],
+        [
+          "depend on",
+          "〜に頼る、〜次第である。"
+        ],
+        [
+          "provide 人 with 物",
+          "人に物を提供する。"
+        ],
+        [
+          "protect A from B",
+          "BからAを守る。"
+        ],
+        [
+          "prevent A from -ing",
+          "Aが〜するのを防ぐ。"
+        ],
+        [
+          "succeed in -ing",
+          "〜することに成功する。"
+        ],
+        [
+          "afford to",
+          "〜する余裕がある。"
+        ],
+        [
+          "manage to",
+          "なんとか〜する。"
+        ],
+        [
+          "available",
+          "利用できる、入手できる。"
+        ],
+        [
+          "similar to",
+          "〜に似ている。"
+        ],
+        [
+          "require / include",
+          "必要とする／含む。"
+        ]
+      ],
+      "exam": [
+        "borrow A from Bとlend A to Bは物の移動方向が逆。receive A from Bも送り主にfromを使う。",
+        "describe AはAを説明・描写する。explain A to BはBにAを説明する。",
+        "prepare forは〜に備える、prepare a speechはスピーチそのものを用意する。depend on、protect from、provide 人 with 物もまとめて覚える。",
+        "reduce A by 20は20だけ減らす、reduce A to 20は20まで減らす。by dinnerは夕食までにという期限。",
+        "afford/manage/offerの後ろにto不定詞、avoid/suggestの後ろに動作を置く場合は-ing形を使える。succeed inやprevent A fromの後ろにも-ing形を置く。",
+        "expect/allow/remind 人 to＋動詞の原形を区別する。",
+        "available、necessary、certain、possibleは文脈と否定に注意。as soon as possibleはできるだけ早く。",
+        "improveは向上させる、compareは比較する、choose A from BはBの中からAを選ぶ。"
+      ],
+      "examples": [
+        [
+          "借りる・貸す",
+          "エミからペンを借りた／エミにペンを貸した。",
+          "I borrowed a pen from Emi. / I lent a pen to Emi."
+        ],
+        [
+          "減少量と結果",
+          "The price was reduced by 200 yen. / The price was reduced to 200 yen. の違いは？",
+          "前者は200円値下げされた、後者は200円まで値下げされた。"
+        ],
+        [
+          "提供",
+          "先生は私たちに地図を提供した。",
+          "The teacher provided us with maps."
+        ],
+        [
+          "成功",
+          "彼は鍵を見つけることに成功した。",
+          "He succeeded in finding the key."
+        ],
+        [
+          "提案",
+          "バスで行くことを提案した。",
+          "I suggested taking a bus."
+        ],
+        [
+          "人＋to不定詞",
+          "彼女は私に電話するよう念を押した。",
+          "She reminded me to call."
+        ],
+        [
+          "文脈",
+          "The room is available after three. の意味は？",
+          "その部屋は3時以降に利用できる。"
+        ],
+        [
+          "説明",
+          "彼は私に規則を説明した。",
+          "He explained the rule to me."
+        ]
+      ],
+      "checks": [
+        [
+          "This town depends ( ) tourism. 空欄は？",
+          "on",
+          "depend onで〜に頼る。"
+        ],
+        [
+          "「50円だけ減らす」はreduce by 50 yenとreduce to 50 yenのどちら？",
+          "reduce by 50 yen",
+          "byは減少量、toは減らした後の値。"
+        ],
+        [
+          "She offered (helping / to help) us. どちら？",
+          "to help",
+          "offer to＋動詞の原形。"
+        ],
+        [
+          "We avoided (walking / to walk) in the rain. どちら？",
+          "walking",
+          "avoidの後ろの動作は-ing形。"
+        ],
+        [
+          "My idea is similar ( ) yours. 空欄は？",
+          "to",
+          "similar toで〜に似ている。"
+        ]
+      ]
     }
   ]
 }
