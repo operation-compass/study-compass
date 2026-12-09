@@ -5716,6 +5716,130 @@
           "studentsはsで終わる複数形なので末尾に'を付ける。"
         ]
       ]
+    },
+    {
+      "id": "ENG-008",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "there is"
+      ],
+      "title": "There is・There are｜人や物の存在を伝える。",
+      "overview": "There is / There areは、人や物がある・いることを紹介する表現です。標準的な書き言葉では、後ろの名詞が単数または不可算ならis、複数ならareを使います。過去はwas / were、未来はwill beで表します。文頭のthereは存在を示す構文の一部で、場所を表すthereとは区別します。",
+      "points": [
+        "単数・不可算名詞にはis",
+        "複数名詞にはare",
+        "否定文と疑問文・短い答え",
+        "some・any・no",
+        "How many・How much",
+        "過去形was・were",
+        "will be・may be・must be",
+        "存在の紹介と特定の人や物の居場所"
+      ],
+      "terms": [
+        [
+          "There is",
+          "単数の可算名詞や不可算名詞などの存在を表す基本表現。"
+        ],
+        [
+          "There are",
+          "複数のものの存在を表す基本表現。"
+        ],
+        [
+          "some",
+          "いくつか・いくらかを表す語。"
+        ],
+        [
+          "any",
+          "疑問文や否定文などで数量を表す語。"
+        ],
+        [
+          "存在構文",
+          "thereを文頭に置き、人や物の存在を紹介する表現。"
+        ],
+        [
+          "助動詞",
+          "will、may、mustなど。後ろに動詞の原形beを置く。"
+        ]
+      ],
+      "exam": [
+        "単数可算名詞・不可算名詞にはis、複数名詞にはare。標準的な書き言葉で区別する。",
+        "疑問文はIs there...?/Are there...?、短い答えはYes, there is. / No, there aren't.など。",
+        "否定文や中立的な有無の疑問文では通常anyを用いる。There are no buses.はThere aren't any buses.とほぼ同じ意味。",
+        "How many＋複数名詞＋are there ...?は個数、How much＋不可算名詞＋is there ...?は量を尋ねる。",
+        "過去はwas/were、未来はwill be。may beは可能性、must beは文脈によって強い推量を表す。",
+        "There is a cat there.の最初のThereは存在構文、最後のthereは「そこに」の意味。",
+        "There is a cat in the room.は猫の存在を紹介し、The cat is in the room.は特定の猫の居場所を述べる。"
+      ],
+      "examples": [
+        [
+          "単数",
+          "机の上に本が1冊ある。",
+          "There is a book on the desk."
+        ],
+        [
+          "複数",
+          "公園に3人の子どもがいる。",
+          "There are three children in the park."
+        ],
+        [
+          "疑問文",
+          "部屋に窓があるか。",
+          "Is there a window in the room?"
+        ],
+        [
+          "過去",
+          "昨日、その公園に多くの人がいた。",
+          "There were many people in the park yesterday."
+        ],
+        [
+          "不可算名詞",
+          "瓶の中に少し水がある。",
+          "There is some water in the bottle."
+        ],
+        [
+          "数量",
+          "庭には何本の木がありますか。",
+          "How many trees are there in the garden?"
+        ],
+        [
+          "未来の否定",
+          "明日は会議がありません。",
+          "There won't be a meeting tomorrow."
+        ],
+        [
+          "可能性",
+          "ここには別の出口があるかもしれない。",
+          "There may be another exit here."
+        ]
+      ],
+      "checks": [
+        [
+          "There ( ) some milk in the glass. 現在形の空欄は？",
+          "is",
+          "milkはここでは不可算名詞。"
+        ],
+        [
+          "There ( ) two cats in the room. 現在形の空欄は？",
+          "are",
+          "two catsは複数。"
+        ],
+        [
+          "There are some apples. を否定文にする基本形は？",
+          "There aren't any apples.",
+          "否定文では通常anyを使う。"
+        ],
+        [
+          "There ( ) three students here yesterday. の空欄は？",
+          "were",
+          "過去で複数なのでwere。"
+        ],
+        [
+          "「明日テストがあるか」を尋ねる英文は？",
+          "Will there be a test tomorrow?",
+          "willの後ろはbeの原形を使う。"
+        ]
+      ]
     }
   ]
 }
