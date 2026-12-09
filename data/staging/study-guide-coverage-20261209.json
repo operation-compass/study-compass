@@ -17,15 +17,15 @@
     },
     "英語": {
       "total": 32,
-      "exact": 24,
+      "exact": 31,
       "alias": 1,
-      "unwritten": 7
+      "unwritten": 0
     },
     "国語": {
       "total": 36,
-      "exact": 23,
+      "exact": 26,
       "alias": 0,
-      "unwritten": 13
+      "unwritten": 10
     },
     "公民": {
       "total": 15,
@@ -35,9 +35,9 @@
     },
     "地理": {
       "total": 26,
-      "exact": 14,
+      "exact": 16,
       "alias": 0,
-      "unwritten": 12
+      "unwritten": 10
     },
     "歴史": {
       "total": 27,
@@ -701,8 +701,11 @@
       "key": "英語｜文法｜混合・基礎標準",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-026",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜現在完了",
@@ -778,36 +781,51 @@
       "key": "英語｜英単語｜入試語彙",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-027",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜英単語｜入試頻出動詞",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-028",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜英単語｜副詞・接続詞・前置詞",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-029",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜英単語｜語彙・意味",
       "registered": 229,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-030",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜英熟語｜基本熟語・表現",
       "registered": 114,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-031",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜長文読解｜内容一致",
@@ -823,8 +841,11 @@
       "key": "英語｜長文読解｜時刻・資料読み取り",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-032",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜古典｜古文",
@@ -955,8 +976,11 @@
       "key": "国語｜漢字｜漢字の読み",
       "registered": 65,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-026",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜漢字｜過去問実出題漢字",
@@ -1006,8 +1030,11 @@
       "key": "国語｜表現｜表現技法",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-025",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜表現｜要約・記述",
@@ -1073,8 +1100,11 @@
       "key": "国語｜語彙｜熟語の構成",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-024",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜語句・熟語",
@@ -1347,8 +1377,11 @@
       "key": "社会｜地理｜世界の諸地域｜オセアニア",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-016",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜世界の諸地域｜ヨーロッパ",
@@ -1388,8 +1421,11 @@
       "key": "社会｜地理｜世界の諸地域｜南アメリカ",
       "registered": 30,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "GEO-015",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜地理｜日本の地域的特色｜人口・都市",
