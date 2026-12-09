@@ -29,9 +29,9 @@
     },
     "公民": {
       "total": 15,
-      "exact": 9,
+      "exact": 15,
       "alias": 0,
-      "unwritten": 6
+      "unwritten": 0
     },
     "地理": {
       "total": 26,
@@ -1211,15 +1211,21 @@
       "key": "社会｜公民｜国際社会｜国際協力",
       "registered": 7,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-010",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜国際社会｜国際社会の仕組み",
       "registered": 3,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-011",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜国際社会｜国際連合",
@@ -1235,8 +1241,11 @@
       "key": "社会｜公民｜持続可能な社会｜地球規模の課題",
       "registered": 11,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-012",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜日本国憲法と人権｜基本的人権",
@@ -1252,15 +1261,21 @@
       "key": "社会｜公民｜日本国憲法と人権｜憲法の基本原則",
       "registered": 5,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-013",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜民主政治｜三権分立",
       "registered": 3,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-014",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜民主政治｜内閣",
@@ -1316,8 +1331,11 @@
       "key": "社会｜公民｜経済と生活｜社会保障と労働",
       "registered": 12,
       "source": "社会ID照合 BK:BN（分類保留除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "CIV-015",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "社会｜公民｜経済と生活｜財政と租税",
