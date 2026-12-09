@@ -74,7 +74,13 @@
       "evidence": "磁界・モーターの語が理科全原稿にない",
       "grade": "中2",
       "sourcePage": "81,86",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-025",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-002",
@@ -86,7 +92,13 @@
       "evidence": "電磁誘導の語がない",
       "grade": "中2",
       "sourcePage": "81,86",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-026",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-003",
@@ -98,7 +110,13 @@
       "evidence": "放射線の語がない。静電気・電子は個別確認",
       "grade": "中2",
       "sourcePage": "81,86",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-027",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-004",
@@ -110,7 +128,13 @@
       "evidence": "仕事率・仕事の原理の語がない。台帳に独立分類あり",
       "grade": "中3",
       "sourcePage": "83",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-028",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-005",
@@ -122,7 +146,13 @@
       "evidence": "力学的エネルギーの語がない",
       "grade": "中3",
       "sourcePage": "83",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-029",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "独立補足教材候補"
+      }
     },
     {
       "id": "AUD-006",
@@ -134,7 +164,13 @@
       "evidence": "力の合成の語がない",
       "grade": "中3",
       "sourcePage": "82",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-030",
+        "artifact": "data/staging/study-guides-batch-015.json",
+        "scope": "既存本文照合と学習範囲確認済み。新規補完原稿保存。正式分類・問題接続・内容監査未完了",
+        "implementation": "既存力・運動から独立した補足教材候補。公開前に親子構造を確定"
+      }
     },
     {
       "id": "AUD-007",
@@ -616,5 +652,12 @@
       "sourcePage": "歴史的分野",
       "status": "review_required"
     }
-  ]
+  ],
+  "progress": {
+    "draft_prepared": 6,
+    "review_required": 40,
+    "originalBaseline": 184,
+    "additionalDrafts": 6,
+    "formalScopeConfirmed": false
+  }
 }
