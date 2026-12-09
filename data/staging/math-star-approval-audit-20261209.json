@@ -1,0 +1,9163 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "release": "draft",
+  "source": {
+    "auditSha": "bff6110cf0142bbbdc9b1d5e501b6b5cf25bca06",
+    "spreadsheetId": "1Mmerqyc6z1gNR7Ju8NRPswKfau01vYMTJfTMGZxPZ88",
+    "sheet": "問題MASTER",
+    "ranges": [
+      "A2:A4001",
+      "AD2:AD4001",
+      "BH2:BK4001",
+      "A4002:A8001",
+      "AD4002:AD8001",
+      "BH4002:BK8001",
+      "A8002:A12000",
+      "AD8002:AD12000",
+      "BH8002:BK12000"
+    ]
+  },
+  "scope": "数学登録IDの★評価と四承認欄。独立内容監査・本番公開照合ではない。",
+  "groups": [
+    {
+      "key": "数学｜数と式｜正負の数",
+      "count": 10,
+      "stars": {
+        "★": 1,
+        "mcq": 1,
+        "★★★": 4,
+        "★★": 4
+      },
+      "allFour": 10,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000197",
+          "row": 977,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000001",
+          "row": 62,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000197",
+          "row": 977,
+          "star": "mcq"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-001",
+          "row": 8948,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-002",
+          "row": 8949,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-003",
+          "row": 8950,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-004",
+          "row": 8951,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-005",
+          "row": 8952,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-006",
+          "row": 8953,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-007",
+          "row": 8954,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261208-SIGN-008",
+          "row": 8955,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜文字式",
+      "count": 4,
+      "stars": {
+        "★": 2,
+        "mcq": 1,
+        "★★": 1
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000072",
+          "row": 281,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000292",
+          "row": 1072,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000002",
+          "row": 63,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000072",
+          "row": 281,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000292",
+          "row": 1072,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP38-000016",
+          "row": 4114,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜一次方程式",
+      "count": 39,
+      "stars": {
+        "★": 9,
+        "★★": 8,
+        "mcq": 4,
+        "★★★": 18
+      },
+      "allFour": 37,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000074",
+          "row": 283,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000075",
+          "row": 284,
+          "star": "★★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000002",
+          "row": 2127,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000003",
+          "row": 2128,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000004",
+          "row": 2129,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000001",
+          "row": 2126,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000003",
+          "row": 64,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000004",
+          "row": 65,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000031",
+          "row": 162,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000032",
+          "row": 163,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000033",
+          "row": 164,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000063",
+          "row": 233,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000065",
+          "row": 235,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000074",
+          "row": 283,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000075",
+          "row": 284,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000064",
+          "row": 234,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000002",
+          "row": 2127,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000003",
+          "row": 2128,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000004",
+          "row": 2129,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP38-000010",
+          "row": 4108,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000010",
+          "row": 4299,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000001",
+          "row": 2272,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000002",
+          "row": 2273,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000003",
+          "row": 2274,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000004",
+          "row": 2275,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000005",
+          "row": 2276,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000006",
+          "row": 2277,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000007",
+          "row": 2278,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000008",
+          "row": 2279,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000009",
+          "row": 2280,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000010",
+          "row": 2281,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000011",
+          "row": 2282,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000012",
+          "row": 2283,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000013",
+          "row": 2284,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000014",
+          "row": 2285,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000015",
+          "row": 2286,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000001",
+          "row": 2126,
+          "star": "mcq"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-LIN-001",
+          "row": 8564,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-LIN-002",
+          "row": 8565,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-LIN-003",
+          "row": 8566,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000062",
+          "row": 232,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000073",
+          "row": 282,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000016",
+          "row": 2287,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000017",
+          "row": 2288,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000019",
+          "row": 2290,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜一次関数",
+      "count": 35,
+      "stars": {
+        "★": 9,
+        "mcq": 7,
+        "未評価": 1,
+        "★★": 17,
+        "★★★": 1
+      },
+      "allFour": 34,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000005",
+          "row": 66,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000105",
+          "row": 885,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000013",
+          "row": 2138,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000226",
+          "row": 1006,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP25-000004",
+          "row": 3196,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000166",
+          "row": 946,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000169",
+          "row": 949,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000012",
+          "row": 2137,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000007",
+          "row": 2194,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000005",
+          "row": 66,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000006",
+          "row": 67,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000018",
+          "row": 109,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000019",
+          "row": 110,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000020",
+          "row": 111,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000021",
+          "row": 112,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000022",
+          "row": 113,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000023",
+          "row": 114,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000024",
+          "row": 115,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000105",
+          "row": 885,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000013",
+          "row": 2138,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000226",
+          "row": 1006,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP25-000004",
+          "row": 3196,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-FUN-000166",
+          "row": 946,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000169",
+          "row": 949,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000012",
+          "row": 2137,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000007",
+          "row": 2194,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP22-000001",
+          "row": 3003,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP22-000002",
+          "row": 3004,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP22-000003",
+          "row": 3005,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000001",
+          "row": 4079,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000002",
+          "row": 4291,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000003",
+          "row": 4213,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000002",
+          "row": 4254,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000001",
+          "row": 4099,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000002",
+          "row": 4100,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000004",
+          "row": 4132,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000001",
+          "row": 4211,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000004",
+          "row": 4214,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000001",
+          "row": 4253,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000004",
+          "row": 4256,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000001",
+          "row": 2384,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-FUNC-001",
+          "row": 8567,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-LINX-001",
+          "row": 8733,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-LINX-002",
+          "row": 8734,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜三平方の定理",
+      "count": 34,
+      "stars": {
+        "★": 1,
+        "mcq": 3,
+        "★★★": 25,
+        "★★": 5
+      },
+      "allFour": 34,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000257",
+          "row": 1037,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000126",
+          "row": 906,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000004",
+          "row": 2191,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000008",
+          "row": 69,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000257",
+          "row": 1037,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000126",
+          "row": 906,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000004",
+          "row": 2191,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP37-000010",
+          "row": 4088,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000017",
+          "row": 4115,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000023",
+          "row": 4151,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000024",
+          "row": 4152,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000023",
+          "row": 4192,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000024",
+          "row": 4193,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000021",
+          "row": 4231,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000019",
+          "row": 4271,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000020",
+          "row": 4272,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000017",
+          "row": 4306,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000022",
+          "row": 4351,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000023",
+          "row": 4352,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000033",
+          "row": 4402,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000034",
+          "row": 4403,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000035",
+          "row": 4404,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000036",
+          "row": 4405,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000037",
+          "row": 4406,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000038",
+          "row": 4407,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000039",
+          "row": 4408,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000040",
+          "row": 4409,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000041",
+          "row": 4410,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000042",
+          "row": 4411,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000043",
+          "row": 4412,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000044",
+          "row": 4413,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000045",
+          "row": 4414,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000046",
+          "row": 4415,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000027",
+          "row": 2152,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000047",
+          "row": 4416,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000048",
+          "row": 4417,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRI61-000002",
+          "row": 4979,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜平均",
+      "count": 1,
+      "stars": {
+        "★": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000009",
+          "row": 70,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000009",
+          "row": 70,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜確率",
+      "count": 19,
+      "stars": {
+        "mcq": 4,
+        "★": 7,
+        "未評価": 1,
+        "★★": 2,
+        "★★★": 5
+      },
+      "allFour": 19,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRO-000010",
+          "row": 71,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP26-000004",
+          "row": 3219,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-PRO-000117",
+          "row": 897,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-PRO-000182",
+          "row": 962,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000029",
+          "row": 2154,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRO-000010",
+          "row": 71,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000042",
+          "row": 173,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000043",
+          "row": 174,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000054",
+          "row": 224,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000055",
+          "row": 225,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000058",
+          "row": 228,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000059",
+          "row": 229,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-PRO-000061",
+          "row": 231,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000004",
+          "row": 3219,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-PRO-000117",
+          "row": 897,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000182",
+          "row": 962,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000029",
+          "row": 2154,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000044",
+          "row": 175,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000056",
+          "row": 226,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000057",
+          "row": 227,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000060",
+          "row": 230,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000028",
+          "row": 2153,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000003",
+          "row": 3218,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000024",
+          "row": 4122,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜正負の数・文字式",
+      "count": 30,
+      "stars": {
+        "★": 7,
+        "★★★": 18,
+        "★★": 5
+      },
+      "allFour": 30,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000011",
+          "row": 102,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000012",
+          "row": 103,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000013",
+          "row": 104,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000014",
+          "row": 105,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000015",
+          "row": 106,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000016",
+          "row": 107,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000017",
+          "row": 108,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000070",
+          "row": 279,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-NUM-000071",
+          "row": 280,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000016",
+          "row": 4305,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-001",
+          "row": 6419,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-002",
+          "row": 6420,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-003",
+          "row": 6421,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-004",
+          "row": 6422,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-005",
+          "row": 6423,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-006",
+          "row": 6424,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-007",
+          "row": 6425,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-008",
+          "row": 6426,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-009",
+          "row": 6427,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-010",
+          "row": 6428,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-011",
+          "row": 6429,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-012",
+          "row": 6430,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-013",
+          "row": 6431,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-014",
+          "row": 6432,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-015",
+          "row": 6433,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-016",
+          "row": 6434,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-017",
+          "row": 6435,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-018",
+          "row": 6436,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-019",
+          "row": 6437,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ALG-020",
+          "row": 6438,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数",
+      "count": 31,
+      "stars": {
+        "★": 4,
+        "★★": 7,
+        "mcq": 3,
+        "★★★": 17
+      },
+      "allFour": 31,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000113",
+          "row": 893,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000191",
+          "row": 971,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000001",
+          "row": 2202,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-QFUN-000025",
+          "row": 116,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-QFUN-000026",
+          "row": 117,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-QFUN-000027",
+          "row": 118,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-QFUN-000029",
+          "row": 120,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-QFUN-000028",
+          "row": 119,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000113",
+          "row": 893,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000191",
+          "row": 971,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000001",
+          "row": 2202,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP38-000008",
+          "row": 4106,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000005",
+          "row": 4334,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000024",
+          "row": 3042,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000025",
+          "row": 3043,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000026",
+          "row": 3044,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000027",
+          "row": 3045,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000028",
+          "row": 3046,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000029",
+          "row": 3047,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000030",
+          "row": 3048,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000031",
+          "row": 3049,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000032",
+          "row": 3050,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000033",
+          "row": 3051,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000034",
+          "row": 3052,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000035",
+          "row": 3053,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000036",
+          "row": 3054,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000037",
+          "row": 3055,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000038",
+          "row": 3056,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000039",
+          "row": 3057,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000040",
+          "row": 3058,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000041",
+          "row": 3059,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000042",
+          "row": 3060,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000043",
+          "row": 3061,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-QFUN-000030",
+          "row": 121,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜平面図形",
+      "count": 58,
+      "stars": {
+        "★": 8,
+        "mcq": 2,
+        "★★★": 21,
+        "★★": 27
+      },
+      "allFour": 58,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP-STD-000025",
+          "row": 2150,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SHR-WEB-20261124-001",
+          "row": 5223,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000034",
+          "row": 165,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000035",
+          "row": 166,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000036",
+          "row": 167,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000037",
+          "row": 168,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000038",
+          "row": 169,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000045",
+          "row": 176,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000066",
+          "row": 256,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000067",
+          "row": 257,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000025",
+          "row": 2150,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP23-000001",
+          "row": 3019,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000002",
+          "row": 3020,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000003",
+          "row": 3021,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000004",
+          "row": 3022,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000005",
+          "row": 3023,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000006",
+          "row": 3024,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000007",
+          "row": 3025,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000008",
+          "row": 3026,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000009",
+          "row": 3027,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000010",
+          "row": 3028,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000011",
+          "row": 3029,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000012",
+          "row": 3030,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000013",
+          "row": 3031,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000014",
+          "row": 3032,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000015",
+          "row": 3033,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000016",
+          "row": 3034,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000017",
+          "row": 3035,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000018",
+          "row": 3036,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000019",
+          "row": 3037,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000020",
+          "row": 3038,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP23-000021",
+          "row": 3039,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-WEB-20261124-001",
+          "row": 5223,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP12-000034",
+          "row": 2417,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000035",
+          "row": 2418,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000036",
+          "row": 2419,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000037",
+          "row": 2420,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000038",
+          "row": 2421,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000039",
+          "row": 2422,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000040",
+          "row": 2423,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000041",
+          "row": 2424,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000042",
+          "row": 2425,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000043",
+          "row": 2426,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000044",
+          "row": 2427,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000045",
+          "row": 2428,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000046",
+          "row": 2429,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000047",
+          "row": 2430,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000048",
+          "row": 2431,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000049",
+          "row": 2432,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000050",
+          "row": 2433,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000051",
+          "row": 2434,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000052",
+          "row": 2435,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000053",
+          "row": 2436,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000054",
+          "row": 2437,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000055",
+          "row": 2438,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000056",
+          "row": 2439,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000057",
+          "row": 2440,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000058",
+          "row": 2441,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000059",
+          "row": 2442,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP12-000060",
+          "row": 2443,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜データの活用",
+      "count": 35,
+      "stars": {
+        "★": 9,
+        "mcq": 1,
+        "★★": 8,
+        "★★★": 17
+      },
+      "allFour": 35,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP-STD-000030",
+          "row": 2155,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000039",
+          "row": 170,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000040",
+          "row": 171,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000041",
+          "row": 172,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000047",
+          "row": 217,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000048",
+          "row": 218,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000049",
+          "row": 219,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000050",
+          "row": 220,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000052",
+          "row": 222,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000053",
+          "row": 223,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000030",
+          "row": 2155,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP25-000002",
+          "row": 3194,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000046",
+          "row": 216,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000051",
+          "row": 221,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000016",
+          "row": 4094,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000017",
+          "row": 4095,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000018",
+          "row": 4096,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000019",
+          "row": 4097,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000025",
+          "row": 4123,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000026",
+          "row": 4124,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000027",
+          "row": 4125,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000028",
+          "row": 4126,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000035",
+          "row": 4163,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000036",
+          "row": 4164,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000037",
+          "row": 4165,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000038",
+          "row": 4166,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000039",
+          "row": 4167,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000040",
+          "row": 4168,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000035",
+          "row": 4204,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000036",
+          "row": 4205,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000037",
+          "row": 4206,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000036",
+          "row": 4246,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000037",
+          "row": 4247,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000039",
+          "row": 4249,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000041",
+          "row": 4251,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000042",
+          "row": 4252,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜平行線",
+      "count": 1,
+      "stars": {
+        "★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000068",
+          "row": 258,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜相似と体積比",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI66-000001",
+          "row": 5041,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI66-000001",
+          "row": 5041,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜資料の活用｜標本調査の推定",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI74-000001",
+          "row": 5128,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI74-000001",
+          "row": 5128,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜相似と面積",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI75-000001",
+          "row": 5137,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI75-000001",
+          "row": 5137,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜一次関数・料金比較",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI76-000001",
+          "row": 5149,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI76-000001",
+          "row": 5149,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数・変化の割合",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI73-000001",
+          "row": 5116,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI73-000001",
+          "row": 5116,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜連立と交点",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI67-000001",
+          "row": 5053,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI67-000001",
+          "row": 5053,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数と直線",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI68-000001",
+          "row": 5065,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI68-000001",
+          "row": 5065,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜箱ひげ図",
+      "count": 2,
+      "stars": {
+        "★": 1,
+        "未評価": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI62-000002",
+          "row": 4995,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP29-000004",
+          "row": 3358,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI62-000002",
+          "row": 4995,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP29-000004",
+          "row": 3358,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜一次関数の式",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI63-000001",
+          "row": 5009,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI63-000001",
+          "row": 5009,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数の値域",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 0,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRI65-000001",
+          "row": 5032,
+          "star": null,
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRI65-000001",
+          "row": 5032,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜連立方程式",
+      "count": 35,
+      "stars": {
+        "★": 6,
+        "mcq": 3,
+        "★★": 6,
+        "★★★": 20
+      },
+      "allFour": 31,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000076",
+          "row": 856,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000078",
+          "row": 858,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000005",
+          "row": 2130,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000008",
+          "row": 2133,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000007",
+          "row": 2132,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000076",
+          "row": 856,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-EQU-000078",
+          "row": 858,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000005",
+          "row": 2130,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000008",
+          "row": 2133,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000077",
+          "row": 857,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000079",
+          "row": 859,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000007",
+          "row": 2132,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000006",
+          "row": 2131,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000011",
+          "row": 3226,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000007",
+          "row": 4085,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000008",
+          "row": 4086,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000011",
+          "row": 4109,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000012",
+          "row": 4110,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000013",
+          "row": 4141,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000014",
+          "row": 4142,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000013",
+          "row": 4182,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000014",
+          "row": 4183,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000014",
+          "row": 4224,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000018",
+          "row": 4228,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000009",
+          "row": 4261,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000009",
+          "row": 4298,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000011",
+          "row": 4340,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000012",
+          "row": 4341,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-001",
+          "row": 6347,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-002",
+          "row": 6348,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-003",
+          "row": 6349,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-004",
+          "row": 6350,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-005",
+          "row": 6351,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-006",
+          "row": 6352,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SYS-007",
+          "row": 6353,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SYS-008",
+          "row": 8572,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SYS-009",
+          "row": 8573,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SYS-010",
+          "row": 8574,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-SYX-001",
+          "row": 8742,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-SYX-002",
+          "row": 8743,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜平方根",
+      "count": 33,
+      "stars": {
+        "★": 2,
+        "mcq": 4,
+        "★★": 10,
+        "★★★": 17
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000080",
+          "row": 860,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000081",
+          "row": 861,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000083",
+          "row": 863,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000082",
+          "row": 862,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000021",
+          "row": 2146,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000080",
+          "row": 860,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-NUM-000081",
+          "row": 861,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000083",
+          "row": 863,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000082",
+          "row": 862,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000021",
+          "row": 2146,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000019",
+          "row": 3273,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000012",
+          "row": 3227,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000015",
+          "row": 4113,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000019",
+          "row": 4147,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000020",
+          "row": 4148,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000019",
+          "row": 4188,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000020",
+          "row": 4189,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000019",
+          "row": 4229,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000015",
+          "row": 4267,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000015",
+          "row": 4304,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000018",
+          "row": 4347,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000019",
+          "row": 4348,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-001",
+          "row": 6547,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-002",
+          "row": 6548,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-003",
+          "row": 6549,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-004",
+          "row": 6550,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-005",
+          "row": 6551,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-006",
+          "row": 6552,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-007",
+          "row": 6553,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-008",
+          "row": 6554,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-009",
+          "row": 6555,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-010",
+          "row": 6556,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-011",
+          "row": 6557,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-012",
+          "row": 6558,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-ROOT-013",
+          "row": 6559,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-ROOT-014",
+          "row": 8576,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-ROOT-015",
+          "row": 8577,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-ROOT-016",
+          "row": 8578,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜展開・因数分解",
+      "count": 33,
+      "stars": {
+        "mcq": 5,
+        "★★": 5,
+        "★★★": 22,
+        "★": 1
+      },
+      "allFour": 29,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000084",
+          "row": 864,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000085",
+          "row": 865,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000086",
+          "row": 866,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000087",
+          "row": 867,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000023",
+          "row": 2148,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000084",
+          "row": 864,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000085",
+          "row": 865,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000086",
+          "row": 866,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000087",
+          "row": 867,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000023",
+          "row": 2148,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000020",
+          "row": 3274,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000020",
+          "row": 4230,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000016",
+          "row": 4268,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-001",
+          "row": 6775,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-002",
+          "row": 6776,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-003",
+          "row": 6777,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-004",
+          "row": 6778,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-005",
+          "row": 6779,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-006",
+          "row": 6780,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-007",
+          "row": 6781,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-008",
+          "row": 6782,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-009",
+          "row": 6783,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-010",
+          "row": 6784,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-011",
+          "row": 6785,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP-012",
+          "row": 6786,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-001",
+          "row": 6816,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-002",
+          "row": 6817,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-003",
+          "row": 6818,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-004",
+          "row": 6819,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-005",
+          "row": 6820,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-006",
+          "row": 6821,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-007",
+          "row": 6822,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-008",
+          "row": 6823,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-009",
+          "row": 6824,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-EXP2-010",
+          "row": 6825,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-EXP-013",
+          "row": 8579,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-EXP-014",
+          "row": 8580,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-EXP-015",
+          "row": 8581,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜二次方程式",
+      "count": 35,
+      "stars": {
+        "mcq": 8,
+        "★★": 3,
+        "★★★": 21,
+        "★": 3
+      },
+      "allFour": 32,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000088",
+          "row": 868,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000089",
+          "row": 869,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000091",
+          "row": 871,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000090",
+          "row": 870,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000018",
+          "row": 2143,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000186",
+          "row": 966,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000187",
+          "row": 967,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000017",
+          "row": 2142,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000088",
+          "row": 868,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000089",
+          "row": 869,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000091",
+          "row": 871,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000090",
+          "row": 870,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000018",
+          "row": 2143,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000186",
+          "row": 966,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000187",
+          "row": 967,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000017",
+          "row": 2142,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP37-000006",
+          "row": 4084,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000016",
+          "row": 2141,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000019",
+          "row": 2144,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000013",
+          "row": 4111,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000014",
+          "row": 4112,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000017",
+          "row": 4145,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000018",
+          "row": 4146,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000017",
+          "row": 4186,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000018",
+          "row": 4187,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000016",
+          "row": 4226,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000017",
+          "row": 4227,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000013",
+          "row": 4265,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000013",
+          "row": 4302,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000014",
+          "row": 4303,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000016",
+          "row": 4345,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000017",
+          "row": 4346,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-001",
+          "row": 6255,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-002",
+          "row": 6256,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-003",
+          "row": 6257,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-004",
+          "row": 6258,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-005",
+          "row": 6259,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-QUADEQ-006",
+          "row": 6260,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-QUADEQ-007",
+          "row": 8575,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-QEX-001",
+          "row": 8735,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-QEX-002",
+          "row": 8736,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-QEX-003",
+          "row": 8737,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261207-QEX-004",
+          "row": 8738,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜証明",
+      "count": 4,
+      "stars": {
+        "mcq": 4
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000136",
+          "row": 916,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000122",
+          "row": 902,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000137",
+          "row": 917,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000123",
+          "row": 903,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000136",
+          "row": 916,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000122",
+          "row": 902,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000137",
+          "row": 917,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000123",
+          "row": 903,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜連立方程式文章題",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000176",
+          "row": 956,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000177",
+          "row": 957,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000178",
+          "row": 958,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000176",
+          "row": 956,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000177",
+          "row": 957,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000178",
+          "row": 958,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜二次方程式文章題",
+      "count": 3,
+      "stars": {
+        "mcq": 2,
+        "★★": 1
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000188",
+          "row": 968,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000189",
+          "row": 969,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000188",
+          "row": 968,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000189",
+          "row": 969,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP42-000014",
+          "row": 4266,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜空間図形",
+      "count": 32,
+      "stars": {
+        "mcq": 7,
+        "★★": 7,
+        "★★★": 17,
+        "★": 1
+      },
+      "allFour": 29,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000095",
+          "row": 875,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000096",
+          "row": 876,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000097",
+          "row": 877,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000205",
+          "row": 985,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000003",
+          "row": 2204,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000206",
+          "row": 986,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000207",
+          "row": 987,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000095",
+          "row": 875,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000096",
+          "row": 876,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000097",
+          "row": 877,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000205",
+          "row": 985,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000003",
+          "row": 2204,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000206",
+          "row": 986,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000207",
+          "row": 987,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP37-000012",
+          "row": 4090,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000029",
+          "row": 4127,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000028",
+          "row": 4156,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000028",
+          "row": 4197,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000026",
+          "row": 4236,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000023",
+          "row": 4275,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000024",
+          "row": 4276,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000021",
+          "row": 4310,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000026",
+          "row": 4355,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-001",
+          "row": 6354,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-002",
+          "row": 6355,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-003",
+          "row": 6356,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-004",
+          "row": 6357,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-005",
+          "row": 6358,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-006",
+          "row": 6359,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-007",
+          "row": 6360,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-008",
+          "row": 6361,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-009",
+          "row": 6362,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-010",
+          "row": 6363,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-011",
+          "row": 6364,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-012",
+          "row": 6365,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-013",
+          "row": 6366,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SOLID-014",
+          "row": 6367,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SOLID-001",
+          "row": 8534,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SOLID-002",
+          "row": 8535,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜円",
+      "count": 30,
+      "stars": {
+        "mcq": 3,
+        "★★": 5,
+        "★★★": 22
+      },
+      "allFour": 29,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000164",
+          "row": 944,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000100",
+          "row": 880,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000163",
+          "row": 943,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000164",
+          "row": 944,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000100",
+          "row": 880,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000163",
+          "row": 943,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000015",
+          "row": 3269,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000016",
+          "row": 3270,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP25-000006",
+          "row": 3198,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000011",
+          "row": 4089,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000025",
+          "row": 4153,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000025",
+          "row": 4194,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000024",
+          "row": 4234,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000022",
+          "row": 4274,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000024",
+          "row": 4353,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-001",
+          "row": 6855,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-002",
+          "row": 6856,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-003",
+          "row": 6857,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-004",
+          "row": 6858,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-005",
+          "row": 6859,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-006",
+          "row": 6860,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-007",
+          "row": 6861,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR-008",
+          "row": 6862,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-001",
+          "row": 6918,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-002",
+          "row": 6919,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-003",
+          "row": 6920,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-004",
+          "row": 6921,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-005",
+          "row": 6922,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-006",
+          "row": 6923,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-007",
+          "row": 6924,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-008",
+          "row": 6925,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-009",
+          "row": 6926,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-CIR2-010",
+          "row": 6927,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜標本調査",
+      "count": 33,
+      "stars": {
+        "★": 4,
+        "★★": 26,
+        "★★★": 3
+      },
+      "allFour": 31,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000101",
+          "row": 881,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-DAT-000132",
+          "row": 912,
+          "star": "★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000101",
+          "row": 881,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000132",
+          "row": 912,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000102",
+          "row": 882,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000195",
+          "row": 975,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000009",
+          "row": 3263,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000036",
+          "row": 3163,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000037",
+          "row": 3164,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000008",
+          "row": 3262,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000041",
+          "row": 4169,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000040",
+          "row": 4250,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000035",
+          "row": 4287,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000036",
+          "row": 4325,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000040",
+          "row": 4369,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000006",
+          "row": 2193,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000063",
+          "row": 4432,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000064",
+          "row": 4433,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000065",
+          "row": 4434,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000066",
+          "row": 4435,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000067",
+          "row": 4436,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000068",
+          "row": 4437,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000069",
+          "row": 4438,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000070",
+          "row": 4439,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000071",
+          "row": 4440,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000031",
+          "row": 4283,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000032",
+          "row": 4284,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000072",
+          "row": 4441,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000073",
+          "row": 4442,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000074",
+          "row": 4443,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000075",
+          "row": 4444,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000076",
+          "row": 4445,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SMP-G01",
+          "row": 8683,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SMP-G02",
+          "row": 8684,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-SMP-G03",
+          "row": 8685,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜相似証明",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000124",
+          "row": 904,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000138",
+          "row": 918,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000175",
+          "row": 955,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000124",
+          "row": 904,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000138",
+          "row": 918,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000175",
+          "row": 955,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜確率×場合の数",
+      "count": 4,
+      "stars": {
+        "mcq": 2,
+        "★★★": 2
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRO-000181",
+          "row": 961,
+          "star": "mcq",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        },
+        {
+          "id": "SC-MAT-PRO-000179",
+          "row": 959,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRO-000181",
+          "row": 961,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000179",
+          "row": 959,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000180",
+          "row": 960,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000235",
+          "row": 1015,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜標本調査応用",
+      "count": 2,
+      "stars": {
+        "★★": 1,
+        "★★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000211",
+          "row": 991,
+          "star": "★★",
+          "flags": [
+            "FALSE",
+            "FALSE",
+            "FALSE",
+            "FALSE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000211",
+          "row": 991,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000212",
+          "row": 992,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜比例・反比例",
+      "count": 30,
+      "stars": {
+        "mcq": 7,
+        "★★": 11,
+        "★★★": 12
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000094",
+          "row": 874,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000092",
+          "row": 872,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000093",
+          "row": 873,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000146",
+          "row": 926,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000148",
+          "row": 928,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000010",
+          "row": 2135,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000011",
+          "row": 2136,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000094",
+          "row": 874,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000092",
+          "row": 872,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000093",
+          "row": 873,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000146",
+          "row": 926,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000148",
+          "row": 928,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000010",
+          "row": 2135,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000011",
+          "row": 2136,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000010",
+          "row": 3264,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000011",
+          "row": 3265,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000012",
+          "row": 3266,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000004",
+          "row": 4082,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000006",
+          "row": 4104,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000009",
+          "row": 2134,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000006",
+          "row": 4295,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-001",
+          "row": 6100,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-002",
+          "row": 6101,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-003",
+          "row": 6102,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-004",
+          "row": 6103,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-005",
+          "row": 6104,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-006",
+          "row": 6105,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-007",
+          "row": 6106,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-008",
+          "row": 6107,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP-009",
+          "row": 6108,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-001",
+          "row": 6688,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-002",
+          "row": 6689,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-003",
+          "row": 6690,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-004",
+          "row": 6691,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-005",
+          "row": 6692,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-006",
+          "row": 6693,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROP2-007",
+          "row": 6694,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜箱ひげ図",
+      "count": 30,
+      "stars": {
+        "★★★": 8,
+        "mcq": 2,
+        "★★": 18,
+        "★": 2
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000131",
+          "row": 911,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-DAT-000104",
+          "row": 884,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000103",
+          "row": 883,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000131",
+          "row": 911,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-DAT-000104",
+          "row": 884,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP24-000035",
+          "row": 3162,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000038",
+          "row": 4248,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000033",
+          "row": 4285,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000036",
+          "row": 4288,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000039",
+          "row": 4328,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000039",
+          "row": 4208,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000035",
+          "row": 4324,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000038",
+          "row": 4367,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000038",
+          "row": 4207,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000040",
+          "row": 4209,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000041",
+          "row": 4210,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000033",
+          "row": 4322,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000034",
+          "row": 4323,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000037",
+          "row": 4326,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000038",
+          "row": 4327,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000036",
+          "row": 4365,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000037",
+          "row": 4366,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000039",
+          "row": 4368,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000038",
+          "row": 3165,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000039",
+          "row": 3166,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000040",
+          "row": 3167,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000005",
+          "row": 3220,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000006",
+          "row": 3221,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000007",
+          "row": 3222,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000263",
+          "row": 1043,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRI59-000003",
+          "row": 4949,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261209-BOX-G01",
+          "row": 9206,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜文章題",
+      "count": 32,
+      "stars": {
+        "★★": 26,
+        "★★★": 1,
+        "mcq": 3,
+        "★": 2
+      },
+      "allFour": 32,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000106",
+          "row": 886,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000005",
+          "row": 2206,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000108",
+          "row": 888,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000107",
+          "row": 887,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000109",
+          "row": 889,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000106",
+          "row": 886,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000005",
+          "row": 2206,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000108",
+          "row": 888,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP37-000005",
+          "row": 4083,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000030",
+          "row": 4128,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000015",
+          "row": 4143,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000016",
+          "row": 4144,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000015",
+          "row": 4184,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000016",
+          "row": 4185,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000013",
+          "row": 4223,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000011",
+          "row": 4263,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000012",
+          "row": 4264,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000011",
+          "row": 4300,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000012",
+          "row": 4301,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000013",
+          "row": 4342,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000015",
+          "row": 4344,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-001",
+          "row": 8481,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-002",
+          "row": 8482,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-003",
+          "row": 8483,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-004",
+          "row": 8484,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-005",
+          "row": 8485,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-006",
+          "row": 8486,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-007",
+          "row": 8487,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-008",
+          "row": 8488,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-009",
+          "row": 8489,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-010",
+          "row": 8490,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-011",
+          "row": 8491,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-012",
+          "row": 8492,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-013",
+          "row": 8549,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-WORD-014",
+          "row": 8550,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜一次関数文章題",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000110",
+          "row": 890,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000111",
+          "row": 891,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000112",
+          "row": 892,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000110",
+          "row": 890,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000111",
+          "row": 891,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000112",
+          "row": 892,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数融合",
+      "count": 2,
+      "stars": {
+        "mcq": 2
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000114",
+          "row": 894,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000115",
+          "row": 895,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000114",
+          "row": 894,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000115",
+          "row": 895,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜規則性",
+      "count": 30,
+      "stars": {
+        "mcq": 7,
+        "★": 8,
+        "★★": 10,
+        "★★★": 5
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000120",
+          "row": 900,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000161",
+          "row": 941,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000183",
+          "row": 963,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000184",
+          "row": 964,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000185",
+          "row": 965,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000119",
+          "row": 899,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000160",
+          "row": 940,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000120",
+          "row": 900,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000161",
+          "row": 941,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000183",
+          "row": 963,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000184",
+          "row": 964,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000185",
+          "row": 965,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000119",
+          "row": 899,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000160",
+          "row": 940,
+          "star": "mcq"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-001",
+          "row": 8315,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-002",
+          "row": 8316,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-003",
+          "row": 8317,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-004",
+          "row": 8318,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-005",
+          "row": 8319,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-006",
+          "row": 8320,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-007",
+          "row": 8321,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-008",
+          "row": 8322,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-009",
+          "row": 8323,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-010",
+          "row": 8324,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-011",
+          "row": 8325,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-012",
+          "row": 8326,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-013",
+          "row": 8327,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-014",
+          "row": 8335,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-015",
+          "row": 8336,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-016",
+          "row": 8337,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-017",
+          "row": 8338,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-018",
+          "row": 8339,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-019",
+          "row": 8340,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-020",
+          "row": 8341,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-021",
+          "row": 8342,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-022",
+          "row": 8343,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-PAT-023",
+          "row": 8344,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜合同",
+      "count": 4,
+      "stars": {
+        "mcq": 2,
+        "★★": 1,
+        "★★★": 1
+      },
+      "allFour": 4,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000121",
+          "row": 901,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000204",
+          "row": 984,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000121",
+          "row": 901,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000204",
+          "row": 984,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000013",
+          "row": 3267,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GEO-000203",
+          "row": 983,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜動点",
+      "count": 2,
+      "stars": {
+        "mcq": 1,
+        "★★": 1
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000128",
+          "row": 908,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000128",
+          "row": 908,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000127",
+          "row": 907,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜動点・面積",
+      "count": 4,
+      "stars": {
+        "mcq": 2,
+        "★★★": 2
+      },
+      "allFour": 4,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000130",
+          "row": 910,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000171",
+          "row": 951,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000130",
+          "row": 910,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000171",
+          "row": 951,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000129",
+          "row": 909,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000170",
+          "row": 950,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜数の性質",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000133",
+          "row": 913,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000134",
+          "row": 914,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000216",
+          "row": 996,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000133",
+          "row": 913,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000134",
+          "row": 914,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000216",
+          "row": 996,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜数の証明",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000135",
+          "row": 915,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000162",
+          "row": 942,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000299",
+          "row": 1079,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000135",
+          "row": 915,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000162",
+          "row": 942,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000299",
+          "row": 1079,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜相似応用",
+      "count": 3,
+      "stars": {
+        "mcq": 2,
+        "★★★": 1
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000139",
+          "row": 919,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000220",
+          "row": 1000,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000139",
+          "row": 919,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000220",
+          "row": 1000,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000219",
+          "row": 999,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜三平方応用",
+      "count": 3,
+      "stars": {
+        "mcq": 2,
+        "★★": 1
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000140",
+          "row": 920,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000141",
+          "row": 921,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000140",
+          "row": 920,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000141",
+          "row": 921,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000125",
+          "row": 905,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜関数×図形",
+      "count": 15,
+      "stars": {
+        "mcq": 1,
+        "★★★": 12,
+        "★★": 2
+      },
+      "allFour": 15,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000142",
+          "row": 922,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000142",
+          "row": 922,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000143",
+          "row": 923,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000144",
+          "row": 924,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000145",
+          "row": 925,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000167",
+          "row": 947,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000168",
+          "row": 948,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000221",
+          "row": 1001,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000222",
+          "row": 1002,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000223",
+          "row": 1003,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000227",
+          "row": 1007,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000228",
+          "row": 1008,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000229",
+          "row": 1009,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000254",
+          "row": 1034,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000014",
+          "row": 2139,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000001",
+          "row": 2188,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜動点",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000147",
+          "row": 927,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000147",
+          "row": 927,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜速さ・割合・濃度",
+      "count": 2,
+      "stars": {
+        "mcq": 2
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000149",
+          "row": 929,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-EQU-000150",
+          "row": 930,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000149",
+          "row": 929,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-EQU-000150",
+          "row": 930,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜割合",
+      "count": 36,
+      "stars": {
+        "mcq": 1,
+        "★★": 31,
+        "★★★": 4
+      },
+      "allFour": 36,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000152",
+          "row": 932,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000152",
+          "row": 932,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP41-000011",
+          "row": 4221,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000037",
+          "row": 2308,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000038",
+          "row": 2309,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000039",
+          "row": 2310,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000040",
+          "row": 2311,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000041",
+          "row": 2312,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000042",
+          "row": 2313,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000043",
+          "row": 2314,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000044",
+          "row": 2315,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000045",
+          "row": 2316,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000046",
+          "row": 2317,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000047",
+          "row": 2318,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000048",
+          "row": 2319,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000049",
+          "row": 2320,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000050",
+          "row": 2321,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000051",
+          "row": 2322,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000052",
+          "row": 2323,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000053",
+          "row": 2324,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000054",
+          "row": 2325,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000055",
+          "row": 2326,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000056",
+          "row": 2327,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000057",
+          "row": 2328,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000058",
+          "row": 2329,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000059",
+          "row": 2330,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000060",
+          "row": 2331,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000061",
+          "row": 2332,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000062",
+          "row": 2333,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000063",
+          "row": 2334,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000064",
+          "row": 2335,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000065",
+          "row": 2336,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000151",
+          "row": 931,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000066",
+          "row": 2337,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000067",
+          "row": 2338,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000068",
+          "row": 2339,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP11-000069",
+          "row": 2340,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜濃度",
+      "count": 4,
+      "stars": {
+        "mcq": 1,
+        "★★": 2,
+        "★★★": 1
+      },
+      "allFour": 4,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000154",
+          "row": 934,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000154",
+          "row": 934,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP41-000015",
+          "row": 4225,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000014",
+          "row": 4343,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-EQU-000153",
+          "row": 933,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜樹形図",
+      "count": 35,
+      "stars": {
+        "mcq": 1,
+        "★★": 17,
+        "★": 11,
+        "★★★": 6
+      },
+      "allFour": 35,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRO-000156",
+          "row": 936,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRO-000156",
+          "row": 936,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000007",
+          "row": 3261,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-001",
+          "row": 8222,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-002",
+          "row": 8223,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-003",
+          "row": 8224,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-004",
+          "row": 8225,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-005",
+          "row": 8226,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-006",
+          "row": 8227,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-007",
+          "row": 8228,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-008",
+          "row": 8229,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-009",
+          "row": 8268,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-010",
+          "row": 8269,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-011",
+          "row": 8270,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-012",
+          "row": 8271,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-013",
+          "row": 8272,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-014",
+          "row": 8273,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-015",
+          "row": 8274,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-016",
+          "row": 8275,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-017",
+          "row": 8276,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-018",
+          "row": 8277,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-019",
+          "row": 8283,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-020",
+          "row": 8284,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-021",
+          "row": 8285,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-022",
+          "row": 8286,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-023",
+          "row": 8287,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-024",
+          "row": 8288,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-025",
+          "row": 8289,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-026",
+          "row": 8290,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-027",
+          "row": 8291,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-TREE-028",
+          "row": 8292,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000155",
+          "row": 935,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000157",
+          "row": 937,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000277",
+          "row": 1057,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP28-000002",
+          "row": 3336,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000013",
+          "row": 4091,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜場合の数",
+      "count": 34,
+      "stars": {
+        "mcq": 2,
+        "★★": 30,
+        "★★★": 2
+      },
+      "allFour": 34,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRO-000158",
+          "row": 938,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000005",
+          "row": 2192,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRO-000158",
+          "row": 938,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP2-STD-000005",
+          "row": 2192,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP25-000003",
+          "row": 3195,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000015",
+          "row": 4093,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000025",
+          "row": 4277,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000025",
+          "row": 4314,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000031",
+          "row": 4320,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000029",
+          "row": 4157,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000030",
+          "row": 4158,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000029",
+          "row": 4198,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000030",
+          "row": 4199,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000029",
+          "row": 4239,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000035",
+          "row": 4245,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000026",
+          "row": 4278,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000032",
+          "row": 4361,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000035",
+          "row": 4364,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000049",
+          "row": 4418,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000050",
+          "row": 4419,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000051",
+          "row": 4420,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000052",
+          "row": 4421,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000053",
+          "row": 4422,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000054",
+          "row": 4423,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000055",
+          "row": 4424,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000056",
+          "row": 4425,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000057",
+          "row": 4426,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000058",
+          "row": 4427,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000059",
+          "row": 4428,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000060",
+          "row": 4429,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000061",
+          "row": 4430,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP45-000062",
+          "row": 4431,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000159",
+          "row": 939,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000234",
+          "row": 1014,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000001",
+          "row": 3216,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000002",
+          "row": 3217,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜二次関数応用",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000165",
+          "row": 945,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000190",
+          "row": 970,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-FUN-000192",
+          "row": 972,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000165",
+          "row": 945,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000190",
+          "row": 970,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-FUN-000192",
+          "row": 972,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜動点・グラフ",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000172",
+          "row": 952,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000172",
+          "row": 952,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜証明穴埋め",
+      "count": 3,
+      "stars": {
+        "mcq": 1,
+        "★★★": 2
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000174",
+          "row": 954,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000174",
+          "row": 954,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000173",
+          "row": 953,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GEO-000232",
+          "row": 1012,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜正負の数応用",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000196",
+          "row": 976,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000198",
+          "row": 978,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000199",
+          "row": 979,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000196",
+          "row": 976,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000198",
+          "row": 978,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000199",
+          "row": 979,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜平行線・角",
+      "count": 4,
+      "stars": {
+        "mcq": 3,
+        "★★★": 1
+      },
+      "allFour": 4,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000202",
+          "row": 982,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000201",
+          "row": 981,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000024",
+          "row": 2149,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000202",
+          "row": 982,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000201",
+          "row": 981,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000024",
+          "row": 2149,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000200",
+          "row": 980,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜平均・中央値",
+      "count": 3,
+      "stars": {
+        "★★": 2,
+        "★": 1
+      },
+      "allFour": 3,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000210",
+          "row": 990,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000208",
+          "row": 988,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000209",
+          "row": 989,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜相似",
+      "count": 31,
+      "stars": {
+        "mcq": 3,
+        "★★": 11,
+        "★★★": 17
+      },
+      "allFour": 31,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000098",
+          "row": 878,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000026",
+          "row": 2151,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000002",
+          "row": 2203,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000098",
+          "row": 878,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP-STD-000026",
+          "row": 2151,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000002",
+          "row": 2203,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP27-000014",
+          "row": 3268,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000009",
+          "row": 4087,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000022",
+          "row": 4150,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GEO-000099",
+          "row": 879,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP25-000005",
+          "row": 3197,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP26-000010",
+          "row": 3225,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000018",
+          "row": 4116,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000021",
+          "row": 4149,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000021",
+          "row": 4190,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000022",
+          "row": 4191,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000022",
+          "row": 4232,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000023",
+          "row": 4233,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000017",
+          "row": 4269,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000018",
+          "row": 4270,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000018",
+          "row": 4307,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000021",
+          "row": 4350,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000028",
+          "row": 4357,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-001",
+          "row": 6630,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-002",
+          "row": 6631,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-003",
+          "row": 6632,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-004",
+          "row": 6633,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-005",
+          "row": 6634,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-006",
+          "row": 6635,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-007",
+          "row": 6636,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-008",
+          "row": 6637,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-009",
+          "row": 6638,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-SIM-010",
+          "row": 6639,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GEO-000069",
+          "row": 259,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜平方根・展開・規則性",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP-STD-000020",
+          "row": 2145,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP-STD-000020",
+          "row": 2145,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜展開",
+      "count": 2,
+      "stars": {
+        "mcq": 2
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP-STD-000022",
+          "row": 2147,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-NUM-000296",
+          "row": 1076,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP-STD-000022",
+          "row": 2147,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000296",
+          "row": 1076,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜交点",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP4-STD-000001",
+          "row": 2217,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP4-STD-000001",
+          "row": 2217,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜応用計算",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP4-STD-000003",
+          "row": 2219,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP4-STD-000003",
+          "row": 2219,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜複合確率",
+      "count": 30,
+      "stars": {
+        "mcq": 5,
+        "★★": 15,
+        "★★★": 9,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-PRO-000118",
+          "row": 898,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-PRO-000279",
+          "row": 1059,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000004",
+          "row": 2205,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GAP4-STD-000002",
+          "row": 2218,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-PRO-000237",
+          "row": 1017,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-PRO-000118",
+          "row": 898,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000279",
+          "row": 1059,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP3-APP-000004",
+          "row": 2205,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP4-STD-000002",
+          "row": 2218,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-PRO-000237",
+          "row": 1017,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP39-000032",
+          "row": 4160,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000032",
+          "row": 4201,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-001",
+          "row": 8461,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-002",
+          "row": 8462,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-003",
+          "row": 8463,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-004",
+          "row": 8464,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-005",
+          "row": 8465,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-006",
+          "row": 8466,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-007",
+          "row": 8467,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-008",
+          "row": 8468,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-009",
+          "row": 8469,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CPROB-010",
+          "row": 8470,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000116",
+          "row": 896,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-PRO-000236",
+          "row": 1016,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-WEB-20261124-003",
+          "row": 5225,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000021",
+          "row": 4119,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000033",
+          "row": 4161,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000034",
+          "row": 4162,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000031",
+          "row": 4200,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000034",
+          "row": 4363,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000022",
+          "row": 4120,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000033",
+          "row": 4202,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000034",
+          "row": 4203,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000030",
+          "row": 4240,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000029",
+          "row": 4318,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜円・三平方",
+      "count": 3,
+      "stars": {
+        "mcq": 3
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000224",
+          "row": 1004,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000225",
+          "row": 1005,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000259",
+          "row": 1039,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000224",
+          "row": 1004,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000225",
+          "row": 1005,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000259",
+          "row": 1039,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜合同と証明",
+      "count": 30,
+      "stars": {
+        "mcq": 5,
+        "★★★": 15,
+        "★": 5,
+        "★★": 5
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000231",
+          "row": 1011,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000233",
+          "row": 1013,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000268",
+          "row": 1048,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000269",
+          "row": 1049,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000230",
+          "row": 1010,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000231",
+          "row": 1011,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000233",
+          "row": 1013,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000268",
+          "row": 1048,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000269",
+          "row": 1049,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000230",
+          "row": 1010,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP26-000009",
+          "row": 3224,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-001",
+          "row": 8408,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-002",
+          "row": 8409,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-003",
+          "row": 8410,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-004",
+          "row": 8411,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-005",
+          "row": 8412,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-006",
+          "row": 8413,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-007",
+          "row": 8414,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-008",
+          "row": 8415,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-009",
+          "row": 8416,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-010",
+          "row": 8417,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-011",
+          "row": 8443,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-012",
+          "row": 8444,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-013",
+          "row": 8445,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-014",
+          "row": 8446,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-015",
+          "row": 8447,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-016",
+          "row": 8551,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-017",
+          "row": 8552,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-018",
+          "row": 8560,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-019",
+          "row": 8561,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-020",
+          "row": 8562,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-CONG-021",
+          "row": 8563,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-GEO-000266",
+          "row": 1046,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GEO-000267",
+          "row": 1047,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP43-000024",
+          "row": 4313,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜連立方程式の利用",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000238",
+          "row": 1018,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000238",
+          "row": 1018,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜平均値",
+      "count": 30,
+      "stars": {
+        "mcq": 2,
+        "★★★": 10,
+        "★": 6,
+        "★★": 12
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000289",
+          "row": 1069,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-DAT-000288",
+          "row": 1068,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000289",
+          "row": 1069,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-DAT-000288",
+          "row": 1068,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP24-000021",
+          "row": 3148,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000022",
+          "row": 3149,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000023",
+          "row": 3150,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000024",
+          "row": 3151,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-001",
+          "row": 8175,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-002",
+          "row": 8176,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-003",
+          "row": 8177,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-004",
+          "row": 8178,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-005",
+          "row": 8179,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-006",
+          "row": 8180,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-007",
+          "row": 8181,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-008",
+          "row": 8182,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-009",
+          "row": 8183,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-010",
+          "row": 8184,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-011",
+          "row": 8185,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-012",
+          "row": 8186,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-013",
+          "row": 8187,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-014",
+          "row": 8192,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-015",
+          "row": 8193,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-016",
+          "row": 8194,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-017",
+          "row": 8195,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-018",
+          "row": 8196,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-019",
+          "row": 8197,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-020",
+          "row": 8198,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-021",
+          "row": 8199,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-022",
+          "row": 8200,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-MEAN-023",
+          "row": 8201,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-WEB-20261124-002",
+          "row": 5224,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜相対度数",
+      "count": 30,
+      "stars": {
+        "mcq": 1,
+        "★★★": 8,
+        "★★": 17,
+        "★": 4
+      },
+      "allFour": 30,
+      "exceptions": [
+        {
+          "id": "SC-MAT-DAT-000291",
+          "row": 1071,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-DAT-000291",
+          "row": 1071,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP24-000031",
+          "row": 3158,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000032",
+          "row": 3159,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000034",
+          "row": 4286,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-001",
+          "row": 8108,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-002",
+          "row": 8109,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-003",
+          "row": 8110,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-004",
+          "row": 8111,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-005",
+          "row": 8112,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-006",
+          "row": 8138,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-007",
+          "row": 8139,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-008",
+          "row": 8140,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-009",
+          "row": 8141,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-010",
+          "row": 8142,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-011",
+          "row": 8143,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-012",
+          "row": 8144,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-013",
+          "row": 8145,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-014",
+          "row": 8146,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-015",
+          "row": 8155,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-016",
+          "row": 8156,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-017",
+          "row": 8157,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-018",
+          "row": 8158,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-019",
+          "row": 8159,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-020",
+          "row": 8160,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-021",
+          "row": 8161,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-022",
+          "row": 8162,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-023",
+          "row": 8163,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-024",
+          "row": 8164,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-REL-G01",
+          "row": 8653,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261209-REL-G01",
+          "row": 9207,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜二次方程式の利用",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-EQU-000293",
+          "row": 1073,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-EQU-000293",
+          "row": 1073,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜動点と関数",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-FUN-000251",
+          "row": 1031,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000251",
+          "row": 1031,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜平行四辺形",
+      "count": 2,
+      "stars": {
+        "mcq": 1,
+        "★": 1
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000265",
+          "row": 1045,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000265",
+          "row": 1045,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GAP41-000028",
+          "row": 4238,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜数の性質と証明",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000300",
+          "row": 1080,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000300",
+          "row": 1080,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜根号の計算",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP2-STD-000002",
+          "row": 2189,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP2-STD-000002",
+          "row": 2189,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜四分位範囲",
+      "count": 3,
+      "stars": {
+        "★★": 3
+      },
+      "allFour": 3,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP8-000002",
+          "row": 2241,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP28-000004",
+          "row": 3338,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000006",
+          "row": 3260,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜多角形",
+      "count": 5,
+      "stars": {
+        "未評価": 1,
+        "★★": 3,
+        "★★★": 1
+      },
+      "allFour": 5,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP12-000033",
+          "row": 2416,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP12-000033",
+          "row": 2416,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-GAP27-000017",
+          "row": 3271,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000018",
+          "row": 3272,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP38-000020",
+          "row": 4118,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-POLY-001",
+          "row": 8507,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜余事象",
+      "count": 5,
+      "stars": {
+        "未評価": 1,
+        "★★": 3,
+        "★": 1
+      },
+      "allFour": 5,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP28-000005",
+          "row": 3339,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP28-000005",
+          "row": 3339,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-GAP43-000032",
+          "row": 4321,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP37-000014",
+          "row": 4092,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000034",
+          "row": 4244,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000030",
+          "row": 4282,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜反復試行",
+      "count": 1,
+      "stars": {
+        "未評価": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP29-000002",
+          "row": 3356,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP29-000002",
+          "row": 3356,
+          "star": null
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜中央値",
+      "count": 3,
+      "stars": {
+        "未評価": 1,
+        "★★": 2
+      },
+      "allFour": 3,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP28-000003",
+          "row": 3337,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP28-000003",
+          "row": 3337,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-GAP25-000001",
+          "row": 3193,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP27-000001",
+          "row": 3255,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜相対度数",
+      "count": 2,
+      "stars": {
+        "未評価": 1,
+        "★★": 1
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP29-000003",
+          "row": 3357,
+          "star": null,
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP29-000003",
+          "row": 3357,
+          "star": null
+        },
+        {
+          "id": "SC-MAT-GAP27-000005",
+          "row": 3259,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜図形の証明",
+      "count": 2,
+      "stars": {
+        "mcq": 2
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GEO-000193",
+          "row": 973,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "id": "SC-MAT-GEO-000194",
+          "row": 974,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000193",
+          "row": 973,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-GEO-000194",
+          "row": 974,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜円周角",
+      "count": 1,
+      "stars": {
+        "mcq": 1
+      },
+      "allFour": 1,
+      "exceptions": [
+        {
+          "id": "SC-MAT-GAP2-STD-000008",
+          "row": 2195,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP2-STD-000008",
+          "row": 2195,
+          "star": "mcq"
+        }
+      ]
+    },
+    {
+      "key": "数学｜方程式｜速さ",
+      "count": 2,
+      "stars": {
+        "★★": 2
+      },
+      "allFour": 2,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP41-000012",
+          "row": 4222,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000010",
+          "row": 4262,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜数と式｜式の説明",
+      "count": 2,
+      "stars": {
+        "mcq": 1,
+        "★★★": 1
+      },
+      "allFour": 2,
+      "exceptions": [
+        {
+          "id": "SC-MAT-NUM-000218",
+          "row": 998,
+          "star": "mcq",
+          "flags": [
+            "TRUE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "SC-MAT-NUM-000218",
+          "row": 998,
+          "star": "mcq"
+        },
+        {
+          "id": "SC-MAT-NUM-000217",
+          "row": 997,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜基本確率",
+      "count": 30,
+      "stars": {
+        "★★": 10,
+        "★★★": 20
+      },
+      "allFour": 30,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000001",
+          "row": 3128,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000002",
+          "row": 3129,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000003",
+          "row": 3130,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000004",
+          "row": 3131,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000005",
+          "row": 3132,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000006",
+          "row": 3133,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000007",
+          "row": 3134,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000008",
+          "row": 3135,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000009",
+          "row": 3136,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000010",
+          "row": 3137,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000011",
+          "row": 3138,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000012",
+          "row": 3139,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000013",
+          "row": 3140,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000014",
+          "row": 3141,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000015",
+          "row": 3142,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000016",
+          "row": 3143,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000017",
+          "row": 3144,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000018",
+          "row": 3145,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000019",
+          "row": 3146,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000020",
+          "row": 3147,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-001",
+          "row": 6484,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-002",
+          "row": 6485,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-003",
+          "row": 6486,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-004",
+          "row": 6487,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-005",
+          "row": 6488,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-006",
+          "row": 6489,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-007",
+          "row": 6490,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-008",
+          "row": 6491,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-009",
+          "row": 6492,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261205-PROB-010",
+          "row": 6493,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜反比例",
+      "count": 30,
+      "stars": {
+        "★★★": 11,
+        "★★": 13,
+        "★": 6
+      },
+      "allFour": 30,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP38-000005",
+          "row": 4103,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000006",
+          "row": 4134,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP39-000007",
+          "row": 4135,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000006",
+          "row": 4175,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP40-000007",
+          "row": 4176,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000008",
+          "row": 4218,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP44-000006",
+          "row": 4335,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-001",
+          "row": 8361,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-002",
+          "row": 8362,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-003",
+          "row": 8363,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-004",
+          "row": 8364,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-005",
+          "row": 8365,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-006",
+          "row": 8366,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-007",
+          "row": 8367,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-008",
+          "row": 8368,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-009",
+          "row": 8369,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-010",
+          "row": 8370,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-011",
+          "row": 8371,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-012",
+          "row": 8372,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-013",
+          "row": 8373,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-014",
+          "row": 8374,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-015",
+          "row": 8375,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-016",
+          "row": 8376,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-017",
+          "row": 8377,
+          "star": "★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-018",
+          "row": 8378,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-019",
+          "row": 8379,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-020",
+          "row": 8380,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-021",
+          "row": 8381,
+          "star": "★★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-022",
+          "row": 8382,
+          "star": "★★"
+        },
+        {
+          "id": "SHR-HS-MAT-20261206-INV-023",
+          "row": 8383,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜中央値",
+      "count": 7,
+      "stars": {
+        "★★★": 1,
+        "★★": 3,
+        "★": 3
+      },
+      "allFour": 7,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000025",
+          "row": 3152,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000026",
+          "row": 3153,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000260",
+          "row": 1040,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000261",
+          "row": 1041,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000262",
+          "row": 1042,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-DAT-000264",
+          "row": 1044,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-DAT-000290",
+          "row": 1070,
+          "star": "★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜度数分布",
+      "count": 3,
+      "stars": {
+        "★★★": 3
+      },
+      "allFour": 3,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000027",
+          "row": 3154,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000028",
+          "row": 3155,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP24-000029",
+          "row": 3156,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜累積度数",
+      "count": 1,
+      "stars": {
+        "★★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000030",
+          "row": 3157,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜資料の比較",
+      "count": 2,
+      "stars": {
+        "★★★": 1,
+        "★★": 1
+      },
+      "allFour": 2,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000033",
+          "row": 3160,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-GAP42-000037",
+          "row": 4289,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データ｜四分位数",
+      "count": 1,
+      "stars": {
+        "★★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP24-000034",
+          "row": 3161,
+          "star": "★★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜平均値",
+      "count": 1,
+      "stars": {
+        "★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP27-000002",
+          "row": 3256,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜最頻値",
+      "count": 1,
+      "stars": {
+        "★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP27-000003",
+          "row": 3257,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜データの活用｜範囲",
+      "count": 1,
+      "stars": {
+        "★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP27-000004",
+          "row": 3258,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜袋",
+      "count": 2,
+      "stars": {
+        "★★": 2
+      },
+      "allFour": 2,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP42-000027",
+          "row": 4279,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000033",
+          "row": 4243,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜さいころ",
+      "count": 1,
+      "stars": {
+        "★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP42-000028",
+          "row": 4280,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜硬貨",
+      "count": 2,
+      "stars": {
+        "★★": 2
+      },
+      "allFour": 2,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP42-000029",
+          "row": 4281,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000032",
+          "row": 4242,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜確率｜カード",
+      "count": 2,
+      "stars": {
+        "★★": 2
+      },
+      "allFour": 2,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GAP43-000028",
+          "row": 4317,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-GAP41-000031",
+          "row": 4241,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜図形｜角",
+      "count": 1,
+      "stars": {
+        "★★": 1
+      },
+      "allFour": 1,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-GEO-000007",
+          "row": 68,
+          "star": "★★"
+        }
+      ]
+    },
+    {
+      "key": "数学｜関数｜グラフ読解",
+      "count": 10,
+      "stars": {
+        "★★★": 2,
+        "★★": 4,
+        "★": 4
+      },
+      "allFour": 10,
+      "exceptions": [],
+      "rows": [
+        {
+          "id": "SC-MAT-FUN-000213",
+          "row": 993,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000214",
+          "row": 994,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000215",
+          "row": 995,
+          "star": "★★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000280",
+          "row": 1060,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000281",
+          "row": 1061,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000282",
+          "row": 1062,
+          "star": "★★"
+        },
+        {
+          "id": "SC-MAT-FUN-000283",
+          "row": 1063,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000250",
+          "row": 1030,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000252",
+          "row": 1032,
+          "star": "★"
+        },
+        {
+          "id": "SC-MAT-FUN-000253",
+          "row": 1033,
+          "star": "★★"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "ids": 1138,
+    "masterMatches": 1138,
+    "groups": 103,
+    "groupsWithBasic": 33,
+    "allFour": 1096,
+    "exceptions": 192
+  }
+}
