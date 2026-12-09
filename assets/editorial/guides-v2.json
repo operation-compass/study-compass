@@ -5479,6 +5479,120 @@
           "積を一定に保つ。"
         ]
       ]
+    },
+    {
+      "id": "ENG-023",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "現在完了進行形"
+      ],
+      "title": "過去から現在まで続く動作を表す。",
+      "overview": "現在完了進行形はhave/has＋been＋動詞の-ing形で作ります。過去に始まった動作が今まで続いていることや、直前まで続いていた動作を表します。繰り返してきた行動にも使えます。forは期間、sinceは起点を示します。knowなど状態を表す動詞は通常、現在完了形を使います。",
+      "points": [
+        "have/has＋been＋-ing",
+        "否定文・疑問文・短い答え",
+        "forとsince",
+        "How long・What・Why",
+        "現在完了形との違い",
+        "現在完了の受動態との区別"
+      ],
+      "terms": [
+        [
+          "現在完了進行形",
+          "現在まで続く動作などを表す形。"
+        ],
+        [
+          "for",
+          "継続する期間を示す語。"
+        ],
+        [
+          "since",
+          "継続の起点を示す語。"
+        ],
+        [
+          "状態動詞",
+          "知っているなどの状態を表す動詞。通常は進行形にしない。"
+        ]
+      ],
+      "exam": [
+        "I/you/we/theyにはhave、he/she/itなど三人称単数にはhasを使う。",
+        "否定文はhave/has not been＋-ing。疑問文はhave/hasを主語の前に出し、短い答えにもhave/hasを使う。",
+        "forの後ろは期間、sinceの後ろは起点。sinceには起点を示す文も続けられる。",
+        "How long have you been ...?で継続期間を尋ねる。",
+        "現在完了形は結果や量、現在完了進行形は動作の継続に注目することが多い。knowなどの状態動詞は通常進行形にしない。",
+        "has been openedは現在完了の受動態、has been openingは現在完了進行形。beenの後ろの形を確認する。",
+        "swim → swimmingのように、-ing形にするときのつづりにも注意する。"
+      ],
+      "examples": [
+        [
+          "継続",
+          "I have been studying for two hours.の意味は？",
+          "私は2時間ずっと勉強している。"
+        ],
+        [
+          "起点",
+          "She has been waiting since noon.の意味は？",
+          "彼女は正午からずっと待っている。"
+        ],
+        [
+          "疑問",
+          "You have been practicing.を疑問文に。",
+          "Have you been practicing?"
+        ],
+        [
+          "状態",
+          "I have known him for five years.で進行形を使わない理由は？",
+          "knowは通常、状態を表す動詞だから。"
+        ],
+        [
+          "否定",
+          "He has been studying. を否定文に。",
+          "He hasn't been studying."
+        ],
+        [
+          "短い答え",
+          "Have you been working? に肯定で答えると？",
+          "Yes, I have."
+        ],
+        [
+          "結果と継続",
+          "I have read two books. / I have been reading for an hour. の違いは？",
+          "前者は読んだ冊数、後者は読書を続けてきた時間に注目する。"
+        ],
+        [
+          "受動態との区別",
+          "The window has been cleaned. / She has been cleaning the window. の違いは？",
+          "前者は窓が掃除されたこと（現在完了の受動態）、後者は彼女が窓を掃除し続けてきたこと。"
+        ]
+      ],
+      "checks": [
+        [
+          "現在完了進行形の基本形は？",
+          "have/has＋been＋動詞のing形",
+          "beenを忘れない。"
+        ],
+        [
+          "He ( ) been running.の空欄は？",
+          "has",
+          "三人称単数。"
+        ],
+        [
+          "「2時間ずっと」はforとsinceのどちら？",
+          "for",
+          "期間を表す。"
+        ],
+        [
+          "「朝から」はforとsinceのどちら？",
+          "since",
+          "起点を表す。"
+        ],
+        [
+          "How long have you been studying?は何を尋ねる？",
+          "どのくらいの時間勉強し続けているか",
+          "継続期間を尋ねる。"
+        ]
+      ]
     }
   ]
 }
