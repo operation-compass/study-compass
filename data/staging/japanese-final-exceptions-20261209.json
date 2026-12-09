@@ -91,7 +91,14 @@
           "★★": 16
         }
       }
-    ]
+    ],
+    "implementation": {
+      "pr": 137,
+      "head": "0d8e3b7b67cf3b5a324aa386ffa02f23319b2d69",
+      "status": "draft_pr_test_running",
+      "behavior": "解説ページの5/10/20問を保持し、60問確認時のみ固定30問セット2つのリンクを表示。サーバーは現行公開フィードに全30IDが存在し、jp-v2熟語の読み分類と一致する場合のみセットを返す。欠落時409、指定不正400。",
+      "scope": "解説ページからの固定セット機能。既存ホームの全問演習は変更しない。"
+    }
   },
   "pastExam": {
     "guideId": "JPN-032",
@@ -413,13 +420,30 @@
         ],
         "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
       }
-    ]
+    ],
+    "recheck": {
+      "date": "2026-12-09",
+      "tokyoOfficialIndex": "https://www.kyoiku.metro.tokyo.lg.jp/admission/high_school/ability_test/problem_and_answer/release20260221_n01",
+      "officialAnswerPdf": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260221_ko104",
+      "result": "都教委の掲載ページと正答表リンクを確認したがPDFは取得不可。従来の保留を維持。福岡県令和6年度の掲載ページ確認のみ、過年度原本の直接照合は未完了。"
+    }
   },
   "information": {
     "guideId": "JPN-037",
     "status": "supplement_proposed",
     "parentGuide": "JPN-023",
-    "policy": "資料読解の関連解説として利用する案。無理に30問を新規作成しない。独立分類の確定・リンク実装は未実施。"
+    "policy": "資料読解の関連解説として利用する案。無理に30問を新規作成しない。独立分類の確定・リンク実装は未実施。",
+    "implementation": {
+      "pr": 137,
+      "guide": "JPN-023",
+      "status": "draft_pr_test_running",
+      "detail": "概要・要点・用語・入試重要ポイントを統合、例題4問追加。JPN-037原稿は保存。独立解説ページや5確認問題の追加は行わない。"
+    }
   },
-  "scope": "公開前の残件処理案と証跡。問題MASTER・本番変更なし。"
+  "scope": "公開前の残件処理案と証跡。問題MASTER・本番変更なし。",
+  "productionBaseline": {
+    "japaneseGuides": 34,
+    "deploymentRun": 48232418539,
+    "conclusion": "success"
+  }
 }
