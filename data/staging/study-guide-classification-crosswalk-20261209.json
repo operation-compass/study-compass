@@ -1,0 +1,7564 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "release": "draft",
+  "stage": "classification_crosswalk",
+  "scope": "226解説原稿と6技能教材の暫定照合。正式小項目ではない。集計表の登録数であり本番公開数ではない。照合一致は意味・内容・正答・星・公開の保証ではない。",
+  "source": {
+    "spreadsheetId": "1Mmerqyc6z1gNR7Ju8NRPswKfau01vYMTJfTMGZxPZ88",
+    "ranges": [
+      "4教科｜公開件数ID照合!S4:Y850",
+      "社会｜公開件数ID照合!BK4:BN100",
+      "4教科｜公開件数ID照合!AJ4:AM41"
+    ],
+    "baseSha": "dbfaded2b90527d79bc1130226d45dab420093b5",
+    "auditSha": "01e8ee235d1d2c10a8104484fca5ca7026f5993b"
+  },
+  "rules": {
+    "countBasis": "現行登録キーの完全一致を優先。候補表だけ一致する場合は候補数のみを参考表示。両方一致して数が違う場合は競合を明示。合算しない。",
+    "unmatched": "数が確認できない状態。0問とは断定しない。",
+    "target": "一問一答の正式小項目は30〜50問、5問単位、★問題あり。記述・実技・音声は別管理。",
+    "not5": "30以上50以下で5問単位でない数のみをnotMultiple5に分類。below30、above50とは排他的。"
+  },
+  "counts": {
+    "数学": {
+      "guides": 31,
+      "registered_key": 24,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 7,
+      "below30": 0,
+      "above50": 1,
+      "notMultiple5": 11,
+      "countReady": 12
+    },
+    "理科": {
+      "guides": 42,
+      "registered_key": 24,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 18,
+      "below30": 0,
+      "above50": 0,
+      "notMultiple5": 15,
+      "countReady": 9
+    },
+    "英語": {
+      "guides": 36,
+      "registered_key": 31,
+      "alias_review": 1,
+      "candidate_only": 0,
+      "unmatched": 4,
+      "below30": 0,
+      "above50": 2,
+      "notMultiple5": 0,
+      "countReady": 30
+    },
+    "国語": {
+      "guides": 37,
+      "registered_key": 36,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 1,
+      "below30": 4,
+      "above50": 0,
+      "notMultiple5": 16,
+      "countReady": 16
+    },
+    "公民": {
+      "guides": 21,
+      "registered_key": 15,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 6,
+      "below30": 7,
+      "above50": 0,
+      "notMultiple5": 2,
+      "countReady": 6
+    },
+    "地理": {
+      "guides": 30,
+      "registered_key": 26,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 4,
+      "below30": 9,
+      "above50": 0,
+      "notMultiple5": 3,
+      "countReady": 14
+    },
+    "歴史": {
+      "guides": 29,
+      "registered_key": 27,
+      "alias_review": 0,
+      "candidate_only": 0,
+      "unmatched": 2,
+      "below30": 1,
+      "above50": 1,
+      "notMultiple5": 6,
+      "countReady": 19
+    }
+  },
+  "totals": {
+    "counts": {
+      "countReady": 106,
+      "notMultiple5": 53,
+      "above50": 4,
+      "below30": 21,
+      "unmatched": 42
+    },
+    "conflicts": 32,
+    "registered_key": 183,
+    "alias_review": 1,
+    "unmatched": 42
+  },
+  "registeredSourceCounts": {
+    "fourSubjects": 534,
+    "social": 68,
+    "unclassifiedSocial": {
+      "公民": 176,
+      "地理": 111,
+      "歴史": 29
+    }
+  },
+  "rows": [
+    {
+      "guideId": "MAT-016",
+      "guideKey": "数学｜データ｜データの活用",
+      "referenceKey": "数学｜データ｜データの活用",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-017",
+      "guideKey": "数学｜データ｜標本調査",
+      "referenceKey": "数学｜データ｜標本調査",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-007",
+      "guideKey": "数学｜図形｜三平方の定理",
+      "referenceKey": "数学｜図形｜三平方の定理",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 42,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-010",
+      "guideKey": "数学｜図形｜円",
+      "referenceKey": "数学｜図形｜円",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 31,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-019",
+      "guideKey": "数学｜図形｜合同と証明",
+      "referenceKey": "数学｜図形｜合同と証明",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 43,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-013",
+      "guideKey": "数学｜図形｜平面図形",
+      "referenceKey": "数学｜図形｜平面図形",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 58,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 53,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 58,
+      "countState": "above50",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-008",
+      "guideKey": "数学｜図形｜相似",
+      "referenceKey": "数学｜図形｜相似",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 31,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 39,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-014",
+      "guideKey": "数学｜図形｜空間図形",
+      "referenceKey": "数学｜図形｜空間図形",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 32,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 28,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 32,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-006",
+      "guideKey": "数学｜数と式｜展開・因数分解",
+      "referenceKey": "数学｜数と式｜展開・因数分解",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-005",
+      "guideKey": "数学｜数と式｜平方根",
+      "referenceKey": "数学｜数と式｜平方根",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-012",
+      "guideKey": "数学｜数と式｜正負の数・文字式",
+      "referenceKey": "数学｜数と式｜正負の数・文字式",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-020",
+      "guideKey": "数学｜数と式｜規則性",
+      "referenceKey": "数学｜数と式｜規則性",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-001",
+      "guideKey": "数学｜方程式｜一次方程式",
+      "referenceKey": "数学｜方程式｜一次方程式",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 39,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 39,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-004",
+      "guideKey": "数学｜方程式｜二次方程式",
+      "referenceKey": "数学｜方程式｜二次方程式",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 39,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-021",
+      "guideKey": "数学｜方程式｜割合",
+      "referenceKey": "数学｜方程式｜割合",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 36,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 36,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-022",
+      "guideKey": "数学｜方程式｜文章題",
+      "referenceKey": "数学｜方程式｜文章題",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 32,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 32,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-002",
+      "guideKey": "数学｜方程式｜連立方程式",
+      "referenceKey": "数学｜方程式｜連立方程式",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 42,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-011",
+      "guideKey": "数学｜確率｜基本確率",
+      "referenceKey": "数学｜確率｜基本確率",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-015",
+      "guideKey": "数学｜確率｜場合の数",
+      "referenceKey": "数学｜確率｜場合の数",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-023",
+      "guideKey": "数学｜確率｜樹形図",
+      "referenceKey": "数学｜確率｜樹形図",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-003",
+      "guideKey": "数学｜関数｜一次関数",
+      "referenceKey": "数学｜関数｜一次関数",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 42,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-009",
+      "guideKey": "数学｜関数｜二次関数",
+      "referenceKey": "数学｜関数｜二次関数",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 31,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 39,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "MAT-018",
+      "guideKey": "数学｜関数｜反比例",
+      "referenceKey": "数学｜関数｜反比例",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-024",
+      "guideKey": "数学｜関数｜比例・反比例",
+      "referenceKey": "数学｜関数｜比例・反比例",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "数学",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 60,
+        "source": "4教科候補 W:Y"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "SCI-007",
+      "guideKey": "理科｜化学｜イオン・中和",
+      "referenceKey": "理科｜化学｜イオン・中和",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 32,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 32,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-021",
+      "guideKey": "理科｜化学｜元素・化学式",
+      "referenceKey": "理科｜化学｜元素・化学式",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-004",
+      "guideKey": "理科｜化学｜化学変化",
+      "referenceKey": "理科｜化学｜化学変化",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-008",
+      "guideKey": "理科｜化学｜気体",
+      "referenceKey": "理科｜化学｜気体",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-005",
+      "guideKey": "理科｜化学｜濃度",
+      "referenceKey": "理科｜化学｜濃度",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 37,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 37,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-022",
+      "guideKey": "理科｜化学｜物質の性質",
+      "referenceKey": "理科｜化学｜物質の性質",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-018",
+      "guideKey": "理科｜化学｜電気分解",
+      "referenceKey": "理科｜化学｜電気分解",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-011",
+      "guideKey": "理科｜地学｜地層",
+      "referenceKey": "理科｜地学｜地層",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-002",
+      "guideKey": "理科｜地学｜地震",
+      "referenceKey": "理科｜地学｜地震",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 37,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 37,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-006",
+      "guideKey": "理科｜地学｜天体",
+      "referenceKey": "理科｜地学｜天体",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 37,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 37,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-016",
+      "guideKey": "理科｜地学｜気象",
+      "referenceKey": "理科｜地学｜気象",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-010",
+      "guideKey": "理科｜地学｜火山",
+      "referenceKey": "理科｜地学｜火山",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-017",
+      "guideKey": "理科｜地学｜火成岩",
+      "referenceKey": "理科｜地学｜火成岩",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 37,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 37,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-013",
+      "guideKey": "理科｜物理｜光・音",
+      "referenceKey": "理科｜物理｜光・音",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 36,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 36,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-012",
+      "guideKey": "理科｜物理｜力・運動",
+      "referenceKey": "理科｜物理｜力・運動",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 41,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 41,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-014",
+      "guideKey": "理科｜物理｜浮力",
+      "referenceKey": "理科｜物理｜浮力",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-003",
+      "guideKey": "理科｜物理｜電流",
+      "referenceKey": "理科｜物理｜電流",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-023",
+      "guideKey": "理科｜物理｜電流・回路",
+      "referenceKey": "理科｜物理｜電流・回路",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-019",
+      "guideKey": "理科｜物理｜電熱",
+      "referenceKey": "理科｜物理｜電熱",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-015",
+      "guideKey": "理科｜生物｜人体・消化循環",
+      "referenceKey": "理科｜生物｜人体・消化循環",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-001",
+      "guideKey": "理科｜生物｜植物・光合成",
+      "referenceKey": "理科｜生物｜植物・光合成",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 37,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 37,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-020",
+      "guideKey": "理科｜生物｜植物分類",
+      "referenceKey": "理科｜生物｜植物分類",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-024",
+      "guideKey": "理科｜生物｜生態系・分類",
+      "referenceKey": "理科｜生物｜生態系・分類",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-009",
+      "guideKey": "理科｜生物｜細胞・遺伝",
+      "referenceKey": "理科｜生物｜細胞・遺伝",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "理科",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-009",
+      "guideKey": "英語｜文法｜be動詞",
+      "referenceKey": "英語｜文法｜be動詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-008",
+      "guideKey": "英語｜文法｜there is・there are",
+      "referenceKey": "英語｜文法｜there is",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": true,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "alias_review",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-010",
+      "guideKey": "英語｜文法｜一般動詞",
+      "referenceKey": "英語｜文法｜一般動詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-013",
+      "guideKey": "英語｜文法｜不定詞",
+      "referenceKey": "英語｜文法｜不定詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-003",
+      "guideKey": "英語｜文法｜不規則動詞",
+      "referenceKey": "英語｜文法｜不規則動詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-014",
+      "guideKey": "英語｜文法｜代名詞",
+      "referenceKey": "英語｜文法｜代名詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-022",
+      "guideKey": "英語｜文法｜仮定法",
+      "referenceKey": "英語｜文法｜仮定法",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-005",
+      "guideKey": "英語｜文法｜分詞",
+      "referenceKey": "英語｜文法｜分詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-004",
+      "guideKey": "英語｜文法｜前置詞",
+      "referenceKey": "英語｜文法｜前置詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-015",
+      "guideKey": "英語｜文法｜助動詞",
+      "referenceKey": "英語｜文法｜助動詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-016",
+      "guideKey": "英語｜文法｜動名詞",
+      "referenceKey": "英語｜文法｜動名詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-002",
+      "guideKey": "英語｜文法｜受動態",
+      "referenceKey": "英語｜文法｜受動態",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-007",
+      "guideKey": "英語｜文法｜名詞",
+      "referenceKey": "英語｜文法｜名詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-019",
+      "guideKey": "英語｜文法｜命令文",
+      "referenceKey": "英語｜文法｜命令文",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-020",
+      "guideKey": "英語｜文法｜接続詞",
+      "referenceKey": "英語｜文法｜接続詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-017",
+      "guideKey": "英語｜文法｜未来表現",
+      "referenceKey": "英語｜文法｜未来表現",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-012",
+      "guideKey": "英語｜文法｜比較",
+      "referenceKey": "英語｜文法｜比較",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-026",
+      "guideKey": "英語｜文法｜混合・基礎標準",
+      "referenceKey": "英語｜文法｜混合・基礎標準",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-018",
+      "guideKey": "英語｜文法｜現在完了",
+      "referenceKey": "英語｜文法｜現在完了",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-023",
+      "guideKey": "英語｜文法｜現在完了進行形",
+      "referenceKey": "英語｜文法｜現在完了進行形",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-001",
+      "guideKey": "英語｜文法｜現在進行形",
+      "referenceKey": "英語｜文法｜現在進行形",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-024",
+      "guideKey": "英語｜文法｜疑問詞",
+      "referenceKey": "英語｜文法｜疑問詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-011",
+      "guideKey": "英語｜文法｜過去形",
+      "referenceKey": "英語｜文法｜過去形",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-006",
+      "guideKey": "英語｜文法｜間接疑問",
+      "referenceKey": "英語｜文法｜間接疑問",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-021",
+      "guideKey": "英語｜文法｜関係代名詞",
+      "referenceKey": "英語｜文法｜関係代名詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-027",
+      "guideKey": "英語｜英単語｜入試語彙",
+      "referenceKey": "英語｜英単語｜入試語彙",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-028",
+      "guideKey": "英語｜英単語｜入試頻出動詞",
+      "referenceKey": "英語｜英単語｜入試頻出動詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-029",
+      "guideKey": "英語｜英単語｜副詞・接続詞・前置詞",
+      "referenceKey": "英語｜英単語｜副詞・接続詞・前置詞",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-030",
+      "guideKey": "英語｜英単語｜語彙・意味",
+      "referenceKey": "英語｜英単語｜語彙・意味",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 229,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 229,
+      "countState": "above50",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-031",
+      "guideKey": "英語｜英熟語｜基本熟語・表現",
+      "referenceKey": "英語｜英熟語｜基本熟語・表現",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 114,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 114,
+      "countState": "above50",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-025",
+      "guideKey": "英語｜長文読解｜内容一致",
+      "referenceKey": "英語｜長文読解｜内容一致",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-032",
+      "guideKey": "英語｜長文読解｜時刻・資料読み取り",
+      "referenceKey": "英語｜長文読解｜時刻・資料読み取り",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "英語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-027",
+      "guideKey": "国語｜古典｜古文",
+      "referenceKey": "国語｜古典｜古文",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 38,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 40,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 38,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-028",
+      "guideKey": "国語｜古典｜古文文法",
+      "referenceKey": "国語｜古典｜古文文法",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-005",
+      "guideKey": "国語｜古典｜古文読解",
+      "referenceKey": "国語｜古典｜古文読解",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-013",
+      "guideKey": "国語｜古典｜古語・歴史的仮名遣い",
+      "referenceKey": "国語｜古典｜古語・歴史的仮名遣い",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 32,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 32,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-006",
+      "guideKey": "国語｜古典｜漢文",
+      "referenceKey": "国語｜古典｜漢文",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 32,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 32,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-001",
+      "guideKey": "国語｜文法｜品詞",
+      "referenceKey": "国語｜文法｜品詞",
+      "origin": "baseline",
+      "guideStatus": "candidate",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-014",
+      "guideKey": "国語｜文法｜接続語",
+      "referenceKey": "国語｜文法｜接続語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 40,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-003",
+      "guideKey": "国語｜文法｜敬語・語法",
+      "referenceKey": "国語｜文法｜敬語・語法",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 6,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 6,
+      "countState": "below30",
+      "minimumAdditionalTo30": 24,
+      "nextFiveAdditional": 24,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-029",
+      "guideKey": "国語｜文法｜文法基礎",
+      "referenceKey": "国語｜文法｜文法基礎",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 40,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-002",
+      "guideKey": "国語｜文法｜文節・文の成分",
+      "referenceKey": "国語｜文法｜文節・文の成分",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 5,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 5,
+      "countState": "below30",
+      "minimumAdditionalTo30": 25,
+      "nextFiveAdditional": 25,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-030",
+      "guideKey": "国語｜漢字｜入試対策漢字",
+      "referenceKey": "国語｜漢字｜入試対策漢字",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 50,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 50,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 50,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-015",
+      "guideKey": "国語｜漢字｜同訓異字",
+      "referenceKey": "国語｜漢字｜同訓異字",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-012",
+      "guideKey": "国語｜漢字｜同音異義語",
+      "referenceKey": "国語｜漢字｜同音異義語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-031",
+      "guideKey": "国語｜漢字｜書き取り・文脈",
+      "referenceKey": "国語｜漢字｜書き取り・文脈",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-026",
+      "guideKey": "国語｜漢字｜漢字の読み",
+      "referenceKey": "国語｜漢字｜漢字の読み",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 65,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-032",
+      "guideKey": "国語｜漢字｜過去問実出題漢字",
+      "referenceKey": "国語｜漢字｜過去問実出題漢字",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-033",
+      "guideKey": "国語｜漢字｜頻出熟語・読み",
+      "referenceKey": "国語｜漢字｜頻出熟語・読み",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-019",
+      "guideKey": "国語｜表現｜文章構成",
+      "referenceKey": "国語｜表現｜文章構成",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-020",
+      "guideKey": "国語｜表現｜条件作文",
+      "referenceKey": "国語｜表現｜条件作文",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-021",
+      "guideKey": "国語｜表現｜理由・根拠記述",
+      "referenceKey": "国語｜表現｜理由・根拠記述",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-025",
+      "guideKey": "国語｜表現｜表現技法",
+      "referenceKey": "国語｜表現｜表現技法",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-022",
+      "guideKey": "国語｜表現｜要約・記述",
+      "referenceKey": "国語｜表現｜要約・記述",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-016",
+      "guideKey": "国語｜語彙｜ことわざ",
+      "referenceKey": "国語｜語彙｜ことわざ",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 34,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 40,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 34,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-010",
+      "guideKey": "国語｜語彙｜四字熟語・実践",
+      "referenceKey": "国語｜語彙｜四字熟語・実践",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 3,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 3,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 3,
+      "countState": "below30",
+      "minimumAdditionalTo30": 27,
+      "nextFiveAdditional": 27,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-009",
+      "guideKey": "国語｜語彙｜四字熟語・意味",
+      "referenceKey": "国語｜語彙｜四字熟語・意味",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 3,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 3,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 3,
+      "countState": "below30",
+      "minimumAdditionalTo30": 27,
+      "nextFiveAdditional": 27,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-017",
+      "guideKey": "国語｜語彙｜慣用句",
+      "referenceKey": "国語｜語彙｜慣用句",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 31,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-018",
+      "guideKey": "国語｜語彙｜故事成語",
+      "referenceKey": "国語｜語彙｜故事成語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 39,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 39,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 39,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 1,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-024",
+      "guideKey": "国語｜語彙｜熟語の構成",
+      "referenceKey": "国語｜語彙｜熟語の構成",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-034",
+      "guideKey": "国語｜語彙｜語句・熟語",
+      "referenceKey": "国語｜語彙｜語句・熟語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-035",
+      "guideKey": "国語｜語彙｜読解頻出語",
+      "referenceKey": "国語｜語彙｜読解頻出語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-004",
+      "guideKey": "国語｜語彙｜類義語・対義語",
+      "referenceKey": "国語｜語彙｜類義語・対義語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 35,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-008",
+      "guideKey": "国語｜読解｜小説・物語",
+      "referenceKey": "国語｜読解｜小説・物語",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-011",
+      "guideKey": "国語｜読解｜詩・短歌・俳句",
+      "referenceKey": "国語｜読解｜詩・短歌・俳句",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-007",
+      "guideKey": "国語｜読解｜説明文・論説文",
+      "referenceKey": "国語｜読解｜説明文・論説文",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 33,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 35,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false,
+      "countConflict": true
+    },
+    {
+      "guideId": "JPN-036",
+      "guideKey": "国語｜読解｜読解基礎",
+      "referenceKey": "国語｜読解｜読解基礎",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 40,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 40,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-023",
+      "guideKey": "国語｜読解｜資料読解",
+      "referenceKey": "国語｜読解｜資料読解",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "国語",
+      "registeredMatch": {
+        "count": 30,
+        "source": "4教科ID照合 S:U"
+      },
+      "candidateMatch": {
+        "count": 30,
+        "source": "国語詳細候補 AJ:AM"
+      },
+      "matchState": "registered_key",
+      "countBasis": "4教科ID照合 S:U",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-010",
+      "guideKey": "社会｜公民｜国際社会｜国際協力",
+      "referenceKey": "社会｜公民｜国際社会｜国際協力",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 7,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 7,
+      "countState": "below30",
+      "minimumAdditionalTo30": 23,
+      "nextFiveAdditional": 23,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-011",
+      "guideKey": "社会｜公民｜国際社会｜国際社会の仕組み",
+      "referenceKey": "社会｜公民｜国際社会｜国際社会の仕組み",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 3,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 3,
+      "countState": "below30",
+      "minimumAdditionalTo30": 27,
+      "nextFiveAdditional": 27,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-009",
+      "guideKey": "社会｜公民｜国際社会｜国際連合",
+      "referenceKey": "社会｜公民｜国際社会｜国際連合",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-012",
+      "guideKey": "社会｜公民｜持続可能な社会｜地球規模の課題",
+      "referenceKey": "社会｜公民｜持続可能な社会｜地球規模の課題",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 11,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 11,
+      "countState": "below30",
+      "minimumAdditionalTo30": 19,
+      "nextFiveAdditional": 19,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-001",
+      "guideKey": "社会｜公民｜日本国憲法と人権｜基本的人権",
+      "referenceKey": "社会｜公民｜日本国憲法と人権｜基本的人権",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-013",
+      "guideKey": "社会｜公民｜日本国憲法と人権｜憲法の基本原則",
+      "referenceKey": "社会｜公民｜日本国憲法と人権｜憲法の基本原則",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 5,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 5,
+      "countState": "below30",
+      "minimumAdditionalTo30": 25,
+      "nextFiveAdditional": 25,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-014",
+      "guideKey": "社会｜公民｜民主政治｜三権分立",
+      "referenceKey": "社会｜公民｜民主政治｜三権分立",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 3,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 3,
+      "countState": "below30",
+      "minimumAdditionalTo30": 27,
+      "nextFiveAdditional": 27,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-004",
+      "guideKey": "社会｜公民｜民主政治｜内閣",
+      "referenceKey": "社会｜公民｜民主政治｜内閣",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-003",
+      "guideKey": "社会｜公民｜民主政治｜国会",
+      "referenceKey": "社会｜公民｜民主政治｜国会",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-002",
+      "guideKey": "社会｜公民｜民主政治｜地方自治",
+      "referenceKey": "社会｜公民｜民主政治｜地方自治",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-005",
+      "guideKey": "社会｜公民｜民主政治｜裁判所",
+      "referenceKey": "社会｜公民｜民主政治｜裁判所",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-006",
+      "guideKey": "社会｜公民｜経済と生活｜市場経済",
+      "referenceKey": "社会｜公民｜経済と生活｜市場経済",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-015",
+      "guideKey": "社会｜公民｜経済と生活｜社会保障と労働",
+      "referenceKey": "社会｜公民｜経済と生活｜社会保障と労働",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 12,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 12,
+      "countState": "below30",
+      "minimumAdditionalTo30": 18,
+      "nextFiveAdditional": 18,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-007",
+      "guideKey": "社会｜公民｜経済と生活｜財政と租税",
+      "referenceKey": "社会｜公民｜経済と生活｜財政と租税",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 8,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 8,
+      "countState": "below30",
+      "minimumAdditionalTo30": 22,
+      "nextFiveAdditional": 22,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-008",
+      "guideKey": "社会｜公民｜経済と生活｜金融と経済",
+      "referenceKey": "社会｜公民｜経済と生活｜金融と経済",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "公民",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-009",
+      "guideKey": "社会｜地理｜世界と日本の姿｜世界の姿",
+      "referenceKey": "社会｜地理｜世界と日本の姿｜世界の姿",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-008",
+      "guideKey": "社会｜地理｜世界と日本の姿｜地球儀と地図",
+      "referenceKey": "社会｜地理｜世界と日本の姿｜地球儀と地図",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 36,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 36,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-017",
+      "guideKey": "社会｜地理｜世界と日本の姿｜地理の基礎",
+      "referenceKey": "社会｜地理｜世界と日本の姿｜地理の基礎",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 2,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 2,
+      "countState": "below30",
+      "minimumAdditionalTo30": 28,
+      "nextFiveAdditional": 28,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-018",
+      "guideKey": "社会｜地理｜世界と日本の姿｜日本の位置と領域",
+      "referenceKey": "社会｜地理｜世界と日本の姿｜日本の位置と領域",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-010",
+      "guideKey": "社会｜地理｜世界の気候と生活｜世界の気候",
+      "referenceKey": "社会｜地理｜世界の気候と生活｜世界の気候",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-011",
+      "guideKey": "社会｜地理｜世界の諸地域｜アジア",
+      "referenceKey": "社会｜地理｜世界の諸地域｜アジア",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-013",
+      "guideKey": "社会｜地理｜世界の諸地域｜アフリカ",
+      "referenceKey": "社会｜地理｜世界の諸地域｜アフリカ",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-016",
+      "guideKey": "社会｜地理｜世界の諸地域｜オセアニア",
+      "referenceKey": "社会｜地理｜世界の諸地域｜オセアニア",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-012",
+      "guideKey": "社会｜地理｜世界の諸地域｜ヨーロッパ",
+      "referenceKey": "社会｜地理｜世界の諸地域｜ヨーロッパ",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-019",
+      "guideKey": "社会｜地理｜世界の諸地域｜世界の産業と貿易",
+      "referenceKey": "社会｜地理｜世界の諸地域｜世界の産業と貿易",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 8,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 8,
+      "countState": "below30",
+      "minimumAdditionalTo30": 22,
+      "nextFiveAdditional": 22,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-020",
+      "guideKey": "社会｜地理｜世界の諸地域｜人口と社会",
+      "referenceKey": "社会｜地理｜世界の諸地域｜人口と社会",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 9,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 9,
+      "countState": "below30",
+      "minimumAdditionalTo30": 21,
+      "nextFiveAdditional": 21,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-014",
+      "guideKey": "社会｜地理｜世界の諸地域｜北アメリカ",
+      "referenceKey": "社会｜地理｜世界の諸地域｜北アメリカ",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-015",
+      "guideKey": "社会｜地理｜世界の諸地域｜南アメリカ",
+      "referenceKey": "社会｜地理｜世界の諸地域｜南アメリカ",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-021",
+      "guideKey": "社会｜地理｜日本の地域的特色｜人口・都市",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜人口・都市",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 7,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 7,
+      "countState": "below30",
+      "minimumAdditionalTo30": 23,
+      "nextFiveAdditional": 23,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-022",
+      "guideKey": "社会｜地理｜日本の地域的特色｜産業",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜産業",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 23,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 23,
+      "countState": "below30",
+      "minimumAdditionalTo30": 7,
+      "nextFiveAdditional": 7,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-023",
+      "guideKey": "社会｜地理｜日本の地域的特色｜自然災害・防災",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜自然災害・防災",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 9,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 9,
+      "countState": "below30",
+      "minimumAdditionalTo30": 21,
+      "nextFiveAdditional": 21,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-024",
+      "guideKey": "社会｜地理｜日本の地域的特色｜自然環境",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜自然環境",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 27,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 27,
+      "countState": "below30",
+      "minimumAdditionalTo30": 3,
+      "nextFiveAdditional": 3,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-007",
+      "guideKey": "社会｜地理｜日本の諸地域｜中国・四国地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜中国・四国地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-025",
+      "guideKey": "社会｜地理｜日本の諸地域｜中国地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜中国地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 1,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 1,
+      "countState": "below30",
+      "minimumAdditionalTo30": 29,
+      "nextFiveAdditional": 29,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-005",
+      "guideKey": "社会｜地理｜日本の諸地域｜中部地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜中部地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-001",
+      "guideKey": "社会｜地理｜日本の諸地域｜九州地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜九州地方",
+      "origin": "baseline",
+      "guideStatus": "published",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 33,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 33,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 2,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-003",
+      "guideKey": "社会｜地理｜日本の諸地域｜北海道",
+      "referenceKey": "社会｜地理｜日本の諸地域｜北海道",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-004",
+      "guideKey": "社会｜地理｜日本の諸地域｜東北地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜東北地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-026",
+      "guideKey": "社会｜地理｜日本の諸地域｜沖縄地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜沖縄地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 2,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 2,
+      "countState": "below30",
+      "minimumAdditionalTo30": 28,
+      "nextFiveAdditional": 28,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-006",
+      "guideKey": "社会｜地理｜日本の諸地域｜近畿地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜近畿地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-002",
+      "guideKey": "社会｜地理｜日本の諸地域｜関東地方",
+      "referenceKey": "社会｜地理｜日本の諸地域｜関東地方",
+      "origin": "baseline",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "subject": "地理",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0023",
+      "guideKey": "社会｜歴史｜中世｜宗教の成立と交流",
+      "referenceKey": "社会｜歴史｜中世｜宗教の成立と交流",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0006",
+      "guideKey": "社会｜歴史｜中世｜室町時代",
+      "referenceKey": "社会｜歴史｜中世｜室町時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0007",
+      "guideKey": "社会｜歴史｜中世｜戦国時代",
+      "referenceKey": "社会｜歴史｜中世｜戦国時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 36,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 36,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "EDIT-0001",
+      "guideKey": "社会｜歴史｜中世｜鎌倉時代",
+      "referenceKey": "社会｜歴史｜中世｜鎌倉時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0012",
+      "guideKey": "社会｜歴史｜二つの世界大戦｜大正時代",
+      "referenceKey": "社会｜歴史｜二つの世界大戦｜大正時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 45,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 45,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0013",
+      "guideKey": "社会｜歴史｜二つの世界大戦｜昭和戦前",
+      "referenceKey": "社会｜歴史｜二つの世界大戦｜昭和戦前",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0014",
+      "guideKey": "社会｜歴史｜二つの世界大戦｜昭和戦前・戦中",
+      "referenceKey": "社会｜歴史｜二つの世界大戦｜昭和戦前・戦中",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0019",
+      "guideKey": "社会｜歴史｜原始・古代｜原始・古代のまとめ",
+      "referenceKey": "社会｜歴史｜原始・古代｜原始・古代のまとめ",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 1,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 1,
+      "countState": "below30",
+      "minimumAdditionalTo30": 29,
+      "nextFiveAdditional": 29,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0021",
+      "guideKey": "社会｜歴史｜原始・古代｜古代文明と交流",
+      "referenceKey": "社会｜歴史｜原始・古代｜古代文明と交流",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0002",
+      "guideKey": "社会｜歴史｜原始・古代｜古墳時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜古墳時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0004",
+      "guideKey": "社会｜歴史｜原始・古代｜奈良時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜奈良時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0022",
+      "guideKey": "社会｜歴史｜原始・古代｜宗教の成立と交流",
+      "referenceKey": "社会｜歴史｜原始・古代｜宗教の成立と交流",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0005",
+      "guideKey": "社会｜歴史｜原始・古代｜平安時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜平安時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0001",
+      "guideKey": "社会｜歴史｜原始・古代｜弥生時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜弥生時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 36,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 36,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "EDIT-0002",
+      "guideKey": "社会｜歴史｜原始・古代｜旧石器時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜旧石器時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "EDIT-0003",
+      "guideKey": "社会｜歴史｜原始・古代｜縄文時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜縄文時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0018",
+      "guideKey": "社会｜歴史｜原始・古代｜飛鳥〜奈良時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜飛鳥〜奈良時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 31,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 31,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0003",
+      "guideKey": "社会｜歴史｜原始・古代｜飛鳥時代",
+      "referenceKey": "社会｜歴史｜原始・古代｜飛鳥時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0015",
+      "guideKey": "社会｜歴史｜戦後・現代｜戦後の日本",
+      "referenceKey": "社会｜歴史｜戦後・現代｜戦後の日本",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0017",
+      "guideKey": "社会｜歴史｜戦後・現代｜戦後世界と日本",
+      "referenceKey": "社会｜歴史｜戦後・現代｜戦後世界と日本",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0016",
+      "guideKey": "社会｜歴史｜戦後・現代｜高度経済成長",
+      "referenceKey": "社会｜歴史｜戦後・現代｜高度経済成長",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0024",
+      "guideKey": "社会｜歴史｜近世｜ヨーロッパの変化と大航海時代",
+      "referenceKey": "社会｜歴史｜近世｜ヨーロッパの変化と大航海時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 30,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 30,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0008",
+      "guideKey": "社会｜歴史｜近世｜安土桃山時代",
+      "referenceKey": "社会｜歴史｜近世｜安土桃山時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 41,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 41,
+      "countState": "notMultiple5",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 4,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0009",
+      "guideKey": "社会｜歴史｜近世｜江戸時代",
+      "referenceKey": "社会｜歴史｜近世｜江戸時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 45,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 45,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0010",
+      "guideKey": "社会｜歴史｜近代｜幕末・開国",
+      "referenceKey": "社会｜歴史｜近代｜幕末・開国",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 40,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 40,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0011",
+      "guideKey": "社会｜歴史｜近代｜明治時代",
+      "referenceKey": "社会｜歴史｜近代｜明治時代",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 57,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 57,
+      "countState": "above50",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "LESSON-HIS-0020",
+      "guideKey": "社会｜歴史｜近代｜欧米の近代化",
+      "referenceKey": "社会｜歴史｜近代｜欧米の近代化",
+      "origin": "baseline",
+      "guideStatus": "published-history",
+      "aliasReview": false,
+      "subject": "歴史",
+      "registeredMatch": {
+        "count": 35,
+        "source": "社会ID照合 BK:BN"
+      },
+      "candidateMatch": null,
+      "matchState": "registered_key",
+      "countBasis": "社会ID照合 BK:BN",
+      "count": 35,
+      "countState": "countReady",
+      "minimumAdditionalTo30": 0,
+      "nextFiveAdditional": 0,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-025",
+      "guideKey": "理科｜物理｜磁界・電流が受ける力",
+      "referenceKey": "理科｜物理｜磁界・電流が受ける力",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-001",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-026",
+      "guideKey": "理科｜物理｜電磁誘導・発電",
+      "referenceKey": "理科｜物理｜電磁誘導・発電",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-002",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-027",
+      "guideKey": "理科｜物理｜静電気・電子・放射線",
+      "referenceKey": "理科｜物理｜静電気・電子・放射線",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-003",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-028",
+      "guideKey": "理科｜物理｜仕事・仕事率",
+      "referenceKey": "理科｜物理｜仕事・仕事率",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-004",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-029",
+      "guideKey": "理科｜物理｜力学的エネルギー",
+      "referenceKey": "理科｜物理｜力学的エネルギー",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-005",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-030",
+      "guideKey": "理科｜物理｜力の合成・分解",
+      "referenceKey": "理科｜物理｜力の合成・分解",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-006",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-031",
+      "guideKey": "理科｜化学｜溶解度・再結晶・蒸留",
+      "referenceKey": "理科｜化学｜溶解度・再結晶・蒸留",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-007",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-032",
+      "guideKey": "理科｜化学｜電池・化学エネルギー",
+      "referenceKey": "理科｜化学｜電池・化学エネルギー",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-008",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-033",
+      "guideKey": "理科｜化学｜発熱・吸熱反応",
+      "referenceKey": "理科｜化学｜発熱・吸熱反応",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-009",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-034",
+      "guideKey": "理科｜生物｜顕微鏡・観察技能",
+      "referenceKey": "理科｜生物｜顕微鏡・観察技能",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-010",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-035",
+      "guideKey": "理科｜生物｜葉・茎・根と蒸散",
+      "referenceKey": "理科｜生物｜葉・茎・根と蒸散",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-011",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-036",
+      "guideKey": "理科｜生物｜排出・腎臓",
+      "referenceKey": "理科｜生物｜排出・腎臓",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-012",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-037",
+      "guideKey": "理科｜生物｜刺激・反応・神経・運動器官",
+      "referenceKey": "理科｜生物｜刺激・反応・神経・運動器官",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-013",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-038",
+      "guideKey": "理科｜生物｜動物の分類",
+      "referenceKey": "理科｜生物｜動物の分類",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-014",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-039",
+      "guideKey": "理科｜生物｜進化・生物の変遷",
+      "referenceKey": "理科｜生物｜進化・生物の変遷",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-015",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-040",
+      "guideKey": "理科｜地学｜天気図・観測資料",
+      "referenceKey": "理科｜地学｜天気図・観測資料",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-016",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-041",
+      "guideKey": "理科｜地学｜金星の運動と見え方",
+      "referenceKey": "理科｜地学｜金星の運動と見え方",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-017",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "SCI-042",
+      "guideKey": "理科｜横断｜エネルギー資源・科学技術・環境",
+      "referenceKey": "理科｜横断｜エネルギー資源・科学技術・環境",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-018",
+      "subject": "理科",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-025",
+      "guideKey": "数学｜数と式｜素数・素因数分解",
+      "referenceKey": "数学｜数と式｜素数・素因数分解",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-019",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-026",
+      "guideKey": "数学｜数と式｜不等式による表現・比例式",
+      "referenceKey": "数学｜数と式｜不等式による表現・比例式",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-020",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-027",
+      "guideKey": "数学｜図形｜平行移動・対称移動・回転移動",
+      "referenceKey": "数学｜図形｜平行移動・対称移動・回転移動",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-021",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-028",
+      "guideKey": "数学｜図形｜空間の直線・平面",
+      "referenceKey": "数学｜図形｜空間の直線・平面",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-022",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-029",
+      "guideKey": "数学｜図形｜平行四辺形の性質・条件",
+      "referenceKey": "数学｜図形｜平行四辺形の性質・条件",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-023",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-030",
+      "guideKey": "数学｜データ｜累積度数・度数分布",
+      "referenceKey": "数学｜データ｜累積度数・度数分布",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-024",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-016",
+      "guideKey": "社会｜公民｜現代社会｜現代社会の特色・対立と合意",
+      "referenceKey": "社会｜公民｜現代社会｜現代社会の特色・対立と合意",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-039",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-017",
+      "guideKey": "社会｜公民｜経済と生活｜消費生活・契約・消費者保護",
+      "referenceKey": "社会｜公民｜経済と生活｜消費生活・契約・消費者保護",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-040",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-018",
+      "guideKey": "社会｜公民｜経済と生活｜企業・株式会社",
+      "referenceKey": "社会｜公民｜経済と生活｜企業・株式会社",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-041",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-019",
+      "guideKey": "社会｜公民｜経済と生活｜労働条件・労働関係法",
+      "referenceKey": "社会｜公民｜経済と生活｜労働条件・労働関係法",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-042",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-020",
+      "guideKey": "社会｜公民｜民主政治｜選挙・政党・世論・政治参加",
+      "referenceKey": "社会｜公民｜民主政治｜選挙・政党・世論・政治参加",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-043",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "CIV-021",
+      "guideKey": "社会｜公民｜民主政治｜法の支配・裁判員制度",
+      "referenceKey": "社会｜公民｜民主政治｜法の支配・裁判員制度",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-044",
+      "subject": "公民",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "MAT-031",
+      "guideKey": "数学｜図形｜扇形の弧の長さ・面積",
+      "referenceKey": "数学｜図形｜扇形の弧の長さ・面積",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-047",
+      "subject": "数学",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-027",
+      "guideKey": "社会｜地理｜世界と日本の姿｜時差・標準時",
+      "referenceKey": "社会｜地理｜世界と日本の姿｜時差・標準時",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-034",
+      "subject": "地理",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-028",
+      "guideKey": "社会｜地理｜日本の様々な地域｜地域調査・地形図の読図",
+      "referenceKey": "社会｜地理｜日本の様々な地域｜地域調査・地形図の読図",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-035",
+      "subject": "地理",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-029",
+      "guideKey": "社会｜地理｜日本の地域的特色｜資源・エネルギー",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜資源・エネルギー",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-036",
+      "subject": "地理",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "GEO-030",
+      "guideKey": "社会｜地理｜日本の地域的特色｜交通・通信と地域の結び付き",
+      "referenceKey": "社会｜地理｜日本の地域的特色｜交通・通信と地域の結び付き",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-037",
+      "subject": "地理",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-033",
+      "guideKey": "英語｜文法｜文型・目的語と補語",
+      "referenceKey": "英語｜文法｜文型・目的語と補語",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-025",
+      "subject": "英語",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-034",
+      "guideKey": "英語｜文法｜感嘆文・原形不定詞・重要構文",
+      "referenceKey": "英語｜文法｜感嘆文・原形不定詞・重要構文",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-026",
+      "subject": "英語",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-035",
+      "guideKey": "英語｜音声｜発音・強勢・イントネーション",
+      "referenceKey": "英語｜音声｜発音・強勢・イントネーション",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-027",
+      "subject": "英語",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "ENG-036",
+      "guideKey": "英語｜文法｜過去進行形",
+      "referenceKey": "英語｜文法｜過去進行形",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-048",
+      "subject": "英語",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "JPN-037",
+      "guideKey": "国語｜情報｜引用・情報の信頼性",
+      "referenceKey": "国語｜情報｜引用・情報の信頼性",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-033",
+      "subject": "国語",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "HIS-028",
+      "guideKey": "社会｜歴史｜歴史との対話｜年代・年表・史料",
+      "referenceKey": "社会｜歴史｜歴史との対話｜年代・年表・史料",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-045",
+      "subject": "歴史",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    },
+    {
+      "guideId": "HIS-029",
+      "guideKey": "社会｜歴史｜歴史との対話｜時代比較・歴史と現在",
+      "referenceKey": "社会｜歴史｜歴史との対話｜時代比較・歴史と現在",
+      "origin": "supplement",
+      "guideStatus": "draft",
+      "aliasReview": false,
+      "auditId": "AUD-046",
+      "subject": "歴史",
+      "registeredMatch": null,
+      "candidateMatch": null,
+      "matchState": "unmatched",
+      "countBasis": null,
+      "count": null,
+      "countState": "unmatched",
+      "minimumAdditionalTo30": null,
+      "nextFiveAdditional": null,
+      "publicationVerified": false,
+      "starVerified": false,
+      "contentReviewed": false
+    }
+  ],
+  "unmatchedRegistered": [
+    {
+      "key": "国語｜ことわざ｜意味・用法",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜古典｜古文・漢文",
+      "count": 9,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜古文｜主語の把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜四字熟語｜語彙・用法",
+      "count": 15,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜慣用句｜意味・用法",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜敬語｜尊敬語",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜敬語｜尊敬語・謙譲語",
+      "count": 8,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜敬語｜意味・用法",
+      "count": 10,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜敬語｜用法",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜敬語｜謙譲語",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜主述",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜助詞",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜意味・用法",
+      "count": 8,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜接続詞",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜接続詞・接続関係",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜敬語",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜文の成分",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜文の成分・品詞",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜文・文節",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜文節",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜文節・品詞",
+      "count": 8,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜文法｜連体修飾",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜漢字｜文脈で読む漢字",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜漢字｜漢字の書き",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜漢字｜熟語の読み",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜漢字｜読み",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜表現｜意見文",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜語彙｜同音異義語",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜語彙｜四字熟語",
+      "count": 75,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜読解｜主張と根拠",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "国語｜読解｜論理構成",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜中央値",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜四分位範囲",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜平均値",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜最頻値",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜相対度数",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜箱ひげ図",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データの活用｜範囲",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜中央値",
+      "count": 7,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜四分位数",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜平均",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜平均・中央値",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜平均値",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜度数分布",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜標本調査応用",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜相対度数",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜箱ひげ図",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜累積度数",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜データ｜資料の比較",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜三平方応用",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜円・三平方",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜円周角",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜動点",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜合同",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜図形の証明",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜多角形",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜平行四辺形",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜平行線",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜平行線・角",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜応用計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜相似と体積比",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜相似と面積",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜相似応用",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜相似証明",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜角",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜証明",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜図形｜証明穴埋め",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜展開",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜平方根・展開・規則性",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜式の説明",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜数の性質",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜数の性質と証明",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜数の証明",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜文字式",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜根号の計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜正負の数",
+      "count": 10,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜正負の数応用",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜数と式｜速さ・割合・濃度",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜二次方程式の利用",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜二次方程式文章題",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜濃度",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜速さ",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜連立方程式の利用",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜方程式｜連立方程式文章題",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜さいころ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜カード",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜余事象",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜反復試行",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜硬貨",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜確率",
+      "count": 19,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜確率×場合の数",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜袋",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜確率｜複合確率",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜資料の活用｜標本調査の推定",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜グラフ読解",
+      "count": 7,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜一次関数の式",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜一次関数・料金比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜一次関数文章題",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜二次関数と直線",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜二次関数の値域",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜二次関数・変化の割合",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜二次関数応用",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜二次関数融合",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜交点",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜動点",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜動点と関数",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜動点・グラフ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜動点・面積",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜連立と交点",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "数学｜関数｜関数×図形",
+      "count": 12,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜エネルギー｜仕事の計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜エネルギー｜熱量計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜エネルギー｜電気計算・複合",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜pH",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜イオン",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜イオン大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜中和",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜中和グラフ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜中和滴定型",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜再結晶",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜分解",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜分解実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜化学反応式",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜化学変化とイオン",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜化学変化と熱",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜化学式",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜原子",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜密度",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜密度比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜指示薬",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜気体の性質・発生と捕集",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜気体捕集",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜気体発生",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜溶解度",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜溶解度大問",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜物質",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜状態変化",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜状態変化グラフ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜現象・しくみの理解",
+      "count": 20,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜蒸留",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜蒸留実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜質量パーセント濃度",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜質量保存",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜質量比",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜還元",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜酸・アルカリ",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜酸・アルカリ・イオン",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜酸化",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜酸化還元",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜電池",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜電池・実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜化学｜電池比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜前線",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜前線比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜前線資料",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜化石",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜圧力",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜地層・岩石",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜地震・火山",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜地震波",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜堆積",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜天気図",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜天気資料大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜太陽",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜季節",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜岩石",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜年周運動",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜日周運動",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜月",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜月の満ち欠け",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜気象データ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜気象観測",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜湿度",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜湿度比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜湿度計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜火山大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜火成岩大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜火成岩比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜現象・しくみの理解",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜示相化石",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜金星",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜雲のでき方",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜露点",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地学｜風向",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地球｜初期微動",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地球｜天気図と風",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜地球｜露点",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜実験考察｜密度",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜実験考察｜電流・抵抗",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜エネルギー",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜エネルギー保存",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜並列回路",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜並列抵抗",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事の原理",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事エネルギー大問",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事・エネルギー",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事率",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜仕事率比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜光",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜光の屈折",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜光大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜凸レンズ",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜力",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜力と運動",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜力のつり合い",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜回路比較",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜抵抗",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜発熱実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜直列回路",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜直列抵抗",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜磁界",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜速さ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜速度計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜運動",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜運動とエネルギー",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜運動大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電力",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電力比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電力量",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電圧",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電圧実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電気測定大問",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電流とその利用",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電流と電圧",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電流グラフ",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電流実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電流計",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電熱大問",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜電磁誘導",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜音",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物理｜音速",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物質｜中和・イオン",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物質｜実験・水溶液",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜物質｜質量比",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜人体",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜人体大問",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜光合成大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜反射",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜呼吸",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜呼吸と循環",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜実験対照",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜実験結果の解釈",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜循環",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜感覚",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜排出",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜根",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜植物・生物",
+      "count": 7,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜植物分類",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜消化",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜消化・吸収",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜消化吸収横断大問",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜消化酵素",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜減数分裂",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜生態系",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜生態系変化",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜生態系大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜神経",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜神経経路",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜細胞分裂",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜腎臓",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜蒸散大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜血液",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜血液循環",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜血液成分",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜道管",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜遺伝",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜遺伝大問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜遺伝推論",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜顕微鏡",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜顕微鏡・倍率",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生命｜食物連鎖",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜光合成",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜呼吸",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜対照実験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜排出",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜植物",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜消化・吸収",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜現象・しくみの理解",
+      "count": 30,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜生物の観察",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜蒸散",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "理科｜生物｜遺伝",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜依頼・提案",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜勧誘・応答",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜意見",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜提案・応答",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜日常会話",
+      "count": 29,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜謝罪・応答",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話表現｜道案内",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話｜予定調整",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話｜提案の変更",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話｜提案への応答",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話｜断りと代案",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜会話｜発言の意図",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜文法・会話｜間接疑問文",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜文法｜現在完了・期間",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜受動態・完了",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・使役補助",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・受動態",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・後置修飾",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・過去進行形",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜書くこと・順序",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜書くこと｜現在完了・否定文の語法",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜予定",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜依頼",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜助言",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜受動態",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜好み",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜将来像",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜感謝",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜提案",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜条件",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜比較",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜目的",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜経験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜継続",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜義務",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜許可",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜間接疑問",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜条件英作文｜関係代名詞",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜不定詞",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜助動詞",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜動名詞",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜受動態",
+      "count": 4,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜基本文",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜条件文",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜比較級",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜現在完了",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜現在完了と経験",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜疑問文",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜過去形",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜間接疑問",
+      "count": 5,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜英作文｜関係代名詞",
+      "count": 7,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜話すこと｜会話表現",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜事実と未確定情報",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜共通長文・持ち物",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜内容一致",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜因果関係",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜場所の照合",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜対比",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜情報抽出",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜情報検索",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜意見と根拠",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜意見の比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜指示語",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜条件を満たす選択",
+      "count": 3,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜条件照合",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜根拠の判断",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜理由把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜目的把握",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜確定と未確定",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜筆者の意図",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜表現・目的",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜複数意見の要旨",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜複数条件",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・内容一致",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・実験条件",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・実験結果",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・時制",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・期限比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・根拠",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜読解・理由",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・割合",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・時刻比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・時間計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・目的把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜資料・確定判定",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜長文・持参物",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜長文・時刻",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜長文・比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読むこと｜長文・計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜反論の理解",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜因果と目的",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜情報整理",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜数値情報",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜時刻",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜条件判断",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜比較・判断",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜理由と推測",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜理由説明",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜目的把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜複合資料・割合",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜複合資料・合計",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜複数条件",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜要旨",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜読解｜調査の限界",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜主旨",
+      "count": 24,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜主旨・助言",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜予約条件",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜共通行事",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜変化把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜必要な持ち物",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜情報活用",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜持ち物",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜指示理解",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜推論",
+      "count": 13,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜数量把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜数量計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜時刻・状態",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜時刻比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜時刻計算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜時間比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜条件と予算",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜条件比較",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜状況推論",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜現在完了",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜現在完了進行形",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜理由",
+      "count": 25,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜理由推論",
+      "count": 2,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜目的",
+      "count": 26,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜目的推論",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜要旨",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜要旨把握",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜資料読み取り",
+      "count": 1,
+      "status": "needs_id_level_mapping"
+    },
+    {
+      "key": "英語｜長文読解｜金額計算",
+      "count": 6,
+      "status": "needs_id_level_mapping"
+    }
+  ],
+  "skillDrafts": [
+    {
+      "auditId": "AUD-028",
+      "topic": "必要情報・概要・要点",
+      "exerciseId": "ENG-SKILL-001",
+      "artifact": "data/staging/skills-exercises-english-001.json",
+      "status": "draft_only"
+    },
+    {
+      "auditId": "AUD-029",
+      "topic": "英作文・まとまりのある文章",
+      "exerciseId": "ENG-SKILL-002",
+      "artifact": "data/staging/skills-exercises-english-001.json",
+      "status": "draft_only"
+    },
+    {
+      "auditId": "AUD-030",
+      "topic": "やり取り・発表",
+      "exerciseId": "ENG-SKILL-003",
+      "artifact": "data/staging/skills-exercises-english-001.json",
+      "status": "draft_only"
+    },
+    {
+      "auditId": "AUD-031",
+      "topic": "書写・行書",
+      "exerciseId": "JPN-SKILL-001",
+      "artifact": "data/staging/skills-exercises-japanese-001.json",
+      "status": "draft_only"
+    },
+    {
+      "auditId": "AUD-032",
+      "topic": "聞き取り・話し合い・発表",
+      "exerciseId": "JPN-SKILL-002",
+      "artifact": "data/staging/skills-exercises-japanese-001.json",
+      "status": "draft_only"
+    },
+    {
+      "auditId": "AUD-038",
+      "topic": "地域の課題と将来の構想",
+      "exerciseId": "GEO-SKILL-001",
+      "artifact": "data/staging/skills-exercises-geography-001.json",
+      "status": "draft_only"
+    }
+  ]
+}
