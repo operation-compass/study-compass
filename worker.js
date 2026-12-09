@@ -8,10 +8,13 @@ const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
   const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
-  for (let i = 0; i < csv.length; i++) {
-    const c = csv[i];
+  // Scan runs of ordinary characters instead of concatenating one UTF-16 unit at a time.
+  const tokens = /[^",\r\n]+|["\r\n,]/g;
+  let match;
+  while ((match = tokens.exec(csv)) !== null) {
+    const c = match[0], i = match.index;
     if (quoted) {
-      if (c === '"' && csv[i + 1] === '"') { cell += '"'; i++; }
+      if (c === '"' && csv[i + 1] === '"') { cell += '"'; tokens.lastIndex++; }
       else if (c === '"') quoted = false;
       else cell += c;
     } else if (c === '"') {
@@ -19,7 +22,7 @@ function parsePublicRows(csv) {
       quoted = true;
     } else if (c === ",") { row.push(cell); cell = ""; }
     else if (c === "\n" || c === "\r") {
-      if (c === "\r" && csv[i + 1] === "\n") i++;
+      if (c === "\r" && csv[i + 1] === "\n") tokens.lastIndex++;
       row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
       row.length = 0; cell = "";
     } else cell += c;
@@ -48,7 +51,8 @@ function parsePublicCsv(csv) {
   const ids = new Set();
   return rows.map(cells => {
     if (cells.length !== header.length) throw Error("Bad public question row");
-    const q = Object.fromEntries(header.map((key,i) => [key,cells[i]]));
+    // Header order has already been strictly validated by parsePublicRows.
+    const q = {question_id:cells[0],subject:cells[2],grade:cells[3],unit_major:cells[4],unit_minor:cells[5],question_type:cells[6],question_text:cells[7],choice_a:cells[8],choice_b:cells[9],choice_c:cells[10],choice_d:cells[11],correct_answer:cells[12],explanation:cells[13],source_url:cells[14],priority:cells[15]};
     if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
     ids.add(q.question_id);
     const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
