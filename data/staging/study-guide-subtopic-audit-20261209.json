@@ -516,7 +516,13 @@
       "evidence": "文型・SVOO・SVOCの語がない。中学の基本的な文構造に限定",
       "grade": "中1-3",
       "sourcePage": "外国語節 言語材料",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "ENG-033",
+        "artifact": "data/staging/study-guides-batch-021.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-026",
@@ -528,7 +534,13 @@
       "evidence": "感嘆文・原形不定詞の語がない。指導要領の文構造と照合",
       "grade": "中1-3",
       "sourcePage": "外国語節 言語材料",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "ENG-034",
+        "artifact": "data/staging/study-guides-batch-021.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-027",
@@ -540,7 +552,13 @@
       "evidence": "発音への言及あり、アクセントなし",
       "grade": "中1-3",
       "sourcePage": "外国語節 言語材料",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "ENG-035",
+        "artifact": "data/staging/study-guides-batch-021.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-028",
@@ -552,7 +570,13 @@
       "evidence": "リスニングの語がない。音声と設問を別枠で制作",
       "grade": "中1-3",
       "sourcePage": "外国語節 5領域",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-english-001.json",
+        "exerciseId": "ENG-SKILL-001",
+        "scope": "設問・解答例・採点基準保存。音声・画面・採点実装・独立監査未完了",
+        "implementation": "一問一答と別の技能教材"
+      }
     },
     {
       "id": "AUD-029",
@@ -564,7 +588,13 @@
       "evidence": "英作文の語がない。記述採点基準が必要",
       "grade": "中1-3",
       "sourcePage": "外国語節 5領域",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-english-001.json",
+        "exerciseId": "ENG-SKILL-002",
+        "scope": "設問・解答例・採点基準保存。音声・画面・採点実装・独立監査未完了",
+        "implementation": "一問一答と別の技能教材"
+      }
     },
     {
       "id": "AUD-030",
@@ -576,7 +606,13 @@
       "evidence": "会話の言及あり、スピーチなし。発話評価は別方式",
       "grade": "中1-3",
       "sourcePage": "外国語節 5領域",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-english-001.json",
+        "exerciseId": "ENG-SKILL-003",
+        "scope": "設問・解答例・採点基準保存。音声・画面・採点実装・独立監査未完了",
+        "implementation": "一問一答と別の技能教材"
+      }
     },
     {
       "id": "AUD-031",
@@ -856,16 +892,30 @@
         "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
         "implementation": "既存原稿との補足関係を公開前に確定"
       }
+    },
+    {
+      "id": "AUD-048",
+      "subject": "ENG",
+      "area": "文法",
+      "topic": "過去進行形",
+      "existing": "ENG-001/011/026",
+      "action": "review",
+      "evidence": "外国語編付録7 p137の時制及び相の一覧に過去進行形が明記。独立タイトルなし。既存原稿本文・例題まで確認して不足時補完。",
+      "grade": "中1-3",
+      "sourcePage": "外国語編 p137",
+      "sourceUrl": "https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf",
+      "status": "review_required",
+      "origin": "2026-12-09 英語詳細監査で追加"
     }
   ],
   "progress": {
-    "draft_prepared": 35,
-    "skill_draft_prepared": 1,
-    "review_required": 11,
+    "draft_prepared": 38,
+    "skill_draft_prepared": 4,
+    "review_required": 6,
     "originalBaseline": 184,
     "originalAuditCandidates": 46,
-    "additionalAuditCandidates": 1,
-    "additionalDrafts": 35,
+    "additionalAuditCandidates": 2,
+    "additionalDrafts": 38,
     "formalScopeConfirmed": false
   }
 }
