@@ -23,9 +23,9 @@
     },
     "国語": {
       "total": 36,
-      "exact": 26,
+      "exact": 36,
       "alias": 0,
-      "unwritten": 10
+      "unwritten": 0
     },
     "公民": {
       "total": 15,
@@ -851,15 +851,21 @@
       "key": "国語｜古典｜古文",
       "registered": 36,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-027",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜古典｜古文文法",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-028",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜古典｜古文読解",
@@ -925,8 +931,11 @@
       "key": "国語｜文法｜文法基礎",
       "registered": 40,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-029",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜文法｜文節・文の成分",
@@ -942,8 +951,11 @@
       "key": "国語｜漢字｜入試対策漢字",
       "registered": 50,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-030",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜漢字｜同訓異字",
@@ -969,8 +981,11 @@
       "key": "国語｜漢字｜書き取り・文脈",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-031",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜漢字｜漢字の読み",
@@ -986,15 +1001,21 @@
       "key": "国語｜漢字｜過去問実出題漢字",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-032",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜漢字｜頻出熟語・読み",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-033",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜表現｜文章構成",
@@ -1110,15 +1131,21 @@
       "key": "国語｜語彙｜語句・熟語",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-034",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜読解頻出語",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-035",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜類義語・対義語",
@@ -1164,8 +1191,11 @@
       "key": "国語｜読解｜読解基礎",
       "registered": 40,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-036",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜読解｜資料読解",
