@@ -5987,6 +5987,145 @@
           "similar toで〜に似ている。"
         ]
       ]
+    },
+    {
+      "id": "ENG-032",
+      "subject": "英語",
+      "path": [
+        "長文読解",
+        "時刻・資料読み取り"
+      ],
+      "title": "時刻と条件を整理して、実行できる予定を選ぶ。",
+      "overview": "案内文や時刻表では、最初に設問が求める日時・人物・行動を確認します。次に本文から通常の予定と例外、締切、所要時間を抜き出し、必要なら時刻を計算します。選択肢は一つの条件だけで判断せず、すべての条件に合うかを確かめましょう。以下はオリジナルの短い資料例です。",
+      "points": [
+        "設問の目的と対象者",
+        "曜日・日付・a.m./p.m.",
+        "開始・終了・所要時間",
+        "before・by・untilの違い",
+        "通常の予定と例外",
+        "移動・休憩・重複時間",
+        "複数条件の照合"
+      ],
+      "terms": [
+        [
+          "departure / arrival",
+          "出発／到着。"
+        ],
+        [
+          "last",
+          "動詞では、ある時間続く。"
+        ],
+        [
+          "by",
+          "〜までに（期限）。"
+        ],
+        [
+          "until",
+          "〜まで（継続）。"
+        ],
+        [
+          "before / after",
+          "〜より前／〜より後。"
+        ],
+        [
+          "instead",
+          "代わりに。"
+        ],
+        [
+          "including",
+          "〜を含めて。"
+        ],
+        [
+          "at least",
+          "少なくとも。"
+        ],
+        [
+          "available",
+          "利用できる、入手できる。"
+        ],
+        [
+          "overlap",
+          "時間などが重なる。"
+        ]
+      ],
+      "exam": [
+        "まず設問の人物と目的を確認し、本文の関係する情報だけを整理する。",
+        "a.m.は午前、p.m.は午後。正午と深夜の12時は特に注意。日付をまたぐ時刻は翌日として計算する。",
+        "by 15:00は15時までに、before 15:00は15時より前。untilはその時点まで続くことを表す。",
+        "所要時間を求めるときは終了時刻−開始時刻。到着時刻は出発時刻＋所要時間。休憩が含まれる場合は目的に応じて引く。",
+        "only、except、instead、ifなどの条件や例外を見落とさない。",
+        "乗換は移動に必要な時間を足し、締切から逆算するときは準備時間も引く。",
+        "選択肢の時刻・曜日・対象者・回数など、すべての条件を確認する。"
+      ],
+      "examples": [
+        [
+          "所要時間",
+          "Bus A leaves at 9:10 and arrives at 9:40. 所要時間は？",
+          "30分。9:40−9:10。"
+        ],
+        [
+          "日付をまたぐ",
+          "A bus leaves at 23:50. The journey takes 20 minutes. 到着は？",
+          "翌日0:10。深夜0時をまたぐ。"
+        ],
+        [
+          "入場締切",
+          "The event starts at 3 p.m. Visitors must arrive at least 15 minutes early. 最も遅い到着時刻は？",
+          "午後2時45分。15:00−15分。"
+        ],
+        [
+          "予定変更",
+          "The club usually meets on Tuesday, but this week it meets on Thursday instead. 今週の開催日は？",
+          "木曜日。insteadが例外の予定を示す。"
+        ],
+        [
+          "重複",
+          "Class A: 9:10–9:50. Class B: 9:35–10:05. 重なる時間は？",
+          "15分。9:35〜9:50。"
+        ],
+        [
+          "逆算",
+          "Finish by 11:00. Cooking takes 30 minutes and setting up takes 10 minutes before cooking. 準備開始の最も遅い時刻は？",
+          "10:20。11:00から合計40分を引く。"
+        ],
+        [
+          "乗換",
+          "The train arrives at 10:15. It takes seven minutes to reach the bus stop. Buses leave at 10:20 and 10:30. 最も早く乗れる便は？",
+          "10:30発。停留所に10:22到着する。"
+        ],
+        [
+          "複数条件",
+          "Class A: ages 10–15, Tuesday. Class B: ages 13–18, Friday. A 12-year-old can attend either day. 参加できるのは？",
+          "Class Aのみ。曜日は両方可能だが年齢条件を満たすのはA。"
+        ]
+      ],
+      "checks": [
+        [
+          "The shop closes at 6 p.m. 最終入店は閉店30分前まで。最終入店時刻は？",
+          "午後5時30分",
+          "18:00−30分。"
+        ],
+        [
+          "Please arrive before 10:00. 10:00ちょうどの到着は条件を満たす？",
+          "満たさない",
+          "beforeはその時刻より前。"
+        ],
+        [
+          "9:00〜10:20の活動に休憩15分を含む。実際の活動時間は？",
+          "65分",
+          "80−15＝65。"
+        ],
+        [
+          "Pick up your book within three days, including Monday. 月曜が1日目なら最終日は？",
+          "水曜日",
+          "月・火・水の3日間。"
+        ],
+        [
+          "The order must be placed by Friday. Changes are allowed until Saturday noon. 土曜午前に既存注文を変更できる？",
+          "できる",
+          "新規注文の期限と変更の期限は別。"
+        ]
+      ]
     }
   ]
 }
