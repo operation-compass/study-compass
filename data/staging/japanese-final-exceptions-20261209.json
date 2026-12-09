@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "release": "draft",
+  "sourceAuditSha": "4a3e00642c89335fb338679423dba244b21f3604",
+  "starAuditSha": "353dd82057b26c2af3cc585ac0152f652394af88",
+  "readingSets": {
+    "guideId": "JPN-033",
+    "key": "国語｜漢字｜熟語の読み",
+    "policy": "学習単元は分けず固定30問セットを2つ。元ID・本文・承認状態を維持。UI・出題選択は未実装。",
+    "sets": [
+      {
+        "id": "JPN-READ-SET-1",
+        "title": "熟語の読み 1",
+        "ids": [
+          "SC-JPN-GAP22-000002",
+          "SC-JPN-GAP22-000014",
+          "SC-JPN-KAN-000011",
+          "SC-JPN-KAN-GAP20-000001",
+          "SC-JPN-KAN-GAP20-000020",
+          "SC-JPN-KAN-GAP20-000025",
+          "SC-JPN-KAN-GAP20-000029",
+          "SC-JPN-KAN-GAP20-000038",
+          "SHR-KAN-20261123-005",
+          "SC-JPN-GAP22-000001",
+          "SC-JPN-GAP22-000004",
+          "SC-JPN-GAP22-000006",
+          "SC-JPN-GAP22-000009",
+          "SC-JPN-GAP22-000012",
+          "SC-JPN-GAP22-000017",
+          "SC-JPN-GAP22-000019",
+          "SC-JPN-KAN-GAP20-000008",
+          "SC-JPN-KAN-GAP20-000012",
+          "SC-JPN-KAN-GAP20-000014",
+          "SC-JPN-KAN-GAP20-000021",
+          "SC-JPN-KAN-GAP20-000028",
+          "SC-JPN-KAN-GAP20-000031",
+          "SC-JPN-KAN-GAP20-000034",
+          "SC-JPN-KAN-GAP20-000037",
+          "SC-JPN-R2-20261206-001",
+          "SC-JPN-GAP22-000011",
+          "SC-JPN-GAP22-000020",
+          "SC-JPN-KAN-GAP20-000010",
+          "SC-JPN-KAN-GAP20-000017",
+          "SC-JPN-KAN-GAP20-000032"
+        ],
+        "stars": {
+          "★": 9,
+          "★★": 16,
+          "★★★": 5
+        }
+      },
+      {
+        "id": "JPN-READ-SET-2",
+        "title": "熟語の読み 2",
+        "ids": [
+          "SC-JPN-GAP22-000007",
+          "SC-JPN-KAN-000001",
+          "SC-JPN-KAN-000012",
+          "SC-JPN-KAN-GAP20-000015",
+          "SC-JPN-KAN-GAP20-000024",
+          "SC-JPN-KAN-GAP20-000026",
+          "SC-JPN-KAN-GAP20-000035",
+          "SHR-KAN-20261123-003",
+          "SHR-KAN-20261123-006",
+          "SC-JPN-GAP22-000003",
+          "SC-JPN-GAP22-000005",
+          "SC-JPN-GAP22-000008",
+          "SC-JPN-GAP22-000010",
+          "SC-JPN-GAP22-000015",
+          "SC-JPN-GAP22-000018",
+          "SC-JPN-KAN-GAP20-000006",
+          "SC-JPN-KAN-GAP20-000009",
+          "SC-JPN-KAN-GAP20-000013",
+          "SC-JPN-KAN-GAP20-000019",
+          "SC-JPN-KAN-GAP20-000027",
+          "SC-JPN-KAN-GAP20-000030",
+          "SC-JPN-KAN-GAP20-000033",
+          "SC-JPN-KAN-GAP20-000036",
+          "SC-JPN-KAN-GAP20-000039",
+          "SC-JPN-R2-20261206-002",
+          "SC-JPN-GAP22-000013",
+          "SC-JPN-KAN-GAP20-000002",
+          "SC-JPN-KAN-GAP20-000016",
+          "SC-JPN-KAN-GAP20-000022",
+          "SC-JPN-KAN-GAP20-000040"
+        ],
+        "stars": {
+          "★": 9,
+          "★★★": 5,
+          "★★": 16
+        }
+      }
+    ]
+  },
+  "pastExam": {
+    "guideId": "JPN-032",
+    "status": "hold_provenance",
+    "officialAnswerConfirmed": 1,
+    "officialQuestionTextAndSecondaryAnswer": 6,
+    "otherOfficialOriginalPending": 23,
+    "notes": "問題は実出題語を使った独自再構成。実出題の全件公式照合は未完了。福岡県R6公式掲載の利用条件に留意。",
+    "officialLinks": [
+      "https://www.pref.fukuoka.lg.jp/uploaded/attachment/216194.pdf",
+      "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+      "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+      "https://www.kyoiku.metro.tokyo.lg.jp/admission/high_school/ability_test/problem_and_answer/release20260221_n01"
+    ],
+    "rows": [
+      {
+        "id": "SC-JPN-KAN-PAST-000001",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試R4で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000002",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H26で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000003",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H26で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000004",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H24で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000005",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H24で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000006",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H23で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000007",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H23で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000008",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H29で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000009",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H29で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000010",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H28で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000011",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H28で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000012",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H27で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000013",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H27で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000014",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H26で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000015",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H26で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000016",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H25で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000017",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H25で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000018",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H24で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000019",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H24で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000020",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H22で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000021",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試H22で実出題確認。設問本文は転載せず、語だけを使ってオリジナル4択に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000022",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試R6で読みの実出題を確認。設問本文は転載せず、オリジナル問題に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://sky-yobiko.net/fukuoka-prefectural-high-school/"
+        ],
+        "evidence": "公式R6正答表のなぞ＋二次資料の出題語確認。問題原本画像未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000023",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試R3で読みの実出題を確認。設問本文は転載せず、オリジナル問題に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000024",
+        "source": "福岡県公立高校入試の実出題確認＋オリジナル再構成",
+        "notes": "福岡県公立高校入試R3で同音異義語の実出題を確認。設問本文は転載せず、オリジナル問題に再構成。",
+        "links": [
+          "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
+          "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
+        ],
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000025",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 一(1) 出題語「臨む」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000026",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 一(4) 出題語「憧れる」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000027",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 一(5) 出題語「謹んで」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000028",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 二(1) 出題語「熟した」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000029",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 二(3) 出題語「栄えた」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      },
+      {
+        "id": "SC-JPN-KAN-PAST-000030",
+        "source": "令和8年度東京都立高校共通問題・実出題語を用いた独自作問",
+        "notes": "2026-02-21 東京都立高校国語 二(4) 出題語「観覧」。公式問題PDFテキストと2解答資料照合。公式正答表PDFは取得不可。原文・図版は転載せず独自例文。",
+        "links": [
+          "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
+          "https://sukyojuku.com/toritsu-kokugo-2026/",
+          "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
+        ],
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+      }
+    ]
+  },
+  "information": {
+    "guideId": "JPN-037",
+    "status": "supplement_proposed",
+    "parentGuide": "JPN-023",
+    "policy": "資料読解の関連解説として利用する案。無理に30問を新規作成しない。独立分類の確定・リンク実装は未実施。"
+  },
+  "scope": "公開前の残件処理案と証跡。問題MASTER・本番変更なし。"
+}
