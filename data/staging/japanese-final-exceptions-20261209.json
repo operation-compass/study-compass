@@ -514,11 +514,12 @@
     "implementation": {
       "pr": 138,
       "head": "7979e410300b67a14aff950ac51a1ce53ce15000",
-      "status": "production_deployed",
+      "status": "production_verified",
       "policy": "解説ページに限り入試漢字・過去問参考演習と表示、独自演習であり全件公式照合未完了と明記。既存の問題分類キー・ホーム側の表示名・問題ID・承認は変更しない。公式出典監査は保留のまま。",
       "mergeCommit": "d633f49ec77f993c8eedde3add5a5359249ddc80",
       "deploymentRun": 48240590651,
-      "preflightRun": 48234043328
+      "preflightRun": 48234043328,
+      "independentAuditRun": 48240737361
     }
   },
   "information": {
@@ -541,10 +542,11 @@
     "conclusion": "success",
     "readingAndInformationAuditRun": 48233677420,
     "fullCoverageAuditRun": 48240737361,
-    "fullCoverageAuditStatus": "in_progress"
+    "fullCoverageAuditStatus": "success",
+    "fullCoverageAuditResult": "36/36解説・1,295/1,295公開IDの分類別完全一致。JPN-032の限定表示名・出典注記・390pxの30問演習開始確認。"
   },
   "completion": {
-    "ordinaryGuides": "36 pages deployed; independent exact-ID audit in progress",
+    "ordinaryGuides": "production_verified_36_of_36",
     "manuscripts": 37,
     "integratedManuscripts": 1,
     "registeredIdAudit": 1295,
@@ -556,6 +558,10 @@
       "書写の手本・実技採点画面",
       "聞き取りの音声・技能評価画面"
     ],
-    "countPolicy": "熟語60問は解説ページの固定30問×2で提供。ホームの全問演習は従来通り60問。その他35分類は30〜50問・5問単位。問題MASTER変更なし。"
+    "countPolicy": "熟語60問は解説ページの固定30問×2で提供。ホームの全問演習は従来通り60問。その他35分類は30〜50問・5問単位。問題MASTER変更なし。",
+    "verifiedPublicIds": 1295,
+    "verifiedPages": 36,
+    "lastVerification": "2026-12-09T15:04:12+09:00",
+    "completionScope": "通常の単元解説と既存の承認済み問題への接続を完了。全問題の独立再監修、公式原本照合、実技教材の完成を意味しない。"
   }
 }
