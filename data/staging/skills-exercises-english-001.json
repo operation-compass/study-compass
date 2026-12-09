@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "release": "draft",
+  "subject": "英語",
+  "source": {
+    "curriculum": "https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf",
+    "scope": "聞くこと・書くこと・話すこと（やり取り・発表）",
+    "status": "領域の区分を確認。教材・音声の独立品質監査未完了"
+  },
+  "exercises": [
+    {
+      "auditId": "AUD-028",
+      "id": "ENG-SKILL-001",
+      "mode": "listening",
+      "title": "学校の行事案内を聞く",
+      "learnerInstruction": "案内を2回聞き、必要な情報と要点を答える。解答後に英文を確認する。",
+      "audio": {
+        "status": "script_only",
+        "script": "Hello, everyone. Our school clean-up day is next Saturday. Please meet at the school gate at nine in the morning. Bring a bottle of water and a hat. We will clean the park near our school. If it rains, we will clean the school gym instead. Thank you.",
+        "delivery": "音声は未生成。公開前に自然な読み上げ音声を生成し、速度・明瞭さ・台本一致を監査する。設問回答前に台本を表示しない。アクセシビリティ用文字版は別途提供する。"
+      },
+      "tasks": [
+        {
+          "id": "L1",
+          "question": "集合する曜日は？",
+          "answer": "土曜日",
+          "explanation": "next Saturday",
+          "score": 1
+        },
+        {
+          "id": "L2",
+          "question": "集合時刻は？",
+          "answer": "午前9時",
+          "explanation": "at nine in the morning",
+          "score": 1
+        },
+        {
+          "id": "L3",
+          "question": "雨の場合に掃除する場所は？",
+          "answer": "学校の体育館",
+          "explanation": "clean the school gym instead",
+          "score": 1
+        },
+        {
+          "id": "L4",
+          "question": "案内の主な目的は？",
+          "choices": [
+            "清掃行事の予定と持ち物を知らせる",
+            "体育館の利用料金を知らせる",
+            "新しい学校を紹介する"
+          ],
+          "answer": "清掃行事の予定と持ち物を知らせる",
+          "explanation": "集合時刻、持ち物、清掃場所、雨天時の変更を伝えている。",
+          "score": 1
+        }
+      ],
+      "maxScore": 4
+    },
+    {
+      "auditId": "AUD-029",
+      "id": "ENG-SKILL-002",
+      "mode": "writing",
+      "title": "学校生活について自分の考えを書く",
+      "learnerInstruction": "条件を満たす英文を書き、文のつながりと内容を見直す。",
+      "tasks": [
+        {
+          "id": "W1",
+          "question": "友人に週末の予定を伝える英文を2文書きなさい。1文目に予定、2文目にその理由を含めること。",
+          "modelAnswer": "I am going to visit the library this weekend. I want to find a book about animals.",
+          "rubric": [
+            {
+              "criterion": "週末の予定を伝えている",
+              "points": 1
+            },
+            {
+              "criterion": "予定の理由が伝わる",
+              "points": 1
+            },
+            {
+              "criterion": "2文で意味が理解できる",
+              "points": 2
+            }
+          ],
+          "note": "別の予定・理由でも条件を満たせば可。軽微な誤りは伝達への影響に応じ評価。"
+        },
+        {
+          "id": "W2",
+          "question": "学校で読書の時間を増やすことに賛成か反対か、立場と理由を含めた3〜5文の英文を書きなさい。",
+          "modelAnswer": "I think we should have more time to read at school. Reading helps us learn new things. We can also find books we like. That is why I want more reading time.",
+          "rubric": [
+            {
+              "criterion": "立場が明確",
+              "points": 1
+            },
+            {
+              "criterion": "理由が立場に対応",
+              "points": 2
+            },
+            {
+              "criterion": "3〜5文のまとまりがある",
+              "points": 1
+            },
+            {
+              "criterion": "語彙・文法が意味伝達に適切",
+              "points": 2
+            }
+          ],
+          "note": "賛否の立場自体は採点しない。別の適切な表現も可。"
+        }
+      ],
+      "maxScore": 10
+    },
+    {
+      "auditId": "AUD-030",
+      "id": "ENG-SKILL-003",
+      "mode": "speaking",
+      "title": "予定を相談し、好きな活動を紹介する",
+      "learnerInstruction": "相手の発言を聞いて答え、質問もする。発表では聞き手に分かるように話す。",
+      "tasks": [
+        {
+          "id": "S1",
+          "type": "interaction",
+          "question": "友人と休日の予定を相談する。日曜日の午前は都合が悪く、午後なら参加できる。相手の誘いに答え、集合時刻を質問する。",
+          "partnerPrompt": "Would you like to play tennis on Sunday morning?",
+          "modelAnswer": "I'm sorry, I can't in the morning. I can play in the afternoon. What time shall we meet?",
+          "rubric": [
+            {
+              "criterion": "相手の誘いに対応",
+              "points": 1
+            },
+            {
+              "criterion": "午後なら可能と伝える",
+              "points": 1
+            },
+            {
+              "criterion": "集合時刻を質問",
+              "points": 1
+            },
+            {
+              "criterion": "意味が理解できる発話",
+              "points": 1
+            }
+          ],
+          "note": "聞き返しや別の自然な表現も認める。相手の返答に合わせた追加練習も可能。"
+        },
+        {
+          "id": "S2",
+          "type": "presentation",
+          "question": "好きな活動を30〜45秒程度で紹介する。活動名、好きな理由、具体例を含める。",
+          "modelAnswer": "I like playing basketball. I play with my friends after school. I like it because we can work together as a team. Last weekend, we practiced at the park. I want to get better at shooting.",
+          "rubric": [
+            {
+              "criterion": "活動名",
+              "points": 1
+            },
+            {
+              "criterion": "理由",
+              "points": 1
+            },
+            {
+              "criterion": "具体例",
+              "points": 1
+            },
+            {
+              "criterion": "内容のまとまり",
+              "points": 1
+            },
+            {
+              "criterion": "聞き手が理解できる音声",
+              "points": 2
+            }
+          ],
+          "note": "発音の地域差や話者差を一律に減点しない。発話時間は練習の目安。"
+        }
+      ],
+      "maxScore": 10,
+      "delivery": "対人練習または録音による自己評価を想定。録音・音声採点は未実装。"
+    }
+  ],
+  "deployment": "未公開。音声ファイル、録音、採点画面、自動採点機能なし。現行一問一答とは別管理。"
+}
