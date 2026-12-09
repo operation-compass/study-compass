@@ -1,0 +1,309 @@
+{
+  "schema": 2,
+  "release": "draft",
+  "auditLinks": [
+    {
+      "auditId": "AUD-025",
+      "guideId": "ENG-033",
+      "classification": "candidate",
+      "relatedGuideIds": [
+        "ENG-026",
+        "ENG-013"
+      ]
+    },
+    {
+      "auditId": "AUD-026",
+      "guideId": "ENG-034",
+      "classification": "candidate",
+      "relatedGuideIds": [
+        "ENG-013",
+        "ENG-026"
+      ]
+    },
+    {
+      "auditId": "AUD-027",
+      "guideId": "ENG-035",
+      "classification": "candidate",
+      "relatedGuideIds": [
+        "ENG-003",
+        "ENG-007",
+        "ENG-030"
+      ]
+    }
+  ],
+  "sourceReview": {
+    "curriculum": "https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf",
+    "printedPage": 137,
+    "status": "言語材料一覧表を原文画像で確認。発音例の音声監査、全設問の独立監査、正式分類は未実施。"
+  },
+  "guides": [
+    {
+      "id": "ENG-033",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "文型・目的語と補語"
+      ],
+      "title": "主語・動詞・目的語・補語の関係を理解する。",
+      "overview": "英文の基本構造は、主語（S）、動詞（V）、目的語（O）、補語（C）などの働きで整理できます。補語は主語や目的語の性質・状態などを説明します。giveなどの動詞には人と物を表す二つの目的語が続く形があります。文の意味を確かめながら語順を理解しましょう。",
+      "points": [
+        "SV・SVC・SVO",
+        "SVOOと授与",
+        "SVOC",
+        "目的語と補語の違い",
+        "疑問詞＋to不定詞やthat節"
+      ],
+      "terms": [
+        [
+          "主語（S）",
+          "文の主体を表す語句。"
+        ],
+        [
+          "動詞（V）",
+          "動作や状態などを表す文の中心となる語。"
+        ],
+        [
+          "目的語（O）",
+          "動詞の対象などを表す語句。"
+        ],
+        [
+          "補語（C）",
+          "主語や目的語の性質・状態などを説明する語句。"
+        ]
+      ],
+      "exam": [
+        "She looks happy.ではhappyが主語の状態を説明する。",
+        "He gave me a book.ではmeが間接目的語、a bookが直接目的語。",
+        "We call him Ken.ではKenがhimを説明する補語。",
+        "I know how to swim.ではhow to swimがknowの目的語に当たる。",
+        "I told her that I was tired.ではthat節が伝えた内容を表す。"
+      ],
+      "examples": [
+        [
+          "SVC",
+          "She became a doctor.の補語は？",
+          "a doctor。主語Sheを説明する。"
+        ],
+        [
+          "SVOO",
+          "He gave me a pen.の直接目的語は？",
+          "a pen。渡した物を表す。"
+        ],
+        [
+          "SVOC",
+          "The news made me happy.の補語は？",
+          "happy。meの状態を説明する。"
+        ],
+        [
+          "目的語",
+          "I know what to do.のwhat to doは何を意味する？",
+          "何をすべきか。"
+        ]
+      ],
+      "checks": [
+        [
+          "She looks tired.のtiredの働きは？",
+          "補語",
+          "主語の状態を説明する。"
+        ],
+        [
+          "I like music.のmusicの働きは？",
+          "目的語",
+          "likeの対象。"
+        ],
+        [
+          "She gave him a book.の間接目的語は？",
+          "him",
+          "渡す相手を表す。"
+        ],
+        [
+          "We call her Emi.のEmiの働きは？",
+          "補語",
+          "herを説明する。"
+        ],
+        [
+          "I know how to use this computer.のhow to use this computerの意味は？",
+          "このコンピューターの使い方",
+          "疑問詞＋to不定詞で表す。"
+        ]
+      ]
+    },
+    {
+      "id": "ENG-034",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "感嘆文・原形不定詞・重要構文"
+      ],
+      "title": "感動を伝える文と動詞の組み合わせを覚える。",
+      "overview": "基本的な感嘆文はWhat＋名詞句やHow＋形容詞・副詞などで驚きや感動を表します。letやmakeなどでは目的語の後に原形不定詞が続く形があります。一方、wantやtellなどでは目的語の後にto不定詞が続く形を使います。形式主語Itを使う文も合わせて確認します。",
+      "points": [
+        "WhatとHowの感嘆文",
+        "let・make＋目的語＋原形",
+        "want・tell＋目的語＋to不定詞",
+        "It is ... for ... to do",
+        "be動詞＋形容詞＋that節"
+      ],
+      "terms": [
+        [
+          "感嘆文",
+          "驚きや感動などを表す文。"
+        ],
+        [
+          "原形不定詞",
+          "toを伴わない不定詞の形。"
+        ],
+        [
+          "形式主語",
+          "文の主語の位置に置かれ、後の語句が実質的な内容を示すitなど。"
+        ]
+      ],
+      "exam": [
+        "What a beautiful flower!では名詞句を使う。",
+        "How beautiful this flower is!では形容詞を強調する。",
+        "let me go、made me laughのように目的語の後は原形。",
+        "tell me to wait、want you to comeではto不定詞を用いる。",
+        "It is easy for me to read this book.では読むことが容易だという意味を表す。"
+      ],
+      "examples": [
+        [
+          "感嘆",
+          "なんて美しい花でしょう。Whatで始めると？",
+          "What a beautiful flower!"
+        ],
+        [
+          "感嘆",
+          "なんて速く走るのでしょう。Howで始めると？",
+          "How fast he runs!"
+        ],
+        [
+          "原形",
+          "The story made me ( laugh / to laugh ).",
+          "laugh。"
+        ],
+        [
+          "構文",
+          "I want you to help me.の意味は？",
+          "私はあなたに手伝ってほしい。"
+        ]
+      ],
+      "checks": [
+        [
+          "What ( a / an ) interesting book!の空欄は？",
+          "an",
+          "interestingは母音の音で始まる。"
+        ],
+        [
+          "How ( beautiful / a beautiful ) the sky is!",
+          "beautiful",
+          "Howの後は形容詞を置く形。"
+        ],
+        [
+          "Let me ( try / to try ).",
+          "try",
+          "let＋目的語＋原形。"
+        ],
+        [
+          "He told me ( wait / to wait ).",
+          "to wait",
+          "tell＋目的語＋to不定詞。"
+        ],
+        [
+          "It is important for us to study English.で重要だと述べられていることは？",
+          "私たちが英語を勉強すること",
+          "to不定詞が実質的な内容を表す。"
+        ]
+      ]
+    },
+    {
+      "id": "ENG-035",
+      "subject": "英語",
+      "path": [
+        "音声",
+        "発音・強勢・イントネーション"
+      ],
+      "title": "英語の音の違いとリズムを聞いて理解する。",
+      "overview": "英語の音声では、個々の音の違い、語の強勢、文中の強調、イントネーションや区切りが意味の理解に関わります。語と語がつながると音が変化することもあります。一般的な発音の例を示しますが、地域や話者、場面による違いもあります。実際の音声を聞いてまねる練習が必要です。この原稿には音声は付属していません。",
+      "points": [
+        "音の区別",
+        "語の強勢",
+        "文の強勢",
+        "イントネーション",
+        "音の連結と区切り"
+      ],
+      "terms": [
+        [
+          "強勢",
+          "語や文の中で音節や語を目立たせること。"
+        ],
+        [
+          "イントネーション",
+          "発話における声の高さの変化。"
+        ],
+        [
+          "音節",
+          "母音を中心とする発音のまとまり。"
+        ],
+        [
+          "音の連結",
+          "連続して発音される語の境界で音がつながること。"
+        ]
+      ],
+      "exam": [
+        "強勢は単に声を大きくすることだけではない。",
+        "英語の一般的な発音では名詞のrecordは第1音節、動詞のrecordは第2音節に強勢がある。",
+        "Yes/No疑問文では上昇調が使われることがあるが、常に上昇するわけではない。",
+        "発音を文字だけで判断せず音声で確認する。"
+      ],
+      "examples": [
+        [
+          "音",
+          "lightとrightで異なる語頭の音は？",
+          "lとrの音。"
+        ],
+        [
+          "強勢",
+          "一般的な英語発音で名詞recordの強勢は何音節目？",
+          "第1音節。"
+        ],
+        [
+          "強勢",
+          "一般的な英語発音で動詞recordの強勢は何音節目？",
+          "第2音節。"
+        ],
+        [
+          "区切り",
+          "長い英文を意味のまとまりごとに区切る目的は？",
+          "内容を伝えやすくし、理解しやすくするため。"
+        ]
+      ],
+      "checks": [
+        [
+          "声の高さの変化は？",
+          "イントネーション",
+          "話者の意図などにも関わる。"
+        ],
+        [
+          "語の特定の音節を目立たせることは？",
+          "強勢",
+          "音の長さや高さなども関わる。"
+        ],
+        [
+          "lightとrightで異なる最初の音は？",
+          "lとr",
+          "実際の音声で練習する。"
+        ],
+        [
+          "Yes/No疑問文は常に上昇調か？",
+          "いいえ",
+          "状況によって異なる。"
+        ],
+        [
+          "発音を身につけるため文字に加えて必要な練習は？",
+          "音声を聞き発音する練習",
+          "文字だけでは音の違いを十分に確認できない。"
+        ]
+      ]
+    }
+  ]
+}
