@@ -249,7 +249,9 @@ jobs:
           assert.equal(cfg.name,'shirunoera');
           assert.equal(cfg.main,'worker.js');
           assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
-          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          // Accept the original config or the official empty Preview base, never other bindings.
+          if(Object.hasOwn(cfg,'previews')) assert.deepEqual(cfg.previews,{});
+          assert.deepEqual(Object.keys(cfg).filter(key=>key!=='previews').sort(),['assets','compatibility_date','main','name']);
           cfg.previews={};
           fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
           NODE
@@ -356,7 +358,9 @@ jobs:
           assert.equal(cfg.name,'shirunoera');
           assert.equal(cfg.main,'worker.js');
           assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
-          assert.deepEqual(Object.keys(cfg).sort(),['assets','compatibility_date','main','name']);
+          // Accept the original config or the official empty Preview base, never other bindings.
+          if(Object.hasOwn(cfg,'previews')) assert.deepEqual(cfg.previews,{});
+          assert.deepEqual(Object.keys(cfg).filter(key=>key!=='previews').sort(),['assets','compatibility_date','main','name']);
           cfg.previews={};
           fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
           NODE
