@@ -102,7 +102,7 @@
   },
   "pastExam": {
     "guideId": "JPN-032",
-    "status": "qualified_guide_draft_pr",
+    "status": "qualified_guide_deployed_official_provenance_incomplete",
     "officialAnswerConfirmed": 1,
     "officialQuestionTextAndSecondaryAnswer": 6,
     "otherOfficialOriginalPending": 23,
@@ -514,8 +514,11 @@
     "implementation": {
       "pr": 138,
       "head": "7979e410300b67a14aff950ac51a1ce53ce15000",
-      "status": "draft_pr_test_running",
-      "policy": "解説ページに限り入試漢字・過去問参考演習と表示、独自演習であり全件公式照合未完了と明記。既存の問題分類キー・ホーム側の表示名・問題ID・承認は変更しない。公式出典監査は保留のまま。"
+      "status": "production_deployed",
+      "policy": "解説ページに限り入試漢字・過去問参考演習と表示、独自演習であり全件公式照合未完了と明記。既存の問題分類キー・ホーム側の表示名・問題ID・承認は変更しない。公式出典監査は保留のまま。",
+      "mergeCommit": "d633f49ec77f993c8eedde3add5a5359249ddc80",
+      "deploymentRun": 48240590651,
+      "preflightRun": 48234043328
     }
   },
   "information": {
@@ -532,11 +535,27 @@
   },
   "scope": "公開前の残件処理案と証跡。問題MASTER・本番変更なし。",
   "productionBaseline": {
-    "japaneseGuides": 35,
-    "manuscriptsRepresented": 36,
-    "deploymentRun": 48233320197,
+    "japaneseGuides": 36,
+    "manuscriptsRepresented": 37,
+    "deploymentRun": 48240590651,
     "conclusion": "success",
-    "independentAuditRun": 48233677420,
-    "independentAuditResult": "2固定セットの各30ID完全一致、390pxの初問表示、資料読解の引用・信頼性・8例題確認"
+    "readingAndInformationAuditRun": 48233677420,
+    "fullCoverageAuditRun": 48240737361,
+    "fullCoverageAuditStatus": "in_progress"
+  },
+  "completion": {
+    "ordinaryGuides": "36 pages deployed; independent exact-ID audit in progress",
+    "manuscripts": 37,
+    "integratedManuscripts": 1,
+    "registeredIdAudit": 1295,
+    "allFourApprovalFlags": 1295,
+    "groupsWithBasic": 36,
+    "remaining": [
+      "公式過去問原本・正答表の全件照合",
+      "既存ホーム分類名の過去問実出題漢字表記は維持。将来の表示名統一を検討",
+      "書写の手本・実技採点画面",
+      "聞き取りの音声・技能評価画面"
+    ],
+    "countPolicy": "熟語60問は解説ページの固定30問×2で提供。ホームの全問演習は従来通り60問。その他35分類は30〜50問・5問単位。問題MASTER変更なし。"
   }
 }
