@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "release": "draft",
+  "source": {
+    "auditSha": "4a3e00642c89335fb338679423dba244b21f3604",
+    "spreadsheetId": "1Mmerqyc6z1gNR7Ju8NRPswKfau01vYMTJfTMGZxPZ88",
+    "sheet": "問題MASTER",
+    "ranges": [
+      "A2:A4001",
+      "AD2:AD4001",
+      "BH2:BK4001",
+      "A4002:A8001",
+      "AD4002:AD8001",
+      "BH4002:BK8001",
+      "A8002:A10000",
+      "AD8002:AD10000",
+      "BH8002:BK10000"
+    ]
+  },
+  "scope": "照合済み国語1295登録IDの正本★評価・4承認欄。正答の独立再監査ではない。",
+  "groups": [
+    {
+      "key": "国語｜漢字｜熟語の読み",
+      "count": 60,
+      "stars": {
+        "★": 18,
+        "★★": 32,
+        "★★★": 10
+      },
+      "allFour": 60,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜表現｜表現技法",
+      "count": 35,
+      "stars": {
+        "★": 12,
+        "★★": 18,
+        "★★★": 5
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜語句・熟語",
+      "count": 30,
+      "stars": {
+        "★": 11,
+        "★★": 13,
+        "★★★": 6
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜文法｜文法基礎",
+      "count": 40,
+      "stars": {
+        "★": 12,
+        "★★★": 8,
+        "★★": 20
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜古典｜古語・歴史的仮名遣い",
+      "count": 35,
+      "stars": {
+        "★": 3,
+        "★★": 21,
+        "★★★": 11
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜古典｜古文文法",
+      "count": 35,
+      "stars": {
+        "★": 2,
+        "★★": 29,
+        "★★★": 4
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜古典｜漢文",
+      "count": 35,
+      "stars": {
+        "★": 11,
+        "★★": 20,
+        "★★★": 4
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜読解｜読解基礎",
+      "count": 40,
+      "stars": {
+        "★": 16,
+        "★★": 18,
+        "★★★": 6
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜文法｜接続語",
+      "count": 40,
+      "stars": {
+        "★": 7,
+        "★★": 24,
+        "★★★": 9
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜古典｜古文",
+      "count": 40,
+      "stars": {
+        "★": 10,
+        "★★": 21,
+        "★★★": 9
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜表現｜文章構成",
+      "count": 30,
+      "stars": {
+        "★": 2,
+        "★★★": 12,
+        "★★": 16
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜表現｜理由・根拠記述",
+      "count": 35,
+      "stars": {
+        "★": 1,
+        "★★★": 32,
+        "★★": 2
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜四字熟語・意味",
+      "count": 50,
+      "stars": {
+        "★": 14,
+        "★★★": 11,
+        "★★": 25
+      },
+      "allFour": 50,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜四字熟語・実践",
+      "count": 45,
+      "stars": {
+        "★★": 31,
+        "★★★": 6,
+        "★": 8
+      },
+      "allFour": 45,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜ことわざ",
+      "count": 40,
+      "stars": {
+        "★": 18,
+        "★★": 17,
+        "★★★": 5
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜慣用句",
+      "count": 35,
+      "stars": {
+        "★★": 15,
+        "★": 17,
+        "★★★": 3
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜故事成語",
+      "count": 40,
+      "stars": {
+        "★★★": 6,
+        "★": 9,
+        "★★": 25
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜類義語・対義語",
+      "count": 35,
+      "stars": {
+        "★": 16,
+        "★★": 18,
+        "★★★": 1
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜熟語の構成",
+      "count": 30,
+      "stars": {
+        "★": 9,
+        "★★": 18,
+        "★★★": 3
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜同訓異字",
+      "count": 30,
+      "stars": {
+        "★★": 18,
+        "★★★": 11,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜同音異義語",
+      "count": 35,
+      "stars": {
+        "★": 9,
+        "★★": 20,
+        "★★★": 6
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜入試対策漢字",
+      "count": 50,
+      "stars": {
+        "★": 17,
+        "★★★": 11,
+        "★★": 22
+      },
+      "allFour": 50,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜過去問実出題漢字",
+      "count": 30,
+      "stars": {
+        "★": 13,
+        "★★★": 5,
+        "★★": 12
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜文法｜文節・文の成分",
+      "count": 30,
+      "stars": {
+        "★": 10,
+        "★★": 12,
+        "★★★": 8
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜文法｜品詞",
+      "count": 35,
+      "stars": {
+        "★": 6,
+        "★★": 21,
+        "★★★": 8
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜文法｜敬語・語法",
+      "count": 30,
+      "stars": {
+        "★★★": 17,
+        "★★": 12,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜読解｜説明文・論説文",
+      "count": 35,
+      "stars": {
+        "★": 6,
+        "★★": 10,
+        "★★★": 19
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜読解｜小説・物語",
+      "count": 30,
+      "stars": {
+        "★★★": 9,
+        "★": 1,
+        "★★": 20
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜読解｜詩・短歌・俳句",
+      "count": 30,
+      "stars": {
+        "★": 14,
+        "★★": 12,
+        "★★★": 4
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜表現｜要約・記述",
+      "count": 30,
+      "stars": {
+        "★★★": 10,
+        "★★": 19,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜古典｜古文読解",
+      "count": 35,
+      "stars": {
+        "★★": 4,
+        "★": 1,
+        "★★★": 30
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜書き取り・文脈",
+      "count": 35,
+      "stars": {
+        "★": 13,
+        "★★": 18,
+        "★★★": 4
+      },
+      "allFour": 35,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜語彙｜読解頻出語",
+      "count": 30,
+      "stars": {
+        "★★": 13,
+        "★": 5,
+        "★★★": 12
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜漢字｜文脈で読む漢字",
+      "count": 40,
+      "stars": {
+        "★★★": 9,
+        "★★": 25,
+        "★": 6
+      },
+      "allFour": 40,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜読解｜資料読解",
+      "count": 30,
+      "stars": {
+        "★★★": 13,
+        "★★": 16,
+        "★": 1
+      },
+      "allFour": 30,
+      "exceptions": []
+    },
+    {
+      "key": "国語｜表現｜条件作文",
+      "count": 30,
+      "stars": {
+        "★": 1,
+        "★★★": 27,
+        "★★": 2
+      },
+      "allFour": 30,
+      "exceptions": []
+    }
+  ],
+  "totals": {
+    "ids": 1295,
+    "groups": 36,
+    "groupsWithBasic": 36,
+    "allFour": 1295,
+    "exceptions": 0
+  },
+  "pastExamRows": [
+    {
+      "id": "SC-JPN-KAN-PAST-000001",
+      "row": 756
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000002",
+      "row": 757
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000004",
+      "row": 759
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000005",
+      "row": 760
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000008",
+      "row": 763
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000009",
+      "row": 764
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000010",
+      "row": 765
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000011",
+      "row": 766
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000012",
+      "row": 767
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000013",
+      "row": 768
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000014",
+      "row": 769
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000015",
+      "row": 770
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000016",
+      "row": 771
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000017",
+      "row": 772
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000018",
+      "row": 773
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000019",
+      "row": 774
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000020",
+      "row": 775
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000021",
+      "row": 776
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000022",
+      "row": 777
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000023",
+      "row": 778
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000024",
+      "row": 779
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000003",
+      "row": 758
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000006",
+      "row": 761
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000007",
+      "row": 762
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000025",
+      "row": 8092
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000026",
+      "row": 8093
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000027",
+      "row": 8094
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000028",
+      "row": 8095
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000029",
+      "row": 8096
+    },
+    {
+      "id": "SC-JPN-KAN-PAST-000030",
+      "row": 8097
+    }
+  ]
+}
