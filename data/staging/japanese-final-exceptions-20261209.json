@@ -95,14 +95,14 @@
     "implementation": {
       "pr": 137,
       "head": "0d8e3b7b67cf3b5a324aa386ffa02f23319b2d69",
-      "status": "draft_pr_test_running",
+      "status": "production_verified",
       "behavior": "解説ページの5/10/20問を保持し、60問確認時のみ固定30問セット2つのリンクを表示。サーバーは現行公開フィードに全30IDが存在し、jp-v2熟語の読み分類と一致する場合のみセットを返す。欠落時409、指定不正400。",
       "scope": "解説ページからの固定セット機能。既存ホームの全問演習は変更しない。"
     }
   },
   "pastExam": {
     "guideId": "JPN-032",
-    "status": "hold_provenance",
+    "status": "qualified_guide_draft_pr",
     "officialAnswerConfirmed": 1,
     "officialQuestionTextAndSecondaryAnswer": 6,
     "otherOfficialOriginalPending": 23,
@@ -122,7 +122,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 517行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000002",
@@ -132,7 +135,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 361行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000003",
@@ -142,7 +148,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 361行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000004",
@@ -152,7 +161,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 391行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000005",
@@ -162,7 +174,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 391行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000006",
@@ -172,7 +187,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 415行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000007",
@@ -182,7 +200,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 415行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000008",
@@ -192,7 +213,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 636行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000009",
@@ -202,7 +226,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 636行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000010",
@@ -212,7 +239,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 662行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000011",
@@ -222,7 +252,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 662行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000012",
@@ -232,7 +265,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 685行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000013",
@@ -242,7 +278,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 685行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000014",
@@ -252,7 +291,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 719行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000015",
@@ -262,7 +304,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 719行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000016",
@@ -272,7 +317,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 753行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000017",
@@ -282,7 +330,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 753行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000018",
@@ -292,7 +343,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 784行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000019",
@@ -302,7 +356,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 784行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000020",
@@ -312,7 +369,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 812行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000021",
@@ -322,7 +382,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 812行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000022",
@@ -332,7 +395,9 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://sky-yobiko.net/fukuoka-prefectural-high-school/"
         ],
-        "evidence": "公式R6正答表のなぞ＋二次資料の出題語確認。問題原本画像未確認"
+        "evidence": "公式R6正答表のなぞ＋二次資料の出題語確認。問題原本画像未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "前回の公式正答『なぞ』確認記録を維持。今回は公式問題原本の画像を再取得していない。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000023",
@@ -342,7 +407,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料の年度・出題語と照合一致。公式原本・正答表未確認。",
+        "secondaryLocator": "年度別分析ページ 128行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000024",
@@ -352,7 +420,10 @@
           "https://www.pref.fukuoka.lg.jp/site/kyouiku/mondaikoukai060305.html",
           "https://www.fukuoka-kateikyoshi-center.com/2020/03/14/%E7%A6%8F%E5%B2%A1%E7%9C%8C%E5%85%AC%E7%AB%8B%E9%AB%98%E6%A0%A1%E5%85%A5%E8%A9%A6%E5%8D%98%E5%85%83%E5%88%A5%E5%87%BA%E9%A1%8C-%E5%9B%BD%E8%AA%9E/"
         ],
-        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認"
+        "evidence": "登録年度と二次資料に基づく。該当年度の公式原本未確認",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "二次資料のR3同音異義語『はかる』の出題形式と候補を確認。独自設問『距離を測る』の正答は原問の正答と同一とは断定しない。",
+        "secondaryLocator": "年度別分析ページ 132行付近（取得時の位置）"
       },
       {
         "id": "SC-JPN-KAN-PAST-000025",
@@ -363,7 +434,9 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000026",
@@ -374,7 +447,9 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000027",
@@ -385,7 +460,9 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000028",
@@ -396,7 +473,9 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000029",
@@ -407,7 +486,9 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       },
       {
         "id": "SC-JPN-KAN-PAST-000030",
@@ -418,14 +499,23 @@
           "https://sukyojuku.com/toritsu-kokugo-2026/",
           "https://www.yaruki-assist.com/highschool-entrance/tokyo-exam/tokyo-r8-japanese/"
         ],
-        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可"
+        "evidence": "都教委公式問題テキストで出題語確認、二次解答資料照合。公式問題画像・公式正答表取得不可",
+        "answerReview": "2026-12-09 問題文・選択肢・正答を再点検。独自問題として正答の誤りなし。",
+        "sourceRecheck": "東京都教育委員会の公式問題PDFのテキスト抽出（第1ページの一・二）で該当出題語・かなを確認。画像取得および公式正答表取得不可。独自設問の正答を別途確認。"
       }
     ],
     "recheck": {
       "date": "2026-12-09",
-      "tokyoOfficialIndex": "https://www.kyoiku.metro.tokyo.lg.jp/admission/high_school/ability_test/problem_and_answer/release20260221_n01",
+      "officialQuestionPdf": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260408_ko02",
       "officialAnswerPdf": "https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/nyu20260221_ko104",
-      "result": "都教委の掲載ページと正答表リンクを確認したがPDFは取得不可。従来の保留を維持。福岡県令和6年度の掲載ページ確認のみ、過年度原本の直接照合は未完了。"
+      "archive": "https://s.resemom.jp/pages/public-highschool-exam/40fukuoka/index.html",
+      "result": "30問の独自設問の正答・選択肢を再点検。福岡23件は年度別二次資料で出題語・形式を照合（同音異義語1件は形式確認のみ）、東京6件は公式問題テキストを再確認、福岡R6の1件は既存の公式正答確認記録。公式原本全件・正答表照合は未完了。東京公式問題PDFの画像取得と公式正答表取得は失敗。福岡過年度アーカイブの一部は会員限定。"
+    },
+    "implementation": {
+      "pr": 138,
+      "head": "7979e410300b67a14aff950ac51a1ce53ce15000",
+      "status": "draft_pr_test_running",
+      "policy": "解説ページに限り入試漢字・過去問参考演習と表示、独自演習であり全件公式照合未完了と明記。既存の問題分類キー・ホーム側の表示名・問題ID・承認は変更しない。公式出典監査は保留のまま。"
     }
   },
   "information": {
@@ -436,14 +526,17 @@
     "implementation": {
       "pr": 137,
       "guide": "JPN-023",
-      "status": "draft_pr_test_running",
+      "status": "production_verified",
       "detail": "概要・要点・用語・入試重要ポイントを統合、例題4問追加。JPN-037原稿は保存。独立解説ページや5確認問題の追加は行わない。"
     }
   },
   "scope": "公開前の残件処理案と証跡。問題MASTER・本番変更なし。",
   "productionBaseline": {
-    "japaneseGuides": 34,
-    "deploymentRun": 48232418539,
-    "conclusion": "success"
+    "japaneseGuides": 35,
+    "manuscriptsRepresented": 36,
+    "deploymentRun": 48233320197,
+    "conclusion": "success",
+    "independentAuditRun": 48233677420,
+    "independentAuditResult": "2固定セットの各30ID完全一致、390pxの初問表示、資料読解の引用・信頼性・8例題確認"
   }
 }
