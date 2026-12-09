@@ -297,15 +297,14 @@ function validate(data){
  }return data.guides;
 }
 async function get(path){const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("unavailable");return r.json()}
-const COUNT_CACHE="shirunoera.guide-counts.v1",COUNT_TTL=60000;
+const COUNT_CACHE="shirunoera.guide-counts.v2",COUNT_TTL=60000;
 function countMap(data){
  if(data?.schema!==1||!Array.isArray(data.questions))throw Error("invalid catalog");
  const seen=new Set(),counts=new Map();
  for(const q of data.questions){
   if(!q||!valid(q.id,200)||!subjects.includes(q.subject)||!valid(q.major,128)||!valid(q.minor,128)||seen.has(q.id))throw Error("invalid question");
   seen.add(q.id);
-  if(q.subject==="国語")continue;
-  const path=q.subject==="社会"?[q.major,q.display_chapter,q.display_section]:[q.major,q.minor];
+  const path=q.subject==="社会"?[q.major,q.display_chapter,q.display_section]:q.subject==="国語"?[q.display_major||q.major,q.display_minor||q.minor]:[q.major,q.minor];
   if(!tuple(path,q.subject==="社会"?3:2,128))continue;
   const k=JSON.stringify([q.subject,...path]);counts.set(k,(counts.get(k)||0)+1);
  }return counts;
@@ -318,7 +317,7 @@ function readCountCache(now){
   const counts=new Map();
   for(const row of d.counts){
    if(!Array.isArray(row)||row.length!==2||typeof row[0]!=="string"||row[0].length>800||!Number.isSafeInteger(row[1])||row[1]<=0||counts.has(row[0]))return null;
-   const p=JSON.parse(row[0]);if(!Array.isArray(p)||!subjects.includes(p[0])||p[0]==="国語"||!tuple(p.slice(1),p[0]==="社会"?3:2,128))return null;
+   const p=JSON.parse(row[0]);if(!Array.isArray(p)||!subjects.includes(p[0])||!tuple(p.slice(1),p[0]==="社会"?3:2,128))return null;
    counts.set(row[0],row[1]);
   }
   return {counts,at:d.at};
@@ -333,7 +332,7 @@ async function getGuideCount(g,force=false){
  try{sessionStorage.setItem(COUNT_CACHE,JSON.stringify({schema:1,at,counts:[...counts]}))}catch{}
  return {count:counts.get(key(g))||0,cached:false,at};
 }
-function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
+function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語")p.set("classification","jp-v2");p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
 function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
 function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
 function index(rows){
@@ -347,7 +346,6 @@ async function drill(g,root){
  const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
  async function refresh(force=false){
   status.textContent="公開問題数を確認中です。";actions.replaceChildren();
-  if(g.subject==="国語"){status.textContent="公開問題数を取得できません。分類対応の完了まで出題条件を選び直してください。";return}
   try{
    const {count:n,cached}=await getGuideCount(g,force);
    status.textContent=(n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。")+(cached?"（直近1分以内の取得結果）":"");
