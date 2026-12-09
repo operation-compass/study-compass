@@ -7,7 +7,7 @@ const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'
 const origin='https://test.invalid';
 const rows=source.guides;
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
-const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
+const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id==='JPN-033'?60:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
@@ -43,7 +43,8 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     await page.goto(url(g));await ready();await drillReady();
     assert.equal(await page.locator('#heading').innerText(),g.path.at(-1));
     assert.equal(await page.locator('#drill details').count(),5);
-    assert.equal(await quiz().count(),4);
+    assert.equal(await quiz().count(),g.id==='JPN-033'?5:4);
+    if(g.id==='JPN-033'){const links=await quiz().evaluateAll(a=>a.map(x=>new URL(x.href).searchParams.get('practice_set')).filter(Boolean));assert.deepEqual(links,['JPN-READ-SET-1','JPN-READ-SET-2']);}
     for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
      const p=new URL(href).searchParams;
      assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');assert.equal(p.get('classification'),g.subject==='国語'?'jp-v2':null);
@@ -56,6 +57,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:31},(_,
     const box=await first.locator('summary').boundingBox();assert(box&&box.height>=44);
    }
    assert.equal(catalogRequests-before,1,'one validated catalog per tab within TTL');
+   await page.goto(url(rows[0]));await ready();await drillReady();
    const cached=page.getByRole('button',{name:'最新の問題数を取得'});
    assert(await cached.isVisible());
    feedStatus=503;await cached.click();await drillReady();
