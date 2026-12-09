@@ -1,0 +1,54 @@
+name: Japanese production final audit (read only)
+on:
+  push:
+    branches: [audit/japanese-production-20261209]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live guides and exact practice-set membership
+        run: |
+          npm install --no-save --package-lock=false playwright-core
+          node <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require('playwright-core');
+          const root='https://shirunoera.occompass-info.workers.dev';
+          const w=fs.readFileSync('worker.js','utf8');
+          const sets=JSON.parse(w.match(/const JPN_READING_SETS = Object\.freeze\((\{[^\n]*\})\);/)[1]);
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              await page.goto(root+'/study-guides.html?id=JPN-033',{waitUntil:'domcontentloaded'});
+              await page.waitForFunction(()=>document.querySelector('#practice')?.innerText.includes('公開問題 60問'),{},{timeout:20000});
+              const urls=await page.locator('a[href*="practice_set="]').evaluateAll(a=>a.map(x=>x.href));
+              assert.equal(urls.length,2);
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              for(const url of urls){
+                const id=new URL(url).searchParams.get('practice_set');
+                const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                assert.equal(response.status(),200);
+                const members=await page.evaluate(()=>questions.map(q=>q.id));
+                assert.deepEqual([...members].sort(),[...sets[id]].sort());
+                assert.equal(members.length,30);
+                assert(await page.locator('#quiz').isVisible());
+                assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*30/);
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                console.log('PASS '+id+' exact 30 approved IDs and first question at 390px');
+              }
+              await page.goto(root+'/study-guides.html?id=JPN-023',{waitUntil:'domcontentloaded'});
+              await page.locator('#basics').waitFor();
+              assert.match(await page.locator('#basics').innerText(),/引用/);
+              assert.match(await page.locator('#basics').innerText(),/信頼性/);
+              assert.equal(await page.locator('#examples h3').count(),8);
+              console.log('PASS material-reading information literacy 8 examples');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
