@@ -290,7 +290,14 @@
       "evidence": "神経・筋肉の語がない",
       "grade": "中2",
       "sourcePage": "90",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-037",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補",
+        "diagramPlan": "刺激→感覚神経→中枢→運動神経→筋肉の経路。反射との比較"
+      }
     },
     {
       "id": "AUD-014",
@@ -302,7 +309,14 @@
       "evidence": "脊椎動物の例あり。無脊椎動物・動物分類の語がない",
       "grade": "中1",
       "sourcePage": "88",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-038",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定",
+        "diagramPlan": "動物分類の樹形図、代表例と例外"
+      }
     },
     {
       "id": "AUD-015",
@@ -314,7 +328,14 @@
       "evidence": "進化の語がない",
       "grade": "中3",
       "sourcePage": "92",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-039",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補",
+        "diagramPlan": "相同器官の比較、世代ごとの形質割合"
+      }
     },
     {
       "id": "AUD-016",
@@ -326,7 +347,14 @@
       "evidence": "天気図の語がない",
       "grade": "中2",
       "sourcePage": "90-91",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-040",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定",
+        "diagramPlan": "等圧線・前線記号・北半球の風向"
+      }
     },
     {
       "id": "AUD-017",
@@ -338,7 +366,14 @@
       "evidence": "金星の語がない",
       "grade": "中3",
       "sourcePage": "93",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-041",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "既存原稿と関連づける補足教材候補。親子構造は公開前に確定",
+        "diagramPlan": "太陽・地球・金星の位置と見かけの形・大きさ"
+      }
     },
     {
       "id": "AUD-018",
@@ -350,7 +385,14 @@
       "evidence": "エネルギー資源の語がない。環境調査の活動も確認",
       "grade": "中3",
       "sourcePage": "84-85,93",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "SCI-042",
+        "artifact": "data/staging/study-guides-batch-017.json",
+        "scope": "補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "独立補足教材候補",
+        "diagramPlan": "エネルギー変換と効率、調査条件比較"
+      }
     },
     {
       "id": "AUD-019",
@@ -690,10 +732,10 @@
     }
   ],
   "progress": {
-    "draft_prepared": 12,
-    "review_required": 34,
+    "draft_prepared": 18,
+    "review_required": 28,
     "originalBaseline": 184,
-    "additionalDrafts": 12,
+    "additionalDrafts": 18,
     "formalScopeConfirmed": false
   }
 }
