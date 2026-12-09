@@ -5,27 +5,27 @@
   "counts": {
     "数学": {
       "total": 24,
-      "exact": 20,
+      "exact": 24,
       "alias": 0,
-      "unwritten": 4
+      "unwritten": 0
     },
     "理科": {
       "total": 24,
-      "exact": 22,
+      "exact": 24,
       "alias": 0,
-      "unwritten": 2
+      "unwritten": 0
     },
     "英語": {
       "total": 32,
-      "exact": 17,
+      "exact": 20,
       "alias": 1,
-      "unwritten": 14
+      "unwritten": 11
     },
     "国語": {
       "total": 36,
-      "exact": 16,
+      "exact": 19,
       "alias": 0,
-      "unwritten": 20
+      "unwritten": 17
     },
     "公民": {
       "total": 15,
@@ -191,15 +191,21 @@
       "key": "数学｜方程式｜割合",
       "registered": 36,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "MAT-021",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "数学｜方程式｜文章題",
       "registered": 32,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "MAT-022",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "数学｜方程式｜連立方程式",
@@ -235,8 +241,11 @@
       "key": "数学｜確率｜樹形図",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "MAT-023",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "数学｜関数｜一次関数",
@@ -272,8 +281,11 @@
       "key": "数学｜関数｜比例・反比例",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "MAT-024",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "理科｜化学｜イオン・中和",
@@ -449,8 +461,11 @@
       "key": "理科｜物理｜電流・回路",
       "registered": 30,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "SCI-023",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "理科｜物理｜電熱",
@@ -496,8 +511,11 @@
       "key": "理科｜生物｜生態系・分類",
       "registered": 33,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "SCI-024",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "理科｜生物｜細胞・遺伝",
@@ -640,15 +658,21 @@
       "key": "英語｜文法｜命令文",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-019",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜接続詞",
       "registered": 40,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-020",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜文法｜未来表現",
@@ -735,8 +759,11 @@
       "key": "英語｜文法｜関係代名詞",
       "registered": 35,
       "source": "4教科ID照合 S:U 30以上",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "ENG-021",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "英語｜英単語｜入試語彙",
@@ -937,8 +964,11 @@
       "key": "国語｜表現｜文章構成",
       "registered": 30,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-019",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜表現｜条件作文",
@@ -1002,15 +1032,21 @@
       "key": "国語｜語彙｜慣用句",
       "registered": 35,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-017",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜故事成語",
       "registered": 39,
       "source": "国語詳細分類候補 AJ:AM（親四字熟語除外）",
-      "guide": null,
-      "state": "unwritten"
+      "guide": {
+        "id": "JPN-018",
+        "status": "draft"
+      },
+      "state": "exact"
     },
     {
       "key": "国語｜語彙｜熟語の構成",
