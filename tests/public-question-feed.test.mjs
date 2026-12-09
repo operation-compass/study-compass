@@ -665,3 +665,86 @@ test('fixed Japanese reading sets preserve exactly 30 approved IDs each and fail
  for(const [id,members] of Object.entries(sets)){params.set('practice_set',id);assert.deepEqual(api.japaneseReadingSet(params,approved).map(q=>q.id),members);assert.deepEqual(api.japaneseReadingSet(params,approved.filter(q=>q.id!==members[0])),[]);assert.deepEqual(api.japaneseReadingSet(params,approved.map(q=>q.id===members[0]?{...q,subject:'数学'}:q)),[]);}
  params.set('practice_set','unknown');assert.throws(()=>api.japaneseReadingSet(params,approved));params.set('practice_set','JPN-READ-SET-1');params.append('practice_set','JPN-READ-SET-2');assert.throws(()=>api.japaneseReadingSet(params,approved));
 });
+
+
+// Frozen pre-optimization parser: compare the full approved-only contract, including malformed input.
+test('optimized parser exactly matches pre-optimization parsing and validation',async()=>{
+  const {parsePublicRows:nextRows,parsePublicCsv:nextCsv}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { parsePublicRows, parsePublicCsv };').toString('base64'));
+  const PUBLIC_HEADER=HEADER;
+function parsePublicRows(csv) {
+  const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
+  for (let i = 0; i < csv.length; i++) {
+    const c = csv[i];
+    if (quoted) {
+      if (c === '"' && csv[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') {
+      if (cell) throw Error("Invalid CSV quote");
+      quoted = true;
+    } else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && csv[i + 1] === "\n") i++;
+      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
+      row.length = 0; cell = "";
+    } else cell += c;
+  }
+  if (quoted) throw Error("Unclosed CSV quote");
+  row.push(cell); if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
+  const legacy = PUBLIC_HEADER.split(",");
+  if (!rows.length) throw Error("Unexpected public schema");
+  const actual = rows[0].map((v,i)=>i===0?v.replace(/^\uFEFF/,""):v);
+  const hasPriority = actual.length===legacy.length+1 && actual[legacy.length]==="priority";
+  const header = hasPriority ? [...legacy,"priority"] : legacy;
+  if (actual.length!==header.length || actual.some((v,i)=>v!==header[i])) throw Error("Unexpected public schema");
+  if(rows.slice(1).some(cells=>cells.length!==header.length)) throw Error("Bad public question row");
+  return {header, rows:rows.slice(1), hasPriority, hasEmptyRecord};
+}
+function parsePublicCsv(csv) {
+  const parsed=parsePublicRows(csv);
+  const {header, rows}=parsed;
+  const ids = new Set();
+  return rows.map(cells => {
+    if (cells.length !== header.length) throw Error("Bad public question row");
+    const q = Object.fromEntries(header.map((key,i) => [key,cells[i]]));
+    if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
+    ids.add(q.question_id);
+    const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
+    const key = q.correct_answer.trim().toUpperCase();
+    const at = ["A","B","C","D"].indexOf(key);
+    const answer = at >= 0 ? options[at] : q.correct_answer;
+    if (options.some(x=>!x || !x.trim()) || new Set(options.map(x=>x.trim())).size !== 4 || options.filter(x=>x.trim()===answer.trim()).length !== 1 || !q.source_url.trim() || !q.explanation.trim() || q.question_type !== "4択") throw Error("Bad public answer or missing audit fields");
+    // Grade ranges are valid in the publication schema. Do not infer a period from a range.
+    const history = q.subject === "社会" && q.unit_major === "歴史";
+    const rangeGrade = q.grade === "中1〜中3";
+    const period = rangeGrade ? (["古代","中世","近現代"].includes(q.unit_minor) ? q.unit_minor : null) : (q.grade === "中1" ? "古代" : q.grade === "中2" ? "中世" : q.grade === "中3" ? "近現代" : null);
+    const socialUnit = history ? (period === "古代" ? "SC-SOC-G1-ANC" : period === "中世" ? "SC-SOC-G2-MED" : period === "近現代" ? "SC-SOC-G3-MOD" : null) : null;
+    if (history && !socialUnit && !rangeGrade) throw Error("Unmapped published history grade");
+    return { id:q.question_id, subject:q.subject, grade:q.grade,
+      unit:q.unit_major === "歴史" ? (period ? "歴史・" + period : "歴史") : q.unit_major,
+      unit_id: socialUnit || undefined,
+      field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
+      answer, options, ex:q.explanation, priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null };
+  });
+}
+
+  const escape=v=>'"'+String(v).replaceAll('"','""')+'"';
+  const row=(id,subject='国語',priority=false)=>[id,'1',subject,'中1','基本','単元','4択','問,「引用」\r\n"文"😀','正答','誤答1','誤答2','誤答3','A','根拠\r\n説明','https://example.org',...(priority?['2']:[])];
+  const line=(cells)=>cells.map(escape).join(',');
+  const outcome=(fn,input)=>{try{return {value:fn(input)}}catch(e){return {error:e.message}}};
+  const check=input=>{
+    assert.deepEqual(outcome(nextRows,input),outcome(parsePublicRows,input));
+    assert.deepEqual(outcome(nextCsv,input),outcome(parsePublicCsv,input));
+  };
+  for(const eol of ['\n','\r\n','\r']){
+    const full=HEADER+eol+line(row('one'))+eol+line(row('two','数学'))+eol;
+    for(const s of [full,'\uFEFF'+full,full+','.repeat(14)+eol,full+line(row('one'))+eol,full+'"',full+'extra'+eol,HEADER+eol,HEADER+',priority'+eol+line(row('p','英語',true))+eol,HEADER+eol+line(row('bad').map((v,i)=>i===12?'Z':v))+eol])check(s);
+  }
+  // Exhaustive small quote/comma/newline inputs embedded into an otherwise valid header.
+  const chars=['a','"',',','\r','\n','😀'];let variants=[''];
+  for(let k=0;k<4;k++){variants=variants.flatMap(s=>chars.map(c=>s+c));for(const s of variants)check(HEADER+'\n'+s);}
+  const subjects=['国語','数学','英語','理科','社会'];
+  const large=HEADER+',priority\n'+Array.from({length:8000},(_,i)=>line(row('large-'+i,subjects[i%5],true))).join('\n')+'\n';
+  check(large);
+  assert.equal(nextCsv(large).length,8000);
+});
