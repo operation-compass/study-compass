@@ -684,7 +684,13 @@
       "evidence": "専用解説なし。対立・効率の語がない",
       "grade": "中3",
       "sourcePage": "58-59",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-016",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     },
     {
       "id": "AUD-040",
@@ -696,7 +702,13 @@
       "evidence": "消費者保護に言及あり、契約なし",
       "grade": "中3",
       "sourcePage": "59,62",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-017",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     },
     {
       "id": "AUD-041",
@@ -708,7 +720,14 @@
       "evidence": "企業の言及あり、株式会社なし",
       "grade": "中3",
       "sourcePage": "59,62",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-018",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定",
+        "sourceFollowup": "会社法104条の現行条文を直接照合する"
+      }
     },
     {
       "id": "AUD-042",
@@ -720,7 +739,13 @@
       "evidence": "労働三権あり、労働基準の語がない",
       "grade": "中3",
       "sourcePage": "62",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-019",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     },
     {
       "id": "AUD-043",
@@ -732,7 +757,13 @@
       "evidence": "選挙への言及あり、政党・世論なし",
       "grade": "中3",
       "sourcePage": "60-61",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-020",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     },
     {
       "id": "AUD-044",
@@ -744,7 +775,13 @@
       "evidence": "法の支配の語がない。裁判員制度を既存本文で確認",
       "grade": "中3",
       "sourcePage": "60-62",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "CIV-021",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     },
     {
       "id": "AUD-045",
@@ -781,17 +818,23 @@
       "grade": "中1",
       "sourcePage": "数学編解説 p191",
       "sourceUrl": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_004.pdf",
-      "status": "review_required",
-      "origin": "2026-12-09 数学詳細監査で追加"
+      "status": "draft_prepared",
+      "origin": "2026-12-09 数学詳細監査で追加",
+      "resolution": {
+        "guideId": "MAT-031",
+        "artifact": "data/staging/study-guides-batch-019.json",
+        "scope": "既存原稿との照合・補完原稿保存・構造検証済み。正式分類・問題接続・全設問の独立内容監査未完了",
+        "implementation": "既存原稿との補足関係を公開前に確定"
+      }
     }
   ],
   "progress": {
-    "draft_prepared": 24,
-    "review_required": 23,
+    "draft_prepared": 31,
+    "review_required": 16,
     "originalBaseline": 184,
     "originalAuditCandidates": 46,
     "additionalAuditCandidates": 1,
-    "additionalDrafts": 24,
+    "additionalDrafts": 31,
     "formalScopeConfirmed": false
   }
 }
