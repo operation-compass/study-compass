@@ -624,7 +624,13 @@
       "evidence": "時差・標準時の語がない",
       "grade": "中1-2",
       "sourcePage": "42-43",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "GEO-027",
+        "artifact": "data/staging/study-guides-batch-020.json",
+        "scope": "既存原稿照合・部分出典確認・補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-035",
@@ -636,7 +642,13 @@
       "evidence": "地域調査の語がない。地形図への言及のみ",
       "grade": "中1-2",
       "sourcePage": "43",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "GEO-028",
+        "artifact": "data/staging/study-guides-batch-020.json",
+        "scope": "既存原稿照合・部分出典確認・補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-036",
@@ -648,7 +660,13 @@
       "evidence": "資源・エネルギーを独立して説明していない",
       "grade": "中1-2",
       "sourcePage": "44",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "GEO-029",
+        "artifact": "data/staging/study-guides-batch-020.json",
+        "scope": "既存原稿照合・部分出典確認・補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-037",
@@ -660,7 +678,13 @@
       "evidence": "交通の言及あり。通信と物流を確認",
       "grade": "中1-2",
       "sourcePage": "44",
-      "status": "review_required"
+      "status": "draft_prepared",
+      "resolution": {
+        "guideId": "GEO-030",
+        "artifact": "data/staging/study-guides-batch-020.json",
+        "scope": "既存原稿照合・部分出典確認・補完原稿保存・構造検証済み。正式分類・問題接続・独立内容監査未完了",
+        "implementation": "補足解説候補"
+      }
     },
     {
       "id": "AUD-038",
@@ -672,7 +696,13 @@
       "evidence": "地域調査と資料に基づく考察・表現が必要",
       "grade": "中1-2",
       "sourcePage": "45",
-      "status": "review_required"
+      "status": "skill_draft_prepared",
+      "resolution": {
+        "artifact": "data/staging/skills-exercises-geography-001.json",
+        "exerciseId": "GEO-SKILL-001",
+        "scope": "架空資料・数値2問・記述2問・採点基準を保存。独立監査・画面実装未完了",
+        "implementation": "一問一答とは別の資料読解・記述教材"
+      }
     },
     {
       "id": "AUD-039",
@@ -829,12 +859,13 @@
     }
   ],
   "progress": {
-    "draft_prepared": 31,
-    "review_required": 16,
+    "draft_prepared": 35,
+    "skill_draft_prepared": 1,
+    "review_required": 11,
     "originalBaseline": 184,
     "originalAuditCandidates": 46,
     "additionalAuditCandidates": 1,
-    "additionalDrafts": 31,
+    "additionalDrafts": 35,
     "formalScopeConfirmed": false
   }
 }
