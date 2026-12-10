@@ -320,7 +320,15 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#start').click();await page.waitForURL('**/study.html?*');
   assert.equal(new URL(page.url()).searchParams.get('classification'),'jp-v2');
   assert.match(await page.locator('#progress').innerText(),/1 \/ 2/);
+  // Priority metadata can change presentation order; the exact two approved IDs must remain.
+  const jpSelected=await page.evaluate(()=>selected.map(q=>({id:q.id,priority:q.priority})));
+  assert.deepEqual(jpSelected.map(q=>q.id).sort(),['SC-JPN-KAN-000001','SC-JPN-READ-20261205-001']);
+  assert(jpSelected[0].priority>=jpSelected[1].priority);
+  if(jpSelected[0].id!=='SC-JPN-KAN-000001'){
+    await page.locator('#skip-question').click();await page.locator('#next').click();
+  }
   assert.equal(await page.locator('#question').innerText(),'SC-JPN-KAN-000001');
+  assert.equal(await page.locator('#question-priority').innerText(),'学習優先度（暫定） ★');
   await page.locator('#choices button').first().click();
   const jpHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['SC-JPN-KAN-000001']);
   assert.equal(jpHistory.major,'漢字');assert.equal(jpHistory.minor,'漢字の読み');assert.equal(jpHistory.correct,true);
