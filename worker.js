@@ -87,6 +87,17 @@ function parsePublicCsv(csv) {
       answer, options, ex:q.explanation, priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null };
   });
 }
+// Single isolate-local memo of an already validated, exact upstream body.
+// Always fetch the current export before using it. No TTL, stale fallback, or shared storage.
+let studyValidatedSnapshot=null;
+function currentStudyQuestions(csv){
+  if(csv.length>MAX_PUBLIC_CSV_CHARS){studyValidatedSnapshot=null;throw Error("Public data too large")}
+  if(studyValidatedSnapshot?.csv===csv)return studyValidatedSnapshot.questions;
+  studyValidatedSnapshot=null;
+  const questions=parsePublicCsv(csv);
+  studyValidatedSnapshot={csv,questions};
+  return questions;
+}
 async function addPublishedQuestions(html, maxQuestions = Infinity) {
   const marker = "const SOCIAL = ", from = html.indexOf(marker);
   if (from < 0) return html;
@@ -3529,8 +3540,7 @@ export default {
         const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
-        const approved=parsePublicCsv(csv);
+        const approved=currentStudyQuestions(csv);
         // The normal home configuration always chooses one subject and returns to the
         // full catalog on Back. Keep all of that subject's questions for range aliases,
         // multi-unit selections, unseen/wrong/marked modes and the existing quiz picker.
@@ -3548,6 +3558,7 @@ export default {
         if(previewScope&&!scoped.length)return new Response("指定された範囲に公開問題がありません。",{status:404,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
         return new Response(deliveryScope?approvedOnlyHtml(scoped):approvedOnlyHtml(approved),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
       } catch (_) {
+        studyValidatedSnapshot=null;
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
     }
