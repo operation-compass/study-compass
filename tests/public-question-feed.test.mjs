@@ -883,3 +883,36 @@ function priorCsv(csv) {
   const before=median(durations[0]),after=median(durations[1]);
   console.log('Parser benchmark fixture rows',legacy.length,'chars',csv.length,'prior median ms',before.toFixed(2),'new median ms',after.toFixed(2),'ratio',(after/before).toFixed(3));
 });
+
+
+test('study snapshot reuse requires a successful fresh export with exactly the same body',async()=>{
+  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport {currentStudyQuestions};').toString('base64'));
+  const row=(id,subject='国語',ex='解説',question='問題')=>[id,'1',subject,'中1','基本','単元','4択',question,'正答','誤答1','誤答2','誤答3','A',ex,'https://example.org'].join(',');
+  const old=HEADER+'\n'+row('j1')+'\n'+row('j2')+'\n'+row('m1','数学')+'\n';
+  const changed=HEADER+'\n'+row('j1','国語','解説','改訂')+'\n'+row('m1','数学')+'\n';
+  const broken=changed+row('bad','数学','')+'\n';
+  const first=api.currentStudyQuestions(old);
+  assert.strictEqual(api.currentStudyQuestions(old),first);
+  const second=api.currentStudyQuestions(changed);
+  assert.notStrictEqual(second,first);assert.deepEqual(second.map(q=>q.id),['j1','m1']);assert.equal(second[0].q,'改訂');
+  assert.throws(()=>api.currentStudyQuestions(broken),/Bad public answer/);
+  assert.notStrictEqual(api.currentStudyQuestions(changed),second,'invalid fresh input clears cached snapshot');
+  assert.throws(()=>api.currentStudyQuestions('x'.repeat(4*1024*1024+1)),/Public data too large/);
+  const path='/study.html?subject='+encodeURIComponent('国語')+'&from=configure&count=5';
+  let calls=0;
+  const request=async(body,status=200)=>{
+    const prior=globalThis.fetch;
+    globalThis.fetch=async()=>{calls++;return new Response(body,{status})};
+    try{return await api.default.fetch(new Request('https://study.example'+path),env)}
+    finally{globalThis.fetch=prior}
+  };
+  const ids=async res=>{assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');return JSON.parse((await res.text()).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]).map(q=>[q.id,q.q])};
+  assert.deepEqual(await ids(await request(old)),[['j1','問題'],['j2','問題']]);
+  assert.deepEqual(await ids(await request(old)),[['j1','問題'],['j2','問題']]);
+  assert.deepEqual(await ids(await request(changed)),[['j1','改訂']]);
+  assert.equal((await request(broken)).status,503,'invalid unrelated row must fail closed even on warm isolate');
+  assert.equal((await request('unavailable',503)).status,503,'no stale fallback when upstream fails');
+  assert.equal((await request('x'.repeat(4*1024*1024+1))).status,503);
+  assert.deepEqual(await ids(await request(changed)),[['j1','改訂']]);
+  assert.equal(calls,7,'every request performs a fresh upstream fetch');
+});
