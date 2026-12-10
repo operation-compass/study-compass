@@ -254,6 +254,7 @@ let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",su
 // BEGIN CATALOG MODEL
 const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
 function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.major}
+function publicUnitLabel(subject,unit){return subject==="国語"&&unit==="過去問実出題漢字"?"入試漢字・過去問参考演習":unit}
 function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.subject==="国語"?(q.display_minor||q.minor):q.minor}
 function chapterEntries(minors,major){const order=socialChapterOrder[major]||[];return Object.entries(minors||{}).sort((a,b)=>(order.includes(a[0])?order.indexOf(a[0]):999)-(order.includes(b[0])?order.indexOf(b[0]):999)||a[0].localeCompare(b[0],"ja"))}
 function buildCatalog(payload){
@@ -424,7 +425,7 @@ function renderRange(){
     const block=document.createElement("div");block.className="range-node";
     const row=document.createElement("div");row.className="range-row";
     const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";
-    const name=document.createElement("span");name.className="range-name";name.textContent=node.path[node.path.length-1];
+    const name=document.createElement("span");name.className="range-name";name.textContent=publicUnitLabel(subject,node.path[node.path.length-1]);
     label.append(input,name);row.append(label);
     const count=document.createElement("span");count.className="range-count";count.textContent=node.count+"問";row.append(count);
     const keys=leafNodes([node]).map(l=>selectionKey(l.path));
@@ -597,7 +598,7 @@ function render(){
   const list=Object.entries(weak).filter(([,s])=>s.total>=5&&s.correct<s.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total||b[1].total-a[1].total).slice(0,5);
   const node=byId("weak-units");node.replaceChildren();
   if(!list.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":"5問以上回答し、間違いが残っている単元はありません。";node.append(li)}
-  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:{})}).toString();a.textContent=k+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",k+"の間違えた問題を復習");li.append(a);node.append(li)}
+  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:{})}).toString();const label=[s,major,publicUnitLabel(s,minor)].join(" / ");a.textContent=label+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",label+"の間違えた問題を復習");li.append(a);node.append(li)}
 }
 byId("reset-learning").addEventListener("click",()=>{
   if(!window.confirm("この端末の全5教科の一問一答の解答履歴・正答率・学習進捗をリセットします。チェックした問題は残ります。元に戻せません。実行しますか？"))return;
