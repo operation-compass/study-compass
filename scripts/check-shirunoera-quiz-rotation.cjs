@@ -72,7 +72,7 @@ for(let i=0;i<20;i++){
 const allMastered=saved(jpPool.map(q=>[q.id,true]));
 assert(run(jpPool,5,allMastered,true).includes(basic));
 assert(run(jpPool,5,'broken json',true).includes(basic));
-assert(!run(jpPool,10,null,true).includes(basic),'ten-question selection unchanged');
+assert(!run(jpPool,10,null,false).includes(basic),'ten-question review selection unchanged');
 assert(!run(jpPool,4,null,true).includes(basic),'non-five selection unchanged');
 assert(!run(highs,5,null,true).some(q=>q.priority===1),'no invented candidates');
 assert.equal(run(highs.slice(0,3),5,null,true).length,3);
@@ -85,10 +85,10 @@ console.log('PASS Japanese normal five-question basic minimum, history balance a
 // The fixed reading-set order is deterministic and preserves both 30-ID sets.
 const fixedMap=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
 const fixedPriority=JSON.parse(worker.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
-const balanceStart=worker.indexOf('  function balanceFixedReadingSet(');
+const balanceStart=worker.indexOf('  function balanceFiveQuestionBlocks(');
 assert(balanceStart>=0&&balanceStart<start);
 const balanceSource=worker.slice(balanceStart,start);
-const balance=items=>vm.runInNewContext(balanceSource+';balanceFixedReadingSet(items)',{items},{timeout:1000});
+const balance=items=>vm.runInNewContext(balanceSource+';balanceFiveQuestionBlocks(items)',{items},{timeout:1000});
 for(const [name,ids] of Object.entries(fixedMap)){
   const items=ids.map(id=>({id,priority:fixedPriority[id]}));
   const snapshot=JSON.stringify(items),ordered=balance(items);
@@ -105,3 +105,46 @@ assert.equal(new Set(low.map(q=>q.id)).size,30);
 assert.equal(Array.from({length:6},(_,i)=>low.slice(i*5,i*5+5).some(q=>q.priority===1)).filter(Boolean).length,2);
 assert.equal(balance([]).length,0);
 console.log('PASS both fixed Japanese reading sets: 12 basic blocks, exact membership and stable order');
+
+
+// Test every audited Japanese unit's actual question/basic counts without re-reading Sheets.
+// These fixtures deliberately exercise both sufficient and insufficient candidate pools.
+const unitProfiles=[[60,18],[35,12],[30,11],[40,12],[35,3],[35,2],[35,11],[40,16],[40,7],[40,10],[30,2],[35,1],[50,14],[45,8],[40,18],[35,17],[40,9],[35,16],[30,9],[30,1],[35,9],[50,17],[30,13],[30,10],[35,6],[30,1],[35,6],[30,1],[30,14],[30,1],[40,3],[35,13],[30,5],[40,6],[30,1],[30,1]];
+assert.equal(unitProfiles.length,36);
+assert.equal(unitProfiles.reduce((n,p)=>n+p[0],0),1300);
+assert.equal(unitProfiles.reduce((n,p)=>n+p[1],0),304);
+let sessions=0,full=0,partial=0;
+for(const [n,b] of unitProfiles){
+  const rows=Array.from({length:n},(_,i)=>jp('unit-'+i,i<b?1:i%3===0?2:3));
+  for(const limit of [10,20]){
+    const wanted=Math.min(limit/5,b);
+    const histories=[null,saved(rows.map(q=>[q.id,true])),saved(rows.map(q=>[q.id,false])),saved(rows.filter(q=>q.priority===1).map(q=>[q.id,true])),saved(rows.filter((q,i)=>i%3!==1).map((q,i)=>[q.id,i%2===0]))];
+    for(const history of histories)for(let i=0;i<5;i++){
+      const picked=run(rows,limit,history,true);
+      assert.equal(picked.length,limit);
+      assert.equal(new Set(picked.map(q=>q.id)).size,limit);
+      assert(picked.every(q=>rows.includes(q)));
+      const ordered=balance(picked);
+      let covered=0;
+      for(let at=0;at<limit;at+=5){const block=ordered.slice(at,at+5);assert.equal(block.length,5);if(block.some(q=>q.priority===1))covered++}
+      assert.equal(covered,wanted);
+      sessions++;if(covered===limit/5)full++;else partial++;
+    }
+  }
+}
+assert.equal(sessions,1800);
+assert.equal(full,1350);
+assert.equal(partial,450);
+for(const limit of [10,20]){
+  const rows=Array.from({length:30},(_,i)=>jp('history-'+i,i<4?1:3));
+  const history=saved(rows.filter((q,i)=>i<12).map(q=>[q.id,false]));
+  for(let i=0;i<20;i++){
+    const picked=run(rows,limit,history,true);
+    assert.equal(picked.filter(q=>Number(q.id.slice(8))<12).length,Math.ceil(limit/3),'preserve error slots when same-group basics exist');
+    assert.equal(balance(picked).filter(q=>q.priority===1).length,limit/5);
+  }
+}
+assert(!run(jpPool,10,null,false).some(q=>q.priority===1));
+assert(!run(jpPool.map(q=>({...q,subject:'英語'})),10,null,true).some(q=>q.priority===1));
+assert.equal(run(highs,10,null,true).length,10);
+console.log('PASS Japanese ten/twenty basic-block policy',sessions,'sessions',full,'full',partial,'candidate-limited');
