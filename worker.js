@@ -7,25 +7,36 @@ const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
 
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
-  const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
-  // Scan runs of ordinary characters instead of concatenating one UTF-16 unit at a time.
-  const tokens = /[^",\r\n]+|["\r\n,]/g;
-  let match;
-  while ((match = tokens.exec(csv)) !== null) {
-    const c = match[0], i = match.index;
+  const rows = []; let row = [], cell = "", quoted = false, hasEmptyRecord = false;
+  // Skip ordinary text and scan only structural delimiters. Inside quoted cells,
+  // commas and newlines are data, so jump straight to the next quote.
+  const delimiters = /[",\r\n]/g;
+  let pos = 0;
+  while (pos < csv.length) {
     if (quoted) {
-      if (c === '"' && csv[i + 1] === '"') { cell += '"'; tokens.lastIndex++; }
-      else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') {
+      const end = csv.indexOf('"', pos);
+      if (end < 0) throw Error("Unclosed CSV quote");
+      cell += csv.slice(pos, end);
+      if (csv[end + 1] === '"') { cell += '"'; pos = end + 2; }
+      else { quoted = false; pos = end + 1; }
+      continue;
+    }
+    delimiters.lastIndex = pos;
+    const match = delimiters.exec(csv);
+    if (!match) { cell += csv.slice(pos); pos = csv.length; break; }
+    const i = match.index, c = match[0];
+    if (i > pos) cell += csv.slice(pos, i);
+    pos = i + 1;
+    if (c === '"') {
       if (cell) throw Error("Invalid CSV quote");
       quoted = true;
     } else if (c === ",") { row.push(cell); cell = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && csv[i + 1] === "\n") tokens.lastIndex++;
-      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
-      row.length = 0; cell = "";
-    } else cell += c;
+    else {
+      if (c === "\r" && csv[pos] === "\n") pos++;
+      row.push(cell);
+      if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
+      row = []; cell = "";
+    }
   }
   if (quoted) throw Error("Unclosed CSV quote");
   row.push(cell); if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
@@ -59,7 +70,10 @@ function parsePublicCsv(csv) {
     const key = q.correct_answer.trim().toUpperCase();
     const at = ["A","B","C","D"].indexOf(key);
     const answer = at >= 0 ? options[at] : q.correct_answer;
-    if (options.some(x=>!x || !x.trim()) || new Set(options.map(x=>x.trim())).size !== 4 || options.filter(x=>x.trim()===answer.trim()).length !== 1 || !q.source_url.trim() || !q.explanation.trim() || q.question_type !== "4択") throw Error("Bad public answer or missing audit fields");
+    // Trim each choice once; retain the original strict uniqueness and answer checks.
+    const a=options[0].trim(),b=options[1].trim(),c=options[2].trim(),d=options[3].trim(),correct=answer.trim();
+    if (!a||!b||!c||!d||a===b||a===c||a===d||b===c||b===d||c===d||
+        (correct!==a&&correct!==b&&correct!==c&&correct!==d)||!q.source_url.trim()||!q.explanation.trim()||q.question_type!=="4択") throw Error("Bad public answer or missing audit fields");
     // Grade ranges are valid in the publication schema. Do not infer a period from a range.
     const history = q.subject === "社会" && q.unit_major === "歴史";
     const rangeGrade = q.grade === "中1〜中3";
