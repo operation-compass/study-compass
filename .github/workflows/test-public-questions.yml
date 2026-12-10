@@ -229,7 +229,7 @@ jobs:
 
   verify-home-study-guide-preview:
     needs: [verify-public-feed, verify-google-csv-access]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202') || (github.event.pull_request.number == 150 && github.head_ref == 'feature/jpn-guide-quick-five-20261210'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -271,6 +271,7 @@ jobs:
           fi
           case "$GITHUB_HEAD_REF" in
             feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
+            feature/jpn-guide-quick-five-20261210) export PREVIEW_NAME=jpn-quick-five-pr150 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -297,6 +298,7 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify home banner and existing routes on isolated Preview
+        if: github.event.pull_request.number == 76
         shell: bash
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
@@ -334,6 +336,94 @@ jobs:
               }
             }finally{await browser.close()}
           })().catch(err=>{console.error(err);process.exit(1)});
+          NODE
+
+      - name: Verify quick five guide routes and previously deployed JPN-032
+        if: github.event.pull_request.number == 150
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/jpn-quick-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/jpn-quick-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides;
+          (async()=>{
+            const base=process.env.PREVIEW_URL;
+            assert.equal(base,'https://jpn-quick-five-pr150-shirunoera.occompass-info.workers.dev');
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            const fit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+            async function exercise(page,g){
+              await page.locator('#question').waitFor({state:'visible'});
+              assert.match(await page.locator('#progress').innerText(),/^1\s*\/\s*5/);
+              const first=await page.locator('#question').innerText();
+              for(let i=1;i<=5;i++){
+                const data=await page.evaluate(()=>({id:selected[current].id,answer:selected[current].answer,subject:selected[current].subject,path:selected[current].subject==='国語'?[selected[current].display_major||selected[current].field_name,selected[current].display_minor||selected[current].topic_name]:[selected[current].field_name,selected[current].topic_name]}));
+                assert.equal(data.subject,g.subject);assert.deepEqual(data.path,g.path);
+                assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
+                if(i===1){
+                  const buttons=page.locator('#choices button');
+                  const values=await buttons.evaluateAll(b=>b.map(x=>x.dataset.value));
+                  const wrong=values.findIndex(x=>x!==data.answer);assert(wrong>=0);
+                  await buttons.nth(wrong).click();assert.match(await page.locator('#answer').innerText(),/不正解/);
+                }else await page.locator('#skip-question').click();
+                assert(await fit(page));await page.locator('#next').click();
+              }
+              await page.locator('#results').waitFor();
+              assert.match(await page.locator('#result-detail').innerText(),/間違い 1問/);
+              assert.match(await page.locator('#result-detail').innerText(),/スキップ 4問/);
+              await page.locator('#review-wrong').click();
+              assert.equal(await page.locator('#question').innerText(),first);
+              assert.match(await page.locator('#progress').innerText(),/^1\s*\/\s*1/);
+              assert(await fit(page));
+            }
+            try{
+              for(const id of ['JPN-005','JPN-001','JPN-017','JPN-020','MAT-001']){
+                const g=guides.find(x=>x.id===id);assert(g);
+                const page=await browser.newPage({viewport:{width:390,height:844}});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                const res=await page.goto(base+'/study-guides.html?id='+id,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);
+                const top=page.locator('#quick-practice a'),bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});
+                await top.waitFor();assert.equal(await top.getAttribute('href'),await bottom.getAttribute('href'));
+                const b=await top.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=391&&b.y+b.height<=844);
+                assert(await fit(page));
+                await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),top.click()]);
+                const p=new URL(page.url()).searchParams;
+                assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('count'),'5');
+                await exercise(page,g);assert.deepEqual(errors,[]);await page.close();
+                console.log('Quick five guide PASS',id,'390');
+              }
+              const prod='https://shirunoera.occompass-info.workers.dev';
+              const g=guides.find(x=>x.id==='JPN-032');
+              for(const route of ['home','guide']){
+                const page=await browser.newPage({viewport:{width:390,height:844}});
+                if(route==='home'){
+                  await page.goto(prod+'/high-school',{waitUntil:'domcontentloaded'});
+                  await page.locator('[data-subject="国語"]').click();
+                  await page.getByRole('button',{name:'漢字の単元を展開',exact:true}).click();
+                  const cb=page.getByRole('checkbox',{name:'入試漢字・過去問参考演習',exact:true});
+                  await cb.waitFor();assert.equal(await page.getByText('過去問実出題漢字',{exact:true}).count(),0);
+                  await page.locator('#range-none').click();await cb.check();
+                  assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+                  await page.locator('[data-n="5"]').click();
+                  await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),page.locator('#start').click()]);
+                }else{
+                  await page.goto(prod+'/study-guides.html?id=JPN-032',{waitUntil:'domcontentloaded'});
+                  await page.getByRole('heading',{name:'入試漢字・過去問参考演習',exact:true}).waitFor();
+                  const five=page.locator('#practice').getByRole('link',{name:'5問',exact:true});await five.waitFor();
+                  assert.match(await page.locator('#practice').innerText(),/公開問題 30問/);
+                  await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),five.click()]);
+                }
+                const p=new URL(page.url()).searchParams;
+                assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('count'),'5');assert.equal(p.get('classification'),'jp-v2');
+                await exercise(page,g);await page.close();
+                console.log('Production JPN-032 PASS',route,'390');
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
           NODE
 
   verify-editorial-cloudflare-preview:
