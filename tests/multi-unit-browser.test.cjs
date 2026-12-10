@@ -377,6 +377,44 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(!await page.evaluate(()=>selected.some(q=>q.id==='outside-five')));
   console.log('PASS Japanese basic minimum, review and full-range isolation at '+width+'px');
 
+  // Japanese 10/20: fill all possible distinct basic blocks and disclose shortages.
+  const longRows=[
+    ...Array.from({length:30},(_,i)=>({...q('long-rich-'+i,'国語','文法','品詞'),priority:i<4?1:3})),
+    ...Array.from({length:30},(_,i)=>({...q('long-short-'+i,'国語','文法','敬語・語法'),priority:i===0?1:3}))
+  ];
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(longRows)}));
+  for(const count of [10,20]){
+    for(const [unit,prefix,basicCount] of [['品詞','long-rich-',4],['敬語・語法','long-short-',1]]){
+      const url=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',range:JSON.stringify(['文法',unit]),count:String(count),mode:'normal'});
+      await page.goto('https://test.invalid/study.html?'+url);
+      const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+      assert.equal(picked.length,count);assert.equal(new Set(picked.map(q=>q.id)).size,count);assert(picked.every(q=>q.id.startsWith(prefix)));
+      let covered=0;
+      for(let i=0;i<count;i+=5)if(picked.slice(i,i+5).some(q=>q.p===1))covered++;
+      assert.equal(covered,Math.min(count/5,basicCount));
+      const note=page.locator('#basic-block-note');
+      if(covered<count/5){assert(await note.isVisible());assert.match(await note.innerText(),new RegExp(count/5+'組中'+covered+'組'))}
+      else assert(!(await note.isVisible()));
+      assert(await fit(),'long Japanese session overflow '+width);
+      if(width===390&&count===20&&basicCount===1){
+        await page.locator('#choices button').nth(1).click();
+        for(let i=0;i<count;i++){if(i>0)await page.locator('#skip-question').click();await page.locator('#next').click();}
+        await page.locator('#retry-all').click();
+        assert.deepEqual(await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),picked);
+        assert(await note.isVisible());
+        await page.locator('#choices button').nth(1).click();
+        for(let i=0;i<count;i++){if(i>0)await page.locator('#skip-question').click();await page.locator('#next').click();}
+        await page.locator('#review-wrong').click();
+        assert.equal(await page.evaluate(()=>selected.length),1);
+        assert(!(await note.isVisible()));
+      }
+      url.set('mode','wrong');
+      await page.goto('https://test.invalid/study.html?'+url);
+      assert(!(await page.locator('#basic-block-note').isVisible()));
+    }
+  }
+  console.log('PASS Japanese ten/twenty full and limited blocks, retry and review at '+width+'px');
+
   // Actual approved-only fixed reading-set delivery, block order and retry.
   const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
   const fixedIds=Object.values(fixedSets).flat();
