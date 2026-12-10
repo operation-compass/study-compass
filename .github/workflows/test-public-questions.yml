@@ -229,7 +229,7 @@ jobs:
 
   verify-home-study-guide-preview:
     needs: [verify-public-feed, verify-google-csv-access]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202') || (github.event.pull_request.number == 155 && github.head_ref == 'feature/jpn-ten-twenty-basic-20261211'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -271,6 +271,7 @@ jobs:
           fi
           case "$GITHUB_HEAD_REF" in
             feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
+            feature/jpn-ten-twenty-basic-20261211) export PREVIEW_NAME=jpn-ten-twenty-pr155 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -297,6 +298,7 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify home banner and existing routes on isolated Preview
+        if: github.event.pull_request.number == 76
         shell: bash
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
@@ -334,6 +336,145 @@ jobs:
               }
             }finally{await browser.close()}
           })().catch(err=>{console.error(err);process.exit(1)});
+          NODE
+
+      - name: Verify all 36 live Japanese units at ten and twenty and deployed fixed sets
+        if: github.event.pull_request.number == 155
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/jpn-long-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/jpn-long-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const source=fs.readFileSync('worker.js','utf8');
+          const expected=JSON.parse(source.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+          const sets=JSON.parse(source.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+          const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides.filter(g=>g.subject==='国語');
+          const preview=process.env.PREVIEW_URL,prod='https://shirunoera.occompass-info.workers.dev';
+          async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);return r.text()}
+          function catalog(csv){
+            const lines=csv.trimEnd().split(/\r?\n/);
+            assert.equal(lines.shift(),'id,subject,major,minor,display_chapter,display_section,priority');
+            const rows=new Map();
+            for(const line of lines){
+              const cells=[...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(m=>m[1].replaceAll('""','"'));
+              assert.equal(cells.length,7);assert(!rows.has(cells[0]));rows.set(cells[0],cells);
+            }
+            return rows;
+          }
+          async function openGuide(page,origin,id){
+            await new Promise(r=>setTimeout(r,2000));
+            const res=await page.goto(origin+'/study-guides.html?id='+id,{waitUntil:'domcontentloaded'});
+            assert.equal(res.status(),200,id+' guide HTTP '+res.status());
+          }
+          async function enter(page,link,label){
+            await link.waitFor();
+            const [res]=await Promise.all([
+              page.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==='/study.html'),
+              page.waitForURL(u=>u.pathname==='/study.html'),link.click()
+            ]);
+            console.log('Study HTTP',label,res.status());
+            if(res.status()!==200){
+              const body=await res.text().catch(()=>'');
+              throw Error(label+' HTTP '+res.status()+' edge code '+(body.match(/\b(?:1102|1015|1101|1020)\b/)?.[0]||'none'));
+            }
+            await page.locator('#question').waitFor({state:'visible',timeout:12000});
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          }
+          const selectedRows=page=>page.evaluate(()=>selected.map(q=>({id:q.id,priority:q.priority,subject:q.subject,path:[q.display_major||q.field_name,q.display_minor||q.topic_name]})));
+          const covered=rows=>Array.from({length:rows.length/5},(_,i)=>rows.slice(i*5,i*5+5).some(q=>q.priority===1)).filter(Boolean).length;
+          async function finish(page,n){
+            const wrong=await page.evaluate(()=>selected[current].options.findIndex(x=>x!==selected[current].answer));
+            assert(wrong>=0);await page.locator('#choices button').nth(wrong).click();
+            assert.match(await page.locator('#answer').innerText(),/不正解/);
+            for(let i=0;i<n;i++){
+              if(i>0)await page.locator('#skip-question').click();
+              await page.locator('#next').click();
+            }
+            assert.match(await page.locator('#result-detail').innerText(),new RegExp('間違い 1問.*スキップ '+(n-1)+'問','s'));
+          }
+          (async()=>{
+            assert.equal(preview,'https://jpn-ten-twenty-pr155-shirunoera.occompass-info.workers.dev');
+            assert.equal(guides.length,36);assert.equal(Object.keys(expected).length,1300);
+            const [raw,a,b]=await Promise.all([read(prod+'/api/questions.csv'),read(prod+'/api/question-catalog.csv'),read(preview+'/api/question-catalog.csv')]);
+            assert.equal(raw.split(/\r?\n/,1)[0].replace(/^\uFEFF/,''),'question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url');
+            assert.equal(a,b,'public catalog changed between production and preview');
+            const publicRows=catalog(a),jpn=[...publicRows.values()].filter(q=>q[1]==='国語');
+            assert.equal(jpn.length,1300);for(const q of jpn)assert.equal(Number(q[6]),expected[q[0]],q[0]);
+            console.log('Public catalog unchanged PASS',publicRows.size);
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              for(const [setId,ids] of Object.entries(sets)){
+                await openGuide(page,prod,'JPN-033');
+                const n=setId.endsWith('-1')?1:2;
+                await enter(page,page.locator('#practice').getByRole('link',{name:'セット'+n+'（30問）',exact:true}),'production '+setId);
+                const rows=await selectedRows(page);
+                assert.deepEqual(rows.map(q=>q.id).sort(),ids.slice().sort());assert.equal(covered(rows),6);
+                assert(rows.every(q=>q.priority===expected[q.id]&&q.subject==='国語'));
+                await finish(page,30);
+                await page.locator('#retry-all').click();assert.deepEqual(await selectedRows(page),rows);
+                await finish(page,30);
+                await page.locator('#review-wrong').click();assert.deepEqual((await selectedRows(page)).map(q=>q.id),[rows[0].id]);
+                console.log('Production fixed reading PASS',setId,'30 IDs 6 blocks retry and review');
+              }
+              let full=0,partial=0,total=0,scenarios=0;
+              const ordered=[guides.find(g=>g.id==='JPN-018'),...guides.filter(g=>g.id!=='JPN-018')];
+              for(const g of ordered){
+                const pool=jpn.filter(q=>q[4]===g.path[0]&&q[5]===g.path[1]);
+                assert(pool.length>=30);const basic=pool.filter(q=>Number(q[6])===1).length;
+                assert(basic>=1);
+                for(const n of [10,20]){
+                  await openGuide(page,preview,g.id);
+                  await enter(page,page.locator('#practice').getByRole('link',{name:n+'問',exact:true}),g.id+' '+n);
+                  const rows=await selectedRows(page),wanted=Math.min(n/5,basic),ids=new Set(pool.map(q=>q[0]));
+                  const verify=items=>{
+                    assert.equal(items.length,n);assert.equal(new Set(items.map(q=>q.id)).size,n);
+                    assert(items.every(q=>ids.has(q.id)&&q.priority===expected[q.id]&&q.subject==='国語'));
+                    assert.equal(covered(items),wanted);
+                  };
+                  verify(rows);const note=page.locator('#basic-block-note');
+                  if(wanted<n/5){assert(await note.isVisible());assert.match(await note.innerText(),new RegExp(n/5+'組中'+wanted+'組'));partial++}
+                  else{assert(!(await note.isVisible()));full++}
+                  const trials=await page.evaluate(({path,n})=>{
+                    const pool=questions.filter(q=>q.subject==='国語'&&(q.display_major||q.field_name)===path[0]&&(q.display_minor||q.topic_name)===path[1]);
+                    const previous=localStorage.getItem('shirunoera.learning.v1'),result=[];
+                    try{
+                      for(const kind of ['fresh','allCorrect','allWrong','basicMastered','mixed']){
+                        const answers={};
+                        for(const [i,q] of pool.entries()){
+                          if(kind==='allCorrect'||(kind==='basicMastered'&&q.priority===1))answers[q.id]={correct:true};
+                          if(kind==='allWrong')answers[q.id]={correct:false};
+                          if(kind==='mixed'&&i%3!==1)answers[q.id]={correct:i%2===0};
+                        }
+                        localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers}));
+                        for(let i=0;i<3;i++)result.push(balanceFiveQuestionBlocks(selectQuizQuestions(pool,n,true)).map(q=>({id:q.id,priority:q.priority,subject:q.subject})));
+                      }
+                    }finally{if(previous===null)localStorage.removeItem('shirunoera.learning.v1');else localStorage.setItem('shirunoera.learning.v1',previous)}
+                    return result;
+                  },{path:g.path,n});
+                  assert.equal(trials.length,15);for(const trial of trials)verify(trial);
+                  scenarios+=1+trials.length;total++;
+                  if((g.id==='JPN-003'||g.id==='JPN-001')&&n===20){
+                    await finish(page,n);await page.locator('#retry-all').click();assert.deepEqual(await selectedRows(page),rows);
+                    assert.equal(await note.isVisible(),wanted<n/5);
+                    await finish(page,n);await page.locator('#review-wrong').click();
+                    assert.deepEqual((await selectedRows(page)).map(q=>q.id),[rows[0].id]);assert(!(await note.isVisible()));
+                    console.log('Long session completion PASS',g.id,n);
+                  }
+                  assert.deepEqual(errors,[]);
+                  console.log('Japanese long unit PASS',g.id,n,'basic',basic,'covered',wanted,'of',n/5,'16 selections');
+                }
+              }
+              assert.equal(total,72);assert.equal(full,54);assert.equal(partial,18);assert.equal(scenarios,1152);
+              console.log('All 36 Japanese units PASS 72 live routes 1152 selections 54 full 18 candidate-limited');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
           NODE
 
   verify-editorial-cloudflare-preview:
