@@ -2011,6 +2011,7 @@ function modeMatch(q,mode,data){
   const groups=[...new Set(questions.map(q=>q.subject))].sort((a,b)=>{const x=subjectOrder.indexOf(a),y=subjectOrder.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
   function clear(node){node.replaceChildren()}
   function makeButton(label,callback){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=callback;return b}
+  function publicUnitLabel(subject,unit){return subject==="国語"&&unit==="過去問実出題漢字"?"入試漢字・過去問参考演習":unit}
   function chooseSubject(subject){el("units").hidden=false;el("unit-title").textContent=subject+"｜単元を選ぶ";
     const container=el("unit-buttons");clear(container);
     const subset=questions.filter(q=>q.subject===subject);
@@ -2024,7 +2025,7 @@ function modeMatch(q,mode,data){
       const groups=new Map();
       for(const q of subset){const key=JSON.stringify([q.display_major||q.field_name,q.display_minor||q.topic_name]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(q)}
       container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
-      for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).join(" / ")+"（"+list.length+"問）",()=>begin(list)));
+      for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).map((part,i)=>i===1?publicUnitLabel(subject,part):part).join(" / ")+"（"+list.length+"問）",()=>begin(list)));
       return;
     }
     const units=[...new Set(subset.map(q=>q.topic_name||q.unit||"総合"))];
@@ -2094,7 +2095,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   el("review-wrong").onclick=()=>{const wrongIds=new Set(sessionAnswers.filter(x=>!x.correct).map(x=>x.id));begin(selected.filter(q=>wrongIds.has(q.id)))};
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase);
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.display_major||q.field_name)+" / "+(q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";el("question").textContent=q.q;el("question-priority").textContent=q.priority?"重要度 "+"★".repeat(q.priority):"重要度 未評価";
+  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";el("question").textContent=q.q;el("question-priority").textContent=q.priority?"重要度 "+"★".repeat(q.priority):"重要度 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     q.options.forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct)score++;sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
