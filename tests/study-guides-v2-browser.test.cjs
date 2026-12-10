@@ -6,6 +6,9 @@ const home=fs.readFileSync('home-v2.html','utf8');
 const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const origin='https://test.invalid';
 const rows=source.guides;
+const quickEligible=g=>g.subject==='国語'||g.id==='MAT-001';
+const quickGuide=rows.find(g=>g.id==='JPN-001');
+assert(quickGuide);
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
 const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id==='JPN-033'?60:g.id==='JPN-032'?30:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
 (async()=>{
@@ -62,7 +65,15 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
-    assert.equal(await quiz().count(),g.id==='JPN-033'?5:4);
+    assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
+    const top=page.locator('#quick-practice a');
+    assert.equal(await top.count(),quickEligible(g)?1:0);
+    if(quickEligible(g)){
+     const bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});
+     assert.equal(await top.getAttribute('href'),await bottom.getAttribute('href'));
+     assert.equal(await top.innerText(),(g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1))+'を5問解く');
+     const b=await top.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=width+1&&b.y+b.height<=850,'quick entry fit '+g.id+' '+width);
+    }
     if(g.id==='JPN-033'){const links=await quiz().evaluateAll(a=>a.map(x=>new URL(x.href).searchParams.get('practice_set')).filter(Boolean));assert.deepEqual(links,['JPN-READ-SET-1','JPN-READ-SET-2']);}
     for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
      const p=new URL(href).searchParams;
@@ -76,28 +87,38 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     const box=await first.locator('summary').boundingBox();assert(box&&box.height>=44);
    }
    assert.equal(catalogRequests-before,1,'one validated catalog per tab within TTL');
-   await page.goto(url(rows[0]));await ready();await drillReady();
+   await page.goto(url(quickGuide));await ready();await drillReady();
    const cached=page.getByRole('button',{name:'最新の問題数を取得'});
    assert(await cached.isVisible());
-   feedStatus=503;await cached.click();await drillReady();
+   let releaseRefresh;hold=new Promise(resolve=>{releaseRefresh=resolve});
+   feedStatus=503;await cached.click();assert.equal(await quiz().count(),0,'no stale quick or bottom link while refreshing');
+   releaseRefresh();hold=null;await drillReady();
    assert.equal(await quiz().count(),0,'forced refresh cannot use stale count');
-   feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),4);
+   feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),5);
    await page.evaluate(()=>{const k='shirunoera.guide-counts.v2',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
    const expiredBefore=catalogRequests;await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(catalogRequests,expiredBefore+1);
    await clearCache();
    let release;hold=new Promise(resolve=>{release=resolve});
-   await page.goto(url(rows[0]),{waitUntil:'domcontentloaded'});await ready();
+   await page.goto(url(quickGuide),{waitUntil:'domcontentloaded'});await ready();
    assert(await page.locator('#basics').isVisible());assert.equal(await quiz().count(),0);
-   release();hold=null;await drillReady();
+   release();hold=null;await drillReady();assert.equal(await page.locator('#quick-practice a').count(),1);
+   for(const count of [4,5]){
+    await clearCache();feedStatus=200;feed={schema:1,questions:catalog.questions.filter(q=>q.subject===quickGuide.subject&&q.display_major===quickGuide.path[0]&&q.display_minor===quickGuide.path[1]).slice(0,count)};
+    const requests=catalogRequests;await page.goto(url(quickGuide));await ready();await drillReady();
+    assert.equal(catalogRequests,requests+1,'one request for both entries');
+    assert.equal(await page.locator('#quick-practice a').count(),count===5?1:0);
+    assert.equal(await page.locator('#practice').getByRole('link',{name:'5問',exact:true}).count(),count===5?1:0);
+    if(count===5){await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),page.locator('#quick-practice a').click()]);const p=new URL(page.url()).searchParams;assert.equal(p.get('range'),JSON.stringify(quickGuide.path));assert.equal(p.get('count'),'5');}
+   }
    for(const status of [503,200]){
     await clearCache();feedStatus=status;feed={schema:1,questions:[]};
-    await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(await quiz().count(),0);
+    await page.goto(url(quickGuide));await ready();await drillReady();assert.equal(await quiz().count(),0);
    }
    await clearCache();feedStatus=503;feed=catalog;
-   await page.goto(url(rows[0]));await ready();await drillReady();
+   await page.goto(url(quickGuide));await ready();await drillReady();
    assert.equal(await quiz().count(),0);
    const retry=page.getByRole('button',{name:'問題数を再取得'});assert(await retry.isVisible());
-   feedStatus=200;await retry.click();await drillReady();assert.equal(await quiz().count(),4);
+   feedStatus=200;await retry.click();await drillReady();assert.equal(await quiz().count(),5);
    assert.equal(await retry.count(),0);
    await page.goto(origin+'/study-guides.html?id=unknown');await ready();assert.equal(await quiz().count(),0);
    dataStatus=503;await page.goto(origin+'/study-guides.html');await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);

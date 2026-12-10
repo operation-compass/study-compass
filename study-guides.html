@@ -343,13 +343,14 @@ function index(rows){
  if(!subset.length){block.append(el("p",s==="社会"?"歴史の既存解説をご利用ください。":"この教科の解説は準備中です。","small"));root.append(block);continue}
  const grid=el("div",undefined,"guide-unit-list");for(const g of subset){const c=el("article",undefined,"panel");c.append(el("p",g.path.slice(0,-1).join(" / "),"small"),el("h3",guideLabel(g)),el("p",g.title),link("単元解説を開く",guideUrl(g)));grid.append(c)}block.append(grid);root.append(block)}
 }
-async function drill(g,root){
+async function drill(g,root,quick){
  const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
  async function refresh(force=false){
-  status.textContent="公開問題数を確認中です。";actions.replaceChildren();
+  status.textContent="公開問題数を確認中です。";actions.replaceChildren();if(quick)quick.replaceChildren();
   try{
    const {count:n,cached}=await getGuideCount(g,force);
    status.textContent=(n?"公開問題 "+n+"問":"この単元の公開問題を確認できませんでした。")+(cached?"（直近1分以内の取得結果）":"");
+   if(quick&&n>=5)quick.append(link(guideLabel(g)+"を5問解く",quizUrl(g,5),"button"));
    if(n){const links=el("div",undefined,"guide-links");for(const count of [5,10,20])if(n>=count)links.append(link(count+"問",quizUrl(g,count)));if(g.id==="JPN-033"){if(n===60){for(const i of [1,2])links.append(link("セット"+i+"（30問）",quizUrl(g,"all")+"&practice_set=JPN-READ-SET-"+i))}else{actions.append(el("p","固定30問セットは公開問題の再確認後に利用できます。","small"))}}else{links.append(link("ALL（"+n+"問）",quizUrl(g,"all")))}actions.append(links)}
    if(cached){const update=el("button","最新の問題数を取得","button secondary");update.type="button";update.onclick=()=>refresh(true);actions.append(update)}
   }catch{
@@ -361,10 +362,12 @@ async function drill(g,root){
 }
 function detail(g){
  $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path.slice(0,-1),guideLabel(g)].join(" / ");document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
+ const quick=g.subject==="国語"||g.id==="MAT-001"?el("div"):null;
+ if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
  const root=$("content");root.append(link("← 解説一覧","/study-guides.html","back-link"));const nav=el("nav",undefined,"section-nav");nav.setAttribute("aria-label","ページ内の目次");for(const [label,id] of [["基礎知識","basics"],["例題","examples"],["確認問題","drill"]])nav.append(link(label,"#"+id,""));root.append(nav);
  const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms)dl.append(el("dt",term),el("dd",meaning));const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
  const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{examples.append(el("h3","例題"+(i+1)+"｜"+label),el("p",q),el("p",a))});root.append(examples);
- const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root);
+ const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root,quick);
 }
 async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("既存の歴史解説へ","/lessons.html"),link("高校入試へ","/high-school"))}}
 init();
