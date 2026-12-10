@@ -345,6 +345,38 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.match(await page.locator('#progress').innerText(),/1 \/ 3/);
   assert(await fit(),'Japanese v2 horizontal overflow at '+width);
 
+  // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
+  const basicFiveRows=[
+    {...q('basic-five','国語','文法','品詞'),priority:1},
+    ...Array.from({length:8},(_,i)=>({...q('high-five-'+i,'国語','文法','品詞'),priority:3})),
+    {...q('outside-five','国語','文法','敬語・語法'),priority:1}
+  ];
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(basicFiveRows)}));
+  const fiveUrl=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',range:JSON.stringify(['文法','品詞']),count:'5',mode:'normal'});
+  await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:{'high-five-0':{correct:false},'high-five-1':{correct:false},'high-five-2':{correct:false},'high-five-3':{correct:false}}})));
+  await page.goto('https://test.invalid/study.html?'+fiveUrl);
+  const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,priority:q.priority})));
+  assert.equal(picked.length,5);assert.equal(new Set(picked.map(q=>q.id)).size,5);
+  assert.equal(picked.filter(q=>q.priority===1).length,1);
+  assert(picked.some(q=>q.id==='basic-five'));assert(!picked.some(q=>q.id==='outside-five'));
+  assert.equal(picked.filter(q=>/^high-five-[0-3]$/.test(q.id)).length,2);
+  assert(await fit(),'basic five overflow '+width);
+  const retryIds=picked.map(q=>q.id);
+  for(let i=0;i<5;i++){
+    await page.locator('#skip-question').click();await page.locator('#next').click();
+  }
+  assert.match(await page.locator('#result-detail').innerText(),/スキップ 5問/);
+  await page.locator('#retry-all').click();
+  assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),retryIds);
+  fiveUrl.set('mode','wrong');
+  await page.goto('https://test.invalid/study.html?'+fiveUrl);
+  assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),['high-five-0','high-five-1','high-five-2','high-five-3']);
+  fiveUrl.set('mode','normal');fiveUrl.set('count','all');
+  await page.goto('https://test.invalid/study.html?'+fiveUrl);
+  assert.equal(await page.evaluate(()=>selected.length),9);
+  assert(!await page.evaluate(()=>selected.some(q=>q.id==='outside-five')));
+  console.log('PASS Japanese basic minimum, review and full-range isolation at '+width+'px');
+
   // Exercise the actual scoped Worker route, not pre-rendered HTML.
   const scopeHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
   const scopedRow=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',');
