@@ -3414,7 +3414,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   if(!groups.length){el("empty").hidden=false}
   for(const subject of groups){const count=questions.filter(q=>q.subject===subject).length;el("subjects").appendChild(makeButton(subject+"（"+count+"問）",()=>chooseSubject(subject)))}
   // Mix new questions with recent mistakes; avoid always serving the first ten rows.
-  function selectQuizQuestions(pool,limit){
+  function selectQuizQuestions(pool,limit,ensureBasic=false){
     let history={};
     try{
       const raw=localStorage.getItem("shirunoera.learning.v1");
@@ -3439,6 +3439,22 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
       chosen.push((preferred.length?preferred:alternative).pop());
     }
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
+    // A normal five-question Japanese session reserves one basic question, if available.
+    // Start with the existing history-aware selection; replace at most one item.
+    if(ensureBasic&&limit===5&&chosen.length===5&&pool.every(q=>q.subject==="国語")&&!chosen.some(q=>q.priority===1)){
+      const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
+      const candidates=[incorrect,unseen,previouslyCorrect].map(group=>group.find(q=>q.priority===1)).filter(Boolean);
+      const basic=candidates.find(q=>chosen.some(x=>groupOf(x)===groupOf(q)))||candidates[0];
+      if(basic){
+        const counts=[0,0,0];
+        for(const q of chosen)counts[groupOf(q)]++;
+        const replaceOrder=chosen.map((q,i)=>({q,i,group:groupOf(q)})).sort((a,b)=>
+          Number(b.group===groupOf(basic))-Number(a.group===groupOf(basic))||
+          Number(b.group===2)-Number(a.group===2)||
+          counts[b.group]-counts[a.group]||rank(a.q)-rank(b.q)||b.i-a.i);
+        chosen[replaceOrder[0].i]=basic;
+      }
+    }
     return shuffle(chosen).sort((a,b)=>rank(b)-rank(a));
   }
 
@@ -3459,7 +3475,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const mode=params.get("mode")||"normal",data=modeData(mode);
     const pool=questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
-    if(limit>0)begin(count==="all"?pool:selectQuizQuestions(pool,limit));
+    if(limit>0)begin(count==="all"?pool:selectQuizQuestions(pool,limit,requested==="国語"&&mode==="normal"&&count==="5"&&!params.has("practice_set")));
     else if(params.has("mode")||params.has("range")){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
   }
   </script></body></html>`;
