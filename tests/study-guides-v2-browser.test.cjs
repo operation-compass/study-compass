@@ -22,6 +22,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(u.hostname==='fonts.googleapis.com')return route.fulfill({contentType:'text/css',body:'/* fallback font */'});
     if(u.origin!==origin)return route.abort();
     if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+    if(u.pathname==='/study.html')return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Mock study route</title>'});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
     if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
     if(u.pathname==='/api/question-catalog.json'){catalogRequests++;if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
