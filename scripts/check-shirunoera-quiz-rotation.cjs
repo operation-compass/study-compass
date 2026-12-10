@@ -80,3 +80,28 @@ const math=jpPool.map(q=>({...q,subject:'数学'}));
 assert(!run(math,5,null,true).some(q=>q.priority===1),'other subjects unchanged');
 assert.equal(JSON.stringify(jpPool),snapshot,'selection never mutates question records');
 console.log('PASS Japanese normal five-question basic minimum, history balance and exclusions');
+
+
+// The fixed reading-set order is deterministic and preserves both 30-ID sets.
+const fixedMap=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+const fixedPriority=JSON.parse(worker.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+const balanceStart=worker.indexOf('  function balanceFixedReadingSet(');
+assert(balanceStart>=0&&balanceStart<start);
+const balanceSource=worker.slice(balanceStart,start);
+const balance=items=>vm.runInNewContext(balanceSource+';balanceFixedReadingSet(items)',{items},{timeout:1000});
+for(const [name,ids] of Object.entries(fixedMap)){
+  const items=ids.map(id=>({id,priority:fixedPriority[id]}));
+  const snapshot=JSON.stringify(items),ordered=balance(items);
+  assert.equal(ordered.length,30,name);
+  assert.deepEqual(Array.from(ordered,q=>q.id).sort(),ids.slice().sort(),name);
+  assert.equal(new Set(ordered.map(q=>q.id)).size,30,name);
+  for(let i=0;i<30;i+=5)assert(ordered.slice(i,i+5).some(q=>q.priority===1),name+' basic block '+i);
+  assert.equal(JSON.stringify(balance(items)),JSON.stringify(ordered),'stable order');
+  assert.equal(JSON.stringify(items),snapshot,'input untouched');
+}
+const insufficient=Array.from({length:30},(_,i)=>({id:'fixed-'+i,priority:i<2?1:3}));
+const low=balance(insufficient);
+assert.equal(new Set(low.map(q=>q.id)).size,30);
+assert.equal(Array.from({length:6},(_,i)=>low.slice(i*5,i*5+5).some(q=>q.priority===1)).filter(Boolean).length,2);
+assert.equal(balance([]).length,0);
+console.log('PASS both fixed Japanese reading sets: 12 basic blocks, exact membership and stable order');
