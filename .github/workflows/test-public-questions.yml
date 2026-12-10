@@ -386,14 +386,36 @@ jobs:
               const page=await browser.newPage({viewport:{width:390,height:844}});
               const errors=[];page.on('pageerror',e=>errors.push(e.message));
               const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
-              for(const g of guides){
-                const res=await page.goto(preview+'/study-guides.html?id='+g.id,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);
+              // Recheck the previously timed-out unit first, then every other unit.
+              const ordered=[guides.find(g=>g.id==='JPN-018'),...guides.filter(g=>g.id!=='JPN-018')];
+              assert(ordered[0]);assert.equal(ordered.length,36);
+              for(const g of ordered){
+                console.log('Checking Japanese unit',g.id);
+                // Avoid an artificial burst of upstream CSV fetches from the test runner.
+                await new Promise(resolve=>setTimeout(resolve,2000));
+                const res=await page.goto(preview+'/study-guides.html?id='+g.id,{waitUntil:'domcontentloaded'});
+                assert.equal(res.status(),200,g.id+' guide HTTP '+res.status());
                 const top=page.locator('#quick-practice a'),bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});
                 await top.waitFor();assert.equal(await top.getAttribute('href'),await bottom.getAttribute('href'));
                 assert(await fit());
                 const b=await top.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=391&&b.y+b.height<=844);
-                await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),top.click()]);
-                await page.locator('#question').waitFor({state:'visible'});
+                const [studyResponse]=await Promise.all([
+                  page.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==='/study.html'),
+                  page.waitForURL(u=>u.pathname==='/study.html'),
+                  top.click()
+                ]);
+                console.log('Japanese study HTTP',g.id,studyResponse.status());
+                if(studyResponse.status()!==200){
+                  const body=await studyResponse.text().catch(()=>'');
+                  const code=body.match(/\b(?:1102|1015|1101|1020)\b/)?.[0]||'none';
+                  throw Error(g.id+' study HTTP '+studyResponse.status()+' edge code '+code);
+                }
+                try{await page.locator('#question').waitFor({state:'visible',timeout:12000})}
+                catch(e){
+                  const state=await page.evaluate(()=>({title:document.title,hasQuestion:!!document.querySelector('#question'),quizHidden:document.querySelector('#quiz')?.hidden,modeEmpty:document.querySelector('#mode-empty')?.hidden,scriptCount:document.scripts.length}));
+                  console.error('Japanese study render diagnostics',g.id,JSON.stringify(state),'page errors',errors);
+                  throw e;
+                }
                 const params=new URL(page.url()).searchParams;
                 assert.equal(params.get('range'),JSON.stringify(g.path));assert.equal(params.get('count'),'5');
                 const data=await page.evaluate(path=>{
