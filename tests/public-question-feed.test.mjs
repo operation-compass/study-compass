@@ -748,3 +748,40 @@ function parsePublicCsv(csv) {
   check(large);
   assert.equal(nextCsv(large).length,8000);
 });
+
+
+test('Japanese learning priority uses only matched approved IDs and retains the 15-column feed',async()=>{
+  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_PUBLIC_PRIORITY, questionPriority, parsePublicCsv, approvedOnlyHtml };').toString('base64'));
+  const map=api.JPN_PUBLIC_PRIORITY;
+  const ids=Object.keys(map);
+  assert.equal(ids.length,1300);
+  assert.equal(Object.isFrozen(map),true);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,641,355]);
+  for(const id of ids){
+    const priority=map[id];
+    assert([1,2,3].includes(priority));
+    assert.equal(api.questionPriority({id,subject:'国語'}),priority);
+    assert.equal(api.questionPriority({id,subject:'国語',priority:priority===3?1:3}),priority===3?1:3);
+    assert.equal(api.questionPriority({id,subject:'数学'}),null);
+  }
+  assert.equal(api.questionPriority({id:'JPN-not-in-approved-snapshot',subject:'国語'}),null);
+  assert.equal(api.questionPriority({id:'SC-SOC-GEO-000015',subject:'社会'}),2);
+  const fields=(id,subject)=>[id,'1',subject,'中1','漢字','熟語の読み','4択','問題','正答','誤答1','誤答2','誤答3','A','解説','https://example.org'].join(',');
+  const csv=HEADER+'\n'+fields('SC-JPN-KAN-000001','国語')+'\n'+fields('SC-JPN-GRA-000004','国語')+'\n'+fields('JPN-not-in-approved-snapshot','国語')+'\n';
+  const raw=await probe(new Response(csv));assert.equal(await raw.text(),csv);
+  const catalog=await probe(new Response(csv),'/api/question-catalog.csv');
+  assert.equal(catalog.status,200);
+  const lines=(await catalog.text()).trim().split('\n');
+  assert.equal(lines.length,4,'priority map does not publish absent questions');
+  assert.match(lines[1],/,"1"$/);
+  assert.match(lines[2],/,"3"$/);
+  assert.match(lines[3],/,""$/);
+  const questions=api.parsePublicCsv(csv);
+  assert.equal(questions.length,3);
+  const html=api.approvedOnlyHtml(questions);
+  assert(html.includes('学習優先度（暫定）'));
+  const embedded=JSON.parse(html.match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(embedded.map(q=>q.priority),[1,3,null]);
+  assert.deepEqual(embedded.map(q=>q.answer),['正答','正答','正答']);
+  assert.deepEqual(embedded.map(q=>q.id),questions.map(q=>q.id));
+});
