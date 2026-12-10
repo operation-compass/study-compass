@@ -229,7 +229,7 @@ jobs:
 
   verify-home-study-guide-preview:
     needs: [verify-public-feed, verify-google-csv-access]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202') || (github.event.pull_request.number == 153 && github.head_ref == 'feature/jpn-fixed-reading-five-20261211'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -271,6 +271,7 @@ jobs:
           fi
           case "$GITHUB_HEAD_REF" in
             feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
+            feature/jpn-fixed-reading-five-20261211) export PREVIEW_NAME=jpn-fixed-reading-pr153 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -297,6 +298,7 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify home banner and existing routes on isolated Preview
+        if: github.event.pull_request.number == 76
         shell: bash
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
@@ -334,6 +336,104 @@ jobs:
               }
             }finally{await browser.close()}
           })().catch(err=>{console.error(err);process.exit(1)});
+          NODE
+
+      - name: Verify live fixed reading sets and deployed normal-five policy
+        if: github.event.pull_request.number == 153
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/jpn-fixed-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/jpn-fixed-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const source=fs.readFileSync('worker.js','utf8');
+          const expected=JSON.parse(source.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+          const sets=JSON.parse(source.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+          const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides.filter(g=>g.subject==='国語');
+          const preview=process.env.PREVIEW_URL,prod='https://shirunoera.occompass-info.workers.dev';
+          async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);return r.text()}
+          async function openGuide(page,origin,id){
+            await new Promise(r=>setTimeout(r,2000));
+            const res=await page.goto(origin+'/study-guides.html?id='+id,{waitUntil:'domcontentloaded'});
+            assert.equal(res.status(),200,id+' guide HTTP '+res.status());
+          }
+          async function enter(page,link,label){
+            await link.waitFor();
+            const [res]=await Promise.all([
+              page.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==='/study.html'),
+              page.waitForURL(u=>u.pathname==='/study.html'),link.click()
+            ]);
+            console.log('Study HTTP',label,res.status());
+            assert.equal(res.status(),200,label+' study HTTP '+res.status());
+            await page.locator('#question').waitFor({state:'visible',timeout:12000});
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          }
+          const selectedRows=page=>page.evaluate(()=>selected.map(q=>({id:q.id,priority:q.priority,subject:q.subject,path:[q.display_major||q.field_name,q.display_minor||q.topic_name]})));
+          (async()=>{
+            assert.equal(preview,'https://jpn-fixed-reading-pr153-shirunoera.occompass-info.workers.dev');
+            assert.equal(guides.length,36);
+            assert.equal(Object.keys(expected).length,1300);
+            const [raw,a,b]=await Promise.all([read(prod+'/api/questions.csv'),read(prod+'/api/question-catalog.csv'),read(preview+'/api/question-catalog.csv')]);
+            assert.equal(raw.split(/\r?\n/,1)[0].replace(/^\uFEFF/,''),'question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url');
+            assert.equal(a,b,'public catalog changed between production and preview');
+            console.log('Public catalog unchanged PASS');
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              for(const id of ['JPN-018','JPN-001','JPN-005','JPN-017','JPN-020','JPN-032','JPN-033']){
+                const g=guides.find(g=>g.id===id);assert(g);
+                await openGuide(page,prod,id);
+                const top=page.locator('#quick-practice a');
+                await top.waitFor();assert.equal(await top.getAttribute('href'),await page.locator('#practice').getByRole('link',{name:'5問',exact:true}).getAttribute('href'));
+                await enter(page,top,'production '+id);
+                const rows=await selectedRows(page);
+                assert.equal(rows.length,5);assert.equal(new Set(rows.map(q=>q.id)).size,5);assert(rows.some(q=>q.priority===1));
+                for(const q of rows){assert.equal(q.subject,'国語');assert.deepEqual(q.path,g.path);assert.equal(q.priority,expected[q.id])}
+                console.log('Production normal-five PASS',id);
+              }
+              const all=[];
+              for(const [setId,ids] of Object.entries(sets)){
+                await openGuide(page,preview,'JPN-033');
+                const n=setId.endsWith('-1')?1:2;
+                await enter(page,page.locator('#practice').getByRole('link',{name:'セット'+n+'（30問）',exact:true}),setId);
+                assert.equal(new URL(page.url()).searchParams.get('practice_set'),setId);
+                const rows=await selectedRows(page);
+                assert.equal(rows.length,30);assert.equal(new Set(rows.map(q=>q.id)).size,30);
+                assert.deepEqual(rows.map(q=>q.id).sort(),ids.slice().sort());
+                for(const q of rows){assert.equal(q.subject,'国語');assert.deepEqual(q.path,['漢字','熟語の読み']);assert.equal(q.priority,expected[q.id])}
+                for(let i=0;i<30;i+=5)assert(rows.slice(i,i+5).some(q=>q.priority===1),setId+' block '+i);
+                all.push(...rows.map(q=>q.id));
+                const wrong=await page.evaluate(()=>selected[current].options.findIndex(x=>x!==selected[current].answer));
+                assert(wrong>=0);
+                await page.locator('#choices button').nth(wrong).click();
+                assert.match(await page.locator('#answer').innerText(),/不正解/);
+                for(let i=0;i<30;i++){
+                  if(i>0)await page.locator('#skip-question').click();
+                  await page.locator('#next').click();
+                }
+                assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 29問/s);
+                await page.locator('#retry-all').click();
+                assert.deepEqual(await selectedRows(page),rows);
+                const wrongAgain=await page.evaluate(()=>selected[current].options.findIndex(x=>x!==selected[current].answer));
+                await page.locator('#choices button').nth(wrongAgain).click();
+                for(let i=0;i<30;i++){
+                  if(i>0)await page.locator('#skip-question').click();
+                  await page.locator('#next').click();
+                }
+                await page.locator('#review-wrong').click();
+                assert.deepEqual((await selectedRows(page)).map(q=>q.id),[rows[0].id]);
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                console.log('Fixed reading live PASS',setId,'30 IDs 6 blocks retry and review');
+              }
+              assert.equal(all.length,60);assert.equal(new Set(all).size,60);assert.deepEqual(errors,[]);
+              console.log('Fixed reading all 60 IDs and 12 blocks PASS');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
           NODE
 
   verify-editorial-cloudflare-preview:
