@@ -353,6 +353,9 @@ jobs:
           const source=fs.readFileSync('worker.js','utf8');
           const expected=JSON.parse(source.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
           const sets=JSON.parse(source.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+          const object=name=>JSON.parse(source.match(new RegExp('const '+name+' = Object\\.freeze\\((\\{[\\s\\S]*?\\})\\);'))[1]);
+          const v2=object('JPN_V2_IDS'),v1=object('JPN_DISPLAY_IDS'),aliases=object('JPN_DISPLAY_ALIASES');
+          const japanesePath=q=>v2[q[0]]??v1[q[0]]??aliases[q[2]+' / '+q[3]]??[q[2],q[3]];
           const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides.filter(g=>g.subject==='国語');
           const preview=process.env.PREVIEW_URL,prod='https://shirunoera.occompass-info.workers.dev';
           async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);return r.text()}
@@ -405,7 +408,13 @@ jobs:
             assert.equal(a,b,'public catalog changed between production and preview');
             const publicRows=catalog(a),jpn=[...publicRows.values()].filter(q=>q[1]==='国語');
             assert.equal(jpn.length,1300);for(const q of jpn)assert.equal(Number(q[6]),expected[q[0]],q[0]);
-            console.log('Public catalog unchanged PASS',publicRows.size);
+            const grouped=new Map();
+            for(const row of jpn){const key=JSON.stringify(japanesePath(row));if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(row)}
+            assert.equal(grouped.size,36);assert.equal(guides.length,grouped.size);
+            assert.equal(new Set(guides.map(g=>JSON.stringify(g.path))).size,36);
+            for(const g of guides){const pool=grouped.get(JSON.stringify(g.path));assert(pool&&pool.length>=30&&pool.length%5===0,g.id+' display scope')}
+            assert.equal([...grouped.values()].reduce((n,rows)=>n+rows.length,0),1300);
+            console.log('Public catalog unchanged PASS',publicRows.size,'Japanese display groups',grouped.size);
             const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
             try{
               const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -426,7 +435,7 @@ jobs:
               let full=0,partial=0,total=0,scenarios=0;
               const ordered=[guides.find(g=>g.id==='JPN-018'),...guides.filter(g=>g.id!=='JPN-018')];
               for(const g of ordered){
-                const pool=jpn.filter(q=>q[4]===g.path[0]&&q[5]===g.path[1]);
+                const pool=grouped.get(JSON.stringify(g.path));
                 assert(pool.length>=30);const basic=pool.filter(q=>Number(q[6])===1).length;
                 assert(basic>=1);
                 for(const n of [10,20]){
@@ -438,7 +447,10 @@ jobs:
                     assert(items.every(q=>ids.has(q.id)&&q.priority===expected[q.id]&&q.subject==='国語'));
                     assert.equal(covered(items),wanted);
                   };
-                  verify(rows);const note=page.locator('#basic-block-note');
+                  verify(rows);
+                  const actual=await page.evaluate(path=>questions.filter(q=>q.subject==='国語'&&(q.display_major||q.field_name)===path[0]&&(q.display_minor||q.topic_name)===path[1]).map(q=>q.id).sort(),g.path);
+                  assert.deepEqual(actual,[...ids].sort(),g.id+' actual display scope');
+                  const note=page.locator('#basic-block-note');
                   if(wanted<n/5){assert(await note.isVisible());assert.match(await note.innerText(),new RegExp(n/5+'組中'+wanted+'組'));partial++}
                   else{assert(!(await note.isVisible()));full++}
                   const trials=await page.evaluate(({path,n})=>{
