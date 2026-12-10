@@ -377,6 +377,44 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(!await page.evaluate(()=>selected.some(q=>q.id==='outside-five')));
   console.log('PASS Japanese basic minimum, review and full-range isolation at '+width+'px');
 
+  // Actual approved-only fixed reading-set delivery, block order and retry.
+  const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+  const fixedIds=Object.values(fixedSets).flat();
+  const fixedHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+  const fixedCsv=fixedHeader+'\n'+fixedIds.map(id=>[id,'1','国語','中1','漢字','熟語の読み','4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',')).join('\n')+'\n';
+  await page.route(/\/study\.html(?:\?|$)/,async route=>{
+    const originalFetch=globalThis.fetch;
+    let res;
+    try{globalThis.fetch=async()=>new Response(fixedCsv);res=await api.default.fetch(new Request(route.request().url()),{});}
+    finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  for(const [setId,ids] of Object.entries(fixedSets)){
+    const url=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',mode:'normal',count:'all',range:JSON.stringify(['漢字','熟語の読み']),practice_set:setId});
+    const res=await page.goto('https://test.invalid/study.html?'+url);
+    assert.equal(res.status(),200,setId);
+    const ordered=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.deepEqual(ordered.map(q=>q.id).sort(),ids.slice().sort());
+    for(let i=0;i<30;i+=5)assert(ordered.slice(i,i+5).some(q=>q.p===1),setId+' '+i);
+    assert(await fit(),'fixed reading overflow '+width);
+    if(width===390){
+      await page.locator('#choices button').nth(1).click();
+      for(let i=0;i<30;i++){
+        if(i>0)await page.locator('#skip-question').click();
+        await page.locator('#next').click();
+      }
+      assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 29問/s);
+      await page.locator('#retry-all').click();
+      assert.deepEqual(await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),ordered);
+      await page.locator('#choices button').nth(1).click();
+      await page.locator('#next').click();
+      for(let i=1;i<30;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
+      await page.locator('#review-wrong').click();
+      assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[ordered[0].id]);
+    }
+  }
+  console.log('PASS both fixed Japanese reading sets, exact five-question blocks at '+width+'px');
+
   // Exercise the actual scoped Worker route, not pre-rendered HTML.
   const scopeHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
   const scopedRow=(id,subject,grade,major,minor)=>[id,'1',subject,grade,major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',');
