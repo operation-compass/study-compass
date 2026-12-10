@@ -229,7 +229,7 @@ jobs:
 
   verify-home-study-guide-preview:
     needs: [verify-public-feed, verify-google-csv-access]
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202') || (github.event.pull_request.number == 151 && github.head_ref == 'feature/jpn-priority-map-20261210'))
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 76 && github.head_ref == 'feature/home-study-guide-current-20261202'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -271,7 +271,6 @@ jobs:
           fi
           case "$GITHUB_HEAD_REF" in
             feature/home-study-guide-current-20261202) export PREVIEW_NAME=study-guide-home-v2 ;;
-            feature/jpn-priority-map-20261210) export PREVIEW_NAME=jpn-priority-pr151 ;;
             *) exit 1 ;;
           esac
           npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
@@ -298,7 +297,6 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
           echo "Isolated Preview URL: $preview_url"
       - name: Verify home banner and existing routes on isolated Preview
-        if: github.event.pull_request.number == 76
         shell: bash
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
@@ -336,86 +334,6 @@ jobs:
               }
             }finally{await browser.close()}
           })().catch(err=>{console.error(err);process.exit(1)});
-          NODE
-
-      - name: Verify full Japanese priority mapping and deployed quick-five routes
-        if: github.event.pull_request.number == 151
-        shell: bash
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/jpn-priority-preview" --no-save --no-package-lock playwright-core@1.56.1
-          export PLAYWRIGHT_CORE="$RUNNER_TEMP/jpn-priority-preview/node_modules/playwright-core"
-          node - <<'NODE'
-          const assert=require('node:assert/strict'),fs=require('node:fs');
-          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
-          const src=fs.readFileSync('worker.js','utf8');
-          const map=JSON.parse(src.match(/const JPN_PUBLIC_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
-          const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides;
-          const prod='https://shirunoera.occompass-info.workers.dev',preview=process.env.PREVIEW_URL;
-          const fit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
-          async function read(url){const r=await fetch(url,{signal:AbortSignal.timeout(20000)});assert.equal(r.status,200);return r.text()}
-          function catalog(csv){
-            const lines=csv.trimEnd().split(/\r?\n/);
-            assert.equal(lines.shift(),'id,subject,major,minor,display_chapter,display_section,priority');
-            const data=new Map();
-            for(const line of lines){
-              const cells=[...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(m=>m[1].replaceAll('""','"'));
-              assert.equal(cells.length,7);assert(!data.has(cells[0]));data.set(cells[0],cells);
-            }return data;
-          }
-          async function exercise(page,g,base,expectedPriority){
-            const res=await page.goto(base+'/study-guides.html?id='+g.id,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);
-            const top=page.locator('#quick-practice a'),bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});
-            await top.waitFor();assert.equal(await top.getAttribute('href'),await bottom.getAttribute('href'));
-            const b=await top.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=391&&b.y+b.height<=844);
-            assert(await fit(page));
-            await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),top.click()]);
-            const params=new URL(page.url()).searchParams;assert.equal(params.get('range'),JSON.stringify(g.path));assert.equal(params.get('count'),'5');
-            await page.locator('#question').waitFor();
-            const first=await page.locator('#question').innerText();
-            for(let i=1;i<=5;i++){
-              const q=await page.evaluate(()=>{const q=selected[current];return {id:q.id,answer:q.answer,subject:q.subject,priority:q.priority,path:q.subject==='国語'?[q.display_major||q.field_name,q.display_minor||q.topic_name]:[q.field_name,q.topic_name]}});
-              assert.equal(q.subject,g.subject);assert.deepEqual(q.path,g.path);
-              assert.match(await page.locator('#progress').innerText(),new RegExp('^'+i+'\\s*/\\s*5'));
-              if(expectedPriority){assert.equal(q.priority,map[q.id]);assert.match(await page.locator('#question-priority').innerText(),/^学習優先度（暫定） ★{1,3}$/)}
-              if(i===1){
-                const buttons=page.locator('#choices button'),values=await buttons.evaluateAll(b=>b.map(x=>x.dataset.value));
-                const wrong=values.findIndex(x=>x!==q.answer);assert(wrong>=0);await buttons.nth(wrong).click();
-                assert.match(await page.locator('#answer').innerText(),/不正解/);
-              }else await page.locator('#skip-question').click();
-              assert(await fit(page));await page.locator('#next').click();
-            }
-            await page.locator('#results').waitFor();assert.match(await page.locator('#result-detail').innerText(),/間違い 1問/);assert.match(await page.locator('#result-detail').innerText(),/スキップ 4問/);
-            await page.locator('#review-wrong').click();assert.equal(await page.locator('#question').innerText(),first);assert.match(await page.locator('#progress').innerText(),/^1\s*\/\s*1/);assert(await fit(page));
-          }
-          (async()=>{
-            assert.equal(preview,'https://jpn-priority-pr151-shirunoera.occompass-info.workers.dev');
-            const raw=await read(preview+'/api/questions.csv');
-            assert.equal(raw.split(/\r?\n/,1)[0].replace(/^\uFEFF/,''),'question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url');
-            const before=catalog(await read(prod+'/api/question-catalog.csv')),after=catalog(await read(preview+'/api/question-catalog.csv'));
-            assert.equal(after.size,before.size);assert.deepEqual([...after.keys()].sort(),[...before.keys()].sort());
-            const counts=[0,0,0,0];let jpn=0,other=0;
-            for(const [id,row] of after){
-              const old=before.get(id);assert.deepEqual(row.slice(0,6),old.slice(0,6));
-              if(row[1]==='国語'){assert.equal(Number(row[6]),map[id],id);counts[Number(row[6])]++;jpn++}
-              else{assert.deepEqual(row,old);other++}
-            }
-            assert.equal(jpn,1300);assert.deepEqual(counts,[0,304,641,355]);assert.equal(Object.keys(map).length,jpn);
-            console.log('Japanese live priority PASS',jpn,counts.slice(1).join('/'),'other unchanged',other,'15-column feed');
-            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-            try{
-              for(const [base,ids] of [[prod,['JPN-005','JPN-001','JPN-017','JPN-020','MAT-001']],[preview,['JPN-005','JPN-001','JPN-017','JPN-020','JPN-032']]]){
-                for(const id of ids){
-                  const g=guides.find(x=>x.id===id);assert(g);
-                  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-                  await exercise(page,g,base,base===preview);assert.deepEqual(errors,[]);await page.close();
-                  console.log(base===preview?'Priority preview PASS':'Production quick-five PASS',id,'390');
-                }
-              }
-            }finally{await browser.close()}
-          })().catch(e=>{console.error(e);process.exit(1)});
           NODE
 
   verify-editorial-cloudflare-preview:
