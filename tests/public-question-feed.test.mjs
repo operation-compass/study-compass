@@ -785,3 +785,101 @@ test('Japanese learning priority uses only matched approved IDs and retains the 
   assert.deepEqual(embedded.map(q=>q.answer),['正答','正答','正答']);
   assert.deepEqual(embedded.map(q=>q.id),questions.map(q=>q.id));
 });
+
+
+// Frozen immediately preceding parser for equivalent output and comparable CPU measurements.
+test('structural scan retains approved feed semantics and measures previous parser on a large fixture',async()=>{
+  const {parsePublicRows:nextRows,parsePublicCsv:nextCsv}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { parsePublicRows, parsePublicCsv };').toString('base64'));
+  const PUBLIC_HEADER=HEADER;
+function priorRows(csv) {
+  const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
+  // Scan runs of ordinary characters instead of concatenating one UTF-16 unit at a time.
+  const tokens = /[^",\r\n]+|["\r\n,]/g;
+  let match;
+  while ((match = tokens.exec(csv)) !== null) {
+    const c = match[0], i = match.index;
+    if (quoted) {
+      if (c === '"' && csv[i + 1] === '"') { cell += '"'; tokens.lastIndex++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') {
+      if (cell) throw Error("Invalid CSV quote");
+      quoted = true;
+    } else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && csv[i + 1] === "\n") tokens.lastIndex++;
+      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
+      row.length = 0; cell = "";
+    } else cell += c;
+  }
+  if (quoted) throw Error("Unclosed CSV quote");
+  row.push(cell); if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
+  const legacy = PUBLIC_HEADER.split(",");
+  if (!rows.length) throw Error("Unexpected public schema");
+  const actual = rows[0].map((v,i)=>i===0?v.replace(/^\uFEFF/,""):v);
+  const hasPriority = actual.length===legacy.length+1 && actual[legacy.length]==="priority";
+  const header = hasPriority ? [...legacy,"priority"] : legacy;
+  if (actual.length!==header.length || actual.some((v,i)=>v!==header[i])) throw Error("Unexpected public schema");
+  if(rows.slice(1).some(cells=>cells.length!==header.length)) throw Error("Bad public question row");
+  return {header, rows:rows.slice(1), hasPriority, hasEmptyRecord};
+}
+
+function priorCsv(csv) {
+  const parsed=priorRows(csv);
+  const {header, rows}=parsed;
+  const ids = new Set();
+  return rows.map(cells => {
+    if (cells.length !== header.length) throw Error("Bad public question row");
+    // Header order has already been strictly validated by parsePublicRows.
+    const q = {question_id:cells[0],subject:cells[2],grade:cells[3],unit_major:cells[4],unit_minor:cells[5],question_type:cells[6],question_text:cells[7],choice_a:cells[8],choice_b:cells[9],choice_c:cells[10],choice_d:cells[11],correct_answer:cells[12],explanation:cells[13],source_url:cells[14],priority:cells[15]};
+    if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
+    ids.add(q.question_id);
+    const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
+    const key = q.correct_answer.trim().toUpperCase();
+    const at = ["A","B","C","D"].indexOf(key);
+    const answer = at >= 0 ? options[at] : q.correct_answer;
+    if (options.some(x=>!x || !x.trim()) || new Set(options.map(x=>x.trim())).size !== 4 || options.filter(x=>x.trim()===answer.trim()).length !== 1 || !q.source_url.trim() || !q.explanation.trim() || q.question_type !== "4択") throw Error("Bad public answer or missing audit fields");
+    // Grade ranges are valid in the publication schema. Do not infer a period from a range.
+    const history = q.subject === "社会" && q.unit_major === "歴史";
+    const rangeGrade = q.grade === "中1〜中3";
+    const period = rangeGrade ? (["古代","中世","近現代"].includes(q.unit_minor) ? q.unit_minor : null) : (q.grade === "中1" ? "古代" : q.grade === "中2" ? "中世" : q.grade === "中3" ? "近現代" : null);
+    const socialUnit = history ? (period === "古代" ? "SC-SOC-G1-ANC" : period === "中世" ? "SC-SOC-G2-MED" : period === "近現代" ? "SC-SOC-G3-MOD" : null) : null;
+    if (history && !socialUnit && !rangeGrade) throw Error("Unmapped published history grade");
+    return { id:q.question_id, subject:q.subject, grade:q.grade,
+      unit:q.unit_major === "歴史" ? (period ? "歴史・" + period : "歴史") : q.unit_major,
+      unit_id: socialUnit || undefined,
+      field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
+      answer, options, ex:q.explanation, priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null };
+  });
+}
+
+  const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
+  const base=i=>[String(i),'1',['国語','数学','英語','理科','社会'][i%5],'中1','基礎','単元','4択','【本文】読解の問題, 文章内の「引用」と "引用"\r\n次の行。😀'.repeat(2),' 正答 ','誤答1','誤答2','誤答3','A','解説、根拠を確認する。'.repeat(3),'https://example.org'];
+  const csv=HEADER+'\r\n'+Array.from({length:7879},(_,i)=>base(i).map((v,j)=>(i+j)%3===0||/[",\r\n]/.test(v)?quote(v):v).join(',')).join('\r\n')+'\r\n';
+  const legacy=priorCsv(csv);
+  assert.equal(legacy.length,7879);
+  assert.deepEqual(nextRows(csv),priorRows(csv));
+  assert.deepEqual(nextCsv(csv),legacy);
+  for(const correct of ['A','b',' 正答 ','誤答1','Z','']){
+    const cells=base(1);cells[12]=correct;
+    const input=HEADER+'\n'+cells.map(quote).join(',');
+    const result=fn=>{try{return {value:fn(input)}}catch(e){return {error:e.message}}};
+    assert.deepEqual(result(nextCsv),result(priorCsv));
+  }
+  for(const bad of [[' x ','x'],['','x'],['x','x ']]){
+    const cells=base(2);cells[8]=bad[0];cells[9]=bad[1];
+    const input=HEADER+'\n'+cells.map(quote).join(',');
+    assert.throws(()=>nextCsv(input),/Bad public answer/);
+    assert.throws(()=>priorCsv(input),/Bad public answer/);
+  }
+  const durations=[[],[]],functions=[priorCsv,nextCsv];
+  // Both warmed and alternated to reduce run-order bias. Do not make a noisy timing ratio a CI gate.
+  for(const fn of functions)fn(csv);
+  for(let run=0;run<9;run++)for(const index of (run%2===0?[0,1]:[1,0])){
+    const start=performance.now(),rows=functions[index](csv);
+    durations[index].push(performance.now()-start);assert.equal(rows.length,7879);
+  }
+  const median=arr=>arr.slice().sort((a,b)=>a-b)[4];
+  const before=median(durations[0]),after=median(durations[1]);
+  console.log('Parser benchmark fixture rows',legacy.length,'chars',csv.length,'prior median ms',before.toFixed(2),'new median ms',after.toFixed(2),'ratio',(after/before).toFixed(3));
+});
