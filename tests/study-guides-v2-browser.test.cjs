@@ -7,7 +7,7 @@ const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'
 const origin='https://test.invalid';
 const rows=source.guides;
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
-const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id==='JPN-033'?60:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
+const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id==='JPN-033'?60:g.id==='JPN-032'?30:31},(_,j)=>({id:'fixture-'+i+'-'+j,subject:g.subject,major:g.path[0],minor:g.path.at(-1),...(g.subject==='社会'?{display_chapter:g.path[1],display_section:g.path[2]}:g.subject==='国語'?{major:'原分類',minor:'原単元',display_major:g.path[0],display_minor:g.path[1]}:{})})))};
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
@@ -35,6 +35,23 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const entry=page.locator('#shared-guide-entry');
    assert(await entry.isVisible());assert(await page.locator('a.study-guide-link[href="/lessons.html"]').isVisible());
    assert(await fit(),'home overflow '+width);
+   // JPN-032: public label only; the old range key must still reach the same 30 questions.
+   await page.locator('[data-subject="国語"]').click();
+   await page.getByRole('button',{name:'漢字の単元を展開',exact:true}).click();
+   const kanji=page.getByRole('checkbox',{name:'入試漢字・過去問参考演習',exact:true});
+   assert(await kanji.isVisible());
+   assert.equal(await page.getByText('過去問実出題漢字',{exact:true}).count(),0);
+   await page.locator('#range-none').click();
+   await kanji.check();
+   assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+   await page.locator('[data-n="5"]').click();
+   assert(await fit(),'JPN-032 selection overflow '+width);
+   await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),page.locator('#start').click()]);
+   const params=new URL(page.url()).searchParams;
+   assert.equal(params.get('range'),JSON.stringify(['漢字','過去問実出題漢字']));
+   assert.equal(params.get('classification'),'jp-v2');
+   assert.equal(params.get('count'),'5');
+   await page.goto(origin+'/high-school');
    await entry.click();await ready();
    assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
    assert(await fit(),'index overflow '+width);
