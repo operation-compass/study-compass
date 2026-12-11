@@ -6,7 +6,7 @@ const home=fs.readFileSync('home-v2.html','utf8');
 const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const origin='https://test.invalid';
 const rows=source.guides;
-const quickEligible=g=>g.subject==='国語'||g.id==='MAT-001';
+const quickEligible=g=>g.subject==='国語'||g.subject==='数学';
 const quickGuide=rows.find(g=>g.id==='JPN-001');
 assert(quickGuide);
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
@@ -77,6 +77,8 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    await page.goto(origin+'/study-guides.html#guide-subject-0');await ready();
    assert(await page.locator('#guide-subject-0 h2').isVisible());
    assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
+   const subjectIndices=await page.locator('.guide-subject h2').allTextContents();
+   assert.equal(subjectIndices[0],'国語');
    const before=catalogRequests;
    for(const g of rows){
     await page.goto(url(g));await ready();await drillReady();
@@ -84,15 +86,16 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
-    assert.equal(await toc.locator('a').count(),g.subject==='国語'?4:3);
-    if(g.subject==='国語'){
+    assert.equal(await toc.locator('a').count(),quickEligible(g)?4:3);
+    if(quickEligible(g)){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);
      assert.match(await page.locator('.example-answer').first().innerText(),/^解答・解説：/);
      const jump=toc.getByRole('link',{name:'問題演習',exact:true});
      const box=await jump.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
      await jump.click();assert.equal(new URL(page.url()).hash,'#practice');
-     assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
+     const subjectAnchor=subjectIndices.indexOf(g.subject);assert(subjectAnchor>=0);
+     assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-'+subjectAnchor);
      await page.evaluate(()=>window.scrollTo(0,0));
     }
     assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
@@ -144,6 +147,16 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     await clearCache();feedStatus=status;feed={schema:1,questions:[]};
     await page.goto(url(quickGuide));await ready();await drillReady();assert.equal(await quiz().count(),0);
    }
+   const mathGuide=rows.find(g=>g.id==='MAT-002');assert(mathGuide);
+   for(const count of [0,4,5]){
+    await clearCache();feedStatus=200;feed={schema:1,questions:catalog.questions.filter(q=>q.subject==='数学'&&q.major===mathGuide.path[0]&&q.minor===mathGuide.path[1]).slice(0,count)};
+    await page.goto(url(mathGuide));await ready();await drillReady();
+    assert.equal(await page.locator('#quick-practice a').count(),count>=5?1:0);
+    assert.equal(await page.locator('#practice').getByRole('link',{name:'5問',exact:true}).count(),count>=5?1:0);
+   }
+   await clearCache();feedStatus=503;feed=catalog;
+   await page.goto(url(mathGuide));await ready();await drillReady();assert.equal(await quiz().count(),0);
+   feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),5);
    await clearCache();feedStatus=503;feed=catalog;
    await page.goto(url(quickGuide));await ready();await drillReady();
    assert.equal(await quiz().count(),0);
