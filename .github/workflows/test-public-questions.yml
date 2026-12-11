@@ -472,7 +472,14 @@ jobs:
                     assert.equal(await page.locator('#choices button').count(),4);
                     for(let i=0;i<5;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
                     assert.match(await page.locator('#result-detail').innerText(),/スキップ\s*5問/);await fit();
-                    await page.locator('#review-skipped').click();assert(await page.locator('#skip-question').isHidden());
+                    await page.locator('#review-skipped').click();
+                    assert.match(await page.locator('#progress').innerText(),/1\s*\/\s*5/);
+                    assert(await page.locator('#skip-question').isVisible());
+                    await page.locator('#choices button').first().click();
+                    assert(await page.locator('#skip-question').isHidden());
+                    assert(await page.locator('#next').isVisible());
+                    await page.locator('#next').click();
+                    assert.match(await page.locator('#progress').innerText(),/2\s*\/\s*5/);
                     await go('/study-guides.html?id='+id);
                     await page.locator('#examples').waitFor();
                   }
