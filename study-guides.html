@@ -344,7 +344,7 @@ async function getGuideCount(g,force=false){
  try{sessionStorage.setItem(COUNT_CACHE,JSON.stringify({schema:1,at,counts:[...counts]}))}catch{}
  return {count:counts.get(key(g))||0,cached:false,at};
 }
-function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語")p.set("classification","jp-v2");p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
+function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語"){p.set("classification","jp-v2");p.set("guide_id",g.id)}p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
 function guideLabel(g){return g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1)}
 function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
 function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
