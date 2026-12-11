@@ -383,7 +383,32 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     }
     assert.match(await page.locator('#progress').innerText(),/^1 \/ \d+ 問　・　正解 0 問$/);
   }
-  console.log('PASS Japanese instant score before next, result totals, answered accuracy and review at '+width+'px');
+  // Alternating outcomes catch stale or accidentally reset counters after skips/errors.
+  await page.goto('https://test.invalid/study.html?subject=国語&count=all');
+  const mixedIds=await page.evaluate(()=>selected.map(q=>q.id));
+  let runningCorrect=0;
+  for(const [i,outcome] of ['correct','wrong','correct','skip','correct'].entries()){
+    const progress=page.locator('#progress');
+    assert.equal(await progress.innerText(),(i+1)+' / 5 問　・　正解 '+runningCorrect+' 問');
+    if(outcome==='skip')await page.locator('#skip-question').click();
+    else await page.locator('#choices button').nth(outcome==='correct'?0:1).click();
+    if(outcome==='correct')runningCorrect++;
+    assert.equal(await progress.innerText(),(i+1)+' / 5 問　・　正解 '+runningCorrect+' 問');
+    for(const button of await page.locator('#choices button').all())assert(await button.isDisabled());
+    assert(await fit(),'mixed score overflow '+width);
+    await page.locator('#next').click();
+  }
+  assert.equal(await page.locator('#result-score').innerText(),'全5問中 3問正解');
+  assert.equal(await page.locator('#result-detail').innerText(),'正解 3問　・　間違い 1問　・　スキップ 1問');
+  assert.equal(await page.locator('#result-accuracy').innerText(),'回答した4問の正答率：75%');
+  await page.locator('#review-skipped').click();
+  assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[mixedIds[3]]);
+  assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 0 問');
+  await page.locator('#choices button').first().click();
+  assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 1 問');
+  await page.locator('#next').click();
+  assert.equal(await page.locator('#result-score').innerText(),'全1問中 1問正解');
+  console.log('PASS Japanese instant score before next, mixed final correct, skip review and result totals at '+width+'px');
 
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
   const basicFiveRows=[
