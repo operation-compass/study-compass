@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "status": "candidate_not_for_runtime",
+  "enabled": false,
+  "subject": "国語",
+  "theme": "#817184",
+  "source": {
+    "snapshot": "2026-12-11T15:29:16.087Z",
+    "publicJapaneseQuestions": 1300,
+    "sourceType": "approved publication sheet"
+  },
+  "notes": [
+    "No asset bytes or approvals are implied by these entries.",
+    "Paths are planned; do not request or render before file and content audit.",
+    "Answer images must be inserted only after an answer is finalized. Preserve existing textual explanation.",
+    "For unrelated example sentences use the label 参考図, not 解答図.",
+    "No.08 requires final readability and creation-image caption audit."
+  ],
+  "images": [
+    {
+      "id": "JPN-IMG-001",
+      "title": "矛盾",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-mujun.webp",
+      "altDraft": "矛と盾の故事。つじつまが合わないこと。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000001",
+          "expectedAnswer": "つじつまが合わないこと",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-002",
+      "title": "蛇足",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-dasoku.webp",
+      "altDraft": "蛇の絵に足を描き足す故事。なくてもよい余計なもの。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000002",
+          "expectedAnswer": "なくてもよい余計なもの",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-003",
+      "title": "漁夫の利",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-gyofu.webp",
+      "altDraft": "シギとハマグリが争い、漁師が両方を捕らえる故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000003",
+          "expectedAnswer": "二者が争う間に第三者が利益を得ること",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-004",
+      "title": "虎の威を借る狐",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-kitsune.webp",
+      "altDraft": "狐が虎の威勢を利用する故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000004",
+          "expectedAnswer": "権力者の力を利用して威張る人",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-005",
+      "title": "守株",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-shushu.webp",
+      "altDraft": "農夫が偶然の成功に固執し、切り株のそばで待つ故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000006",
+          "expectedAnswer": "古い習慣や過去の成功にこだわり、変化に対応できないこと",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-006",
+      "title": "塞翁が馬",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-saiou.webp",
+      "altDraft": "馬をめぐる出来事で幸不幸が変転する故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000015",
+          "expectedAnswer": "幸不幸は予測できず変化するものだということ",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-007",
+      "title": "助長",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-jocho.webp",
+      "altDraft": "苗を引き上げた農夫が、かえって苗を枯らす故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000019",
+          "expectedAnswer": "余計な手助けをしてかえって害すること",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-008",
+      "title": "朝三暮四",
+      "guideId": "JPN-018",
+      "plannedPath": "/assets/editorial/jpn-kot-chosanboshi.webp",
+      "altDraft": "朝3夕4と朝4夕3はどちらも合計7。目先の違いと実質を区別する故事。",
+      "captionDraft": "故事に基づく創作イメージ",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-KOT-000020",
+          "expectedAnswer": "目先の違いにとらわれ、実質が同じことに気づかないこと",
+          "usage": "direct"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-009",
+      "title": "敬語の使い分け",
+      "guideId": "JPN-003",
+      "plannedPath": "/assets/editorial/jpn-gra-keigo.png",
+      "altDraft": "尊敬語・謙譲語Ⅰ・丁寧語の役割を比較した参考図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-GRA-000068",
+          "expectedAnswer": "先生がいらっしゃる",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-000069",
+          "expectedAnswer": "私が先生に申し上げる",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-000073",
+          "expectedAnswer": "ご覧になる",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-000075",
+          "expectedAnswer": "先生はどうお考えになりますか。",
+          "usage": "reference"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-010",
+      "title": "主語・述語・係り受け",
+      "guideId": "JPN-002",
+      "plannedPath": "/assets/editorial/jpn-gra-kakariuke.png",
+      "altDraft": "白い雲が空に浮かぶ、の文節同士の関係を矢印で示した参考図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-LAG-000021",
+          "expectedAnswer": "私は",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-LAG-000022",
+          "expectedAnswer": "楽しそうに",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-000072",
+          "expectedAnswer": "咲く",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GAP47-000023",
+          "expectedAnswer": "歩いた",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-GAP19-000001",
+          "expectedAnswer": "町は・静かだ",
+          "usage": "reference"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-011",
+      "title": "品詞の分類",
+      "guideId": "JPN-001",
+      "plannedPath": "/assets/editorial/jpn-gra-hinshi.png",
+      "altDraft": "自立語と付属語、活用の有無で10品詞を分類した参考図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-POS-20261205-002",
+          "expectedAnswer": "助詞・助動詞",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-POS-20261205-003",
+          "expectedAnswer": "動詞・形容詞・形容動詞",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-POS-20261205-004",
+          "expectedAnswer": "名詞・連体詞・感動詞",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-POS-20261205-005",
+          "expectedAnswer": "助動詞",
+          "usage": "reference"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-012",
+      "title": "漢文・レ点",
+      "guideId": "JPN-006",
+      "plannedPath": "/assets/editorial/jpn-cls-reten.png",
+      "altDraft": "縦書きの読レ書を、書、読の順に読み、書を読むと書き下す図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-CLS-000029",
+          "expectedAnswer": "読む順序を示す",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-CLS-000058",
+          "expectedAnswer": "下の一字を先に読み、上の字に戻る",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-CLS-000072",
+          "expectedAnswer": "書→読",
+          "usage": "direct"
+        }
+      ],
+      "pilotPath": "/assets/editorial/jpn-cls-reten.svg",
+      "pilotSourceVerified": true,
+      "pilotBrowserVerified": false
+    },
+    {
+      "id": "JPN-IMG-013",
+      "title": "文節と単語",
+      "guideId": "JPN-002",
+      "plannedPath": "/assets/editorial/jpn-gra-bunsetsu.png",
+      "altDraft": "弟が本を読んだ、を3文節と6単語に分けた参考図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-GRA-000071",
+          "expectedAnswer": "5文節",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GRA-000074",
+          "expectedAnswer": "弟は／毎朝／牛乳を／飲む。",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-GAP47-000022",
+          "expectedAnswer": "4",
+          "usage": "reference"
+        }
+      ]
+    },
+    {
+      "id": "JPN-IMG-014",
+      "title": "漢文・一二点",
+      "guideId": "JPN-006",
+      "plannedPath": "/assets/editorial/jpn-cls-ichiniten.png",
+      "altDraft": "見二高山一を高、山、見の順に読み、高山を見ると書き下す図。",
+      "captionDraft": "SHIRUNOERA 学習参考図",
+      "approved": false,
+      "assetVerified": false,
+      "questions": [
+        {
+          "id": "SC-JPN-CLS-000064",
+          "expectedAnswer": "読む順序",
+          "usage": "reference"
+        },
+        {
+          "id": "SC-JPN-KANB-20261205-008",
+          "expectedAnswer": "高山を見る。",
+          "usage": "direct"
+        }
+      ],
+      "pilotPath": "/assets/editorial/jpn-cls-ichiniten.svg",
+      "pilotSourceVerified": true,
+      "pilotBrowserVerified": false
+    }
+  ],
+  "pilot": {
+    "status": "draft_only_unverified_in_browser",
+    "images": [
+      "JPN-IMG-012",
+      "JPN-IMG-014"
+    ],
+    "guide": "JPN-006",
+    "format": "SVG web variants recreated from the existing diagram layouts; original PNGs retained in Canva",
+    "requiredTests": [
+      "Both SVG files respond with correct MIME type and render Japanese glyphs on mobile and desktop.",
+      "Only the five mapped IDs with matching subject and answer get their image after actual answer selection; skips show no new Japanese image.",
+      "Non-target questions, existing social images and answer text remain unchanged.",
+      "Guide JPN-006 shows the two diagrams; other guides remain unchanged; failed images leave textual captions.",
+      "320/390/1280px layout and no JavaScript errors; no merge before asset/content approval."
+    ]
+  }
+}

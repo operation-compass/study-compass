@@ -19,6 +19,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    let feedStatus=200,dataStatus=200,feed=catalog,hold=null,catalogRequests=0;
+   let failKanbunImage=false;
    const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v2'));
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());
@@ -28,6 +29,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(u.pathname==='/study.html')return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Mock study route</title>'});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
     if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
+    if(['/assets/editorial/jpn-cls-reten.svg','/assets/editorial/jpn-cls-ichiniten.svg'].includes(u.pathname))return route.fulfill({status:failKanbunImage?404:200,contentType:'image/svg+xml',body:failKanbunImage?'':fs.readFileSync('.'+u.pathname,'utf8')});
     if(u.pathname==='/api/question-catalog.json'){catalogRequests++;if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
     return route.fulfill({status:404,body:''});
    });
@@ -83,6 +85,23 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
+    const images=page.locator('#kanbun-visual img');
+    if(g.id==='JPN-006'){
+     assert.equal(await images.count(),2);
+     for(const [i,path] of ['/assets/editorial/jpn-cls-reten.svg','/assets/editorial/jpn-cls-ichiniten.svg'].entries()){
+      const img=images.nth(i);await img.scrollIntoViewIfNeeded();
+      await img.evaluate(x=>x.decode());
+      assert.equal(await img.getAttribute('src'),path);
+      assert(await img.evaluate(x=>x.naturalWidth===1920&&x.naturalHeight===1080));
+      assert(await img.getAttribute('alt'));
+      const a=img.locator('..');assert.equal(await a.getAttribute('href'),path);assert.equal(await a.getAttribute('target'),'_blank');
+      assert(await fit(),'kanbun diagram overflow '+width);
+     }
+     assert.equal(await page.locator('#kanbun-visual figcaption').count(),2);
+     await page.evaluate(()=>window.scrollTo(0,0));
+     console.log('PASS kanbun guide image decode, captions and enlargement '+width+'px');
+    }else assert.equal(await page.locator('#kanbun-visual').count(),0);
+
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
     assert.equal(await toc.locator('a').count(),g.subject==='国語'?4:3);
     if(g.subject==='国語'){
@@ -117,6 +136,14 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     const box=await first.locator('summary').boundingBox();assert(box&&box.height>=44);
    }
    assert.equal(catalogRequests-before,1,'one validated catalog per tab within TTL');
+   failKanbunImage=true;await page.goto(url(rows.find(g=>g.id==='JPN-006')));await ready();await drillReady();
+   await page.locator('#kanbun-visual img').evaluateAll(imgs=>imgs.forEach(img=>img.loading='eager'));
+   await page.waitForFunction(()=>document.querySelectorAll('#kanbun-visual img').length===0);
+   assert.equal(await page.locator('#kanbun-visual figcaption').count(),2);
+   assert.match(await page.locator('#kanbun-visual').innerText(),/書を読む。/);
+   assert(await fit());failKanbunImage=false;
+   console.log('PASS kanbun guide failed-image text fallback '+width+'px');
+
    await page.goto(url(quickGuide));await ready();await drillReady();
    const cached=page.getByRole('button',{name:'最新の問題数を取得'});
    assert(await cached.isVisible());
