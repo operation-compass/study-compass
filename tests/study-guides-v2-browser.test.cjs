@@ -107,7 +107,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-033'){const links=await quiz().evaluateAll(a=>a.map(x=>new URL(x.href).searchParams.get('practice_set')).filter(Boolean));assert.deepEqual(links,['JPN-READ-SET-1','JPN-READ-SET-2']);}
     for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
      const p=new URL(href).searchParams;
-     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');assert.equal(p.get('classification'),g.subject==='国語'?'jp-v2':null);
+     assert.equal(p.get('subject'),g.subject);assert.equal(p.get('range'),JSON.stringify(g.path));assert.equal(p.get('from'),'configure');assert.equal(p.get('classification'),g.subject==='国語'?'jp-v2':null);assert.deepEqual(p.getAll('guide_id'),g.subject==='国語'?[g.id]:[]);
     }
     const first=page.locator('#drill details').first();
     assert.equal(await first.getAttribute('open'),null);
