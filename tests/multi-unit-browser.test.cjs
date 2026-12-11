@@ -385,7 +385,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   let returnFetches=0,returnStatus=200;
   await page.route('**/assets/editorial/guides-v2.json',route=>{returnFetches++;return route.fulfill({status:returnStatus,contentType:'application/json',body:returnData})});
   const guideParams=()=>new URLSearchParams({subject:'国語',major:'all',unit:'all',mode:'normal',count:'5',from:'configure',classification:'jp-v2',range:JSON.stringify(['文法','品詞']),guide_id:'JPN-001'});
-  const playReturn=async(p,valid,expectedRequests)=>{
+  const playReturn=async(p,valid,expectedRequests,expectedId='JPN-001')=>{
     const before=returnFetches;
     await page.goto('https://test.invalid/study.html?'+p);
     assert.equal(returnFetches,before,'no guide fetch on quiz entry');
@@ -393,7 +393,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     assert(count>0);
     for(let i=0;i<count;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
     const link=page.locator('#return-guide');
-    if(valid){await link.waitFor({state:'visible'});assert.equal(await link.getAttribute('href'),'/study-guides.html?id=JPN-001');assert(await fit());}
+    if(valid){await link.waitFor({state:'visible'});assert.equal(await link.getAttribute('href'),'/study-guides.html?id='+expectedId);assert(await fit());}
     else{await page.waitForFunction(()=>document.querySelector('#return-guide').hidden);if(expectedRequests)await page.waitForTimeout(150);assert(await link.isHidden());assert.equal(await link.getAttribute('href'),null);}
     assert.equal(returnFetches-before,expectedRequests);
   };
@@ -422,6 +422,15 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#basics').waitFor();
   assert.equal(await page.locator('#heading').innerText(),'品詞');
   await page.unroute('**/study-guides.html?*');
+  // Preserve the legacy range key even though the public guide label has changed.
+  const legacyRows=Array.from({length:5},(_,i)=>q('return-legacy-'+i,'国語','漢字','過去問実出題漢字'));
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(legacyRows)}));
+  const legacy=guideParams();legacy.set('range',JSON.stringify(['漢字','過去問実出題漢字']));legacy.set('guide_id','JPN-032');
+  await playReturn(legacy,true,1,'JPN-032');
+  const otherRows=[q('return-math','数学','関数','一次関数')];
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(otherRows)}));
+  const other=guideParams();other.set('subject','数学');other.set('range',JSON.stringify(['関数','一次関数']));
+  await playReturn(other,false,0);
   console.log('PASS validated guide return, retry, skipped review and rejected origins at '+width+'px');
 
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
