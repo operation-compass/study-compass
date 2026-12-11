@@ -279,7 +279,10 @@
           "expectedAnswer": "書→読",
           "usage": "direct"
         }
-      ]
+      ],
+      "pilotPath": "/assets/editorial/jpn-cls-reten.svg",
+      "pilotSourceVerified": true,
+      "pilotBrowserVerified": false
     },
     {
       "id": "JPN-IMG-013",
@@ -328,7 +331,26 @@
           "expectedAnswer": "高山を見る。",
           "usage": "direct"
         }
-      ]
+      ],
+      "pilotPath": "/assets/editorial/jpn-cls-ichiniten.svg",
+      "pilotSourceVerified": true,
+      "pilotBrowserVerified": false
     }
-  ]
+  ],
+  "pilot": {
+    "status": "draft_only_unverified_in_browser",
+    "images": [
+      "JPN-IMG-012",
+      "JPN-IMG-014"
+    ],
+    "guide": "JPN-006",
+    "format": "SVG web variants recreated from the existing diagram layouts; original PNGs retained in Canva",
+    "requiredTests": [
+      "Both SVG files respond with correct MIME type and render Japanese glyphs on mobile and desktop.",
+      "Only the five mapped IDs with matching subject and answer get their image after actual answer selection; skips show no new Japanese image.",
+      "Non-target questions, existing social images and answer text remain unchanged.",
+      "Guide JPN-006 shows the two diagrams; other guides remain unchanged; failed images leave textual captions.",
+      "320/390/1280px layout and no JavaScript errors; no merge before asset/content approval."
+    ]
+  }
 }
