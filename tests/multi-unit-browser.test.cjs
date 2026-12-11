@@ -380,6 +380,43 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   }
   console.log('PASS Japanese result totals, answered accuracy and review at '+width+'px');
 
+  // A return link is permitted only for an exact validated Japanese guide origin.
+  const returnData=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
+  let returnFetches=0,returnStatus=200;
+  await page.route('**/assets/editorial/guides-v2.json',route=>{returnFetches++;return route.fulfill({status:returnStatus,contentType:'application/json',body:returnData})});
+  const guideParams=()=>new URLSearchParams({subject:'国語',major:'all',unit:'all',mode:'normal',count:'5',from:'configure',classification:'jp-v2',range:JSON.stringify(['文法','品詞']),guide_id:'JPN-001'});
+  const playReturn=async(p,valid,expectedRequests)=>{
+    const before=returnFetches;
+    await page.goto('https://test.invalid/study.html?'+p);
+    assert.equal(returnFetches,before,'no guide fetch on quiz entry');
+    const count=await page.evaluate(()=>selected.length);
+    assert(count>0);
+    for(let i=0;i<count;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
+    const link=page.locator('#return-guide');
+    if(valid){await link.waitFor({state:'visible'});assert.equal(await link.getAttribute('href'),'/study-guides.html?id=JPN-001');assert(await fit());}
+    else{await page.waitForFunction(()=>document.querySelector('#return-guide').hidden);if(expectedRequests)await page.waitForTimeout(150);assert(await link.isHidden());assert.equal(await link.getAttribute('href'),null);}
+    assert.equal(returnFetches-before,expectedRequests);
+  };
+  await playReturn(guideParams(),true,1);
+  await page.locator('#review-skipped').click();
+  assert(await page.locator('#return-guide').isHidden());
+  for(let i=0;i<5;i++){await page.locator('#choices button').first().click();await page.locator('#next').click()}
+  await page.locator('#return-guide').waitFor({state:'visible'});
+  assert.equal(await page.locator('#return-guide').getAttribute('href'),'/study-guides.html?id=JPN-001');
+  await page.locator('#retry-all').click();assert(await page.locator('#return-guide').isHidden());
+  for(const [mutate,requests] of [
+    [p=>p.delete('guide_id'),0],
+    [p=>p.set('guide_id','JPN-999'),1],
+    [p=>p.set('guide_id','JPN-002'),1],
+    [p=>p.append('guide_id','JPN-001'),0],
+    [p=>p.append('range',JSON.stringify(['文法','品詞'])),0],
+    [p=>p.set('classification','jp-v1'),0],
+    [p=>p.delete('from'),0]
+  ]){const p=guideParams();mutate(p);await playReturn(p,false,requests)}
+  returnStatus=503;await playReturn(guideParams(),false,1);
+  await page.unroute('**/assets/editorial/guides-v2.json');
+  console.log('PASS validated guide return, retry, skipped review and rejected origins at '+width+'px');
+
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
   const basicFiveRows=[
     {...q('basic-five','国語','文法','品詞'),priority:1},
