@@ -458,7 +458,7 @@ jobs:
           (async()=>{
             assert.equal(preview,'https://jpn-score-pr168-shirunoera.occompass-info.workers.dev');
             assert.equal(jpn.length,36);
-            assert.equal(jpn.reduce((n,g)=>n+g.examples.length,0),217);assert.equal(jpn.reduce((n,g)=>n+g.checks.length,0),180);
+            assert.equal(jpn.reduce((n,g)=>n+g.examples.length,0),219);assert.equal(jpn.reduce((n,g)=>n+g.checks.length,0),180);
             const guideBytes=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
             assert.equal(await read(prod,'/assets/editorial/guides-v2.json'),guideBytes);assert.equal(await read(preview,'/assets/editorial/guides-v2.json'),guideBytes);
             console.log('Production and Preview all 36 guide JSON exact match PASS');
