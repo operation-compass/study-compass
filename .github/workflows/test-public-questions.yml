@@ -336,6 +336,151 @@ jobs:
           })().catch(err=>{console.error(err);process.exit(1)});
           NODE
 
+  verify-mat-existing-preview:
+    needs: [verify-public-feed, verify-google-csv-access]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 176 && github.head_ref == 'content/mat-existing11-examples-20261211'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          // Accept the original config or the official empty Preview base, never other bindings.
+          if(Object.hasOwn(cfg,'previews')) assert.deepEqual(cfg.previews,{});
+          assert.deepEqual(Object.keys(cfg).filter(key=>key!=='previews').sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          case "$GITHUB_HEAD_REF" in
+            content/mat-existing11-examples-20261211) export PREVIEW_NAME=mat-content-pr176 ;;
+            *) exit 1 ;;
+          esac
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify revised mathematics content and practice on isolated Preview
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 25 'https://shirunoera.occompass-info.workers.dev/assets/editorial/guides-v2.json' -o "$RUNNER_TEMP/live-guides-before.json"
+          test "$(git hash-object "$RUNNER_TEMP/live-guides-before.json")" = 'fd864fc51288d519659a395b0aa371f7ee1e2ff7'
+          echo 'PASS current production guide JSON byte match'
+          curl -fsSL --max-time 25 "$PREVIEW_URL/study-guides.html" -o "$RUNNER_TEMP/preview-guide.html"
+          cmp "$RUNNER_TEMP/preview-guide.html" study-guides.html
+          curl -fsSL --max-time 25 "$PREVIEW_URL/assets/editorial/guides-v2.json" -o "$RUNNER_TEMP/preview-guides.json"
+          cmp "$RUNNER_TEMP/preview-guides.json" assets/editorial/guides-v2.json
+          npm install --prefix "$RUNNER_TEMP/mat-content-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/mat-content-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base=process.env.PREVIEW_URL,live='https://shirunoera.occompass-info.workers.dev';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides;
+          const math=rows.filter(g=>g.subject==='数学');
+          assert.equal(math.length,11);assert.equal(math.reduce((n,g)=>n+g.examples.length,0),66);assert.equal(math.reduce((n,g)=>n+g.checks.length,0),55);
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);
+                const go=async(origin,path)=>{const r=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000});assert(r&&r.ok(),'HTTP '+r?.status()+' '+path)};
+                for(const g of math){
+                  await go(base,'/study-guides.html?id='+g.id);
+                  await page.locator('#practice').waitFor();
+                  assert.equal(await page.locator('#heading').innerText(),g.path.at(-1));
+                  assert((await page.locator('#basics').innerText()).includes(g.overview));
+                  assert.equal(await page.locator('#examples h3').count(),6);
+                  const paragraphs=page.locator('#examples p');
+                  assert.equal(await paragraphs.count(),12);
+                  for(let i=0;i<g.examples.length;i++){
+                    assert.equal(await paragraphs.nth(2*i).innerText(),g.examples[i][1]);
+                    assert.equal(await paragraphs.nth(2*i+1).innerText(),g.examples[i][2]);
+                  }
+                  assert.equal(await page.locator('#drill details').count(),5);
+                  const check=page.locator('#drill details').first();await check.locator('summary').click();
+                  assert(await check.locator('p').first().isVisible());await check.locator('summary').click();assert.equal(await check.getAttribute('open'),null);
+                  for(const n of [5,10,20]){
+                    const link=page.locator('#practice').getByRole('link',{name:n+'問',exact:true});
+                    await link.waitFor({timeout:15000});
+                    const params=new URL(await link.getAttribute('href'),base).searchParams;
+                    assert.equal(params.get('subject'),'数学');assert.equal(params.get('range'),JSON.stringify(g.path));assert.equal(params.get('count'),String(n));
+                  }
+                  await fit();console.log('PASS revised mathematics content '+g.id+' '+width+'px');
+                  if(width===390){
+                    await page.locator('#practice').getByRole('link',{name:'5問',exact:true}).click();
+                    await page.locator('#choices button').first().waitFor({timeout:30000});
+                    const selectedRows=await page.evaluate(()=>selected.map(q=>({id:q.id,subject:q.subject,path:[q.field_name,q.topic_name]})));
+                    assert.equal(selectedRows.length,5);assert.equal(new Set(selectedRows.map(q=>q.id)).size,5);
+                    for(const q of selectedRows){assert.equal(q.subject,'数学');assert.deepEqual(q.path,g.path)}
+                    for(let k=0;k<5;k++){
+                      if(k===1)await page.locator('#skip-question').click();
+                      else{const index=await page.evaluate(()=>selected[current].options.indexOf(selected[current].answer));assert(index>=0);await page.locator('#choices button').nth(index).click()}
+                      await fit();await page.locator('#next').click();
+                    }
+                    assert.equal(await page.locator('#result-score').innerText(),'4 / 4問');
+                    assert(await page.locator('#return-guide').isHidden());
+                    await page.locator('#review-skipped').click();
+                    assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[selectedRows[1].id]);
+                    await fit();console.log('PASS mathematics practice and skipped review '+g.id);
+                  }
+                }
+                assert.deepEqual(errors,[]);await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201'))
