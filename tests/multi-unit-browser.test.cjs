@@ -329,7 +329,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
    assert.equal(await page.locator('.answer-figure img').count(),0);assert.equal(kanbunRequests,beforeSkip);
   }
   const beforeNon=kanbunRequests;
-  for(const row of [{...kanbunRows[0],id:'kanbun-unmapped'},{...kanbunRows[0],answer:'変更後',options:['変更後','誤答1','誤答2','誤答3']}]){
+  for(const row of [{...kanbunRows[0],id:'kanbun-unmapped',q:'kanbun-unmapped'},{...kanbunRows[0],answer:'変更後',options:['変更後','誤答1','誤答2','誤答3']}]){
    await startKanbun(row);await page.locator('#choices button').first().click();
    assert.equal(await page.locator('.answer-figure img').count(),0);
   }
