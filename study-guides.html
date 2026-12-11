@@ -386,6 +386,20 @@ function detail(g){
  if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
  const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"?"/study-guides.html#guide-subject-0":"/study-guides.html","back-link"));const nav=el("nav",undefined,g.subject==="国語"?"section-nav jpn-guide-nav":"section-nav");nav.setAttribute("aria-label","ページ内の目次");const sections=[["基礎知識","basics"],["例題","examples"],["確認問題","drill"]];if(g.subject==="国語")sections.push(["問題演習","practice"]);for(const [label,id] of sections)nav.append(link(label,"#"+id,""));root.append(nav);
  const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms)dl.append(el("dt",term),el("dd",meaning));const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
+ // Pilot: reuse the same two kanbun diagrams as the answer view.
+ if(g.id==="JPN-006"&&g.subject==="国語"&&JSON.stringify(g.path)===JSON.stringify(["古典","漢文"])){
+   const visual=panel("kanbun-visual","01 / STUDY VISUAL","返り点を図で理解する");
+   for(const item of [
+     ["レ点","reten","読レ書は、書→読。書き下し文は「書を読む。」"],
+     ["一・二点","ichiniten","見二高山一は、高→山→見。書き下し文は「高山を見る。」"]
+   ]){
+     const figure=el("figure");figure.style.margin="16px 0";
+     const a=link(item[0]+"の図を拡大","/assets/editorial/jpn-cls-"+item[1]+".svg");a.target="_blank";a.rel="noopener noreferrer";
+     const img=el("img");img.src=a.getAttribute("href");img.alt=item[2];img.width=1920;img.height=1080;img.loading="lazy";img.style.display="block";img.style.maxWidth="100%";img.style.height="auto";img.style.border="1px solid #817184";img.style.borderRadius="6px";a.replaceChildren(img);a.setAttribute("aria-label",item[0]+"の図を拡大（新しいタブ）");img.addEventListener("error",()=>a.remove(),{once:true});
+     figure.append(el("h3",item[0]),a,el("figcaption",item[2]));visual.append(figure);
+   }root.append(visual);
+ }
+
  const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+"｜"+label);if(g.subject==="国語"){const item=el("div",undefined,"worked-example");const question=el("p","問題："+q);const answer=el("p","解答・解説："+a,"example-answer");item.append(heading,question,answer);examples.append(item)}else examples.append(heading,el("p",q),el("p",a))});root.append(examples);
  const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root,quick);
 }
