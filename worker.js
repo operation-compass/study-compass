@@ -3251,7 +3251,7 @@ body{background:radial-gradient(ellipse at 94% 6%,#dce5d6 0,transparent 35%),lin
 #choices button.bad{background:#f6dce1;border-color:#a95566;color:#7a293b}
 #answer{background:linear-gradient(145deg,#f4e4dc,#f6ead9);border-color:#c6aea8;border-radius:5px;overflow-wrap:anywhere}
 #next,.results-actions .primary{background:linear-gradient(110deg,#622b45,#88465f);color:#fff6eb;border-radius:4px}
-.results-actions button{background:#faebdf;border-color:var(--wine);border-radius:4px}
+.results-actions button{background:#faebdf;border-color:var(--wine);border-radius:4px}#return-guide[hidden]{display:none}
 .result-score{font:500 clamp(36px,5vw,48px)/1.25 Georgia,serif;color:var(--wine);font-variant-numeric:tabular-nums}
 .result-score.jpn-total{font-family:inherit;font-size:clamp(23px,4vw,32px);font-weight:600;font-style:normal;line-height:1.4;overflow-wrap:anywhere}
 #result-accuracy{font-size:14px}
@@ -3280,7 +3280,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #164b
 </style></head><body><header class="site-header"><div class="header-inner"><div class="brand">SHIRUNOERA</div><a href="/high-school" class="home-link">高校受験へ戻る ↗</a></div></header><div class="hero-strip"><small>高校受験</small><h1>一問一答で、知識を確かに。</h1></div>
   <main><div class="tag">監査済み・公開承認済みの問題のみ表示</div>
   <section id="selector" class="card"><h2>教科を選ぶ</h2><p id="mode-empty" class="muted" role="status" hidden></p><div id="subjects"></div><div id="units" hidden><h3 id="unit-title">単元を選ぶ</h3><div id="unit-buttons"></div></div><p id="empty" class="muted" hidden>現在、公開できる問題はありません。監査完了後に追加されます。</p></section>
-  <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small>学習モード</small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a class="primary" href="/high-school">学習記録へ戻る ↗</a></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
+  <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small>学習モード</small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a id="return-guide" hidden>この単元の解説に戻る</a><a class="primary" href="/high-school">学習記録へ戻る ↗</a></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
   </main><footer>© SHIRUNOERA</footer>
   <script>const questions=${json};const socialOrder=${JSON.stringify(SOCIAL_CHAPTER_ORDER)};let selected=[],current=0,score=0,sessionAnswers=[],sessionBase=[],sessionSkipped=[],sessionPreserveOrder=false,sessionBasicBlocks=false;
   const el=id=>document.getElementById(id);
@@ -3421,10 +3421,37 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const refresh=()=>{const n=selectedPool().length;status.textContent="選択中："+n+"問";start.disabled=!n};
     container.append(range,status,start);renderSocialRange(range,pool,socialOrder[field]||[],refresh,false);
   }
-  function begin(items,preserveOrder=false,basicBlocks=false){if(!items.length)return;sessionPreserveOrder=preserveOrder;sessionBasicBlocks=basicBlocks;selected=preserveOrder?items.slice():items.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));const note=el("basic-block-note");note.hidden=true;note.textContent="";if(basicBlocks){const total=selected.length/5;let covered=0;for(let i=0;i<selected.length;i+=5)if(selected.slice(i,i+5).some(q=>q.priority===1))covered++;if(covered<total){note.textContent="基本問題（★1）の候補が限られるため、5問ずつの"+total+"組中"+covered+"組に配置しています。";note.hidden=false}}sessionBase=selected.slice();sessionAnswers=[];sessionSkipped=[];current=0;score=0;el("results").hidden=true;el("selector").hidden=true;el("quiz").hidden=false;show()}
+  function begin(items,preserveOrder=false,basicBlocks=false){if(!items.length)return;hideGuideReturn();sessionPreserveOrder=preserveOrder;sessionBasicBlocks=basicBlocks;selected=preserveOrder?items.slice():items.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));const note=el("basic-block-note");note.hidden=true;note.textContent="";if(basicBlocks){const total=selected.length/5;let covered=0;for(let i=0;i<selected.length;i+=5)if(selected.slice(i,i+5).some(q=>q.priority===1))covered++;if(covered<total){note.textContent="基本問題（★1）の候補が限られるため、5問ずつの"+total+"組中"+covered+"組に配置しています。";note.hidden=false}}sessionBase=selected.slice();sessionAnswers=[];sessionSkipped=[];current=0;score=0;el("results").hidden=true;el("selector").hidden=true;el("quiz").hidden=false;show()}
+  let verifiedGuideOrigin=null;
+  function hideGuideReturn(){const link=el("return-guide");link.hidden=true;link.removeAttribute("href")}
+  async function refreshGuideReturn(){
+    hideGuideReturn();
+    const single=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
+    if(!single("from","configure")||!single("subject","国語")||!single("classification","jp-v2")||!single("mode","normal")||params.getAll("guide_id").length!==1||params.getAll("range").length!==1)return;
+    const id=params.get("guide_id");
+    if(!/^JPN-[0-9]{3}$/.test(id))return;
+    let range;try{range=JSON.parse(params.get("range"))}catch{return}
+    if(!Array.isArray(range)||range.length!==2||range.some(v=>typeof v!=="string"||!v))return;
+    const snapshot=selected;
+    if(!snapshot.length||!snapshot.every(q=>q.subject==="国語"&&selectedRangeMatch(q,[range],"jp-v2")))return;
+    const key=JSON.stringify([id,range]);
+    try{
+      if(verifiedGuideOrigin!==key){
+        const response=await fetch("/assets/editorial/guides-v2.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
+        if(!response.ok)return;
+        const data=await response.json();
+        if(!Array.isArray(data?.guides))return;
+        const matches=data.guides.filter(g=>g?.id===id);
+        if(matches.length!==1||matches[0].subject!=="国語"||JSON.stringify(matches[0].path)!==JSON.stringify(range))return;
+        verifiedGuideOrigin=key;
+      }
+      if(selected!==snapshot||el("results").hidden)return;
+      const link=el("return-guide");link.href="/study-guides.html?"+new URLSearchParams({id});link.hidden=false;
+    }catch{/* Optional navigation must not interrupt results or review. */}
+  }
   function showResults(){el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=false;const total=sessionAnswers.length;const wrong=sessionAnswers.filter(x=>!x.correct);const skipped=sessionSkipped.length;const pct=total?Math.round(score/total*100):null;const japanese=selected.length>0&&selected.every(q=>q.subject==="国語");el("result-score").classList.toggle("jpn-total",japanese);const accuracy=el("result-accuracy");accuracy.hidden=!japanese;accuracy.textContent="";
     if(japanese){el("result-score").textContent=total?"全"+selected.length+"問中 "+score+"問正解":"全"+selected.length+"問・未回答";el("result-detail").textContent="正解 "+score+"問　・　間違い "+wrong.length+"問　・　スキップ "+skipped+"問";accuracy.textContent=total?"回答した"+total+"問の正答率："+pct+"%":"回答した問題がないため正答率なし"}
-    else{el("result-score").textContent=total?score+" / "+total+"問":"未回答";el("result-detail").textContent="正答率 "+(pct===null?"—":pct+"%")+"　・　間違い "+wrong.length+"問　・　スキップ "+skipped+"問";}el("result-mistakes").textContent=skipped?"飛ばした問題は未回答のままです。復習できます。":wrong.length?"間違えた問題から復習できます。":"全問正解！次は別の単元にも挑戦しましょう。";el("review-wrong").hidden=wrong.length===0;el("review-skipped").hidden=skipped===0;window.scrollTo(0,0)}
+    else{el("result-score").textContent=total?score+" / "+total+"問":"未回答";el("result-detail").textContent="正答率 "+(pct===null?"—":pct+"%")+"　・　間違い "+wrong.length+"問　・　スキップ "+skipped+"問";}el("result-mistakes").textContent=skipped?"飛ばした問題は未回答のままです。復習できます。":wrong.length?"間違えた問題から復習できます。":"全問正解！次は別の単元にも挑戦しましょう。";el("review-wrong").hidden=wrong.length===0;el("review-skipped").hidden=skipped===0;window.scrollTo(0,0);void refreshGuideReturn()}
   el("review-wrong").onclick=()=>{const wrongIds=new Set(sessionAnswers.filter(x=>!x.correct).map(x=>x.id));begin(selected.filter(q=>wrongIds.has(q.id)))};
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase,sessionPreserveOrder,sessionBasicBlocks);
