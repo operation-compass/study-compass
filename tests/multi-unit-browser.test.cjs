@@ -410,6 +410,59 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.locator('#result-score').innerText(),'全1問中 1問正解');
   console.log('PASS Japanese instant score before next, mixed final correct, skip review and result totals at '+width+'px');
 
+  // A return link is permitted only for an exact validated Japanese guide origin.
+  const returnData=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
+  let returnFetches=0,returnStatus=200;
+  await page.route('**/assets/editorial/guides-v2.json',route=>{returnFetches++;return route.fulfill({status:returnStatus,contentType:'application/json',body:returnData})});
+  const guideParams=()=>new URLSearchParams({subject:'国語',major:'all',unit:'all',mode:'normal',count:'5',from:'configure',classification:'jp-v2',range:JSON.stringify(['文法','品詞']),guide_id:'JPN-001'});
+  const playReturn=async(p,valid,expectedRequests,expectedId='JPN-001')=>{
+    const before=returnFetches;
+    await page.goto('https://test.invalid/study.html?'+p);
+    assert.equal(returnFetches,before,'no guide fetch on quiz entry');
+    const count=await page.evaluate(()=>selected.length);
+    assert(count>0);
+    for(let i=0;i<count;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
+    const link=page.locator('#return-guide');
+    if(valid){await link.waitFor({state:'visible'});assert.equal(await link.getAttribute('href'),'/study-guides.html?id='+expectedId);assert(await fit());}
+    else{await page.waitForFunction(()=>document.querySelector('#return-guide').hidden);if(expectedRequests)await page.waitForTimeout(150);assert(await link.isHidden());assert.equal(await link.getAttribute('href'),null);}
+    assert.equal(returnFetches-before,expectedRequests);
+  };
+  await playReturn(guideParams(),true,1);
+  await page.locator('#review-skipped').click();
+  assert(await page.locator('#return-guide').isHidden());
+  for(let i=0;i<5;i++){await page.locator('#choices button').first().click();await page.locator('#next').click()}
+  await page.locator('#return-guide').waitFor({state:'visible'});
+  assert.equal(await page.locator('#return-guide').getAttribute('href'),'/study-guides.html?id=JPN-001');
+  await page.locator('#retry-all').click();assert(await page.locator('#return-guide').isHidden());
+  for(const [mutate,requests] of [
+    [p=>p.delete('guide_id'),0],
+    [p=>p.set('guide_id','JPN-999'),1],
+    [p=>p.set('guide_id','JPN-002'),1],
+    [p=>p.append('guide_id','JPN-001'),0],
+    [p=>p.append('range',JSON.stringify(['文法','品詞'])),0],
+    [p=>p.set('classification','jp-v1'),0],
+    [p=>p.delete('from'),0]
+  ]){const p=guideParams();mutate(p);await playReturn(p,false,requests)}
+  returnStatus=503;await playReturn(guideParams(),false,1);
+  returnStatus=200;
+  // Test a real click to the same guide (served through the mock HTTP route).
+  await page.route('**/study-guides.html?*',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync('study-guides.html','utf8')}));
+  await playReturn(guideParams(),true,1);
+  await Promise.all([page.waitForURL(u=>u.pathname==='/study-guides.html'&&u.searchParams.get('id')==='JPN-001'),page.locator('#return-guide').click()]);
+  await page.locator('#basics').waitFor();
+  assert.equal(await page.locator('#heading').innerText(),'品詞');
+  await page.unroute('**/study-guides.html?*');
+  // Preserve the legacy range key even though the public guide label has changed.
+  const legacyRows=Array.from({length:5},(_,i)=>q('return-legacy-'+i,'国語','漢字','過去問実出題漢字'));
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(legacyRows)}));
+  const legacyGuide=guideParams();legacyGuide.set('range',JSON.stringify(['漢字','過去問実出題漢字']));legacyGuide.set('guide_id','JPN-032');
+  await playReturn(legacyGuide,true,1,'JPN-032');
+  const otherRows=[q('return-math','数学','関数','一次関数')];
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(otherRows)}));
+  const other=guideParams();other.set('subject','数学');other.set('range',JSON.stringify(['関数','一次関数']));
+  await playReturn(other,false,0);
+  console.log('PASS validated guide return, retry, skipped review and rejected origins at '+width+'px');
+
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
   const basicFiveRows=[
     {...q('basic-five','国語','文法','品詞'),priority:1},
@@ -502,7 +555,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
   });
   for(const [setId,ids] of Object.entries(fixedSets)){
-    const url=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',mode:'normal',count:'all',range:JSON.stringify(['漢字','熟語の読み']),practice_set:setId});
+    const url=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',mode:'normal',count:'all',range:JSON.stringify(['漢字','熟語の読み']),practice_set:setId,guide_id:'JPN-033'});
     const res=await page.goto('https://test.invalid/study.html?'+url);
     assert.equal(res.status(),200,setId);
     const ordered=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
@@ -517,6 +570,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
         await page.locator('#next').click();
       }
       assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 29問/s);
+      await page.locator('#return-guide').waitFor({state:'visible'});assert.equal(await page.locator('#return-guide').getAttribute('href'),'/study-guides.html?id=JPN-033');
       await page.locator('#retry-all').click();
       assert.deepEqual(await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),ordered);
       await page.locator('#choices button').nth(1).click();
@@ -529,6 +583,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 1 問');
     }
   }
+  await page.unroute('**/assets/editorial/guides-v2.json');
   console.log('PASS both fixed Japanese reading sets, exact five-question blocks at '+width+'px');
 
   // Exercise the actual scoped Worker route, not pre-rendered HTML.
