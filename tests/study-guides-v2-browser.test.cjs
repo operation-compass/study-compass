@@ -137,7 +137,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    }
    assert.equal(catalogRequests-before,1,'one validated catalog per tab within TTL');
    failKanbunImage=true;await page.goto(url(rows.find(g=>g.id==='JPN-006')));await ready();await drillReady();
-   await page.locator('#kanbun-visual figure').last().scrollIntoViewIfNeeded();
+   await page.locator('#kanbun-visual img').evaluateAll(imgs=>imgs.forEach(img=>img.loading='eager'));
    await page.waitForFunction(()=>document.querySelectorAll('#kanbun-visual img').length===0);
    assert.equal(await page.locator('#kanbun-visual figcaption').count(),2);
    assert.match(await page.locator('#kanbun-visual').innerText(),/書を読む。/);
