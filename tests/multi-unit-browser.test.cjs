@@ -290,6 +290,54 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.waitForFunction(()=>{const img=document.querySelector('.answer-figure img');return img&&img.complete&&img.naturalWidth===800&&img.naturalHeight===600});
   assert.match(await page.locator('.answer-figure figcaption').innerText(),/実物写真ではありません/);
   assert(await fit(),'AI image answer overflow at '+width);
+
+  // Japanese kanbun pilot: actual committed SVG bytes via the static asset binding.
+  const kanbunCases=[
+   ['SC-JPN-CLS-000029','読む順序を示す','reten','参考図'],
+   ['SC-JPN-CLS-000058','下の一字を先に読み、上の字に戻る','reten','参考図'],
+   ['SC-JPN-CLS-000072','書→読','reten','解答図'],
+   ['SC-JPN-CLS-000064','読む順序','ichiniten','参考図'],
+   ['SC-JPN-KANB-20261205-008','高山を見る。','ichiniten','解答図']
+  ];
+  let kanbunRequests=0,kanbunMissing=false;
+  await page.route('**/assets/editorial/jpn-cls-*.svg',async route=>{
+   kanbunRequests++;
+   const pathname=new URL(route.request().url()).pathname;
+   assert(['/assets/editorial/jpn-cls-reten.svg','/assets/editorial/jpn-cls-ichiniten.svg'].includes(pathname));
+   const res=await api.default.fetch(new Request(route.request().url()),{ASSETS:{fetch:async req=>{
+    assert.equal(new URL(req.url).pathname,pathname);
+    return new Response(kanbunMissing?'':fs.readFileSync('.'+pathname,'utf8'),{status:kanbunMissing?404:200,headers:{'Content-Type':'image/svg+xml'}});
+   }}});
+   return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const kanbunRows=kanbunCases.map(([id,answer])=>({...q(id,'国語','古典','漢文'),answer,options:[answer,'誤答1','誤答2','誤答3']}));
+  const startKanbun=async row=>{
+   const html=api.approvedOnlyHtml([row]);
+   await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+   await page.goto('https://test.invalid/study.html?subject='+encodeURIComponent('国語')+'&count=all');
+   assert.equal(await page.locator('#question').innerText(),row.id);
+   assert.equal(await page.locator('.answer-figure img').count(),0);
+  };
+  for(const [i,row] of kanbunRows.entries()){
+   const before=kanbunRequests;await startKanbun(row);assert.equal(kanbunRequests,before);
+   await page.locator('#choices button').filter({hasText:i%2===0?row.answer:'誤答1'}).first().click();
+   await page.waitForFunction(()=>{const img=document.querySelector('.answer-figure img');return img&&img.complete&&img.naturalWidth===1920&&img.naturalHeight===1080});
+   assert.equal(await page.locator('.answer-figure img').getAttribute('src'),'/assets/editorial/jpn-cls-'+kanbunCases[i][2]+'.svg');
+   assert.match(await page.locator('.answer-figure figcaption').innerText(),new RegExp(kanbunCases[i][3]));
+   assert.match(await page.locator('#answer').innerText(),/解説/);assert(await fit());
+   const beforeSkip=kanbunRequests;await startKanbun(row);await page.locator('#skip-question').click();
+   assert.equal(await page.locator('.answer-figure img').count(),0);assert.equal(kanbunRequests,beforeSkip);
+  }
+  const beforeNon=kanbunRequests;
+  for(const row of [{...kanbunRows[0],id:'kanbun-unmapped'},{...kanbunRows[0],answer:'変更後',options:['変更後','誤答1','誤答2','誤答3']}]){
+   await startKanbun(row);await page.locator('#choices button').first().click();
+   assert.equal(await page.locator('.answer-figure img').count(),0);
+  }
+  assert.equal(kanbunRequests,beforeNon);
+  kanbunMissing=true;await startKanbun(kanbunRows[0]);await page.locator('#choices button').first().click();
+  await page.waitForFunction(()=>document.querySelector('#answer')?.textContent.includes('解説')&&!document.querySelector('.answer-figure'));
+  assert.match(await page.locator('#answer').innerText(),/解説/);kanbunMissing=false;
+  console.log('PASS kanbun five answer images, wrong/correct, skip, mismatch and error fallback '+width+'px');
   // Reset cancellation and confirmation: only the current learning-record key is deleted.
   await page.goto('https://test.invalid/high-school');await catalogReady();
   const stored=await page.evaluate(()=>{localStorage.setItem('shirunoera.bookmarks.v1',JSON.stringify({schema:1,items:{h1:true}}));localStorage.setItem('unrelated-test-key','keep');return {history:localStorage.getItem('shirunoera.learning.v1'),bookmarks:localStorage.getItem('shirunoera.bookmarks.v1')}});
