@@ -336,6 +336,148 @@ jobs:
           })().catch(err=>{console.error(err);process.exit(1)});
           NODE
 
+  verify-jpn-content-preview:
+    needs: [verify-public-feed, verify-google-csv-access]
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.number == 161 && github.head_ref == 'content/jpn-guides-remaining26-20261211'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated Preview configuration
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const file='wrangler.jsonc',cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+          assert.equal(cfg.name,'shirunoera');
+          assert.equal(cfg.main,'worker.js');
+          assert.deepEqual(cfg.assets,{directory:'.',binding:'ASSETS',html_handling:'none',run_worker_first:true});
+          // Accept the original config or the official empty Preview base, never other bindings.
+          if(Object.hasOwn(cfg,'previews')) assert.deepEqual(cfg.previews,{});
+          assert.deepEqual(Object.keys(cfg).filter(key=>key!=='previews').sort(),['assets','compatibility_date','main','name']);
+          cfg.previews={};
+          fs.writeFileSync(file,JSON.stringify(cfg,null,2)+'\n');
+          NODE
+      - name: Create isolated Cloudflare Preview (never deploy production)
+        id: preview
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Existing Cloudflare credentials are not available to this trusted PR; no upload attempted."
+            exit 1
+          fi
+          case "$GITHUB_HEAD_REF" in
+            content/jpn-guides-remaining26-20261211) export PREVIEW_NAME=jpn-content-pr161 ;;
+            *) exit 1 ;;
+          esac
+          npx --yes wrangler@4.148.0 preview --name "$PREVIEW_NAME" --json > "$RUNNER_TEMP/editorial-preview.json"
+          preview_url="$(node - "$RUNNER_TEMP/editorial-preview.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const raw=fs.readFileSync(process.argv[2],'utf8');
+          // Wrangler may emit asset progress on stdout before the JSON object.
+          let url=null;
+          for(let start=raw.indexOf('{');start>=0;start=raw.indexOf('{',start+1)){
+            for(let end=raw.lastIndexOf('}');end>start;end=raw.lastIndexOf('}',end-1)){
+              let parsed;try{parsed=JSON.parse(raw.slice(start,end+1))}catch{continue}
+              if(!Array.isArray(parsed?.preview?.urls))continue;
+              for(const value of parsed.preview.urls){
+                if(typeof value!=='string')continue;
+                let u;try{u=new URL(value)}catch{continue}
+                if(u.origin==='https://'+process.env.PREVIEW_NAME+'-shirunoera.occompass-info.workers.dev'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/')url=u.origin;
+              }
+            }
+          }
+          assert(url,'Named Preview URL missing from Wrangler JSON output');
+          process.stdout.write(url);
+          NODE
+          )"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+          echo "Isolated Preview URL: $preview_url"
+      - name: Verify revised Japanese content and current navigation on isolated Preview
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 25 'https://shirunoera.occompass-info.workers.dev/assets/editorial/guides-v2.json' -o "$RUNNER_TEMP/live-guides-before.json"
+          test "$(git hash-object "$RUNNER_TEMP/live-guides-before.json")" = '309bd4e9c117b4d44dc2576ba42f1a5e4cfb80a7'
+          echo 'PASS current production guide JSON byte match'
+          curl -fsSL --max-time 25 "$PREVIEW_URL/study-guides.html" -o "$RUNNER_TEMP/preview-guide.html"
+          cmp "$RUNNER_TEMP/preview-guide.html" study-guides.html
+          curl -fsSL --max-time 25 "$PREVIEW_URL/assets/editorial/guides-v2.json" -o "$RUNNER_TEMP/preview-guides.json"
+          cmp "$RUNNER_TEMP/preview-guides.json" assets/editorial/guides-v2.json
+          npm install --prefix "$RUNNER_TEMP/jpn-content-preview" --no-save --no-package-lock playwright-core@1.56.1
+          export PLAYWRIGHT_CORE="$RUNNER_TEMP/jpn-content-preview/node_modules/playwright-core"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require(process.env.PLAYWRIGHT_CORE);
+          const base=process.env.PREVIEW_URL,live='https://shirunoera.occompass-info.workers.dev';
+          const rows=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides;
+          const jp=rows.filter(g=>g.subject==='国語');
+          const ids=jp.map(g=>g.id);
+          assert.equal(jp.length,36);assert.equal(jp.reduce((n,g)=>n+g.checks.length,0),180);assert.equal(jp.reduce((n,g)=>n+g.examples.length,0),218);
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+            try{
+              for(const width of [320,390,1280]){
+                const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage(),errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);
+                const go=async(origin,path)=>{const r=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000});assert(r&&r.ok(),'HTTP '+r?.status()+' '+path)};
+                await go(live,'/study-guides.html');
+                await page.locator('.guide-unit-list article').first().waitFor();
+                const nav=page.getByRole('navigation',{name:'国語の分類から探す'});
+                assert.equal(await nav.locator('a').count(),6);await nav.locator('a').first().click();await fit();
+                await go(live,'/study-guides.html?id=JPN-007');
+                const toc=page.getByRole('navigation',{name:'ページ内の目次'});
+                await toc.getByRole('link',{name:'例題',exact:true}).click();
+                assert(await page.locator('.example-answer').first().isVisible());
+                await toc.getByRole('link',{name:'問題演習',exact:true}).click();
+                await page.locator('#practice').getByRole('link',{name:'5問',exact:true}).waitFor({timeout:15000});
+                await fit();console.log('PASS production UX '+width+'px');
+                for(const id of ids){
+                  const g=jp.find(g=>g.id===id);assert.equal(g.examples.length,id==='JPN-023'?8:6);
+                  await go(base,'/study-guides.html?id='+id);
+                  await page.locator('#practice').waitFor();
+                  assert.equal(await page.locator('#heading').innerText(),id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
+                  assert((await page.locator('#basics').innerText()).includes(g.overview));
+                  assert.equal(await page.locator('.worked-example').count(),g.examples.length);
+                  const examples=page.locator('.worked-example');
+                  for(let i=0;i<g.examples.length;i++){
+                    assert((await examples.nth(i).innerText()).includes(g.examples[i][1]));
+                    assert((await examples.nth(i).locator('.example-answer').innerText()).includes(g.examples[i][2]));
+                  }
+                  assert.equal(await page.locator('#drill details').count(),5);
+                  const check=page.locator('#drill details').first();await check.locator('summary').click();
+                  assert(await check.locator('p').first().isVisible());
+                  await check.locator('summary').click();assert.equal(await check.getAttribute('open'),null);
+                  await toc.getByRole('link',{name:'問題演習',exact:true}).click();
+                  const bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});
+                  await bottom.waitFor({timeout:15000});
+                  assert.equal(await bottom.getAttribute('href'),await page.locator('#quick-practice a').getAttribute('href'));
+                  const params=new URL(await bottom.getAttribute('href'),base).searchParams;
+                  assert.equal(params.get('range'),JSON.stringify(g.path));assert.equal(params.get('count'),'5');
+                  if(id==='JPN-033'){for(const i of [1,2]){const fixed=page.locator('#practice').getByRole('link',{name:'セット'+i+'（30問）',exact:true});await fixed.waitFor({timeout:15000});assert.equal(new URL(await fixed.getAttribute('href'),base).searchParams.get('practice_set'),'JPN-READ-SET-'+i);}}
+                  await fit();console.log('PASS revised content '+id+' '+width+'px');
+                }
+                assert.deepEqual(errors,[]);await context.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+
   verify-editorial-cloudflare-preview:
     needs: [verify-public-feed, verify-google-csv-access, verify-editorial-live-links, verify-editorial-build-dry-run]
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.repository == 'operation-compass/study-compass' && github.event.pull_request.head.repo.full_name == github.repository && ((github.event.pull_request.number == 65 && github.head_ref == 'feature/unit-editorial-lessons-20261130') || (github.event.pull_request.number == 66 && github.head_ref == 'feature/editorial-design-v3-20261130') || (github.event.pull_request.number == 67 && github.head_ref == 'feature/paleolithic-video-20261201') || (github.event.pull_request.number == 69 && github.head_ref == 'feature/editorial-note-cover-20261201') || (github.event.pull_request.number == 70 && github.head_ref == 'feature/independent-basic-lessons-20261201'))
