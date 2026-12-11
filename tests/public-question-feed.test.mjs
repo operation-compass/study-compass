@@ -916,3 +916,19 @@ test('study snapshot reuse requires a successful fresh export with exactly the s
   assert.deepEqual(await ids(await request(changed)),[['j1','改訂']]);
   assert.equal(calls,7,'every request performs a fresh upstream fetch');
 });
+
+test('English reading priority follows the reviewed question and version',async()=>{
+  const source=src+'\nexport { parsePublicCsv, questionPriority, ENGLISH_READING_V1_PRIORITY };';
+  const api=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+  const id='SHR-ENG-CHANGE-20261211-014';
+  const row=[id,'v1.0','英語','中3','長文読解','変化把握','4択','Question?','Monday','Tuesday','Wednesday','Friday','B','説明','https://example.org'];
+  const priority=(fields,header=HEADER)=>api.questionPriority(api.parsePublicCsv(header+'\n'+fields.join(','))[0]);
+  const values=Object.values(api.ENGLISH_READING_V1_PRIORITY);
+  assert.equal(values.length,107);
+  assert.deepEqual([2,3].map(n=>values.filter(v=>v===n).length),[48,59]);
+  assert.equal(priority(row),3);
+  assert.equal(priority([id,'v2.0',...row.slice(2)]),null);
+  assert.equal(priority([id,'v1.0','数学',...row.slice(3)]),null);
+  assert.equal(priority(['unreviewed',...row.slice(1)]),null);
+  assert.equal(priority([...row,'1'],HEADER+',priority'),1);
+});
