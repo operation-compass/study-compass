@@ -59,12 +59,42 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    await entry.click();await ready();
    assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
    assert(await fit(),'index overflow '+width);
+   const subjectNav=page.getByRole('navigation',{name:'教科から探す'});
+   assert.equal(await subjectNav.locator('a').count(),5);
+   const jpn=rows.filter(g=>g.subject==='国語'),groups=[...new Set(jpn.map(g=>g.path[0]))];
+   await subjectNav.locator('a[href="#guide-subject-0"]').click();
+   assert.equal(new URL(page.url()).hash,'#guide-subject-0');
+   const groupNav=page.getByRole('navigation',{name:'国語の分類から探す'});
+   assert.equal(await groupNav.locator('a').count(),groups.length);
+   for(const [i,group] of groups.entries()){
+    const section=page.locator('#guide-jpn-'+i);
+    const expected=jpn.filter(g=>g.path[0]===group).map(g=>'/study-guides.html?'+new URLSearchParams({id:g.id}));
+    assert.deepEqual(await section.locator('article a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),expected);
+    await groupNav.locator('a[href="#guide-jpn-'+i+'"]').click();
+    assert.equal(new URL(page.url()).hash,'#guide-jpn-'+i);
+   }
+   assert(await fit(),'group navigation overflow '+width);
+   await page.goto(origin+'/study-guides.html#guide-subject-0');await ready();
+   assert(await page.locator('#guide-subject-0 h2').isVisible());
+   assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
    const before=catalogRequests;
    for(const g of rows){
     await page.goto(url(g));await ready();await drillReady();
     assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
+    const toc=page.getByRole('navigation',{name:'ページ内の目次'});
+    assert.equal(await toc.locator('a').count(),g.subject==='国語'?4:3);
+    if(g.subject==='国語'){
+     assert.equal(await page.locator('.worked-example').count(),g.examples.length);
+     assert.equal(await page.locator('.example-answer').count(),g.examples.length);
+     assert.match(await page.locator('.example-answer').first().innerText(),/^解答・解説：/);
+     const jump=toc.getByRole('link',{name:'問題演習',exact:true});
+     const box=await jump.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
+     await jump.click();assert.equal(new URL(page.url()).hash,'#practice');
+     assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
+     await page.evaluate(()=>window.scrollTo(0,0));
+    }
     assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
     const top=page.locator('#quick-practice a');
     assert.equal(await top.count(),quickEligible(g)?1:0);
