@@ -1,6 +1,11 @@
 const PUBLIC_HEADER = "question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url";
 const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
 
+// Pilot: exact approved public 15-cell payloads, existing MASTER ratings only (2026-12-11).
+// No unpublished content or internal audit fields. Changed versions/content lose this fallback.
+const ION_PILOT_PRIORITY = Object.freeze({"SHR-HS-SCI-20261205-ION-001":["SHR-HS-SCI-20261205-ION-001","v0.1","理科","中3","化学","イオン・中和","4択","水素イオン8個と水酸化物イオン5個を混ぜたモデルで、中和後に余るイオンと数は？","H⁺が3個","OH⁻が3個","H⁺が5個","OH⁻が8個","H⁺が3個","H⁺とOH⁻は1対1で反応する。8−5＝3個のH⁺が余る。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"],"SHR-HS-SCI-20261205-ION-002":["SHR-HS-SCI-20261205-ION-002","v0.1","理科","中3","化学","イオン・中和","4択","水素イオンと水酸化物イオンがそれぞれ6個、9個あるモデルで、中和によって新たにできる水分子の数は？","3個","6個","9個","15個","6個","1組のH⁺とOH⁻から水分子1個が生じるので、少ない方の6個分が反応する。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"],"SHR-HS-SCI-20261205-ION-003":["SHR-HS-SCI-20261205-ION-003","v0.1","理科","中3","化学","イオン・中和","4択","塩酸に水酸化ナトリウム水溶液を少しずつ加える間、沈殿や液の流出がないとき、塩化物イオンの総数はどうなる？","増え続ける","減り続ける","ほぼ変わらない","中性で0になる","ほぼ変わらない","加える液にCl⁻は含まれず、Cl⁻は中和反応で消費されない。液量は増えるが総数はほぼ一定である。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p144/"],"SHR-HS-SCI-20261205-ION-004":["SHR-HS-SCI-20261205-ION-004","v0.1","理科","中3","化学","イオン・中和","4択","塩酸と水酸化ナトリウム水溶液をちょうど中和させた液に電流が流れる理由は？","水素イオンだけが大量に残る","すべての粒子が原子になる","水そのものが金属になる","ナトリウムイオンと塩化物イオンが残る","ナトリウムイオンと塩化物イオンが残る","中性になっても溶けているNa⁺とCl⁻が移動できるため、電流を通す。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p144/"],"SHR-HS-SCI-20261205-ION-005":["SHR-HS-SCI-20261205-ION-005","v0.1","理科","中3","化学","イオン・中和","4択","同じ体積の酸性水溶液A・Bを中和するのに、同じアルカリ性水溶液がAには10mL、Bには30mL必要だった。中和に必要な水酸化物イオンの量はBがAの何倍か？","3倍","1/3倍","2倍","同じ","3倍","加えるアルカリ性水溶液が同じなので、含まれるOH⁻の量は体積に比例する。30÷10＝3。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"],"SHR-HS-SCI-20261205-ION-006":["SHR-HS-SCI-20261205-ION-006","v0.1","理科","中3","化学","イオン・中和","4択","硫酸H₂SO₄の電離を、すべて電離する中学理科のモデルで表すと、硫酸イオン1個に対して生じる水素イオンは何個？","1個","2個","3個","4個","2個","H₂SO₄はモデルでは2H⁺とSO₄²⁻に分かれる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p145/"],"SHR-HS-SCI-20261205-ION-007":["SHR-HS-SCI-20261205-ION-007","v0.1","理科","中3","化学","イオン・中和","4択","水酸化バリウムBa(OH)₂が完全に電離するモデルで、バリウムイオン3個とともに生じる水酸化物イオンは何個？","3個","2個","6個","9個","6個","Ba²⁺1個に対してOH⁻が2個なので、3×2＝6個である。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p145/"],"SHR-HS-SCI-20261205-ION-008":["SHR-HS-SCI-20261205-ION-008","v0.1","理科","中3","化学","イオン・中和","4択","硫酸と水酸化バリウム水溶液を混ぜたときにできる水に溶けにくい塩は？","塩化ナトリウム","硝酸カリウム","塩化バリウム","硫酸バリウム","硫酸バリウム","硫酸イオンとバリウムイオンが結びつくと、水に溶けにくいBaSO₄が生じる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p144/"],"SHR-HS-SCI-20261205-ION-009":["SHR-HS-SCI-20261205-ION-009","v0.1","理科","中3","化学","イオン・中和","4択","硫酸に水酸化バリウム水溶液を加える実験で、硫酸イオンがほぼすべて沈殿した後も水酸化バリウム水溶液を加えた。新たに生じる硫酸バリウムの量はどうなる？","ほとんど増えない","加えた量と同じ割合で増え続ける","必ず2倍になる","すべて気体になる","ほとんど増えない","硫酸イオンがほぼなくなると、Ba²⁺を追加しても新たな硫酸バリウムはほとんど生じない。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p145/"],"SHR-HS-SCI-20261205-ION-010":["SHR-HS-SCI-20261205-ION-010","v0.1","理科","中3","化学","イオン・中和","4択","同じ初期温度のうすい塩酸と水酸化ナトリウム水溶液を混ぜ、外部から加熱していないのに液温が上昇した。中和について何がわかる？","必ず吸熱反応である","熱を放出する反応である","温度変化と反応は無関係である","原子が消滅する","熱を放出する反応である","中和では熱が放出されるため、周囲への熱の移動が小さければ液温が上昇する。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p145/"],"SHR-HS-SCI-20261205-ION-011":["SHR-HS-SCI-20261205-ION-011","v0.1","理科","中3","化学","イオン・中和","4択","硝酸と水酸化カリウム水溶液の中和でできる塩を、K⁺とNO₃⁻から考えるとどれか？","KCl","NaNO₃","KNO₃","NaCl","KNO₃","アルカリ由来のK⁺と酸由来のNO₃⁻から硝酸カリウムKNO₃ができる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p144/"],"SHR-HS-SCI-20261205-ION-012":["SHR-HS-SCI-20261205-ION-012","v0.1","理科","中3","化学","イオン・中和","4択","塩酸をしみこませたろ紙で電気泳動を行い、青色リトマス紙の陰極側が赤くなった。酸性を示す粒子についてどんなことがわかる？","負の電気を帯びている","電気を帯びていない","すべて金属原子である","正の電気を帯びている","正の電気を帯びている","酸性の原因であるH⁺が負の電極へ移動した結果なので、正の電荷をもつことがわかる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-1/"],"SHR-HS-SCI-20261205-ION-013":["SHR-HS-SCI-20261205-ION-013","v0.1","理科","中3","化学","イオン・中和","4択","陽子を12個もつマグネシウム原子がMg²⁺になった。電子の数は？","10個","12個","14個","2個","10個","中性原子の電子は12個。2個放出してMg²⁺になるので10個。","https://r7-kagaku.gakuto-plus.jp/3-3/1-2/3p126/"],"SHR-HS-SCI-20261205-ION-014":["SHR-HS-SCI-20261205-ION-014","v0.1","理科","中3","化学","イオン・中和","4択","原子がイオンになるとき、通常変化しないものは？","電子の数","原子核の陽子の数","粒子全体の電荷","電子と陽子の数の差","原子核の陽子の数","イオンは電子を受け取ったり放出したりしてできる。原子核の陽子の数は変わらない。","https://r7-kagaku.gakuto-plus.jp/3-3/1-2/3p126/"],"SHR-HS-SCI-20261205-ION-015":["SHR-HS-SCI-20261205-ION-015","v0.1","理科","中3","化学","イオン・中和","4択","水酸化物イオンOH⁻について正しい説明は？","酸素原子だけからなる","水素原子だけからなる","酸素と水素の原子からなる原子団が負の電荷をもつ","酸素と水素がそれぞれ独立した陽イオンである","酸素と水素の原子からなる原子団が負の電荷をもつ","OH⁻は酸素原子1個と水素原子1個が結びついた原子団で、全体として−1の電荷をもつ。","https://r7-kagaku.gakuto-plus.jp/3-3/1-2/3p128/"],"SHR-HS-SCI-20261205-ION-016":["SHR-HS-SCI-20261205-ION-016","v0.1","理科","中3","化学","イオン・中和","4択","塩化銅CuCl₂が完全に電離したモデルで、Cu²⁺が4個ある。Cl⁻は何個ある？","2個","4個","6個","8個","8個","Cu²⁺1個にCl⁻2個が対応する。4×2＝8個。","https://r7-kagaku.gakuto-plus.jp/3-3/1-2/3p127/"],"SHR-HS-SCI-20261205-ION-017":["SHR-HS-SCI-20261205-ION-017","v0.1","理科","中3","化学","イオン・中和","4択","陽イオンがNa⁺3個とCa²⁺2個だけの電気的に中性な水溶液モデルがある。陰イオンがCl⁻だけなら何個必要？","7個","5個","3個","2個","7個","正の電荷は3×1＋2×2＝7。Cl⁻は1個につき−1なので7個必要。","https://r7-kagaku.gakuto-plus.jp/3-3/1-2/"],"SHR-HS-SCI-20261205-ION-018":["SHR-HS-SCI-20261205-ION-018","v0.1","理科","中3","化学","イオン・中和","4択","25℃のうすい塩酸に純水を加えて薄めると、pHはどう変化する？","低くなり続ける","7に近づく","必ず7を超える","常に変わらない","7に近づく","薄めると水素イオンの濃度が下がり、酸性が弱くなるのでpHは7に近づく。","https://r7-kagaku.gakuto-plus.jp/3-3/2-1/3p138/"],"SHR-HS-SCI-20261205-ION-019":["SHR-HS-SCI-20261205-ION-019","v0.1","理科","中3","化学","イオン・中和","4択","複数の水溶液の酸性・アルカリ性を同じガラス棒で調べるとき、液を替えるたびに蒸留水で洗う理由は？","溶液の体積を増やすため","ガラス棒の電気を強くするため","前の水溶液の混入を防ぐため","必ず中性にするため","前の水溶液の混入を防ぐため","別の水溶液が混ざると指示薬の色などが変わり、正しい判定ができなくなる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-1/3p132/"],"SHR-HS-SCI-20261205-ION-020":["SHR-HS-SCI-20261205-ION-020","v0.1","理科","中3","化学","イオン・中和","4択","BTB溶液を加えた水酸化ナトリウム水溶液にうすい塩酸を少しずつ加え、十分に酸性になるまで変化を観察した。色の順序は？","黄色→緑色→青色","緑色→黄色→青色","青色→黄色→緑色","青色→緑色→黄色","青色→緑色→黄色","アルカリ性から中性を経て酸性になるため、青色、緑色、黄色の順になる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p142/"],"SHR-HS-SCI-20261205-ION-021":["SHR-HS-SCI-20261205-ION-021","v0.1","理科","中3","化学","イオン・中和","4択","一定量のうすい塩酸を中和するのにある水酸化ナトリウム水溶液が20mL必要だった。元の塩酸に純水だけを加えて全量を2倍にしてから中和するには、同じアルカリ液が何mL必要？","20mL","10mL","40mL","80mL","20mL","水だけを加えても中和に必要な水素イオンの物質量は変わらない（強酸の中和モデル）。必要なアルカリ液も20mLのまま。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"],"SHR-HS-SCI-20261205-ION-022":["SHR-HS-SCI-20261205-ION-022","v0.1","理科","中3","化学","イオン・中和","4択","同じ濃度の水酸化ナトリウム水溶液を使い、塩酸Aを10mL、塩酸Bを20mLずつ中和したところ、どちらもアルカリ液が15mL必要だった。塩酸AとBの濃度の比は？","1：2","2：1","1：1","3：1","2：1","中和に必要な量が等しいので、酸の全量は等しい。体積が半分のAは濃度がBの2倍。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"],"SHR-HS-SCI-20261205-ION-023":["SHR-HS-SCI-20261205-ION-023","v0.1","理科","中3","化学","イオン・中和","4択","硫酸イオンSO₄²⁻とバリウムイオンBa²⁺が結びついて沈殿するモデルで、硫酸イオンが7個、バリウムイオンが4個ある。生じる硫酸バリウムの組は何組？","3組","7組","4組","11組","4組","SO₄²⁻とBa²⁺が1対1で結びつく。少ないBa²⁺が4個なので4組できる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p145/"],"SHR-HS-SCI-20261205-ION-024":["SHR-HS-SCI-20261205-ION-024","v0.1","理科","中3","化学","イオン・中和","4択","塩酸と水酸化ナトリウム水溶液をちょうど中和させた透明な液から水を蒸発させると結晶が得られた。これが示すことは？","中和するとすべての物質が消える","水だけができ塩は生じない","中和すると金属のナトリウムが生じる","水に溶けていた塩を取り出せる","水に溶けていた塩を取り出せる","中和後にも塩の成分は水溶液中にイオンとして残る。水を除くことで塩化ナトリウムの結晶として取り出せる。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p144/"],"SC-SCI-CHE-000256":["SC-SCI-CHE-000256","v1.0","理科","中3","化学","イオン・中和","4択","同じ体積のうすい塩酸A・BにBTB溶液を加えると、どちらも黄色になった。この結果だけから、同じ水酸化ナトリウム水溶液でそれぞれを中和するのに必要な体積についていえることは？","必ずAの方が多い","必ずBの方が多い","必ず等しい","どちらが多いかは判断できない","どちらが多いかは判断できない","黄色から両方が酸性であることは分かるが、水素イオンの量が等しいとは限らない。中和に必要なアルカリの量を比べるには、濃度などの追加情報が必要である。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p142/"],"SC-SCI-CHE-000257":["SC-SCI-CHE-000257","v1.0","理科","中3","化学","イオン・中和","4択","塩酸と水酸化ナトリウム水溶液を混ぜる粒子モデルで、混合前にはH⁺4個、Cl⁻4個、Na⁺3個、OH⁻3個がある。中和が十分に進んだ後、残るイオンの総数は何個？ 水の電離は考えない。","4個","6個","8個","14個","8個","H⁺とOH⁻が3組反応して水になる。H⁺1個、Cl⁻4個、Na⁺3個が残るため、合計1＋4＋3＝8個。","https://r7-kagaku.gakuto-plus.jp/3-3/2-2/3p143/"]});
+function ionPilotPriority(cells){const expected=Object.hasOwn(ION_PILOT_PRIORITY,cells[0])?ION_PILOT_PRIORITY[cells[0]]:null;return expected&&expected.every((v,i)=>v===cells[i])?3:null;}
+
 // Bounded temporary headroom for the growing approved-only publication feed.
 // Limit is UTF-16 string code units (not UTF-8 bytes); keep strict parsing and fail-closed behavior.
 const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
@@ -197,7 +202,7 @@ function parsePublicCsv(csv) {
       unit:q.unit_major === "歴史" ? (period ? "歴史・" + period : "歴史") : q.unit_major,
       unit_id: socialUnit || undefined,
       field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
-      answer, options, ex:q.explanation, priority: /^[123]$/.test(q.priority ?? "") ? Number(q.priority) : reviewedPriority };
+      answer, options, ex:q.explanation, priority: /^[123]$/.test(q.priority ?? "") ? Number(q.priority) : (reviewedPriority ?? ionPilotPriority(cells)) };
   });
 }
 // Single isolate-local memo of an already validated, exact upstream body.
@@ -3534,7 +3539,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const refresh=()=>{const n=selectedPool().length;status.textContent="選択中："+n+"問";start.disabled=!n};
     container.append(range,status,start);renderSocialRange(range,pool,socialOrder[field]||[],refresh,false);
   }
-  function begin(items,preserveOrder=false,basicBlocks=false){if(!items.length)return;hideGuideReturn();sessionPreserveOrder=preserveOrder;sessionBasicBlocks=basicBlocks;selected=preserveOrder?items.slice():items.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));const note=el("basic-block-note");note.hidden=true;note.textContent="";if(basicBlocks){const total=selected.length/5;let covered=0;for(let i=0;i<selected.length;i+=5)if(selected.slice(i,i+5).some(q=>q.priority===1))covered++;if(covered<total){note.textContent="基本問題（★1）の候補が限られるため、5問ずつの"+total+"組中"+covered+"組に配置しています。";note.hidden=false}}sessionBase=selected.slice();sessionAnswers=[];sessionSkipped=[];current=0;score=0;el("results").hidden=true;el("selector").hidden=true;el("quiz").hidden=false;show()}
+  function begin(items,preserveOrder=false,basicBlocks=false){if(!items.length)return;hideGuideReturn();sessionPreserveOrder=preserveOrder;sessionBasicBlocks=basicBlocks;selected=preserveOrder?items.slice():items.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));const note=el("basic-block-note");note.hidden=true;note.textContent="";if(basicBlocks){const requiredPriority=basicBlocks===3?3:1;const total=Math.floor(selected.length/5);let covered=0;for(let i=0;i<total*5;i+=5)if(selected.slice(i,i+5).some(q=>q.priority===requiredPriority))covered++;if(covered<total){note.textContent=(requiredPriority===3?"重要問題（★★★）":"基本問題（★1）")+"の候補が限られるため、5問ずつの"+total+"組中"+covered+"組に配置しています。";note.hidden=false}}sessionBase=selected.slice();sessionAnswers=[];sessionSkipped=[];current=0;score=0;el("results").hidden=true;el("selector").hidden=true;el("quiz").hidden=false;show()}
   let verifiedGuideOrigin=null;
   function hideGuideReturn(){const link=el("return-guide");link.hidden=true;link.removeAttribute("href")}
   async function refreshGuideReturn(){
@@ -3585,10 +3590,10 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   for(const subject of groups){const count=questions.filter(q=>q.subject===subject).length;el("subjects").appendChild(makeButton(subject+"（"+count+"問）",()=>chooseSubject(subject)))}
   // Keep fixed-set membership and use each basic item at most once.
   // Spread basic items across consecutive five-question blocks before filling them.
-  function balanceFiveQuestionBlocks(items){
+  function balanceFiveQuestionBlocks(items,requiredPriority=1){
     const rank=q=>Number.isInteger(q.priority)?q.priority:0;
     const sorted=items.slice().sort((a,b)=>rank(b)-rank(a));
-    const basics=sorted.filter(q=>q.priority===1),others=sorted.filter(q=>q.priority!==1);
+    const basics=sorted.filter(q=>q.priority===requiredPriority),others=sorted.filter(q=>q.priority!==requiredPriority);
     const blocks=Array.from({length:Math.ceil(items.length/5)},()=>[]);
     for(const block of blocks){if(basics.length)block.push(basics.shift())}
     for(const q of [...others,...basics]){
@@ -3599,7 +3604,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   }
 
   // Mix new questions with recent mistakes; avoid always serving the first ten rows.
-  function selectQuizQuestions(pool,limit,ensureBasic=false){
+  function selectQuizQuestions(pool,limit,ensureBasic=false,requiredPriority=1){
     let history={};
     try{
       const raw=localStorage.getItem("shirunoera.learning.v1");
@@ -3626,18 +3631,18 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
     // Reserve as many distinct basic items as possible for complete five-question blocks.
     // Preserve the history-aware choice, replacing only the minimum number of non-basic items.
-    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&pool.every(q=>q.subject==="国語")){
-      const target=Math.min(limit/5,pool.filter(q=>q.priority===1).length);
-      let missing=Math.max(0,target-chosen.filter(q=>q.priority===1).length);
+    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3||pool.every(q=>q.subject==="国語"))){
+      const target=Math.min(limit/5,pool.filter(q=>q.priority===requiredPriority).length);
+      let missing=Math.max(0,target-chosen.filter(q=>q.priority===requiredPriority).length);
       const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
       const groups=[incorrect,unseen,previouslyCorrect];
       while(missing>0){
-        const candidates=groups.map(group=>group.find(q=>q.priority===1)).filter(Boolean);
-        const basic=candidates.find(q=>chosen.some(x=>x.priority!==1&&groupOf(x)===groupOf(q)))||candidates[0];
+        const candidates=groups.map(group=>group.find(q=>q.priority===requiredPriority)).filter(Boolean);
+        const basic=candidates.find(q=>chosen.some(x=>x.priority!==requiredPriority&&groupOf(x)===groupOf(q)))||candidates[0];
         if(!basic)break;
         const counts=[0,0,0];
         for(const q of chosen)counts[groupOf(q)]++;
-        const replaceOrder=chosen.map((q,i)=>({q,i,group:groupOf(q)})).filter(x=>x.q.priority!==1).sort((a,b)=>
+        const replaceOrder=chosen.map((q,i)=>({q,i,group:groupOf(q)})).filter(x=>x.q.priority!==requiredPriority).sort((a,b)=>
           Number(b.group===groupOf(basic))-Number(a.group===groupOf(basic))||
           Number(b.group===2)-Number(a.group===2)||
           counts[b.group]-counts[a.group]||rank(a.q)-rank(b.q)||b.i-a.i);
@@ -3670,10 +3675,11 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
+    const ionPolicy=mode==="normal"&&[5,10,20].includes(limit)&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set")&&pool.length>0&&pool.every(q=>q.subject==="理科"&&q.field_name==="化学"&&q.topic_name==="イオン・中和");
     const longBasic=basicPolicy&&limit>5;
     if(limit>0){
-      const items=count==="all"?pool:selectQuizQuestions(pool,limit,basicPolicy);
-      begin(fixedReading||longBasic?balanceFiveQuestionBlocks(items):items,fixedReading||longBasic,longBasic);
+      const items=count==="all"?pool:selectQuizQuestions(pool,limit,basicPolicy||ionPolicy,ionPolicy?3:1);
+      begin(fixedReading||longBasic||ionPolicy?balanceFiveQuestionBlocks(items,ionPolicy?3:1):items,fixedReading||longBasic||ionPolicy,ionPolicy?3:longBasic);
     }
     else if(params.has("mode")||params.has("range")){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
   }
