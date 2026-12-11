@@ -345,6 +345,41 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.match(await page.locator('#progress').innerText(),/1 \/ 3/);
   assert(await fit(),'Japanese v2 horizontal overflow at '+width);
 
+  // Japanese result summary: full session first, accuracy only for answered questions.
+  const summaryRows=Array.from({length:5},(_,i)=>({...q('summary-jpn-'+i,'国語','文法','品詞'),priority:i===0?1:2}));
+  await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(summaryRows)}));
+  for(const [correct,wrong,skipped] of [[1,0,4],[1,1,3],[0,0,5],[5,0,0],[0,5,0],[3,1,1]]){
+    await page.goto('https://test.invalid/study.html?subject=国語&count=all');
+    const ordered=await page.evaluate(()=>selected.map(q=>q.id));
+    const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+    for(let i=0;i<5;i++){
+      if(i<correct)await page.locator('#choices button').first().click();
+      else if(i<correct+wrong)await page.locator('#choices button').nth(1).click();
+      else await page.locator('#skip-question').click();
+      await page.locator('#next').click();
+    }
+    assert.equal(await page.locator('#result-score').innerText(),correct+wrong?'全5問中 '+correct+'問正解':'全5問・未回答');
+    assert.equal(await page.locator('#result-detail').innerText(),'正解 '+correct+'問　・　間違い '+wrong+'問　・　スキップ '+skipped+'問');
+    assert.equal(await page.locator('#result-accuracy').innerText(),correct+wrong?'回答した'+(correct+wrong)+'問の正答率：'+Math.round(correct/(correct+wrong)*100)+'%':'回答した問題がないため正答率なし');
+    assert(await page.locator('#result-accuracy').isVisible());
+    assert.equal(await page.locator('#review-wrong').isVisible(),wrong>0);
+    assert.equal(await page.locator('#review-skipped').isVisible(),skipped>0);
+    assert(await fit(),'Japanese result overflow '+width);
+    for(const selector of ['#result-score','#result-detail','#result-accuracy'])await contrast(selector);
+    if(correct+wrong===0)assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1')),before);
+    if(wrong&&skipped&&width===390){
+      await page.locator('#review-wrong').click();
+      assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ordered.slice(correct,correct+wrong));
+    }else if(skipped&&width===390){
+      await page.locator('#review-skipped').click();
+      assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),ordered.slice(correct+wrong).sort());
+    }else{
+      await page.locator('#retry-all').click();
+      assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ordered);
+    }
+  }
+  console.log('PASS Japanese result totals, answered accuracy and review at '+width+'px');
+
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
   const basicFiveRows=[
     {...q('basic-five','国語','文法','品詞'),priority:1},
