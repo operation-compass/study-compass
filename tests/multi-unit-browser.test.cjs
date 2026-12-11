@@ -353,9 +353,13 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     const ordered=await page.evaluate(()=>selected.map(q=>q.id));
     const before=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
     for(let i=0;i<5;i++){
+      const progress=page.locator('#progress');
+      assert.equal(await progress.innerText(),(i+1)+' / 5 問　・　正解 '+Math.min(i,correct)+' 問');
       if(i<correct)await page.locator('#choices button').first().click();
       else if(i<correct+wrong)await page.locator('#choices button').nth(1).click();
       else await page.locator('#skip-question').click();
+      assert.equal(await progress.innerText(),(i+1)+' / 5 問　・　正解 '+Math.min(i+1,correct)+' 問');
+      assert(await fit(),'instant score overflow '+width);
       await page.locator('#next').click();
     }
     assert.equal(await page.locator('#result-score').innerText(),correct+wrong?'全5問中 '+correct+'問正解':'全5問・未回答');
@@ -377,8 +381,9 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       await page.locator('#retry-all').click();
       assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ordered);
     }
+    assert.match(await page.locator('#progress').innerText(),/^1 \/ \d+ 問　・　正解 0 問$/);
   }
-  console.log('PASS Japanese result totals, answered accuracy and review at '+width+'px');
+  console.log('PASS Japanese instant score before next, result totals, answered accuracy and review at '+width+'px');
 
   // Normal Japanese five-question minimum, without broadening selected ranges or review modes.
   const basicFiveRows=[
@@ -431,6 +436,15 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       if(covered<count/5){assert(await note.isVisible());assert.match(await note.innerText(),new RegExp(count/5+'組中'+covered+'組'))}
       else assert(!(await note.isVisible()));
       assert(await fit(),'long Japanese session overflow '+width);
+      if(width===390&&basicCount===4){
+        const progress=page.locator('#progress');
+        await page.locator('#choices button').first().click();
+        assert.equal(await progress.innerText(),'1 / '+count+' 問　・　正解 1 問');
+        await page.locator('#next').click();
+        assert.equal(await progress.innerText(),'2 / '+count+' 問　・　正解 1 問');
+        await page.locator('#skip-question').click();
+        assert.equal(await progress.innerText(),'2 / '+count+' 問　・　正解 1 問');
+      }
       if(width===390&&count===20&&basicCount===1){
         await page.locator('#choices button').nth(1).click();
         for(let i=0;i<count;i++){if(i>0)await page.locator('#skip-question').click();await page.locator('#next').click();}
@@ -472,6 +486,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     assert(await fit(),'fixed reading overflow '+width);
     if(width===390){
       await page.locator('#choices button').nth(1).click();
+      assert.equal(await page.locator('#progress').innerText(),'1 / 30 問　・　正解 0 問');
       for(let i=0;i<30;i++){
         if(i>0)await page.locator('#skip-question').click();
         await page.locator('#next').click();
@@ -484,6 +499,9 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       for(let i=1;i<30;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
       await page.locator('#review-wrong').click();
       assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[ordered[0].id]);
+      assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 0 問');
+      await page.locator('#choices button').first().click();
+      assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 1 問');
     }
   }
   console.log('PASS both fixed Japanese reading sets, exact five-question blocks at '+width+'px');
