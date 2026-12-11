@@ -450,11 +450,11 @@ jobs:
                   assert.equal(await page.locator('#drill details').count(),5);
                   const check=page.locator('#drill details').first();await check.locator('summary').click();assert(await check.locator('p').first().isVisible());await check.locator('summary').click();assert.equal(await check.getAttribute('open'),null);
                   const bottom=page.locator('#practice').getByRole('link',{name:'5問',exact:true});await bottom.waitFor({timeout:15000});
-                  assert.equal(await bottom.getAttribute('href'),await page.locator('#quick-practice a').getAttribute('href'));
+                  assert.equal(await page.locator('#quick-practice a').count(),0,'Current non-pilot mathematics guide uses the bottom practice links');
                   for(const n of ['5','10','20']){const href=await page.locator('#practice').getByRole('link',{name:n+'問',exact:true}).getAttribute('href'),params=new URL(href,base).searchParams;assert.equal(params.get('range'),JSON.stringify(g.path));assert.equal(params.get('subject'),'数学');assert.equal(params.get('count'),n)}
                   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
                   console.log('PASS isolated guide content and links',g.id,width);
-                  const link=width===320?page.locator('#quick-practice a'):bottom;
+                  const link=bottom;
                   await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'),link.click()]);
                   await page.locator('#question').waitFor({state:'visible',timeout:15000});
                   const selection=await page.evaluate(()=>selected.map(q=>q.id));assert.equal(selection.length,5);assert.equal(new Set(selection).size,5);assert(selection.every(id=>allowed[i].has(id)));
