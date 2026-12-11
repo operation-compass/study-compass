@@ -93,6 +93,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
      const box=await jump.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
      await jump.click();assert.equal(new URL(page.url()).hash,'#practice');
      assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
+     await page.evaluate(()=>window.scrollTo(0,0));
     }
     assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
     const top=page.locator('#quick-practice a');
