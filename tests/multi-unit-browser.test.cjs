@@ -636,8 +636,8 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
           else{
             const answer=i===0?row.slice(8,12).find(v=>v!==row[12]):row[12];
             const buttons=page.locator('#choices button');
-            const labels=await buttons.allTextContents();
-            const index=labels.findIndex(v=>v.trim()===answer);
+            const values=await buttons.evaluateAll(nodes=>nodes.map(b=>b.dataset.value));
+            const index=values.findIndex(v=>v===answer);
             assert(index>=0,'approved answer not rendered: '+ids[i]);
             await buttons.nth(index).click();
           }
