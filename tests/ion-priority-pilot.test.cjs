@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const worker = fs.readFileSync(path.join(__dirname,"../worker.js"),"utf8");
 const parse = worker.slice(0,worker.indexOf("// Single isolate-local memo"));
-const io = vm.runInNewContext(parse+"\n({ionPilotPriority,parsePublicCsv,ION_PILOT_PRIORITY,PUBLIC_HEADER,legacyPublicCsv,ENGLISH_READING_V1_PRIORITY})");
+const io = vm.runInNewContext(parse+"\n({ionPilotPriority,scienceReviewedPriority,SCIENCE_REVIEWED_PRIORITY,parsePublicCsv,ION_PILOT_PRIORITY,PUBLIC_HEADER,legacyPublicCsv,ENGLISH_READING_V1_PRIORITY})");
 const start = worker.indexOf("  function balanceFiveQuestionBlocks(");
 const end = worker.indexOf("  // Explicit range filters are additive",start);
 assert.ok(start>=0 && end>start);
@@ -73,4 +73,36 @@ test("latest main guide return and normal isolated scope are preserved",()=>{
   assert.ok(worker.includes('const ionPolicy=mode==="normal"'));
   assert.ok(worker.includes('!params.has("practice_set")&&pool.length>0&&pool.every(q=>q.subject==="理科"&&q.field_name==="化学"&&q.topic_name==="イオン・中和")'));
   assert.ok(worker.includes('el("retry-all").onclick=()=>begin(sessionBase,sessionPreserveOrder,sessionBasicBlocks)'));
+});
+
+test("Shared science rating registry: 30 additional approved payloads with per-row ratings",()=>{
+  const entries=Object.entries(io.SCIENCE_REVIEWED_PRIORITY);
+  assert.equal(entries.length,30);
+  assert.equal(entries.filter(([,e])=>e[0]===3).length,23);
+  assert.equal(entries.filter(([,e])=>e[0]===2).length,7);
+  for(const [id,[rating,row]] of entries){
+    assert.equal(row[0],id);
+    assert.equal(row.length,15);
+    assert.equal(row[2],"理科");
+    assert.equal(io.scienceReviewedPriority(row),rating);
+    for(let i=0;i<15;i++){
+      const changed=row.slice();changed[i]+="-changed";
+      assert.equal(io.scienceReviewedPriority(changed),null);
+    }
+    assert.equal(io.scienceReviewedPriority(row.slice(0,14)),null);
+    assert.equal(io.parsePublicCsv(csv([row]))[0].priority,rating);
+    const changed=row.slice();changed[1]+="-changed";
+    assert.equal(io.parsePublicCsv(csv([changed]))[0].priority,null);
+    assert.equal(io.legacyPublicCsv(csv([row])),csv([row]));
+  }
+  const payloads=entries.map(([,e])=>e[1]);
+  const combined=[...rows,...payloads];
+  assert.equal(new Set(combined.map(r=>r[0])).size,60);
+  const parsed=io.parsePublicCsv(csv(combined));
+  assert.equal(parsed.length,60);
+  assert.equal(parsed.filter(q=>q.priority===3).length,53);
+  assert.equal(parsed.filter(q=>q.priority===2).length,7);
+  // No registry entry can synthesize a question missing from the public feed.
+  assert.equal(io.parsePublicCsv(csv([rows[0]])).length,1);
+  assert.equal(io.legacyPublicCsv(csv(combined)),csv(combined));
 });
