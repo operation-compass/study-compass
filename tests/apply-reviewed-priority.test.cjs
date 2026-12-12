@@ -7,11 +7,11 @@ function api(source){return vm.runInNewContext(source.slice(0,source.indexOf('//
 const csv=(io,rows)=>io.PUBLIC_HEADER+'\n'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
 test('real generated entries coexist with 60 science pilot rows, exact payload only',()=>{
  const io=api(worker),entries=Object.values(io.GENERATED_REVIEWED_PRIORITY);
- assert.equal(entries.length,6);
+ assert.equal(entries.length,36);
  const rows=[...Object.values(io.ION_PILOT_PRIORITY),...Object.values(io.SCIENCE_REVIEWED_PRIORITY).map(e=>e[1]),...entries.map(e=>e[1])];
- assert.equal(new Set(rows.map(r=>r[0])).size,66);
+ assert.equal(new Set(rows.map(r=>r[0])).size,96);
  const parsed=io.parsePublicCsv(csv(io,rows));
- assert.equal(parsed.length,66);assert.equal(parsed.filter(q=>q.priority===3).length,57);assert.equal(parsed.filter(q=>q.priority===2).length,9);
+ assert.equal(parsed.length,96);assert.equal(parsed.filter(q=>q.priority===3).length,65);assert.equal(parsed.filter(q=>q.priority===2).length,23);assert.equal(parsed.filter(q=>q.priority===1).length,8);
  for(const [rating,row] of entries){
   assert.equal(io.parsePublicCsv(csv(io,[row]))[0].priority,rating);
   for(let i=0;i<15;i++){const changed=row.slice();changed[i]+='-changed';if(i===2||i===6||i===12||i===8&&row[8]===row[12]||i===9&&row[9]===row[12]||i===10&&row[10]===row[12]||i===11&&row[11]===row[12]){try{assert.equal(io.parsePublicCsv(csv(io,[changed]))[0].priority,null)}catch(e){if(e.code==='ERR_ASSERTION')throw e;}}else assert.equal(io.parsePublicCsv(csv(io,[changed]))[0].priority,null);}
@@ -26,7 +26,7 @@ test('deterministic isolated import, five subjects and conflicts fail closed',()
  }
  const next=applyRegistry(worker,{schema:1,entries});
  assert.equal(applyRegistry(next,{schema:1,entries}),next);
- assert.equal(Object.keys(api(next).GENERATED_REVIEWED_PRIORITY).length,11);
+ assert.equal(Object.keys(api(next).GENERATED_REVIEWED_PRIORITY).length,41);
  for(const [rating,row] of Object.values(entries))assert.equal(api(next).parsePublicCsv(csv(io,[row]))[0].priority,rating);
  const id=Object.keys(entries)[0];assert.throws(()=>applyRegistry(next,{schema:1,entries:{[id]:[3,entries[id][1]]}}),/differs/);
  const legacy=Object.values(io.ION_PILOT_PRIORITY)[0];assert.throws(()=>applyRegistry(next,{schema:1,entries:{[legacy[0]]:[3,legacy]}}),/collision/);
@@ -41,4 +41,13 @@ test('authenticated-export contract precedes import; unpublished cannot be injec
  for(const k of ['master_revision','public_revision','mapping_revision','approval_revision','hold_revision'])f[k]='2026-12-12T12:00:00Z';
  assert.equal(api(applySnapshot(worker,f)).GENERATED_REVIEWED_PRIORITY[id][0],3);
  f.public_rows=[];assert.throws(()=>applySnapshot(worker,f),/Missing evidence or public membership/);
+});
+
+test('mathematics approved scope contains 30 existing questions; preserve original grades and ratings',()=>{
+ const io=api(worker),math=Object.values(io.GENERATED_REVIEWED_PRIORITY).filter(e=>e[1][2]==='数学');
+ assert.equal(math.length,30);assert.equal(math.filter(e=>e[1][3]==='中1').length,22);assert.equal(math.filter(e=>e[1][3]==='中3').length,8);
+ assert.equal(math.filter(e=>e[0]===1).length,8);assert.equal(math.filter(e=>e[0]===2).length,14);assert.equal(math.filter(e=>e[0]===3).length,8);
+ assert.ok(math.every(e=>e[1][4]==='数と式'&&e[1][5]==='規則性'));
+ assert.equal(sha({schema:1,entries:Object.fromEntries(Object.entries(io.GENERATED_REVIEWED_PRIORITY).filter(([,e])=>e[1][2]==='数学'))}),"f595fdb3b0cde1553d4fcbd9e22d336c2e00332e16a5d0baa43440b7da37af68");
+ assert.ok(!math.some(e=>e[1][0].includes('REG-G')));
 });
