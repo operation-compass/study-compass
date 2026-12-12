@@ -839,5 +839,69 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     }finally{await context.close()}
   }
  }
+
+ // Existing mathematics regulation questions, not the 30 unpublished candidates.
+ // The grade path is a display/range pilot; it does not declare formal unit completion.
+ {
+  const registry=JSON.parse(worker.match(/const GENERATED_REVIEWED_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+  const rows=Object.values(registry).filter(e=>e[1][2]==='数学').map(e=>e[1]);
+  assert.equal(rows.length,30);
+  const outside=['math-grade-outside','1','数学','中1','数と式','文字式','4択','fixture outside scope','正解','不正解','選択肢3','選択肢4','正解','解説','https://example.org'];
+  const csv='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url\n'+[...rows,outside].map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+  const context=await browser.newContext({viewport:{width:390,height:800}});
+  try{
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.route('**/*',async route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+    if(!['/api/question-catalog.json','/study.html'].includes(url.pathname))return route.fulfill({status:404,body:''});
+    const saved=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+    finally{globalThis.fetch=saved}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+   });
+   for(const grade of ['中1','中3']){
+    const ids=new Set(rows.filter(r=>r[3]===grade).map(r=>r[0]));
+    assert.equal(ids.size,grade==='中1'?22:8);
+    for(const amount of grade==='中1'?['5','10','20','all']:['5','all']){
+     await page.goto('https://test.invalid/high-school');
+     await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
+     await page.locator('[data-subject="数学"]').click();
+     await page.locator('#range-none').click();
+     await page.getByRole('button',{name:'数と式の単元を展開',exact:true}).click();
+     await page.getByRole('button',{name:'規則性の単元を展開',exact:true}).click();
+     await page.getByRole('checkbox',{name:grade,exact:true}).check();
+     assert.match(await page.locator('#available').innerText(),new RegExp('選択中：'+ids.size+'問'));
+     if(grade==='中3'){assert(await page.locator('[data-n="10"]').isDisabled());assert(await page.locator('[data-n="20"]').isDisabled());}
+     await page.locator('[data-n="'+amount+'"]').click();
+     await page.locator('#start').click();
+     await page.waitForURL('**/study.html?*');
+     const params=new URL(page.url()).searchParams;
+     assert.deepEqual(params.getAll('range').map(JSON.parse),[['数と式','規則性',grade]]);
+     await page.locator('#quiz').waitFor({state:'visible'});
+     const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,grade:q.grade,p:q.priority})));
+     assert.equal(picked.length,amount==='all'?ids.size:Number(amount));
+     assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);
+     assert(picked.every(q=>ids.has(q.id)&&q.grade===grade));
+     if(amount==='all')assert.deepEqual(picked.map(q=>q.id).sort(),[...ids].sort());
+     else for(let i=0;i<picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+   }
+   // Legacy two-part range still selects both grades.
+   const params=new URLSearchParams({subject:'数学',from:'configure',major:'all',unit:'all',count:'all',mode:'normal'});
+   params.append('range',JSON.stringify(['数と式','規則性']));
+   await page.goto('https://test.invalid/study.html?'+params);
+   await page.locator('#quiz').waitFor({state:'visible'});
+   assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),rows.map(r=>r[0]).sort());
+   params.set('range',JSON.stringify(['数と式','規則性','中2']));
+   await page.goto('https://test.invalid/study.html?'+params);
+   await page.locator('#mode-empty').waitFor({state:'visible'});
+   assert.match(await page.locator('#mode-empty').innerText(),/条件に合う問題がありません/);
+   assert.deepEqual(errors,[]);
+   console.log('PASS mathematics grade-specific home/catalog/Worker path: 中1 22 / 中3 8; legacy 30; no cross-grade selection at 390px');
+  }finally{await context.close()}
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

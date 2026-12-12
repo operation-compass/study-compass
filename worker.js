@@ -3668,6 +3668,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   // Explicit range filters are additive, and never fall back to all on malformed input.
   function selectedRangeMatch(q,ranges,japaneseDisplayMode=false){
     const path=q.subject==="社会"?[q.field_name,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.field_name,q.topic_name];
+    if(q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")path.push(q.grade||"学年確認中");
     const legacy=q.subject==="社会"?socialLegacySection(q):null;
     const paths=q.subject==="国語"&&japaneseDisplayMode?[japaneseDisplayMode==="jp-v1"?[q.legacy_display_major||q.display_major||q.field_name,q.legacy_display_minor||q.display_minor||q.topic_name]:[q.display_major||q.field_name,q.display_minor||q.topic_name]]:legacy?[path,[q.field_name,...legacy]]:[path];
     return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&paths.some(p=>prefix.length<=p.length&&prefix.every((v,i)=>typeof v==="string"&&v===p[i])));
@@ -3685,10 +3686,12 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
     const ionPolicy=mode==="normal"&&[5,10,20].includes(limit)&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set")&&pool.length>0&&pool.every(q=>q.subject==="理科"&&q.field_name==="化学"&&q.topic_name==="イオン・中和");
+    const mathGradePolicy=mode==="normal"&&[5,10,20].includes(limit)&&limit===Number(count)&&!params.has("practice_set")&&ranges.length>0&&ranges.every(r=>Array.isArray(r)&&r.length===3&&r[0]==="数と式"&&r[1]==="規則性"&&["中1","中2","中3"].includes(r[2]))&&pool.length>0&&pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性");
+    const starPolicy=ionPolicy||mathGradePolicy;
     const longBasic=basicPolicy&&limit>5;
     if(limit>0){
-      const items=count==="all"?pool:selectQuizQuestions(pool,limit,basicPolicy||ionPolicy,ionPolicy?3:1);
-      begin(fixedReading||longBasic||ionPolicy?balanceFiveQuestionBlocks(items,ionPolicy?3:1):items,fixedReading||longBasic||ionPolicy,ionPolicy?3:longBasic);
+      const items=count==="all"?pool:selectQuizQuestions(pool,limit,basicPolicy||starPolicy,starPolicy?3:1);
+      begin(fixedReading||longBasic||starPolicy?balanceFiveQuestionBlocks(items,starPolicy?3:1):items,fixedReading||longBasic||starPolicy,starPolicy?3:longBasic);
     }
     else if(params.has("mode")||params.has("range")){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
   }
@@ -3778,7 +3781,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2)}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2)}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
