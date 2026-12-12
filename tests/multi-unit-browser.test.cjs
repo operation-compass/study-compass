@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
+const {MATH_IDS,selectCohort}=require('./reviewed-priority-pilot-fixtures.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const home=fs.readFileSync('home-v2.html','utf8');
 const lessons=fs.readFileSync('lessons.html','utf8');
@@ -542,6 +543,123 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   }
   console.log('PASS Japanese ten/twenty full and limited blocks, retry and review at '+width+'px');
 
+
+  // Science pilot: browser-level coverage of the scoped normal mode, shortages and retry.
+  if([390,1280].includes(width)){
+    const oldHistory=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+    const ionFixture=stars=>[
+      ...Array.from({length:30},(_,i)=>({...q('ion-browser-'+i,'理科','化学','イオン・中和'),priority:i<stars?3:(i%2?2:null)})),
+      {...q('ion-outside','理科','化学','酸化・還元'),priority:3}
+    ];
+    let ionRows=ionFixture(4);
+    await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(ionRows)}));
+    try{
+      await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:{'ion-browser-5':{correct:false},'ion-browser-6':{correct:false}}})));
+      const url=new URLSearchParams({subject:'理科',from:'configure',range:JSON.stringify(['化学','イオン・中和']),count:'5',mode:'normal'});
+      const note=page.locator('#basic-block-note');
+      for(const stars of [4,1,0]){
+        ionRows=ionFixture(stars);
+        for(const count of [5,10,20]){
+          url.set('count',String(count));
+          await page.goto('https://test.invalid/study.html?'+url);
+          await page.locator('#quiz').waitFor({state:'visible'});
+          const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+          assert.equal(picked.length,count);
+          assert.equal(new Set(picked.map(q=>q.id)).size,count);
+          assert(picked.every(q=>q.id.startsWith('ion-browser-')));
+          let covered=0;
+          for(let i=0;i<count;i+=5)if(picked.slice(i,i+5).some(q=>q.p===3))covered++;
+          assert.equal(covered,Math.min(count/5,stars));
+          if(covered<count/5){
+            assert(await note.isVisible());
+            assert.match(await note.innerText(),/重要問題（★★★）/);
+            assert.match(await note.innerText(),new RegExp(count/5+'組中'+covered+'組'));
+          }else assert(!(await note.isVisible()));
+          assert(await fit(),'science priority overflow '+width);
+          if(stars===4&&count===5&&width===390){
+            assert.equal(await page.locator('#question-priority').innerText(),'重要度 ★★★');
+            for(let i=0;i<count;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
+            await page.locator('#retry-all').click();
+            assert.deepEqual(await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),picked);
+          }
+        }
+      }
+      url.set('mode','wrong');url.set('count','5');
+      await page.goto('https://test.invalid/study.html?'+url);
+      assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),['ion-browser-5','ion-browser-6']);
+      assert(!(await note.isVisible()));
+      url.set('mode','normal');url.set('count','all');
+      await page.goto('https://test.invalid/study.html?'+url);
+      assert.equal(await page.evaluate(()=>selected.length),30);
+      assert(!await page.evaluate(()=>selected.some(q=>q.id==='ion-outside')));
+      assert(!(await note.isVisible()));
+      console.log('PASS science ion priority: 5/10/20, shortages, range, retry, wrong and all at '+width+'px');
+    }finally{
+      await page.evaluate(value=>{if(value===null)localStorage.removeItem('shirunoera.learning.v1');else localStorage.setItem('shirunoera.learning.v1',value)},oldHistory);
+    }
+  }
+
+  // Exact, previously approved 15-cell pilot payloads through the Worker request path.
+  // This is an offline fixture, not the current Google feed or a formal scope filter.
+  if(width===390){
+    const oldHistory=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+    const approved=JSON.parse(worker.match(/const ION_PILOT_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+    const rows=Object.values(approved);
+    assert.equal(rows.length,30);
+    const header='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+    const csv=header+'\n'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+    const studyRoute=/\/study\.html(?:\?|$)/;
+    const routeApproved=async route=>{
+      const originalFetch=globalThis.fetch;
+      let res;
+      try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+      finally{globalThis.fetch=originalFetch}
+      return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+    };
+    await page.route(studyRoute,routeApproved);
+    try{
+      for(const count of [5,10,20]){
+        await page.evaluate(()=>localStorage.removeItem('shirunoera.learning.v1'));
+        const url=new URLSearchParams({subject:'理科',from:'configure',range:JSON.stringify(['化学','イオン・中和']),count:String(count),mode:'normal'});
+        const res=await page.goto('https://test.invalid/study.html?'+url);
+        assert.equal(res.status(),200);
+        await page.locator('#quiz').waitFor({state:'visible'});
+        const ids=await page.evaluate(()=>selected.map(q=>q.id));
+        assert.equal(ids.length,count);
+        assert.equal(new Set(ids).size,count);
+        assert(ids.every(id=>Object.hasOwn(approved,id)));
+        assert(await page.evaluate(()=>selected.every(q=>q.priority===3)));
+        assert(!(await page.locator('#basic-block-note').isVisible()));
+        for(let i=0;i<count;i++){
+          const row=approved[ids[i]];
+          assert.equal(await page.locator('#question').innerText(),row[7]);
+          if(i===1)await page.locator('#skip-question').click();
+          else{
+            const answer=i===0?row.slice(8,12).find(v=>v!==row[12]):row[12];
+            const buttons=page.locator('#choices button');
+            const values=await buttons.evaluateAll(nodes=>nodes.map(b=>b.dataset.value));
+            const index=values.findIndex(v=>v===answer);
+            assert(index>=0,'approved answer not rendered: '+ids[i]);
+            await buttons.nth(index).click();
+          }
+          await page.locator('#next').click();
+        }
+        assert.equal(await page.locator('#result-score').innerText(),(count-2)+' / '+(count-1)+'問');
+        assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 1問/s);
+        const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers);
+        assert.equal(history[ids[0]].correct,false);
+        assert(!Object.hasOwn(history,ids[1]));
+        assert(ids.slice(2).every(id=>history[id]?.correct===true));
+        await page.locator('#retry-all').click();
+        assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ids);
+      }
+      console.log('PASS science approved payload Worker route and grading: 5/10/20 at 390px');
+    }finally{
+      await page.unroute(studyRoute,routeApproved);
+      await page.evaluate(value=>{if(value===null)localStorage.removeItem('shirunoera.learning.v1');else localStorage.setItem('shirunoera.learning.v1',value)},oldHistory);
+    }
+  }
+
   // Actual approved-only fixed reading-set delivery, block order and retry.
   const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
   const fixedIds=Object.values(fixedSets).flat();
@@ -661,6 +779,130 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
+ }
+ // Verify the actual home -> catalog -> Worker quiz path for the current raw ion scope.
+ // The two existing unselected IDs remain in the raw scope; ratings are not a formal allowlist.
+ // A second fixture proves that an explicit 30-row feed would use matching counts.
+ {
+  const approved=JSON.parse(worker.match(/const ION_PILOT_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+  const approvedRows=Object.values(approved);
+  assert.equal(approvedRows.length,30);
+  const legacy=[
+    ["SC-SCI-CHE-000063","web-import-v0.1","理科","中3","化学","イオン・中和","4択","原子が電子を失ってできるイオンは？","陽イオン","陰イオン","分子","中性子","陽イオン","原子が電子を失うと、正の電気を帯びた陽イオンになります。","https://www.mext.go.jp/content/20240919-mxt_kyoiku01-100002608.pdf"],
+    ["SC-SCI-ADD-000025","web-import-v0.2","理科","中3","化学","イオン・中和","4択","塩化銅水溶液に電流を流したとき、陰極に付着する物質は？","銅","塩素","水素","酸素","銅","塩化銅水溶液の電気分解では、陰極に銅が析出します。","https://www.mext.go.jp/content/20240919-mxt_kyoiku01-100002608.pdf"]
+  ];
+  const outside=["ion-home-outside","1","理科","中3","化学","電池","4択","fixture outside scope","正解","不正解","選択肢3","選択肢4","正解","解説","https://example.org"];
+  const header='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+  for(const includeLegacy of [true,false]){
+    const scope=includeLegacy?[...approvedRows,...legacy]:approvedRows;
+    const csv=header+'\n'+[...scope,outside].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+    const context=await browser.newContext({viewport:{width:390,height:800}});
+    try{
+      const page=await context.newPage(),errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      await page.route('**/*',async route=>{
+        const url=new URL(route.request().url());
+        if(url.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+        if(!['/api/question-catalog.json','/study.html'].includes(url.pathname))return route.fulfill({status:404,body:''});
+        const saved=globalThis.fetch;let res;
+        try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+        finally{globalThis.fetch=saved}
+        return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+      });
+      for(const amount of ['5','10','20','all']){
+        await page.goto('https://test.invalid/high-school');
+        await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
+        await page.locator('[data-subject="理科"]').click();
+        await page.locator('#range-none').click();
+        await page.getByRole('button',{name:'化学の単元を展開',exact:true}).click();
+        await page.getByRole('checkbox',{name:'イオン・中和',exact:true}).check();
+        assert.match(await page.locator('#available').innerText(),new RegExp('選択中：'+scope.length+'問'));
+        await page.locator('[data-n="'+amount+'"]').click();
+        await page.locator('#start').click();
+        await page.waitForURL('**/study.html?*');
+        const params=new URL(page.url()).searchParams;
+        assert.deepEqual(params.getAll('range').map(JSON.parse),[['化学','イオン・中和']]);
+        await page.locator('#quiz').waitFor({state:'visible'});
+        const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+        const allowed=new Set(scope.map(r=>r[0]));
+        assert.equal(picked.length,amount==='all'?scope.length:Number(amount));
+        assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);
+        assert(picked.every(q=>allowed.has(q.id)));
+        if(amount==='all'){
+          assert.deepEqual(picked.map(q=>q.id).sort(),[...allowed].sort());
+          assert.equal(picked.filter(q=>q.p===3).length,30);
+          if(includeLegacy)assert(picked.filter(q=>!Object.hasOwn(approved,q.id)).every(q=>q.p!==3));
+        }else for(let i=0;i<picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
+      assert.deepEqual(errors,[]);
+      console.log('PASS science home/catalog/Worker path: '+scope.length+' raw rows; 30 reviewed ratings; 5/10/20/ALL at 390px');
+    }finally{await context.close()}
+  }
+ }
+
+ // Existing mathematics regulation questions, not the 30 unpublished candidates.
+ // The grade path is a display/range pilot; it does not declare formal unit completion.
+ {
+  const registry=JSON.parse(worker.match(/const GENERATED_REVIEWED_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+  const rows=Object.values(selectCohort(registry,MATH_IDS)).map(e=>e[1]);
+  assert.equal(rows.length,30);
+  const outside=['math-grade-outside','1','数学','中1','数と式','文字式','4択','fixture outside scope','正解','不正解','選択肢3','選択肢4','正解','解説','https://example.org'];
+  const csv='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url\n'+[...rows,outside].map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+  const context=await browser.newContext({viewport:{width:390,height:800}});
+  try{
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.route('**/*',async route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+    if(!['/api/question-catalog.json','/study.html'].includes(url.pathname))return route.fulfill({status:404,body:''});
+    const saved=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+    finally{globalThis.fetch=saved}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+   });
+   for(const grade of ['中1','中3']){
+    const ids=new Set(rows.filter(r=>r[3]===grade).map(r=>r[0]));
+    assert.equal(ids.size,grade==='中1'?22:8);
+    for(const amount of grade==='中1'?['5','10','20','all']:['5','all']){
+     await page.goto('https://test.invalid/high-school');
+     await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
+     await page.locator('[data-subject="数学"]').click();
+     await page.locator('#range-none').click();
+     await page.getByRole('button',{name:'数と式の単元を展開',exact:true}).click();
+     await page.getByRole('button',{name:'規則性の単元を展開',exact:true}).click();
+     await page.getByRole('checkbox',{name:grade,exact:true}).check();
+     assert.match(await page.locator('#available').innerText(),new RegExp('選択中：'+ids.size+'問'));
+     if(grade==='中3'){assert(await page.locator('[data-n="10"]').isDisabled());assert(await page.locator('[data-n="20"]').isDisabled());}
+     await page.locator('[data-n="'+amount+'"]').click();
+     await page.locator('#start').click();
+     await page.waitForURL('**/study.html?*');
+     const params=new URL(page.url()).searchParams;
+     assert.deepEqual(params.getAll('range').map(JSON.parse),[['数と式','規則性',grade]]);
+     await page.locator('#quiz').waitFor({state:'visible'});
+     const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,grade:q.grade,p:q.priority})));
+     assert.equal(picked.length,amount==='all'?ids.size:Number(amount));
+     assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);
+     assert(picked.every(q=>ids.has(q.id)&&q.grade===grade));
+     if(amount==='all')assert.deepEqual(picked.map(q=>q.id).sort(),[...ids].sort());
+     for(let i=0;i+5<=picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+   }
+   // Legacy two-part range still selects both grades.
+   const params=new URLSearchParams({subject:'数学',from:'configure',major:'all',unit:'all',count:'all',mode:'normal'});
+   params.append('range',JSON.stringify(['数と式','規則性']));
+   await page.goto('https://test.invalid/study.html?'+params);
+   await page.locator('#quiz').waitFor({state:'visible'});
+   assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),rows.map(r=>r[0]).sort());
+   params.set('range',JSON.stringify(['数と式','規則性','中2']));
+   await page.goto('https://test.invalid/study.html?'+params);
+   await page.locator('#mode-empty').waitFor({state:'visible'});
+   assert.match(await page.locator('#mode-empty').innerText(),/条件に合う問題がありません/);
+   assert.deepEqual(errors,[]);
+   console.log('PASS mathematics grade-specific home/catalog/Worker path: 中1 22 / 中3 8; legacy 30; no cross-grade selection at 390px');
+  }finally{await context.close()}
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
