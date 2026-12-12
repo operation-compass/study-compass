@@ -598,6 +598,67 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     }
   }
 
+  // Exact, previously approved 15-cell pilot payloads through the Worker request path.
+  // This is an offline fixture, not the current Google feed or formal 30-question scope.
+  if(width===390){
+    const oldHistory=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+    const approved=JSON.parse(worker.match(/const ION_PILOT_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+    const rows=Object.values(approved);
+    assert.equal(rows.length,26);
+    const header='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+    const csv=header+'\n'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+    const studyRoute=/\/study\.html(?:\?|$)/;
+    const routeApproved=async route=>{
+      const originalFetch=globalThis.fetch;
+      let res;
+      try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+      finally{globalThis.fetch=originalFetch}
+      return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+    };
+    await page.route(studyRoute,routeApproved);
+    try{
+      for(const count of [5,10,20]){
+        await page.evaluate(()=>localStorage.removeItem('shirunoera.learning.v1'));
+        const url=new URLSearchParams({subject:'理科',from:'configure',range:JSON.stringify(['化学','イオン・中和']),count:String(count),mode:'normal'});
+        const res=await page.goto('https://test.invalid/study.html?'+url);
+        assert.equal(res.status(),200);
+        await page.locator('#quiz').waitFor({state:'visible'});
+        const ids=await page.evaluate(()=>selected.map(q=>q.id));
+        assert.equal(ids.length,count);
+        assert.equal(new Set(ids).size,count);
+        assert(ids.every(id=>Object.hasOwn(approved,id)));
+        assert(await page.evaluate(()=>selected.every(q=>q.priority===3)));
+        assert(!(await page.locator('#basic-block-note').isVisible()));
+        for(let i=0;i<count;i++){
+          const row=approved[ids[i]];
+          assert.equal(await page.locator('#question').innerText(),row[7]);
+          if(i===1)await page.locator('#skip-question').click();
+          else{
+            const answer=i===0?row.slice(8,12).find(v=>v!==row[12]):row[12];
+            const buttons=page.locator('#choices button');
+            const labels=await buttons.allTextContents();
+            const index=labels.findIndex(v=>v.trim()===answer);
+            assert(index>=0,'approved answer not rendered: '+ids[i]);
+            await buttons.nth(index).click();
+          }
+          await page.locator('#next').click();
+        }
+        assert.equal(await page.locator('#result-score').innerText(),(count-2)+' / '+(count-1)+'問');
+        assert.match(await page.locator('#result-detail').innerText(),/間違い 1問.*スキップ 1問/s);
+        const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers);
+        assert.equal(history[ids[0]].correct,false);
+        assert(!Object.hasOwn(history,ids[1]));
+        assert(ids.slice(2).every(id=>history[id]?.correct===true));
+        await page.locator('#retry-all').click();
+        assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ids);
+      }
+      console.log('PASS science approved payload Worker route and grading: 5/10/20 at 390px');
+    }finally{
+      await page.unroute(studyRoute,routeApproved);
+      await page.evaluate(value=>{if(value===null)localStorage.removeItem('shirunoera.learning.v1');else localStorage.setItem('shirunoera.learning.v1',value)},oldHistory);
+    }
+  }
+
   // Actual approved-only fixed reading-set delivery, block order and retry.
   const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
   const fixedIds=Object.values(fixedSets).flat();
