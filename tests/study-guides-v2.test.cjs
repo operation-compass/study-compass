@@ -34,6 +34,28 @@ assert.equal(ctx.countFor({schema:1,questions:[{...q('s','社会','歴史','旧�
 const jp=rows.find(x=>x.id==='JPN-001');
 assert.equal(ctx.countFor({schema:1,questions:[{...q('j1','国語','別分類','別単元'),display_major:'文法',display_minor:'品詞'},{...q('j2','国語','文法','品詞'),display_major:'文法',display_minor:'敬語・語法'}]},jp),1);
 assert.equal(new URL(ctx.quizUrl(jp,5),'https://test.invalid').searchParams.get('classification'),'jp-v2');
+// The note article ID is a different namespace from the Web guide ID.
+const resolveEditorial=ctx.relatedEditorialForGuide;
+assert.equal(typeof resolveEditorial,'function');
+const editorialGuide=rows.find(x=>x.id==='JPN-002');
+const scienceGuide=rows.find(x=>x.id==='SCI-001');
+assert(editorialGuide&&scienceGuide);
+const editorial=resolveEditorial(editorialGuide);
+assert(editorial);
+assert.equal(editorial.noteArticleId,'JPN-002');
+assert.equal(editorial.url,'https://note.com/shirunoera/n/n15141a1449e6');
+assert.equal(rows.filter(x=>resolveEditorial(x)).length,1);
+assert.equal(resolveEditorial(scienceGuide),null);
+assert.equal(resolveEditorial({...editorialGuide,subject:'理科'}),null);
+assert.equal(resolveEditorial({...editorialGuide,path:['文法','品詞']}),null);
+assert.equal(resolveEditorial({...editorialGuide,id:'JPN-999'}),null);
+assert.equal(resolveEditorial(scienceGuide,[{...editorial,noteArticleId:'SCI-001'}]),null);
+assert.equal(resolveEditorial(editorialGuide,[editorial,editorial]),null);
+assert.equal(resolveEditorial(editorialGuide,[{...editorial,url:'https://note.com/other/n/n15141a1449e6'}]),null);
+assert.equal(resolveEditorial(editorialGuide,[{...editorial,url:editorial.url+'?x=1'}]),null);
+assert.equal(resolveEditorial(editorialGuide,[{...editorial,noteArticleId:''}]),null);
+console.log('PASS note editorial namespace isolation: exact guide/subject/path, unique mapping, allowed URL');
+
 // Minimal DOM harness: exercise the real drill renderer, including failure and zero-count paths.
 class Element {constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.className='';this.style={};}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(){}}
 ctx.document={createElement:tag=>new Element(tag)};
