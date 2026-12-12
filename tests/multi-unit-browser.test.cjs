@@ -779,5 +779,65 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
  }
+ // Verify the actual home -> catalog -> Worker quiz path for the current raw ion scope.
+ // The two existing unselected IDs remain in the raw scope; ratings are not a formal allowlist.
+ // A second fixture proves that an explicit 30-row feed would use matching counts.
+ {
+  const approved=JSON.parse(worker.match(/const ION_PILOT_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+  const approvedRows=Object.values(approved);
+  assert.equal(approvedRows.length,30);
+  const legacy=[
+    ["SC-SCI-CHE-000063","web-import-v0.1","理科","中3","化学","イオン・中和","4択","原子が電子を失ってできるイオンは？","陽イオン","陰イオン","分子","中性子","陽イオン","原子が電子を失うと、正の電気を帯びた陽イオンになります。","https://www.mext.go.jp/content/20240919-mxt_kyoiku01-100002608.pdf"],
+    ["SC-SCI-ADD-000025","web-import-v0.2","理科","中3","化学","イオン・中和","4択","塩化銅水溶液に電流を流したとき、陰極に付着する物質は？","銅","塩素","水素","酸素","銅","塩化銅水溶液の電気分解では、陰極に銅が析出します。","https://www.mext.go.jp/content/20240919-mxt_kyoiku01-100002608.pdf"]
+  ];
+  const outside=["ion-home-outside","1","理科","中3","化学","電池","4択","fixture outside scope","正解","不正解","選択肢3","選択肢4","正解","解説","https://example.org"];
+  const header='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+  for(const includeLegacy of [true,false]){
+    const scope=includeLegacy?[...approvedRows,...legacy]:approvedRows;
+    const csv=header+'\n'+[...scope,outside].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
+    const context=await browser.newContext({viewport:{width:390,height:800}});
+    try{
+      const page=await context.newPage(),errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      await page.route('**/*',async route=>{
+        const url=new URL(route.request().url());
+        if(url.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
+        if(!['/api/question-catalog.json','/study.html'].includes(url.pathname))return route.fulfill({status:404,body:''});
+        const saved=globalThis.fetch;let res;
+        try{globalThis.fetch=async()=>new Response(csv);res=await api.default.fetch(new Request(route.request().url()),{});}
+        finally{globalThis.fetch=saved}
+        return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+      });
+      for(const amount of ['5','10','20','all']){
+        await page.goto('https://test.invalid/high-school');
+        await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
+        await page.locator('[data-subject="理科"]').click();
+        await page.locator('#range-none').click();
+        await page.getByRole('button',{name:'化学の単元を展開',exact:true}).click();
+        await page.getByRole('checkbox',{name:'イオン・中和',exact:true}).check();
+        assert.match(await page.locator('#available').innerText(),new RegExp('選択中：'+scope.length+'問'));
+        await page.locator('[data-n="'+amount+'"]').click();
+        await page.locator('#start').click();
+        await page.waitForURL('**/study.html?*');
+        const params=new URL(page.url()).searchParams;
+        assert.deepEqual(params.getAll('range').map(JSON.parse),[['化学','イオン・中和']]);
+        await page.locator('#quiz').waitFor({state:'visible'});
+        const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+        const allowed=new Set(scope.map(r=>r[0]));
+        assert.equal(picked.length,amount==='all'?scope.length:Number(amount));
+        assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);
+        assert(picked.every(q=>allowed.has(q.id)));
+        if(amount==='all'){
+          assert.deepEqual(picked.map(q=>q.id).sort(),[...allowed].sort());
+          assert.equal(picked.filter(q=>q.p===3).length,30);
+          if(includeLegacy)assert(picked.filter(q=>!Object.hasOwn(approved,q.id)).every(q=>q.p!==3));
+        }else for(let i=0;i<picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }
+      assert.deepEqual(errors,[]);
+      console.log('PASS science home/catalog/Worker path: '+scope.length+' raw rows; 30 reviewed ratings; 5/10/20/ALL at 390px');
+    }finally{await context.close()}
+  }
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
