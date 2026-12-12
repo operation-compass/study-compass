@@ -83,6 +83,21 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
+    // Only the explicitly approved JPN-002 guide may display its note link.
+    const editorial=page.locator('#related-editorial');
+    const externalLinks=page.locator('a[href^="https://note.com/shirunoera/n/"]');
+    if(g.id==='JPN-002'){
+     assert.equal(await editorial.count(),1);
+     assert(await editorial.isVisible(),'editorial panel hidden '+width);
+     assert.equal(await externalLinks.count(),1);
+     assert.equal(await externalLinks.getAttribute('href'),'https://note.com/shirunoera/n/n15141a1449e6');
+     assert.equal(await externalLinks.getAttribute('target'),'_blank');
+     assert.equal(await externalLinks.getAttribute('rel'),'noopener noreferrer');
+     assert(await fit(),'editorial panel overflow '+width);
+    }else{
+     assert.equal(await editorial.count(),0,'unexpected editorial panel '+g.id);
+     assert.equal(await externalLinks.count(),0,'unexpected note link '+g.id);
+    }
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
     assert.equal(await toc.locator('a').count(),g.subject==='国語'?4:3);
     if(g.subject==='国語'){
