@@ -542,6 +542,62 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   }
   console.log('PASS Japanese ten/twenty full and limited blocks, retry and review at '+width+'px');
 
+
+  // Science pilot: browser-level coverage of the scoped normal mode, shortages and retry.
+  if([390,1280].includes(width)){
+    const oldHistory=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
+    const ionFixture=stars=>[
+      ...Array.from({length:30},(_,i)=>({...q('ion-browser-'+i,'理科','化学','イオン・中和'),priority:i<stars?3:(i%2?2:null)})),
+      {...q('ion-outside','理科','化学','酸化・還元'),priority:3}
+    ];
+    let ionRows=ionFixture(4);
+    await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(ionRows)}));
+    try{
+      await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:{'ion-browser-5':{correct:false},'ion-browser-6':{correct:false}}})));
+      const url=new URLSearchParams({subject:'理科',from:'configure',range:JSON.stringify(['化学','イオン・中和']),count:'5',mode:'normal'});
+      const note=page.locator('#basic-block-note');
+      for(const stars of [4,1,0]){
+        ionRows=ionFixture(stars);
+        for(const count of [5,10,20]){
+          url.set('count',String(count));
+          await page.goto('https://test.invalid/study.html?'+url);
+          await page.locator('#quiz').waitFor({state:'visible'});
+          const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+          assert.equal(picked.length,count);
+          assert.equal(new Set(picked.map(q=>q.id)).size,count);
+          assert(picked.every(q=>q.id.startsWith('ion-browser-')));
+          let covered=0;
+          for(let i=0;i<count;i+=5)if(picked.slice(i,i+5).some(q=>q.p===3))covered++;
+          assert.equal(covered,Math.min(count/5,stars));
+          if(covered<count/5){
+            assert(await note.isVisible());
+            assert.match(await note.innerText(),/重要問題（★★★）/);
+            assert.match(await note.innerText(),new RegExp(count/5+'組中'+covered+'組'));
+          }else assert(!(await note.isVisible()));
+          assert(await fit(),'science priority overflow '+width);
+          if(stars===4&&count===5&&width===390){
+            assert.equal(await page.locator('#question-priority').innerText(),'重要度 ★★★');
+            for(let i=0;i<count;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
+            await page.locator('#retry-all').click();
+            assert.deepEqual(await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),picked);
+          }
+        }
+      }
+      url.set('mode','wrong');url.set('count','5');
+      await page.goto('https://test.invalid/study.html?'+url);
+      assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),['ion-browser-5','ion-browser-6']);
+      assert(!(await note.isVisible()));
+      url.set('mode','normal');url.set('count','all');
+      await page.goto('https://test.invalid/study.html?'+url);
+      assert.equal(await page.evaluate(()=>selected.length),30);
+      assert(!await page.evaluate(()=>selected.some(q=>q.id==='ion-outside')));
+      assert(!(await note.isVisible()));
+      console.log('PASS science ion priority: 5/10/20, shortages, range, retry, wrong and all at '+width+'px');
+    }finally{
+      await page.evaluate(value=>{if(value===null)localStorage.removeItem('shirunoera.learning.v1');else localStorage.setItem('shirunoera.learning.v1',value)},oldHistory);
+    }
+  }
+
   // Actual approved-only fixed reading-set delivery, block order and retry.
   const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
   const fixedIds=Object.values(fixedSets).flat();
