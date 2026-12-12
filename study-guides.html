@@ -380,6 +380,14 @@ async function drill(g,root,quick){
  }
  await refresh();
 }
+// Note source IDs and Web guide IDs belong to separate namespaces. Never infer links from ID equality.
+const RELATED_EDITORIAL_LINKS=Object.freeze([{noteArticleId:"JPN-002",guideId:"JPN-002",subject:"国語",path:["文法","文節・文の成分"],title:"なぜ、言葉の順序で伝わり方が変わるのか。",url:"https://note.com/shirunoera/n/n15141a1449e6"}]);
+function relatedEditorialForGuide(g, links=RELATED_EDITORIAL_LINKS){
+ const matches=links.filter(a=>a.guideId===g.id&&a.subject===g.subject&&JSON.stringify(a.path)===JSON.stringify(g.path));
+ if(matches.length!==1)return null;
+ const article=matches[0];
+ return typeof article.noteArticleId==="string"&&article.noteArticleId.length>0&&/^https:\/\/note\.com\/shirunoera\/n\/n[0-9a-f]+$/.test(article.url)?article:null;
+}
 function detail(g){
  $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path.slice(0,-1),guideLabel(g)].join(" / ");document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
  const quick=g.subject==="国語"||g.id==="MAT-001"?el("div"):null;
@@ -388,6 +396,12 @@ function detail(g){
  const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms)dl.append(el("dt",term),el("dd",meaning));const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
  const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+"｜"+label);if(g.subject==="国語"){const item=el("div",undefined,"worked-example");const question=el("p","問題："+q);const answer=el("p","解答・解説："+a,"example-answer");item.append(heading,question,answer);examples.append(item)}else examples.append(heading,el("p",q),el("p",a))});root.append(examples);
  const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root,quick);
+ const article=relatedEditorialForGuide(g);
+ if(article){
+  const related=panel("related-editorial","05 / SHIRUNOERA EDITORIAL","もっと深く学ぶ");
+  related.append(el("p",article.title),el("p","文節や文の成分について、具体例を通してさらに理解を深める記事です。","small"));
+  const articleLink=link("記事を読む（note）",article.url);articleLink.target="_blank";articleLink.rel="noopener noreferrer";related.append(articleLink);root.append(related);
+ }
 }
 async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("既存の歴史解説へ","/lessons.html"),link("高校入試へ","/high-school"))}}
 init();
