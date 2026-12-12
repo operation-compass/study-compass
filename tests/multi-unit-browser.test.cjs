@@ -599,12 +599,12 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   }
 
   // Exact, previously approved 15-cell pilot payloads through the Worker request path.
-  // This is an offline fixture, not the current Google feed or formal 30-question scope.
+  // This is an offline fixture, not the current Google feed or a formal scope filter.
   if(width===390){
     const oldHistory=await page.evaluate(()=>localStorage.getItem('shirunoera.learning.v1'));
     const approved=JSON.parse(worker.match(/const ION_PILOT_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
     const rows=Object.values(approved);
-    assert.equal(rows.length,26);
+    assert.equal(rows.length,30);
     const header='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
     const csv=header+'\n'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
     const studyRoute=/\/study\.html(?:\?|$)/;

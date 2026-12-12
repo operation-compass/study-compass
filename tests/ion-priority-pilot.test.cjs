@@ -15,8 +15,8 @@ function selection(history={}){
 }
 const rows=Object.values(io.ION_PILOT_PRIORITY);
 const csv=rs=>io.PUBLIC_HEADER+"\n"+rs.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n")+"\n";
-test("26 approved payloads; changed content/version does not inherit a rating",()=>{
-  assert.equal(rows.length,26);
+test("30 approved payloads; changed content/version does not inherit a rating",()=>{
+  assert.equal(rows.length,30);
   for(const row of rows){
     assert.equal(row.length,15);
     assert.equal(io.ionPilotPriority(row),3);
