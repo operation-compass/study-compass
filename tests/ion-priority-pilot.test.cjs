@@ -106,3 +106,15 @@ test("Shared science rating registry: 30 additional approved payloads with per-r
   assert.equal(io.parsePublicCsv(csv([rows[0]])).length,1);
   assert.equal(io.legacyPublicCsv(csv(combined)),csv(combined));
 });
+
+test("ALL: complete consecutive blocks before tail, maximal star coverage, no duplication or dropped IDs",()=>{
+  const api=selection();
+  for(const required of [1,3])for(let n=0;n<=55;n++)for(let stars=0;stars<=n;stars++){
+    const pool=Array.from({length:n},(_,i)=>({id:"all-"+i,priority:i<stars?required:2}));
+    const picked=api.balanceFiveQuestionBlocks(pool,required);
+    assert.equal(picked.length,n);assert.equal(new Set(picked.map(q=>q.id)).size,n);
+    assert.ok(picked.every(q=>pool.includes(q)));
+    let covered=0;for(let i=0;i+5<=n;i+=5)if(picked.slice(i,i+5).some(q=>q.priority===required))covered++;
+    assert.equal(covered,Math.min(Math.floor(n/5),stars),"length="+n+" stars="+stars);
+  }
+});

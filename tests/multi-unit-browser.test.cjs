@@ -885,7 +885,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
      assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);
      assert(picked.every(q=>ids.has(q.id)&&q.grade===grade));
      if(amount==='all')assert.deepEqual(picked.map(q=>q.id).sort(),[...ids].sort());
-     else for(let i=0;i<picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
+     for(let i=0;i+5<=picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3));
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     }
    }

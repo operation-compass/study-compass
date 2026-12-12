@@ -3603,13 +3603,16 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const rank=q=>Number.isInteger(q.priority)?q.priority:0;
     const sorted=items.slice().sort((a,b)=>rank(b)-rank(a));
     const basics=sorted.filter(q=>q.priority===requiredPriority),others=sorted.filter(q=>q.priority!==requiredPriority);
-    const blocks=Array.from({length:Math.ceil(items.length/5)},()=>[]);
-    for(const block of blocks){if(basics.length)block.push(basics.shift())}
+    const complete=Math.floor(items.length/5),tail=items.length%5;
+    const blocks=Array.from({length:complete+(tail?1:0)},(_,i)=>({items:[],capacity:i<complete?5:tail}));
+    // Reserve stars for actual consecutive full blocks before the incomplete tail.
+    // A 22-item run must be 5+5+5+5+2, not five approximately equal groups.
+    for(let i=0;i<complete&&basics.length;i++)blocks[i].items.push(basics.shift());
     for(const q of [...others,...basics]){
-      const block=blocks.filter(b=>b.length<5).sort((a,b)=>a.length-b.length)[0];
-      block.push(q);
+      const block=blocks.filter(b=>b.items.length<b.capacity).sort((a,b)=>a.items.length-b.items.length)[0];
+      block.items.push(q);
     }
-    return blocks.flatMap(block=>block.sort((a,b)=>rank(b)-rank(a)));
+    return blocks.flatMap(block=>block.items.sort((a,b)=>rank(b)-rank(a)));
   }
 
   // Mix new questions with recent mistakes; avoid always serving the first ten rows.
@@ -3686,7 +3689,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
     const ionPolicy=mode==="normal"&&[5,10,20].includes(limit)&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set")&&pool.length>0&&pool.every(q=>q.subject==="理科"&&q.field_name==="化学"&&q.topic_name==="イオン・中和");
-    const mathGradePolicy=mode==="normal"&&[5,10,20].includes(limit)&&limit===Number(count)&&!params.has("practice_set")&&ranges.length>0&&ranges.every(r=>Array.isArray(r)&&r.length===3&&r[0]==="数と式"&&r[1]==="規則性"&&["中1","中2","中3"].includes(r[2]))&&pool.length>0&&pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性");
+    const mathGradePolicy=mode==="normal"&&(count==="all"||([5,10,20].includes(limit)&&limit===Number(count)))&&!params.has("practice_set")&&ranges.length>0&&ranges.every(r=>Array.isArray(r)&&r.length===3&&r[0]==="数と式"&&r[1]==="規則性"&&["中1","中2","中3"].includes(r[2]))&&pool.length>0&&pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性");
     const starPolicy=ionPolicy||mathGradePolicy;
     const longBasic=basicPolicy&&limit>5;
     if(limit>0){
