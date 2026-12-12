@@ -8,6 +8,8 @@ on:
       - 'tests/ion-priority-pilot.test.cjs'
       - 'scripts/build-reviewed-priority.cjs'
       - 'scripts/apply-reviewed-priority.cjs'
+      - 'scripts/normalize-reviewed-approval.cjs'
+      - 'tests/normalize-reviewed-approval.test.cjs'
       - 'tests/apply-reviewed-priority.test.cjs'
       - 'tests/build-reviewed-priority.test.cjs'
       - 'tests/multi-unit-browser.test.cjs'
@@ -39,7 +41,7 @@ jobs:
       - name: Test science priority five-question guarantee
         run: node --test tests/ion-priority-pilot.test.cjs
       - name: Test offline reviewed-priority generation
-        run: node --test tests/build-reviewed-priority.test.cjs tests/apply-reviewed-priority.test.cjs
+        run: node --test tests/build-reviewed-priority.test.cjs tests/apply-reviewed-priority.test.cjs tests/normalize-reviewed-approval.test.cjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs
