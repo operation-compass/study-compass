@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
+const {MATH_IDS,selectCohort}=require('./reviewed-priority-pilot-fixtures.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const home=fs.readFileSync('home-v2.html','utf8');
 const lessons=fs.readFileSync('lessons.html','utf8');
@@ -844,7 +845,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
  // The grade path is a display/range pilot; it does not declare formal unit completion.
  {
   const registry=JSON.parse(worker.match(/const GENERATED_REVIEWED_PRIORITY = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
-  const rows=Object.values(registry).filter(e=>e[1][2]==='数学').map(e=>e[1]);
+  const rows=Object.values(selectCohort(registry,MATH_IDS)).map(e=>e[1]);
   assert.equal(rows.length,30);
   const outside=['math-grade-outside','1','数学','中1','数と式','文字式','4択','fixture outside scope','正解','不正解','選択肢3','選択肢4','正解','解説','https://example.org'];
   const csv='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url\n'+[...rows,outside].map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';

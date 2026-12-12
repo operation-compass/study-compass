@@ -2,11 +2,12 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {applyRegistry,applySnapshot}=require('../scripts/apply-reviewed-priority.cjs');
 const {HEADER,sha}=require('../scripts/build-reviewed-priority.cjs');
+const {MATH_IDS,SCIENCE_IDS,selectCohort}=require('./reviewed-priority-pilot-fixtures.cjs');
 const worker=fs.readFileSync(path.join(__dirname,'../worker.js'),'utf8');
 function api(source){return vm.runInNewContext(source.slice(0,source.indexOf('// Single isolate-local memo'))+'\n({parsePublicCsv,legacyPublicCsv,GENERATED_REVIEWED_PRIORITY,ION_PILOT_PRIORITY,SCIENCE_REVIEWED_PRIORITY,PUBLIC_HEADER,ENGLISH_READING_V1_PRIORITY})');}
 const csv=(io,rows)=>io.PUBLIC_HEADER+'\n'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')+'\n';
 test('real generated entries coexist with 60 science pilot rows, exact payload only',()=>{
- const io=api(worker),entries=Object.values(io.GENERATED_REVIEWED_PRIORITY);
+ const io=api(worker),entries=Object.values(selectCohort(io.GENERATED_REVIEWED_PRIORITY,[...MATH_IDS,...SCIENCE_IDS]));
  assert.equal(entries.length,36);
  const rows=[...Object.values(io.ION_PILOT_PRIORITY),...Object.values(io.SCIENCE_REVIEWED_PRIORITY).map(e=>e[1]),...entries.map(e=>e[1])];
  assert.equal(new Set(rows.map(r=>r[0])).size,96);
@@ -26,7 +27,7 @@ test('deterministic isolated import, five subjects and conflicts fail closed',()
  }
  const next=applyRegistry(worker,{schema:1,entries});
  assert.equal(applyRegistry(next,{schema:1,entries}),next);
- assert.equal(Object.keys(api(next).GENERATED_REVIEWED_PRIORITY).length,41);
+ assert.equal(Object.keys(api(next).GENERATED_REVIEWED_PRIORITY).length,Object.keys(io.GENERATED_REVIEWED_PRIORITY).length+5);
  for(const [rating,row] of Object.values(entries))assert.equal(api(next).parsePublicCsv(csv(io,[row]))[0].priority,rating);
  const id=Object.keys(entries)[0];assert.throws(()=>applyRegistry(next,{schema:1,entries:{[id]:[3,entries[id][1]]}}),/differs/);
  const legacy=Object.values(io.ION_PILOT_PRIORITY)[0];assert.throws(()=>applyRegistry(next,{schema:1,entries:{[legacy[0]]:[3,legacy]}}),/collision/);
@@ -44,10 +45,28 @@ test('authenticated-export contract precedes import; unpublished cannot be injec
 });
 
 test('mathematics approved scope contains 30 existing questions; preserve original grades and ratings',()=>{
- const io=api(worker),math=Object.values(io.GENERATED_REVIEWED_PRIORITY).filter(e=>e[1][2]==='数学');
+ const io=api(worker),cohort=selectCohort(io.GENERATED_REVIEWED_PRIORITY,MATH_IDS),math=Object.values(cohort);
  assert.equal(math.length,30);assert.equal(math.filter(e=>e[1][3]==='中1').length,22);assert.equal(math.filter(e=>e[1][3]==='中3').length,8);
  assert.equal(math.filter(e=>e[0]===1).length,8);assert.equal(math.filter(e=>e[0]===2).length,14);assert.equal(math.filter(e=>e[0]===3).length,8);
  assert.ok(math.every(e=>e[1][4]==='数と式'&&e[1][5]==='規則性'));
- assert.equal(sha({schema:1,entries:Object.fromEntries(Object.entries(io.GENERATED_REVIEWED_PRIORITY).filter(([,e])=>e[1][2]==='数学'))}),"f595fdb3b0cde1553d4fcbd9e22d336c2e00332e16a5d0baa43440b7da37af68");
- assert.ok(!math.some(e=>e[1][0].includes('REG-G')));
+ assert.equal(sha({schema:1,entries:cohort}),"f595fdb3b0cde1553d4fcbd9e22d336c2e00332e16a5d0baa43440b7da37af68");
+ assert.deepEqual(math.map(e=>e[1][0]).sort(),[...MATH_IDS].sort());
+});
+
+test('growing registry preserves accepted cohorts and still checks all added public ratings',()=>{
+ const io=api(worker),registry=io.GENERATED_REVIEWED_PRIORITY;
+ const original=selectCohort(registry,[...MATH_IDS,...SCIENCE_IDS]);
+ const futureId='SHR-FIXTURE-ADDITIONAL-MATH';
+ const future=[futureId,'v1','数学','中3','数と式','規則性','4択','追加fixture','甲','乙','丙','丁','乙','解説','https://example.org'];
+ const expanded=api(applyRegistry(worker,{schema:1,entries:{[futureId]:[2,future]}}));
+ const next=expanded.GENERATED_REVIEWED_PRIORITY;
+ assert.equal(JSON.stringify(selectCohort(next,[...MATH_IDS,...SCIENCE_IDS])),JSON.stringify(original));
+ const all=Object.values(next);
+ const parsed=expanded.parsePublicCsv(csv(expanded,all.map(e=>e[1])));
+ assert.equal(parsed.length,all.length);
+ const byId=new Map(parsed.map(q=>[q.id,q.priority]));
+ for(const [id,[rating]] of Object.entries(next))assert.equal(byId.get(id),rating);
+ assert.equal(all.length,Object.keys(registry).length+1);
+ const missing={...registry};delete missing[MATH_IDS[0]];
+ assert.throws(()=>selectCohort(missing,MATH_IDS),/Missing accepted pilot ID/);
 });
