@@ -35,3 +35,22 @@ test('legacy digest without a verified 15-column digest is insufficient',()=>{
  }
  const {j}=fixture(DECISION_C);assert.throws(()=>normalizeApproval([row(j,sha(p))],p,9,12));
 });
+
+test('unlabeled published format needs explicit exception, instruction, route and readback evidence',()=>{
+ function oldFixture(){
+  const {j,hash}=fixture(DECISION_A);
+  delete j.publication_rule;
+  Object.assign(j,{exception_clear:true,publication_requires_user_instruction:false,user_instruction_received:true,published_payload_readback_verified:true,master_status:'PUBLIC',master_publish_flag:'TRUE',approved_route:[true,false]});
+  return {j,hash};
+ }
+ const {j,hash}=oldFixture();
+ assert.equal(normalizeApproval([row(j,hash)],p,9,12).sha256,sha(p));
+ for(const key of ['exception_clear','publication_requires_user_instruction','user_instruction_received','published_payload_readback_verified','publish_sheet_verified_15cols','master_status','master_publish_flag','approved_route','approved_payload_sha256']){
+  const {j,hash}=oldFixture();delete j[key];assert.throws(()=>normalizeApproval([row(j,hash)],p,9,12),key);
+ }
+ for(const value of [null,'','V8.0','unknown']){
+  const {j,hash}=oldFixture();j.publication_rule=value;assert.throws(()=>normalizeApproval([row(j,hash)],p,9,12));
+ }
+ const bad=oldFixture();bad.j.user_instruction_received=false;
+ assert.throws(()=>normalizeApproval([row(bad.j,bad.hash)],p,9,12));
+});

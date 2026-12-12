@@ -29,7 +29,16 @@ function normalizeApproval(logRows,payload,masterRow,publicRow){
  assert(j.approved_payload_15cols===undefined||eq(j.approved_payload_15cols,payload),'Approved 15-column payload mismatch');
  assert(j.approved_payload_sha256===undefined||j.approved_payload_sha256===digest,'Approved 15-column digest mismatch');
  if(j.decision===DECISION_A){
-  assert(j.type==='AI_3_DOMAIN'&&j.publication_rule==='V8.1'&&j.digest_contract===DIGEST15,'Unsupported published approval format');
+  // Historical published records sometimes predate the explicit rule label.
+  // Admit only the exact strong readback + user-instruction evidence shape,
+  // never an unknown rule value or a bare legacy digest.
+  const unlabeledPublished=!Object.hasOwn(j,'publication_rule')&&
+    j.exception_clear===true&&j.publication_requires_user_instruction===false&&
+    j.user_instruction_received===true&&j.published_payload_readback_verified===true&&
+    j.publish_sheet_verified_15cols===true&&j.master_status==='PUBLIC'&&
+    (j.master_publish_flag===true||j.master_publish_flag==='TRUE')&&
+    eq(j.approved_route,[true,false])&&j.approved_payload_sha256===digest;
+  assert(j.type==='AI_3_DOMAIN'&&(j.publication_rule==='V8.1'||unlabeledPublished)&&j.digest_contract===DIGEST15,'Unsupported published approval format');
   assert(eq(j.approved_payload,payload)&&r[2]===digest,'Published payload/hash mismatch');
  }else if(j.decision===DECISION_B){
   assert(j.type==='V8_1_AI_3_DOMAIN_APPROVED_READY'&&j.sha_basis===BASIS15&&j.published===true,'Unsupported transferred approval format');
