@@ -3,13 +3,13 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {buildRegistry,HEADER,sha}=require('../scripts/build-reviewed-priority.cjs');
 function fixture(){
  const subjects=['国語','数学','英語','理科','社会'];
- const input={schema:1,public_header:HEADER.slice(),hold_export_complete:true,hold_ids:[],requested_ids:[],master:[],public_rows:[],mapping:[],approvals:[]};
+ const input={schema:1,public_header:HEADER.slice(),hold_export_complete:true,hold_ids:[],requested_ids:[],master:[],master_row_numbers:[],public_rows:[],mapping:[],approvals:[]};
  for(const key of ['master_revision','public_revision','mapping_revision','approval_revision','hold_revision'])input[key]='2026-12-12T12:00:00Z';
  for(const [i,subject] of subjects.entries()){
   const id='fixture-'+i, p=[id,'v1',subject,'中3','分野','単元','4択','設問'+i,'甲','乙','丙','丁','乙','解説','https://example.org'];
   const m=Array(63).fill('');m[0]=id;m[1]='PUBLIC';m[21]=p[1];p.slice(2,14).forEach((v,j)=>m[j+2]=v);m[18]=p[14];
   m[22]='TRUE';m[29]=['★','★★','★★★','★★','★★★'][i];m[30]='学習価値';m[42]='TRUE';m[43]='FALSE';m[44]='TRUE';m.fill('TRUE',59,63);
-  input.requested_ids.push(id);input.master.push(m);input.public_rows.push(p);input.mapping.push({id,subject,grade:'中3',rating:m[29],master_row:i+2});input.approvals.push({id,master_row:i+2,version:'v1',decision:'APPROVED',checks:['PASS','PASS','PASS'],hash_basis:'PUBLIC_15_JSON_UTF8_SHA256',payload:p.slice(),sha256:sha(p)});
+  input.requested_ids.push(id);input.master.push(m);input.master_row_numbers.push(i+2);input.public_rows.push(p);input.mapping.push({id,subject,grade:'中3',rating:m[29],master_row:i+2});input.approvals.push({id,master_row:i+2,version:'v1',decision:'APPROVED',checks:['PASS','PASS','PASS'],hash_basis:'PUBLIC_15_JSON_UTF8_SHA256',payload:p.slice(),sha256:sha(p)});
  }
  return input;
 }
@@ -39,4 +39,20 @@ test('all gates fail closed; never emit unpublished or denied records',()=>{
 });
 test('a structurally approved but invalid four-choice row is rejected',()=>{
  const f=fixture(),p=f.public_rows[0];p[9]=p[8];p[12]=p[8];f.master[0][9]=p[9];f.master[0][12]=p[12];f.approvals[0].payload=p.slice();f.approvals[0].sha256=sha(p);assert.throws(()=>buildRegistry(f),/Four-choice validity/);
+});
+
+test('HOLD IDs, strict UTC revisions and source row coordinates fail closed',()=>{
+ const changes=[
+  f=>f.hold_ids.push('fixture-0 '),f=>f.hold_ids.push('　fixture-0　'),f=>f.hold_ids.push('fixture- 0'),
+  f=>f.master_revision='1',f=>f.public_revision='2026-02-30T00:00:00Z',
+  f=>f.mapping_revision='2026-12-11T12:00:00Z',f=>f.approval_revision='2026-12-11T12:00:00Z',f=>f.hold_revision='2026-12-11T12:00:00Z',
+  f=>delete f.master_row_numbers,f=>f.master_row_numbers.pop(),f=>f.master_row_numbers[0]=1,
+  f=>f.master_row_numbers[0]=f.master_row_numbers[1],
+  f=>{f.mapping[0].master_row=999;f.approvals[0].master_row=999}
+ ];
+ for(const mutate of changes){const f=fixture();mutate(f);assert.throws(()=>buildRegistry(f));}
+ const f=fixture();f.public_revision='2026-12-12T07:57:52.979Z';f.mapping_revision='2026-12-12T12:00:00.000Z';
+ assert.equal(Object.keys(buildRegistry(f).entries).length,5);
+ f.master_row_numbers[0]=9976;f.mapping[0].master_row=9976;f.approvals[0].master_row=9976;
+ assert.equal(Object.keys(buildRegistry(f).entries).length,5);
 });

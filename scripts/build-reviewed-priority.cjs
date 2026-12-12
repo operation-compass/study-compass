@@ -13,12 +13,20 @@ const flag=v=>v===true||v==='TRUE';
 const off=v=>v===false||v==='FALSE';
 const subjects=new Set(['国語','数学','英語','理科','社会']);
 const stars={'★':1,'★★':2,'★★★':3};
+const validId=v=>typeof v==='string'&&v.length>0&&!/\s/u.test(v);
+// The Sheets connector returns UTC ISO timestamps. Reject ambiguous Date.parse inputs.
+function revision(v,k){
+  assert(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(v),'Invalid snapshot revision: '+k);
+  const t=Date.parse(v);
+  assert(Number.isFinite(t)&&new Date(t).toISOString()===(v.includes('.')?v:v.replace('Z','.000Z')),'Invalid snapshot revision: '+k);
+  return t;
+}
 function index(rows,label,key){
   assert(Array.isArray(rows),label+' missing');
   const result=new Map();
   for(const row of rows){
     const id=key(row);
-    assert(typeof id==='string'&&id.trim()===id&&id.length>0,label+' invalid ID');
+    assert(validId(id),label+' invalid ID');
     assert(!result.has(id),label+' duplicate ID: '+id);
     result.set(id,row);
   }
@@ -27,21 +35,26 @@ function index(rows,label,key){
 function buildRegistry(input){
   assert(input?.schema===1,'Unknown snapshot schema');
   assert(equal(input.public_header,HEADER),'Public contract must be exact 15-column order');
-  for(const k of ['master_revision','public_revision','mapping_revision','approval_revision','hold_revision']){
-    assert(typeof input[k]==='string'&&Number.isFinite(Date.parse(input[k])),'Missing snapshot revision: '+k);
-  }
+  const versions=Object.fromEntries(['master_revision','public_revision','mapping_revision','approval_revision','hold_revision'].map(k=>[k,revision(input[k],k)]));
+  // These four inputs come from the same MASTER workbook; public is a separate workbook.
+  for(const k of ['mapping_revision','approval_revision','hold_revision'])assert.equal(versions[k],versions.master_revision,'MASTER snapshot revision mismatch: '+k);
   // The adapter must export all relevant HOLD / prohibited IDs, not infer from a blank cell.
   // A declared complete list is a necessary input contract, NOT proof of authenticity.
   assert(input.hold_export_complete===true,'HOLD inventory incomplete');
   const master=index(input.master,'master',r=>r[0]);
+  // The authenticated adapter must preserve absolute sheet row coordinates for sparse exports.
+  assert(Array.isArray(input.master_row_numbers)&&input.master_row_numbers.length===input.master.length,'Missing MASTER source row coordinates');
+  assert(input.master_row_numbers.every(n=>Number.isSafeInteger(n)&&n>=2),'Invalid MASTER source row coordinates');
+  assert.equal(new Set(input.master_row_numbers).size,input.master_row_numbers.length,'Duplicate MASTER source row coordinates');
+  const sourceRows=new Map(input.master.map((r,i)=>[r[0],input.master_row_numbers[i]]));
   const publicRows=index(input.public_rows,'public',r=>r[0]);
   const mapping=index(input.mapping,'mapping',r=>r.id);
   const evidence=index(input.approvals,'approvals',r=>r.id);
-  assert(Array.isArray(input.hold_ids)&&input.hold_ids.every(x=>typeof x==='string'&&x.trim()),'Invalid HOLD inventory');
+  assert(Array.isArray(input.hold_ids)&&input.hold_ids.every(validId),'Invalid HOLD inventory');
   const denied=new Set(input.hold_ids);
   for(let n=1;n<=5;n++)denied.add('SC-SOC-HIS-'+String(n).padStart(6,'0'));
   assert(Array.isArray(input.requested_ids)&&input.requested_ids.length>0,'Explicit reviewed scope required');
-  assert(input.requested_ids.every(id=>typeof id==='string'&&id.trim()===id&&id.length),'Invalid requested ID');
+  assert(input.requested_ids.every(validId),'Invalid requested ID');
   assert.equal(new Set(input.requested_ids).size,input.requested_ids.length,'Duplicate requested ID');
   const entries=Object.create(null);
   for(const id of [...input.requested_ids].sort()){
@@ -56,7 +69,7 @@ function buildRegistry(input){
     assert(new Set(p.slice(8,12).map(v=>v.trim())).size===4&&p.slice(8,12).filter(v=>v===p[12]).length===1,'Four-choice validity: '+id);
     const projected=[m[0],m[21],...m.slice(2,14),m[18]];
     assert(equal(projected,p),'MASTER/public payload mismatch: '+id);
-    assert(Object.hasOwn(stars,m[29])&&d.rating===m[29]&&d.subject===m[2]&&d.grade===m[3]&&Number.isInteger(d.master_row)&&d.master_row>=2&&d.master_row===a.master_row,'Mapping/rating mismatch: '+id);
+    assert(Object.hasOwn(stars,m[29])&&d.rating===m[29]&&d.subject===m[2]&&d.grade===m[3]&&d.master_row===sourceRows.get(id)&&a.master_row===sourceRows.get(id),'Mapping/rating mismatch: '+id);
     assert(typeof m[30]==='string'&&m[30].trim(),'Importance rationale missing: '+id);
     assert(a.version===p[1]&&a.decision==='APPROVED'&&a.hash_basis==='PUBLIC_15_JSON_UTF8_SHA256','Approval version/basis mismatch: '+id);
     assert(Array.isArray(a.checks)&&equal(a.checks,['PASS','PASS','PASS']),'Three-domain evidence incomplete: '+id);

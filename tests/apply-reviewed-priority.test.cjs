@@ -37,7 +37,7 @@ test('deterministic isolated import, five subjects and conflicts fail closed',()
 test('authenticated-export contract precedes import; unpublished cannot be injected',()=>{
  const id='SHR-FIXTURE-APPROVAL',p=[id,'v1','数学','中1','数と式','計算','4択','問題','甲','乙','丙','丁','乙','解説','https://example.org'];
  const m=Array(63).fill('');m[0]=id;m[1]='PUBLIC';m[21]=p[1];p.slice(2,14).forEach((v,i)=>m[i+2]=v);m[18]=p[14];m[22]='TRUE';m[29]='★★★';m[30]='根拠';m[42]='TRUE';m[43]='FALSE';m[44]='TRUE';m.fill('TRUE',59,63);
- const f={schema:1,public_header:HEADER,hold_export_complete:true,hold_ids:[],requested_ids:[id],master:[m],public_rows:[p],mapping:[{id,subject:'数学',grade:'中1',rating:'★★★',master_row:2}],approvals:[{id,master_row:2,version:'v1',decision:'APPROVED',checks:['PASS','PASS','PASS'],hash_basis:'PUBLIC_15_JSON_UTF8_SHA256',payload:p.slice(),sha256:sha(p)}]};
+ const f={schema:1,public_header:HEADER,hold_export_complete:true,hold_ids:[],requested_ids:[id],master:[m],master_row_numbers:[2],public_rows:[p],mapping:[{id,subject:'数学',grade:'中1',rating:'★★★',master_row:2}],approvals:[{id,master_row:2,version:'v1',decision:'APPROVED',checks:['PASS','PASS','PASS'],hash_basis:'PUBLIC_15_JSON_UTF8_SHA256',payload:p.slice(),sha256:sha(p)}]};
  for(const k of ['master_revision','public_revision','mapping_revision','approval_revision','hold_revision'])f[k]='2026-12-12T12:00:00Z';
  assert.equal(api(applySnapshot(worker,f)).GENERATED_REVIEWED_PRIORITY[id][0],3);
  f.public_rows=[];assert.throws(()=>applySnapshot(worker,f),/Missing evidence or public membership/);
