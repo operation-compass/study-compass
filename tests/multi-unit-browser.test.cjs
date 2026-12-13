@@ -542,6 +542,66 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   }
   console.log('PASS Japanese ten/twenty full and limited blocks, retry and review at '+width+'px');
 
+  // Science display migration: actual Worker routes with an isolated synthetic CSV.
+  const smrLegacy=[
+    ['SC-SCI-BIO-000146','生命','神経'],
+    ['SC-SCI-BIO-000185','生命','反射'],
+    ['SC-SCI-BIO-000226','生命','神経経路'],
+    ['SC-SCI-BIO-000076','生命','反射'],
+    ['SC-SCI-GAP35-000016','生命','感覚'],
+    ['SC-SCI-GAP36-000091','生物','現象・しくみの理解']
+  ];
+  const smrCandidates=['006','007','008','009','012','013','014','015','016','025'].map(n=>['SHR-HS-SCI-20261213-SMR-'+n,'生命','刺激と反応']);
+  const smrRows=[...smrLegacy,...smrCandidates,['science-other','生命','人体・消化循環']];
+  const smrHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
+  const smrCsv=smrHeader+'\n'+smrRows.map(([id,major,minor])=>[id,'1','理科','中2',major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',')).join('\n')+'\n';
+  const smrHandler=async route=>{
+    const previous=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(smrCsv);res=await api.default.fetch(new Request(route.request().url()),{});}
+    finally{globalThis.fetch=previous}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  };
+  const smrCatPattern=/\/api\/question-catalog\.json(?:\?|$)/,smrStudyPattern=/\/study\.html(?:\?|$)/;
+  await page.route(smrCatPattern,smrHandler);await page.route(smrStudyPattern,smrHandler);
+  const sciOld='shirunoera.range.v1.理科',sciNew='shirunoera.range.sci-smr-v1.理科';
+  await page.evaluate(({sciOld,sciNew})=>{localStorage.removeItem(sciNew);localStorage.setItem(sciOld,JSON.stringify({ranges:[['生命','神経']],amount:'all',mode:'normal',all:false}));},{sciOld,sciNew});
+  await page.goto('https://test.invalid/high-school?subject=理科');await page.locator('#configure.active').waitFor();await catalogReady();
+  assert.match(await page.locator('#mode-note').innerText(),/選び直してください/);
+  assert.match(await page.locator('#available').innerText(),/選択中：0問/);assert(await page.locator('#start').isDisabled());
+  await page.evaluate(({sciOld,sciNew})=>{localStorage.removeItem(sciNew);localStorage.setItem(sciOld,JSON.stringify({ranges:[['生命','人体・消化循環']],amount:'all',mode:'normal',all:false}));},{sciOld,sciNew});
+  await page.goto('https://test.invalid/high-school?subject=理科');await page.locator('#configure.active').waitFor();await catalogReady();
+  assert.match(await page.locator('#available').innerText(),/選択中：1問/);
+  await page.locator('#range-tree label').filter({hasText:'人体・消化循環'}).locator('input').uncheck();
+  await page.locator('#range-tree label').filter({hasText:'刺激と反応'}).locator('input').check();
+  assert.match(await page.locator('#available').innerText(),/選択中：16問/);
+  await page.locator('#start').click();await page.waitForURL('**/study.html?*');
+  assert.equal(new URL(page.url()).searchParams.get('classification'),'sci-smr-v1');
+  const allowedSmr=[...smrLegacy,...smrCandidates].map(row=>row[0]).sort();
+  const assertSmr=async count=>{
+    const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.equal(picked.length,count);assert.equal(new Set(picked.map(q=>q.id)).size,count);
+    assert(picked.every(q=>allowedSmr.includes(q.id)));
+    for(let i=0;i+5<=count;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3),'science priority block '+i);
+    if(count===16)assert.deepEqual(picked.map(q=>q.id).sort(),allowedSmr);
+    assert(await fit(),'science quiz overflow '+width);
+  };
+  await assertSmr(16);
+  for(const count of [5,10]){
+    const url=new URLSearchParams({subject:'理科',classification:'sci-smr-v1',from:'configure',range:JSON.stringify(['生命','刺激と反応']),count:String(count),mode:'normal'});
+    await page.goto('https://test.invalid/study.html?'+url);await assertSmr(count);
+  }
+  const oldSci=new URLSearchParams({subject:'理科',major:'生命',unit:'神経',count:'all',mode:'normal'});
+  await page.goto('https://test.invalid/study.html?'+oldSci);
+  assert.equal(await page.locator('#question').innerText(),'SC-SCI-BIO-000146');
+  await page.locator('#choices button').first().click();
+  const sciHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['SC-SCI-BIO-000146']);
+  assert.equal(sciHistory.major,'生命');assert.equal(sciHistory.minor,'神経');assert.equal(sciHistory.correct,true);
+  await page.goto('https://test.invalid/study.html');
+  await page.locator('#subjects button').filter({hasText:'理科'}).click();
+  await page.locator('#unit-buttons button').filter({hasText:'刺激と反応（16問）'}).click();await assertSmr(16);
+  await page.unroute(smrCatPattern,smrHandler);await page.unroute(smrStudyPattern,smrHandler);
+  console.log('PASS science migrated catalog, raw-history compatibility, direct button and five-question priority blocks at '+width+'px');
+
   // Actual approved-only fixed reading-set delivery, block order and retry.
   const fixedSets=JSON.parse(worker.match(/const JPN_READING_SETS = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
   const fixedIds=Object.values(fixedSets).flat();
