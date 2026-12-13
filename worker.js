@@ -3590,6 +3590,19 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const rank=q=>Number.isInteger(q.priority)?q.priority:0;
     const sorted=items.slice().sort((a,b)=>rank(b)-rank(a));
     const basics=sorted.filter(q=>q.priority===requiredPriority),others=sorted.filter(q=>q.priority!==requiredPriority);
+    if(requiredPriority===3){
+      // Keep complete five-question blocks contiguous; a remainder must not consume a reserved item.
+      const blocks=Array.from({length:Math.ceil(items.length/5)},()=>[]);
+      const full=Math.floor(items.length/5);
+      for(let i=0;i<full&&basics.length;i++)blocks[i].push(basics.shift());
+      const rest=[...others,...basics];
+      let at=0;
+      for(let i=0;i<blocks.length;i++){
+        const size=Math.min(5,items.length-i*5);
+        while(blocks[i].length<size)blocks[i].push(rest[at++]);
+      }
+      return blocks.flatMap(block=>block.sort((a,b)=>rank(b)-rank(a)));
+    }
     const blocks=Array.from({length:Math.ceil(items.length/5)},()=>[]);
     for(const block of blocks){if(basics.length)block.push(basics.shift())}
     for(const q of [...others,...basics]){
