@@ -234,6 +234,7 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
     <div class="range-toolbar"><strong>分野・単元を選ぶ</strong><div><button type="button" id="range-all">全選択</button><button type="button" id="range-none">全解除</button></div></div>
     <p class="note" id="available" aria-live="polite"></p><button id="configure-retry" type="button" class="back" hidden>公開問題を再取得</button><p id="unit-progress-note" class="note">学習済み・正答率はこの端末の最新回答から集計します。</p>
     <div id="eng-ppg-set" hidden><p class="note"><strong>中3｜現在完了進行形・重点演習30問</strong><br>5問ごとに最重要問題（★★★）を含む専用演習です。通常の範囲選択・復習は下から利用できます。</p><div id="eng-ppg-links" aria-label="重点演習の問題数" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div id="mat-angle-set" hidden><p class="note"><strong>中2｜平行線・角・重点演習35問</strong><br>5問ごとに最重要問題（★★★）を含む専用演習です。通常の範囲選択・復習は下から利用できます。</p><div id="mat-angle-links" aria-label="重点演習の問題数" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div id="range-tree" aria-label="出題範囲"></div>
     <p class="hint">分野を開いて単元を複数選択できます。回答結果はこの端末に記録されます。</p>
     <div class="startbar"><div class="startbar-inner">
@@ -500,21 +501,28 @@ function updateCatalogUI(){
   retry.hidden=catalogState!=="error";fallback.hidden=catalogState!=="error";
   document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?n+"問":"準備中"):"—"});
 }
-function updateEnglishPpgSet(){
-  const block=byId("eng-ppg-set"),links=byId("eng-ppg-links");
-  const rows=[...catalogById.values()].filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_ppg_priority));
-  const ready=subject==="英語"&&catalogState==="ready"&&rows.length===30&&rows.filter(q=>q.english_ppg_priority===3).length>=6;
+// Reuse the same opt-in panel behavior without altering legacy taxonomy or saved ranges.
+function updateFocusSet({blockId,linksId,course,priorityKey,total,classification,path,label}){
+  const block=byId(blockId),links=byId(linksId);
+  const rows=[...catalogById.values()].filter(q=>q.subject===course&&[1,2,3].includes(q[priorityKey]));
+  const ready=subject===course&&catalogState==="ready"&&rows.length===total&&rows.filter(q=>q[priorityKey]===3).length>=total/5;
   block.hidden=!ready;links.replaceChildren();
   if(!ready)return;
   for(const n of ["5","10","20","all"]){
     const a=document.createElement("a");a.className="back";a.style.cssText="display:inline-flex;align-items:center;min-height:44px";
-    a.textContent=n==="all"?"全30問":n+"問";a.setAttribute("aria-label","現在完了進行形の重点演習 "+a.textContent);
-    a.href="/study.html?"+new URLSearchParams({subject:"英語",classification:"eng-ppg-v1",from:"configure",mode:"normal",count:n,range:JSON.stringify(["文法","現在完了進行形","中3"])});
+    a.textContent=n==="all"?"全"+total+"問":n+"問";a.setAttribute("aria-label",label+"の重点演習 "+a.textContent);
+    a.href="/study.html?"+new URLSearchParams({subject:course,classification,from:"configure",mode:"normal",count:n,range:JSON.stringify(path)});
     links.append(a);
   }
 }
+function updateEnglishPpgSet(){
+  updateFocusSet({blockId:"eng-ppg-set",linksId:"eng-ppg-links",course:"英語",priorityKey:"english_ppg_priority",total:30,classification:"eng-ppg-v1",path:["文法","現在完了進行形","中3"],label:"現在完了進行形"});
+}
+function updateMathAngleSet(){
+  updateFocusSet({blockId:"mat-angle-set",linksId:"mat-angle-links",course:"数学",priorityKey:"math_angle_priority",total:35,classification:"mat-angle-v1",path:["図形","平行線・角","中2"],label:"平行線・角"});
+}
 function updateConfiguredSubject(){
-  updateEnglishPpgSet();
+  updateEnglishPpgSet();updateMathAngleSet();
   if(!subject)return;
   const ready=catalogState==="ready",retry=byId("configure-retry");
   retry.hidden=catalogState!=="error";
