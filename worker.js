@@ -3513,7 +3513,7 @@ function modeMatch(q,mode,data){
       const groups=new Map();
       for(const q of subset){const key=JSON.stringify([q.display_major||q.field_name,q.display_minor||q.topic_name]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(q)}
       container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
-      for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).map((part,i)=>i===1?publicUnitLabel(subject,part):part).join(" / ")+"（"+list.length+"問）",()=>(list.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||list.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句"))?begin(balanceFiveQuestionBlocks(list,3),true,3):begin(list)));
+      for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).map((part,i)=>i===1?publicUnitLabel(subject,part):part).join(" / ")+"（"+list.length+"問）",()=>(list.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||list.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")||list.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="説明文・論説文"))?begin(balanceFiveQuestionBlocks(list,3),true,3):begin(list)));
       return;
     }
     if(subject==="理科"){
@@ -3693,7 +3693,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
     // Reserve as many distinct basic items as possible for complete five-question blocks.
     // Preserve the history-aware choice, replacing only the minimum number of non-basic items.
-    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")):pool.every(q=>q.subject==="国語"))){
+    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="説明文・論説文")):pool.every(q=>q.subject==="国語"))){
       const target=Math.min(limit/5,pool.filter(q=>q.priority===requiredPriority).length);
       let missing=Math.max(0,target-chosen.filter(q=>q.priority===requiredPriority).length);
       const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
@@ -3748,7 +3748,8 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const ppgPolicy=ppgScope&&mode==="normal"&&pool.length>0&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
     const jpnNovelPolicy=requested==="国語"&&mode==="normal"&&!params.has("practice_set")&&!params.has("scope_preview")&&pool.length>0&&pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
     const jpnIdiomPolicy=requested==="国語"&&mode==="normal"&&!params.has("practice_set")&&!params.has("scope_preview")&&pool.length>0&&pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
-    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy||jpnNovelPolicy||jpnIdiomPolicy;
+    const jpnExpositoryPolicy=requested==="国語"&&mode==="normal"&&!params.has("practice_set")&&!params.has("scope_preview")&&pool.length>0&&pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="説明文・論説文")&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
+    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy||jpnNovelPolicy||jpnIdiomPolicy||jpnExpositoryPolicy;
     if(limit>0){
       const items=count==="all"?pool:selectQuizQuestions(pool,limit,starPolicy?3:basicPolicy);
       begin(starPolicy?balanceFiveQuestionBlocks(items,3):fixedReading||longBasic?balanceFiveQuestionBlocks(items):items,starPolicy||fixedReading||longBasic,starPolicy?3:longBasic);
