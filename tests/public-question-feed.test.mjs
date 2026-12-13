@@ -750,13 +750,15 @@ function parsePublicCsv(csv) {
 });
 
 
-test('Japanese learning priority uses only matched approved IDs and retains the 15-column feed',async()=>{
+test('Japanese learning priority uses reviewed IDs without publishing missing rows and retains the 15-column feed',async()=>{
   const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_PUBLIC_PRIORITY, questionPriority, parsePublicCsv, approvedOnlyHtml };').toString('base64'));
   const map=api.JPN_PUBLIC_PRIORITY;
   const ids=Object.keys(map);
-  assert.equal(ids.length,1300);
+  assert.equal(ids.length,1305);
   assert.equal(Object.isFrozen(map),true);
-  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,641,355]);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,644,357]);
+  const fictionIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1));
+  assert.deepEqual(fictionIds.map(id=>map[id]),[3,2,2,3,2]);
   for(const id of ids){
     const priority=map[id];
     assert([1,2,3].includes(priority));
@@ -773,6 +775,7 @@ test('Japanese learning priority uses only matched approved IDs and retains the 
   assert.equal(catalog.status,200);
   const lines=(await catalog.text()).trim().split('\n');
   assert.equal(lines.length,4,'priority map does not publish absent questions');
+  assert(fictionIds.every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
   assert.match(lines[1],/,"1"$/);
   assert.match(lines[2],/,"3"$/);
   assert.match(lines[3],/,""$/);
@@ -784,6 +787,11 @@ test('Japanese learning priority uses only matched approved IDs and retains the 
   assert.deepEqual(embedded.map(q=>q.priority),[1,3,null]);
   assert.deepEqual(embedded.map(q=>q.answer),['正答','正答','正答']);
   assert.deepEqual(embedded.map(q=>q.id),questions.map(q=>q.id));
+  const fictionCsv=HEADER+'\n'+fictionIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const fictionRaw=await probe(new Response(fictionCsv));assert.equal(await fictionRaw.text(),fictionCsv);
+  const fictionEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(fictionCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(fictionEmbedded.map(q=>q.id),fictionIds);
+  assert.deepEqual(fictionEmbedded.map(q=>q.priority),[3,2,2,3,2]);
 });
 
 
