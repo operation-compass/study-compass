@@ -571,6 +571,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.evaluate(({sciOld,sciNew})=>{localStorage.removeItem(sciNew);localStorage.setItem(sciOld,JSON.stringify({ranges:[['生命','人体・消化循環']],amount:'all',mode:'normal',all:false}));},{sciOld,sciNew});
   await page.goto('https://test.invalid/high-school?subject=理科');await page.locator('#configure.active').waitFor();await catalogReady();
   assert.match(await page.locator('#available').innerText(),/選択中：1問/);
+  await page.getByRole('button',{name:'生命の単元を展開',exact:true}).click();
   await page.locator('#range-tree label').filter({hasText:'人体・消化循環'}).locator('input').uncheck();
   await page.locator('#range-tree label').filter({hasText:'刺激と反応'}).locator('input').check();
   assert.match(await page.locator('#available').innerText(),/選択中：16問/);
