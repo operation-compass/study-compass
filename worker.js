@@ -3686,6 +3686,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   function selectedRangeMatch(q,ranges,japaneseDisplayMode=false){
     if(q.subject==="理科"&&japaneseDisplayMode==="sci-smr-v1"){const path=[q.science_display_major||q.field_name,q.science_display_minor||q.topic_name];return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&prefix.length<=path.length&&prefix.every((v,i)=>typeof v==="string"&&v===path[i]))}
     const path=q.subject==="社会"?[q.field_name,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.field_name,q.topic_name];
+    if(q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")path.push(q.grade||"学年確認中");
     const legacy=q.subject==="社会"?socialLegacySection(q):null;
     const paths=q.subject==="国語"&&japaneseDisplayMode?[japaneseDisplayMode==="jp-v1"?[q.legacy_display_major||q.display_major||q.field_name,q.legacy_display_minor||q.display_minor||q.topic_name]:[q.display_major||q.field_name,q.display_minor||q.topic_name]]:legacy?[path,[q.field_name,...legacy]]:[path];
     return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&paths.some(p=>prefix.length<=p.length&&prefix.every((v,i)=>typeof v==="string"&&v===p[i])));
@@ -3797,7 +3798,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?scienceSmrDisplay(q):{})}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?scienceSmrDisplay(q):{})}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
