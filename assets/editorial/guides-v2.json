@@ -6875,6 +6875,120 @@
           "答える側の主語はI。"
         ]
       ]
+    },
+    {
+      "id": "ENG-011",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "過去形"
+      ],
+      "title": "過去の出来事を動詞の過去形で伝える。",
+      "overview": "過去形は、過去の時点やすでに終わった期間の出来事・状態・習慣を表します。一般動詞には規則変化と不規則変化があり、通常の否定文・疑問文ではdidを使って動詞を原形に戻します。be動詞はwas・wereを使い、否定文・疑問文でもdidを使いません。主語と時を表す語句を確認し、現在形や現在完了形との違いを考えましょう。",
+      "points": [
+        "規則動詞のed・d・ied・子音字の重複",
+        "不規則動詞",
+        "didと原形",
+        "was・were",
+        "過去の習慣",
+        "主語を尋ねるwho",
+        "終了した過去の時点と現在完了形"
+      ],
+      "terms": [
+        [
+          "過去形",
+          "過去の動作や状態を表す動詞の形。"
+        ],
+        [
+          "規則動詞",
+          "過去形などを原則としてedで作る動詞。"
+        ],
+        [
+          "不規則動詞",
+          "規則的なedの変化に従わない動詞。"
+        ],
+        [
+          "助動詞did",
+          "一般動詞の通常の過去の疑問文・否定文を作る語。後ろの一般動詞は原形にする。"
+        ]
+      ],
+      "exam": [
+        "study→studied、live→lived、enjoy→enjoyed、stop→stopped。子音字＋yはyをiに変え、短い強勢のある母音に続く一つの子音字を重ねる場合がある。",
+        "go→went、buy→bought、read→read（過去形の発音は/red/）、put→putなどの不規則変化を覚える。",
+        "did not (didn't)＋動詞の原形。Did＋主語＋動詞の原形？ 短い答えもdid／didn't。疑問詞が主語の場合、Who broke the window? のように通常didを使わない。",
+        "be動詞の過去形は通常I・he・she・itにwas、you・we・theyにwere。否定はwas/were＋not、疑問はWas/Were＋主語。",
+        "yesterday、last week、three days agoなどは過去の時点を表す。終了した過去の時点を示すlast summerなどと現在完了形は通常併用しない。",
+        "過去の習慣も単純過去形で表せる。every dayだけで現在形と判断せず、文全体の時制を確認する。"
+      ],
+      "examples": [
+        [
+          "規則変化",
+          "I ( watch ) TV yesterday.",
+          "watched。"
+        ],
+        [
+          "不規則変化",
+          "She ( go ) to the library yesterday.",
+          "went。"
+        ],
+        [
+          "否定",
+          "He played soccer.を否定文に。",
+          "He did not play soccer."
+        ],
+        [
+          "疑問",
+          "You visited Kyoto.を疑問文に。",
+          "Did you visit Kyoto?"
+        ],
+        [
+          "つづり",
+          "stop、live、enjoyの過去形は？",
+          "stopped、lived、enjoyed。語末の形に応じて変化させる。"
+        ],
+        [
+          "be動詞と一般動詞",
+          "Were you at school yesterday? と Did you study there? の作り方を比較しよう。",
+          "前者は場所を尋ねるbe動詞の疑問文、後者は動作を尋ねる一般動詞の疑問文。"
+        ],
+        [
+          "主語を尋ねる疑問詞",
+          "Who (break) the glass yesterday?",
+          "broke。whoが主語なので通常didは使わず過去形にする。"
+        ],
+        [
+          "過去の習慣",
+          "When I was nine, I (walk) to school every day.",
+          "walked。9歳だった時期の習慣なので過去形。"
+        ]
+      ],
+      "checks": [
+        [
+          "playの過去形は？",
+          "played",
+          "規則変化。"
+        ],
+        [
+          "studyの過去形は？",
+          "studied",
+          "子音字＋yをiedにする。"
+        ],
+        [
+          "goの過去形は？",
+          "went",
+          "不規則変化。"
+        ],
+        [
+          "Did you ( see / saw ) him?",
+          "see",
+          "didの後は原形。"
+        ],
+        [
+          "They ( ) at school yesterday.のbe動詞は？",
+          "were",
+          "複数主語の過去形。"
+        ]
+      ]
     }
   ]
 }
