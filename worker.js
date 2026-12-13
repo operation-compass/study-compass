@@ -3480,6 +3480,15 @@ function modeMatch(q,mode,data){
       for(const [key,list] of groups)container.appendChild(makeButton(JSON.parse(key).map((part,i)=>i===1?publicUnitLabel(subject,part):part).join(" / ")+"（"+list.length+"問）",()=>begin(list)));
       return;
     }
+    if(subject==="理科"){
+      const smr=subset.filter(q=>q.science_display_major==="生命"&&q.science_display_minor==="刺激と反応");
+      const others=subset.filter(q=>!smr.includes(q));
+      container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
+      if(smr.length)container.appendChild(makeButton("刺激と反応（"+smr.length+"問）",()=>begin(balanceFiveQuestionBlocks(smr,3),true,3)));
+      const units=[...new Set(others.map(q=>q.topic_name||q.unit||"総合"))];
+      for(const unit of units){const list=others.filter(q=>(q.topic_name||q.unit||"総合")===unit);container.appendChild(makeButton(unit+"（"+list.length+"問）",()=>begin(list)))}
+      return;
+    }
     const units=[...new Set(subset.map(q=>q.topic_name||q.unit||"総合"))];
     container.appendChild(makeButton("すべての単元（"+subset.length+"問）",()=>begin(subset)));
     for(const unit of units){const list=subset.filter(q=>(q.topic_name||q.unit||"総合")===unit);container.appendChild(makeButton(unit+"（"+list.length+"問）",()=>begin(list)))}
