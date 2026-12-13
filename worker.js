@@ -3272,6 +3272,13 @@ function japaneseDisplay(q,version=2){
   const pair=Object.hasOwn(JPN_V2_IDS,q.id)?JPN_V2_IDS[q.id]:[old.display_major,old.display_minor];
   return {display_major:pair[0],display_minor:pair[1],legacy_display_major:old.display_major,legacy_display_minor:old.display_minor};
 }
+// Display-only mapping for the six previously published stimulus-response IDs.
+const SCI_SMR_LEGACY_IDS=Object.freeze({"SC-SCI-BIO-000146":true,"SC-SCI-BIO-000185":true,"SC-SCI-BIO-000226":true,"SC-SCI-BIO-000076":true,"SC-SCI-GAP35-000016":true,"SC-SCI-GAP36-000091":true});
+function scienceSmrDisplay(q){
+  if(q.subject!=="理科")return {};
+  if(Object.hasOwn(SCI_SMR_LEGACY_IDS,q.id)||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))return {science_display_major:"生命",science_display_minor:"刺激と反応"};
+  return {};
+}
 function socialDisplay(q){
   if(q.subject!=="社会")return {};
   const key=q.field_name+" / "+q.topic_name;
@@ -3314,7 +3321,7 @@ function filterPreviewStudy(approved,scope){
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
-  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
@@ -3570,7 +3577,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase,sessionPreserveOrder,sessionBasicBlocks);
   function renderProgress(){el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";}
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();el("question").textContent=q.q;const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
+  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();el("question").textContent=q.q;const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     q.options.forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct){score++;if(q.subject==="国語")renderProgress()}sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
@@ -3641,7 +3648,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
     // Reserve as many distinct basic items as possible for complete five-question blocks.
     // Preserve the history-aware choice, replacing only the minimum number of non-basic items.
-    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?pool.every(q=>q.subject==="理科"&&q.field_name==="生命"&&q.topic_name==="刺激と反応"):pool.every(q=>q.subject==="国語"))){
+    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))):pool.every(q=>q.subject==="国語"))){
       const target=Math.min(limit/5,pool.filter(q=>q.priority===requiredPriority).length);
       let missing=Math.max(0,target-chosen.filter(q=>q.priority===requiredPriority).length);
       const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
@@ -3668,6 +3675,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
 
   // Explicit range filters are additive, and never fall back to all on malformed input.
   function selectedRangeMatch(q,ranges,japaneseDisplayMode=false){
+    if(q.subject==="理科"&&japaneseDisplayMode==="sci-smr-v1"){const path=[q.science_display_major||q.field_name,q.science_display_minor||q.topic_name];return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&prefix.length<=path.length&&prefix.every((v,i)=>typeof v==="string"&&v===path[i]))}
     const path=q.subject==="社会"?[q.field_name,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.field_name,q.topic_name];
     const legacy=q.subject==="社会"?socialLegacySection(q):null;
     const paths=q.subject==="国語"&&japaneseDisplayMode?[japaneseDisplayMode==="jp-v1"?[q.legacy_display_major||q.display_major||q.field_name,q.legacy_display_minor||q.display_minor||q.topic_name]:[q.display_major||q.field_name,q.display_minor||q.topic_name]]:legacy?[path,[q.field_name,...legacy]]:[path];
@@ -3681,13 +3689,13 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const chapters=params.getAll("chapter"),sections=params.getAll("section");
     const ranges=params.getAll("range").map(value=>{try{return JSON.parse(value)}catch(e){return null}});
     const mode=params.get("mode")||"normal",data=modeData(mode);
-    const pool=questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
+    const pool=questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2","sci-smr-v1"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
     const longBasic=basicPolicy&&limit>5;
     // Opt-in migrated science scope only; keep legacy subjects and fixed sets unchanged.
-    const smrPolicy=requested==="理科"&&mode==="normal"&&pool.length>0&&pool.every(q=>q.field_name==="生命"&&q.topic_name==="刺激と反応")&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
+    const smrPolicy=requested==="理科"&&mode==="normal"&&pool.length>0&&pool.every(q=>(q.science_display_major==="生命"&&q.science_display_minor==="刺激と反応")||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
     if(limit>0){
       const items=count==="all"?pool:selectQuizQuestions(pool,limit,smrPolicy?3:basicPolicy);
       begin(smrPolicy?balanceFiveQuestionBlocks(items,3):fixedReading||longBasic?balanceFiveQuestionBlocks(items):items,smrPolicy||fixedReading||longBasic,smrPolicy?3:longBasic);
@@ -3780,7 +3788,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2)}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?scienceSmrDisplay(q):{})}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
