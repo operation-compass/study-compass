@@ -795,6 +795,27 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
   });
   const ppgUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'英語',classification:'eng-ppg-v1',from:'configure',mode,count,range:JSON.stringify(['文法','現在完了進行形','中3'])});
+  await page.route(/\/api\/question-catalog\.json(?:\?|$)/,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(ppgCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  // Partial feed must hide the dedicated links; complete feed exposes all counts.
+  ppgMissing=true;await page.goto('https://test.invalid/high-school?subject=英語');await catalogReady();
+  assert(await page.locator('#eng-ppg-set').isHidden());
+  ppgMissing=false;await page.reload();await catalogReady();
+  assert(await page.locator('#eng-ppg-set').isVisible());
+  assert.equal(await page.locator('#eng-ppg-links a').count(),4);
+  const ppgHrefs=await page.locator('#eng-ppg-links a').evaluateAll(links=>links.map(a=>a.href));
+  assert.deepEqual(ppgHrefs.map(h=>new URL(h).searchParams.get('count')),['5','10','20','all']);
+  assert(ppgHrefs.every(h=>new URL(h).searchParams.get('classification')==='eng-ppg-v1'));
+  assert(await fit(),'PPG links overflow '+width);
+  const rangeBefore=await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語'));
+  await page.locator('#eng-ppg-links a').last().click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語')),rangeBefore);
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id).sort()),ppgIds.slice().sort());
+  await page.locator('#back').click();await page.waitForURL('**/high-school?*');await catalogReady();
+  assert(await page.locator('#eng-ppg-set').isVisible());
   await page.goto(ppgUrl());
   assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id).sort()),ppgIds.slice().sort());
   await page.evaluate(ids=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(ids.map(id=>[id,{correct:true,subject:'英語',major:'文法',minor:'現在完了進行形'}]))})),[...ppgPriority3]);
