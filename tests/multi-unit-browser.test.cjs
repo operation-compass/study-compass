@@ -551,10 +551,10 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     ['SC-SCI-GAP35-000016','生命','感覚'],
     ['SC-SCI-GAP36-000091','生物','現象・しくみの理解']
   ];
-  const smrCandidates=['006','007','008','009','012','013','014','015','016','025'].map(n=>['SHR-HS-SCI-20261213-SMR-'+n,'生命','刺激と反応']);
+  const smrCandidates=Array.from({length:25},(_,i)=>String(i+1).padStart(3,'0')).map(n=>['SHR-HS-SCI-20261213-SMR-'+n,'生命','刺激と反応']);
   const smrRows=[...smrLegacy,...smrCandidates,['science-other','生命','人体・消化循環']];
   const smrHeader='question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url';
-  const smrCsv=smrHeader+'\n'+smrRows.map(([id,major,minor])=>[id,'1','理科','中2',major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',')).join('\n')+'\n';
+  const smrCsv=smrHeader+'\n'+smrRows.map(([id,major,minor])=>[id,'1','理科',id==='SC-SCI-GAP36-000091'?'中1〜中3':'中2',major,minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',')).join('\n')+'\n';
   const smrHandler=async route=>{
     const previous=globalThis.fetch;let res;
     try{globalThis.fetch=async()=>new Response(smrCsv);res=await api.default.fetch(new Request(route.request().url()),{});}
@@ -574,20 +574,20 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.getByRole('button',{name:'生命の単元を展開',exact:true}).click();
   await page.locator('#range-tree label').filter({hasText:'人体・消化循環'}).locator('input').uncheck();
   await page.locator('#range-tree label').filter({hasText:'刺激と反応'}).locator('input').check();
-  assert.match(await page.locator('#available').innerText(),/選択中：16問/);
+  assert.match(await page.locator('#available').innerText(),/選択中：30問/);
   await page.locator('#start').click();await page.waitForURL('**/study.html?*');
   assert.equal(new URL(page.url()).searchParams.get('classification'),'sci-smr-v1');
-  const allowedSmr=[...smrLegacy,...smrCandidates].map(row=>row[0]).sort();
+  const allowedSmr=[...smrLegacy,...smrCandidates].map(row=>row[0]).filter(id=>id!=='SC-SCI-GAP36-000091').sort();
   const assertSmr=async count=>{
     const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
     assert.equal(picked.length,count);assert.equal(new Set(picked.map(q=>q.id)).size,count);
     assert(picked.every(q=>allowedSmr.includes(q.id)));
     for(let i=0;i+5<=count;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3),'science priority block '+i);
-    if(count===16)assert.deepEqual(picked.map(q=>q.id).sort(),allowedSmr);
+    if(count===30)assert.deepEqual(picked.map(q=>q.id).sort(),allowedSmr);
     assert(await fit(),'science quiz overflow '+width);
   };
-  await assertSmr(16);
-  for(const count of [5,10]){
+  await assertSmr(30);
+  for(const count of [5,10,20]){
     const url=new URLSearchParams({subject:'理科',classification:'sci-smr-v1',from:'configure',range:JSON.stringify(['生命','刺激と反応']),count:String(count),mode:'normal'});
     await page.goto('https://test.invalid/study.html?'+url);await assertSmr(count);
   }
@@ -597,9 +597,16 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.locator('#choices button').first().click();
   const sciHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['SC-SCI-BIO-000146']);
   assert.equal(sciHistory.major,'生命');assert.equal(sciHistory.minor,'神経');assert.equal(sciHistory.correct,true);
+  // The cross-grade item remains available through the original raw route and history key.
+  const crossSci=new URLSearchParams({subject:'理科',major:'生物',unit:'現象・しくみの理解',count:'all',mode:'normal'});
+  await page.goto('https://test.invalid/study.html?'+crossSci);
+  assert.equal(await page.locator('#question').innerText(),'SC-SCI-GAP36-000091');
+  await page.locator('#choices button').first().click();
+  const crossHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers['SC-SCI-GAP36-000091']);
+  assert.equal(crossHistory.major,'生物');assert.equal(crossHistory.minor,'現象・しくみの理解');assert.equal(crossHistory.correct,true);
   await page.goto('https://test.invalid/study.html');
   await page.locator('#subjects button').filter({hasText:'理科'}).click();
-  await page.locator('#unit-buttons button').filter({hasText:'刺激と反応（16問）'}).click();await assertSmr(16);
+  await page.locator('#unit-buttons button').filter({hasText:'刺激と反応（30問）'}).click();await assertSmr(30);
   await page.unroute(smrCatPattern,smrHandler);await page.unroute(smrStudyPattern,smrHandler);
   console.log('PASS science migrated catalog, raw-history compatibility, direct button and five-question priority blocks at '+width+'px');
 
