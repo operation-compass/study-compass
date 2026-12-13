@@ -3261,6 +3261,20 @@ function englishPpgMeta(q){
   if(q.subject==="英語"&&Object.hasOwn(REVIEWED_ENG_PPG_PRIORITY,q.id))return {english_ppg_priority:REVIEWED_ENG_PPG_PRIORITY[q.id]};
   return {};
 }
+// The pilot must never silently fall back to a broad range or an incomplete approved set.
+function englishPpgSet(params,approved){
+  if(!params.getAll("classification").includes("eng-ppg-v1"))return null;
+  const one=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
+  const path=JSON.stringify(["文法","現在完了進行形","中3"]);
+  const valid=one("subject","英語")&&one("classification","eng-ppg-v1")&&one("range",path)&&
+    params.getAll("mode").length===1&&["normal","unseen","wrong","marked"].includes(params.get("mode"))&&
+    params.getAll("count").length===1&&["5","10","20","all"].includes(params.get("count"))&&
+    !params.has("practice_set")&&!params.has("scope_preview");
+  if(!valid)throw Error("Invalid English practice set");
+  const byId=new Map(approved.map(q=>[q.id,q]));
+  const rows=Object.keys(REVIEWED_ENG_PPG_PRIORITY).map(id=>byId.get(id));
+  return rows.every(q=>q&&q.subject==="英語"&&["中3","中1〜中3"].includes(q.grade)&&q.field_name==="文法"&&["現在完了","現在完了進行形"].includes(q.topic_name))?rows:[];
+}
 function questionPriority(q){return [1,2,3].includes(q.priority)?q.priority:(q.subject==="数学"&&Object.hasOwn(REVIEWED_MAT_REG_PRIORITY,q.id))?REVIEWED_MAT_REG_PRIORITY[q.id]:(q.subject==="理科"&&Object.hasOwn(REVIEWED_SCI_SMR_PRIORITY,q.id))?REVIEWED_SCI_SMR_PRIORITY[q.id]:(q.subject==="国語"&&Object.hasOwn(JPN_PUBLIC_PRIORITY,q.id))?JPN_PUBLIC_PRIORITY[q.id]:Object.hasOwn(ADDED_PUBLIC_PRIORITY,q.id)?ADDED_PUBLIC_PRIORITY[q.id]:Object.hasOwn(PUBLIC_PRIORITY,q.id)?PUBLIC_PRIORITY[q.id]:(q.subject==="社会"&&Object.hasOwn(REVIEWED_GEO_GAP14_METADATA,q.id)?REVIEWED_GEO_GAP14_METADATA[q.id].priority:null);}
 // Japanese display-only classification. Raw approved CSV and learning records remain unchanged.
 const JPN_DISPLAY_ALIASES = Object.freeze({"ことわざ / 意味・用法":["語彙","ことわざ"],"四字熟語 / 語彙・用法":["語彙","四字熟語"],"慣用句 / 意味・用法":["語彙","慣用句"],"漢字 / 読み":["漢字","漢字の読み"],"漢字 / 漢字の書き":["漢字","書き取り・文脈"],"語彙 / 同音異義語":["漢字","同音異義語"],"文法 / 接続詞":["文法","接続語"],"文法 / 接続詞・接続関係":["文法","接続語"],"文法 / 敬語":["文法","敬語・語法"],"敬語 / 尊敬語":["文法","敬語・語法"],"敬語 / 尊敬語・謙譲語":["文法","敬語・語法"],"敬語 / 意味・用法":["文法","敬語・語法"],"敬語 / 用法":["文法","敬語・語法"],"敬語 / 謙譲語":["文法","敬語・語法"],"古文 / 主語の把握":["古典","古文読解"],"文法 / 主述":["文法","文節・文の成分"],"文法 / 助詞":["文法","品詞"],"文法 / 文の成分":["文法","文節・文の成分"],"文法 / 文節":["文法","文節・文の成分"],"文法 / 連体修飾":["文法","文節・文の成分"],"読解 / 主張と根拠":["読解","説明文・論説文"],"読解 / 論理構成":["読解","説明文・論説文"],"表現 / 意見文":["表現","理由・根拠記述"]});
@@ -3758,6 +3772,12 @@ export default {
         const params=url.searchParams;
         const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
         const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        let ppgSet;
+        try{ppgSet=englishPpgSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
+        if(ppgSet!==null){
+          if(ppgSet.length!==30)return new Response("現在、この演習セットの全30問を確認できません。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          return new Response(approvedOnlyHtml(ppgSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        }
         let readingSet;
         try{readingSet=japaneseReadingSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
         if(readingSet!==null){
