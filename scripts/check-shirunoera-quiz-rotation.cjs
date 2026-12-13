@@ -148,3 +148,27 @@ assert(!run(jpPool,10,null,false).some(q=>q.priority===1));
 assert(!run(jpPool.map(q=>({...q,subject:'英語'})),10,null,true).some(q=>q.priority===1));
 assert.equal(run(highs,10,null,true).length,10);
 console.log('PASS Japanese ten/twenty basic-block policy',sessions,'sessions',full,'full',partial,'candidate-limited');
+
+ 
+// Fiction-only three-star migration: real pre-existing 30-question priority distribution plus the five reviewed IDs.
+const fictionOld=[["SC-JPN-REA-000066",3],["SC-JPN-REA-000064",1],["SC-JPN-REA-000065",2],["SC-JPN-REA-000074",3],...Array.from({length:26},(_,i)=>["SC-JPN-NOVB-20261205-"+String(i+1).padStart(3,"0"),[7,13,15,21,24,25,26].includes(i+1)?3:2])];
+const fictionNew=Array.from({length:5},(_,i)=>["SHR-HS-JPN-20261214-NOV-00"+(i+1),[3,2,2,3,2][i]]);
+const fictionPool=[...fictionOld,...fictionNew].map(([id,priority])=>{assert.equal(fixedPriority[id],priority,id);return {id,priority,subject:"国語",field_name:"読解",topic_name:"小説・物語"};});
+assert.equal(fictionPool.length,35);assert.equal(fictionPool.filter(q=>q.priority===3).length,11);
+const balance3=items=>vm.runInNewContext(balanceSource+";balanceFiveQuestionBlocks(items,3)",{items},{timeout:1000});
+const assertFictionBlocks=(rows,n)=>{assert.equal(rows.length,n);assert.equal(new Set(rows.map(q=>q.id)).size,n);assert(rows.every(q=>fictionPool.includes(q)));for(let i=0;i<n;i+=5)assert(rows.slice(i,i+5).some(q=>q.priority===3),"missing three-star block "+i);};
+const fictionHistory=[null,saved(fictionPool.map(q=>[q.id,true])),saved(fictionPool.map(q=>[q.id,false])),saved(fictionPool.filter(q=>q.priority===3).map(q=>[q.id,true])),saved(fictionPool.filter(q=>q.priority!==3).map(q=>[q.id,false]))];
+const fictionBefore=JSON.stringify(fictionPool);
+for(const n of [5,10,20])for(const history of fictionHistory)for(let i=0;i<12;i++)assertFictionBlocks(balance3(run(fictionPool,n,history,3)),n);
+assertFictionBlocks(balance3(fictionPool),35);
+assert.equal(JSON.stringify(fictionPool),fictionBefore);
+const policy=worker.match(/const jpnNovelPolicy=([^;]+);/)[1];
+const checkPolicy=(pool,opts={})=>vm.runInNewContext(policy,{pool,requested:"国語",mode:"normal",params:new URLSearchParams(),count:"10",limit:10,...opts},{timeout:1000});
+assert(checkPolicy(fictionPool));assert(checkPolicy(fictionPool,{count:"all",limit:35}));
+assert(!checkPolicy(fictionPool,{mode:"review"}));
+assert(!checkPolicy(fictionPool,{params:new URLSearchParams("practice_set=JPN-READ-SET-1")}));
+assert(!checkPolicy(fictionPool,{params:new URLSearchParams("scope_preview=1")}));
+assert(!checkPolicy([...fictionPool,{...fictionPool[0],topic_name:"説明文・論説文"}]));
+assert(!checkPolicy(fictionPool.map(q=>({...q,subject:"数学"}))));
+assert(!checkPolicy([]));assert(!checkPolicy(fictionPool,{limit:3}));
+console.log("PASS Japanese fiction three-star policy: 35-ID fixture, 180 sampled sessions, full blocks and legacy scope exclusions");
