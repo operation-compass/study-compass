@@ -610,9 +610,11 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.unroute(smrCatPattern,smrHandler);await page.unroute(smrStudyPattern,smrHandler);
   console.log('PASS science migrated catalog, raw-history compatibility, direct button and five-question priority blocks at '+width+'px');
 
-  // Grade-specific mathematics scope; synthetic fixtures exercise the real approved-only route.
+  // Approved IDs and synthetic text exercise grade scope, priority, and legacy compatibility.
   {
-   const mathRows=[...Array.from({length:22},(_,i)=>['reg-g1-'+i,'中1','規則性']),...Array.from({length:8},(_,i)=>['reg-g3-'+i,'中3','規則性']),['reg-outside','中1','文字式']];
+   const mathRows=[["SC-MAT-NUM-000120","中1","規則性"],["SC-MAT-NUM-000161","中3","規則性"],["SC-MAT-NUM-000183","中3","規則性"],["SC-MAT-NUM-000184","中3","規則性"],["SC-MAT-NUM-000185","中3","規則性"],["SC-MAT-NUM-000119","中1","規則性"],["SC-MAT-NUM-000160","中1","規則性"],["SHR-HS-MAT-20261206-PAT-001","中1","規則性"],["SHR-HS-MAT-20261206-PAT-002","中1","規則性"],["SHR-HS-MAT-20261206-PAT-003","中1","規則性"],["SHR-HS-MAT-20261206-PAT-004","中1","規則性"],["SHR-HS-MAT-20261206-PAT-005","中1","規則性"],["SHR-HS-MAT-20261206-PAT-006","中1","規則性"],["SHR-HS-MAT-20261206-PAT-007","中3","規則性"],["SHR-HS-MAT-20261206-PAT-008","中3","規則性"],["SHR-HS-MAT-20261206-PAT-009","中1","規則性"],["SHR-HS-MAT-20261206-PAT-010","中1","規則性"],["SHR-HS-MAT-20261206-PAT-011","中1","規則性"],["SHR-HS-MAT-20261206-PAT-012","中1","規則性"],["SHR-HS-MAT-20261206-PAT-013","中3","規則性"],["SHR-HS-MAT-20261206-PAT-014","中1","規則性"],["SHR-HS-MAT-20261206-PAT-015","中1","規則性"],["SHR-HS-MAT-20261206-PAT-016","中1","規則性"],["SHR-HS-MAT-20261206-PAT-017","中1","規則性"],["SHR-HS-MAT-20261206-PAT-018","中3","規則性"],["SHR-HS-MAT-20261206-PAT-019","中1","規則性"],["SHR-HS-MAT-20261206-PAT-020","中1","規則性"],["SHR-HS-MAT-20261206-PAT-021","中1","規則性"],["SHR-HS-MAT-20261206-PAT-022","中1","規則性"],["SHR-HS-MAT-20261206-PAT-023","中1","規則性"],["reg-outside","中1","文字式"]];
+   const expectedMathStars={"SC-MAT-NUM-000120":3,"SC-MAT-NUM-000161":2,"SC-MAT-NUM-000183":2,"SC-MAT-NUM-000184":3,"SC-MAT-NUM-000185":2,"SC-MAT-NUM-000119":2,"SC-MAT-NUM-000160":3,"SHR-HS-MAT-20261206-PAT-001":1,"SHR-HS-MAT-20261206-PAT-002":2,"SHR-HS-MAT-20261206-PAT-003":1,"SHR-HS-MAT-20261206-PAT-004":1,"SHR-HS-MAT-20261206-PAT-005":3,"SHR-HS-MAT-20261206-PAT-006":1,"SHR-HS-MAT-20261206-PAT-007":3,"SHR-HS-MAT-20261206-PAT-008":2,"SHR-HS-MAT-20261206-PAT-009":2,"SHR-HS-MAT-20261206-PAT-010":2,"SHR-HS-MAT-20261206-PAT-011":1,"SHR-HS-MAT-20261206-PAT-012":2,"SHR-HS-MAT-20261206-PAT-013":3,"SHR-HS-MAT-20261206-PAT-014":1,"SHR-HS-MAT-20261206-PAT-015":1,"SHR-HS-MAT-20261206-PAT-016":2,"SHR-HS-MAT-20261206-PAT-017":2,"SHR-HS-MAT-20261206-PAT-018":2,"SHR-HS-MAT-20261206-PAT-019":1,"SHR-HS-MAT-20261206-PAT-020":3,"SHR-HS-MAT-20261206-PAT-021":2,"SHR-HS-MAT-20261206-PAT-022":2,"SHR-HS-MAT-20261206-PAT-023":3};
+   const assertMathPriority=async()=>{const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));assert(picked.every(q=>q.p===expectedMathStars[q.id]));for(let i=0;i+5<=picked.length;i+=5)assert(picked.slice(i,i+5).some(q=>q.p===3),'math priority block '+i);};
    const mathCsv=smrHeader+'\n'+mathRows.map(([id,grade,minor])=>[id,'1','数学',grade,'数と式',minor,'4択',id,'正解','不正解','選択肢3','選択肢4','A','解説','https://example.org'].join(',')).join('\n')+'\n';
    const mathHandler=async route=>{
     const previous=globalThis.fetch;let res;
@@ -634,17 +636,17 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     await page.locator('[data-n="all"]').click();
     await page.locator('#start').click();await page.waitForURL('**/study.html?*');
     assert.deepEqual(new URL(page.url()).searchParams.getAll('range').map(JSON.parse),[['数と式','規則性',grade]]);
-    assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),[...ids].sort());
+    assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),[...ids].sort());await assertMathPriority();
     for(const count of grade==='中1'?['5','10','20']:['5']){
      const params=new URLSearchParams({subject:'数学',from:'configure',range:JSON.stringify(['数と式','規則性',grade]),count,mode:'normal'});
      await page.goto('https://test.invalid/study.html?'+params);
      const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,grade:q.grade})));
-     assert.equal(picked.length,Number(count));assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);assert(picked.every(q=>ids.has(q.id)&&q.grade===grade));assert(await fit());
+     assert.equal(picked.length,Number(count));assert.equal(new Set(picked.map(q=>q.id)).size,picked.length);assert(picked.every(q=>ids.has(q.id)&&q.grade===grade));await assertMathPriority();assert(await fit());
     }
    }
    const params=new URLSearchParams({subject:'数学',from:'configure',range:JSON.stringify(['数と式','規則性']),count:'all',mode:'normal'});
    await page.goto('https://test.invalid/study.html?'+params);
-   assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),mathRows.filter(r=>r[2]==='規則性').map(r=>r[0]).sort());
+   assert.deepEqual((await page.evaluate(()=>selected.map(q=>q.id))).sort(),mathRows.filter(r=>r[2]==='規則性').map(r=>r[0]).sort());await assertMathPriority();
    params.set('range',JSON.stringify(['数と式','規則性','中2']));await page.goto('https://test.invalid/study.html?'+params);await page.locator('#mode-empty').waitFor({state:'visible'});
    await page.unroute(smrCatPattern,mathHandler);await page.unroute(smrStudyPattern,mathHandler);
    console.log('PASS mathematics grade-specific range, legacy combined scope and empty grade at '+width+'px');
