@@ -3272,8 +3272,8 @@ function japaneseDisplay(q,version=2){
   const pair=Object.hasOwn(JPN_V2_IDS,q.id)?JPN_V2_IDS[q.id]:[old.display_major,old.display_minor];
   return {display_major:pair[0],display_minor:pair[1],legacy_display_major:old.display_major,legacy_display_minor:old.display_minor};
 }
-// Display-only mapping for the six previously published stimulus-response IDs.
-const SCI_SMR_LEGACY_IDS=Object.freeze({"SC-SCI-BIO-000146":true,"SC-SCI-BIO-000185":true,"SC-SCI-BIO-000226":true,"SC-SCI-BIO-000076":true,"SC-SCI-GAP35-000016":true,"SC-SCI-GAP36-000091":true});
+// Display-only mapping for the five reviewed grade-2 stimulus-response IDs. The cross-grade legacy reflection item retains its raw unit and history.
+const SCI_SMR_LEGACY_IDS=Object.freeze({"SC-SCI-BIO-000146":true,"SC-SCI-BIO-000185":true,"SC-SCI-BIO-000226":true,"SC-SCI-BIO-000076":true,"SC-SCI-GAP35-000016":true});
 function scienceSmrDisplay(q){
   if(q.subject!=="理科")return {};
   if(Object.hasOwn(SCI_SMR_LEGACY_IDS,q.id)||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))return {science_display_major:"生命",science_display_minor:"刺激と反応"};
