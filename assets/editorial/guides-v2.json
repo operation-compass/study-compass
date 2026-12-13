@@ -6761,6 +6761,120 @@
           "複数主語なのでdo not。"
         ]
       ]
+    },
+    {
+      "id": "ENG-009",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "be動詞"
+      ],
+      "title": "主語と時制に合わせてbe動詞を選ぶ。",
+      "overview": "be動詞は主語の状態・身分・場所などを表します。現在形ではIにam、三人称単数にis、youや複数にareを使います。過去形ではwas・wereを使います。否定文はbe動詞の後にnot、疑問文はbe動詞を主語の前に置きます。年齢・天候・時刻・出身地の表現や短い答えにも使われます。一般動詞の現在形・過去形の文とは作り方が異なります。",
+      "points": [
+        "am・is・are",
+        "was・were",
+        "否定文と短縮形",
+        "疑問文と疑問詞",
+        "短い応答",
+        "年齢・天候・時刻・出身地",
+        "一般動詞との区別"
+      ],
+      "terms": [
+        [
+          "主語",
+          "文で誰・何について述べるかを示す部分。"
+        ],
+        [
+          "補語",
+          "主語などの性質・状態・身分を説明する語句。"
+        ],
+        [
+          "短縮形",
+          "I amをI'mにするなど、語を縮めた形。省略した文字の位置にアポストロフィーを置く。"
+        ],
+        [
+          "形式的なit",
+          "天候や時刻を述べるときなどに使うit。特定の物を指すとは限らない。"
+        ]
+      ],
+      "exam": [
+        "youは単数でもare。Ken and Iはweに相当するためare、my parentsなど複数主語にもareを使う。",
+        "通常の過去形ではI・he・she・itにwas、you・we・theyにwereを使う。仮定法は別単元。",
+        "否定はbe動詞＋not。I'm not、isn't、aren'tなど。疑問文ではbe動詞を主語の前に置き、doを加えない。",
+        "短い肯定応答の文末では通常短縮しない。Yes, he is. は正しいが Yes, he's. は標準的でない。this/thatはit、these/thoseはtheyで受ける。",
+        "年齢はbe＋年齢＋years old、天候や時刻はIt is ...、出身地はbe from＋地名。",
+        "Where are your keys? では疑問詞＋be動詞＋主語。一般動詞の文 She likes music. と状態の文 She is happy. を混同しない。"
+      ],
+      "examples": [
+        [
+          "現在",
+          "I ( ) a student.",
+          "am。主語Iの現在形。"
+        ],
+        [
+          "複数",
+          "They ( ) busy.",
+          "are。主語が複数。"
+        ],
+        [
+          "過去",
+          "She ( ) at home yesterday.",
+          "was。過去形で主語はshe。"
+        ],
+        [
+          "疑問",
+          "He is happy.を疑問文に。",
+          "Is he happy?"
+        ],
+        [
+          "短縮",
+          "My shoes are not new. の are not を短縮すると？",
+          "My shoes aren't new. 複数主語なのでaren't。"
+        ],
+        [
+          "短い答え",
+          "Are these your pencils? に肯定の短い答えを。",
+          "Yes, they are. theseはtheyで受け、肯定の短い答えの文末でareを短縮しない。"
+        ],
+        [
+          "天候と時刻",
+          "「今日は寒いです。今は8時です。」を英語に。",
+          "It is cold today. It is eight o'clock now. 天候・時刻は形式的なitを主語にする。"
+        ],
+        [
+          "疑問詞・一般動詞との比較",
+          "「あなたの弟はどこですか」「あなたの弟は音楽が好きですか」を英語に。",
+          "Where is your brother? / Does your brother like music? be動詞の文と一般動詞の文を区別する。"
+        ]
+      ],
+      "checks": [
+        [
+          "I ( ) thirteen.の空欄は？",
+          "am",
+          "現在形で主語はI。"
+        ],
+        [
+          "You ( ) kind.の空欄は？",
+          "are",
+          "youにはareを使う。"
+        ],
+        [
+          "Tom and Ken ( ) friends.の空欄は？",
+          "are",
+          "主語が複数。"
+        ],
+        [
+          "She is tired.を否定文に。",
+          "She is not tired.",
+          "be動詞の後にnot。"
+        ],
+        [
+          "Were you at home?に肯定で短く答えると？",
+          "Yes, I was.",
+          "答える側の主語はI。"
+        ]
+      ]
     }
   ]
 }
