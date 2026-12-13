@@ -172,3 +172,24 @@ assert(!checkPolicy([...fictionPool,{...fictionPool[0],topic_name:"説明文・�
 assert(!checkPolicy(fictionPool.map(q=>({...q,subject:"数学"}))));
 assert(!checkPolicy([]));assert(!checkPolicy(fictionPool,{limit:3}));
 console.log("PASS Japanese fiction three-star policy: 35-ID fixture, 180 sampled sessions, full blocks and legacy scope exclusions");
+
+ 
+// Migrated idiom scope: 35 existing records and five reviewed additions, with exact per-ID metadata.
+const idiomIds=[...Array.from({length:20},(_,i)=>"SC-JPN-IDI-"+String(i+1).padStart(6,"0")),...["076","077","085","089"].map(x=>"SC-JPN-GAP46-000"+x),"SC-JPN-LAG-000011","SC-JPN-LAG-000013",...["003","011","012","015","017","019","020"].map(x=>"SC-JPN-GAP27-000"+x),"SC-JPN-GAP48-000071","SC-JPN-GAP48-000082",...["078","081","083","088","090"].map(x=>"SC-JPN-GAP48-000"+x)];
+const idiomExpected=[2,1,1,1,1,1,2,1,3,2,2,1,1,2,1,2,3,1,2,2,1,1,1,1,2,1,2,1,3,3,3,2,1,2,3,3,2,2,2,3];
+const idiomPool=idiomIds.map((id,i)=>{assert.equal(fixedPriority[id],idiomExpected[i],id);return {id,priority:fixedPriority[id],subject:"国語",field_name:"語彙",topic_name:"慣用句"};});
+assert.equal(idiomPool.length,40);assert.equal(new Set(idiomIds).size,40);assert.equal(idiomPool.filter(q=>q.priority===3).length,8);
+const assertIdiomBlocks=(rows,n)=>{assert.equal(rows.length,n);assert.equal(new Set(rows.map(q=>q.id)).size,n);assert(rows.every(q=>idiomPool.includes(q)));for(let i=0;i<n;i+=5)assert(rows.slice(i,i+5).some(q=>q.priority===3),"idiom missing three-star block "+i);};
+const idiomHistories=[null,saved(idiomPool.map(q=>[q.id,true])),saved(idiomPool.map(q=>[q.id,false])),saved(idiomPool.filter(q=>q.priority===3).map(q=>[q.id,true])),saved(idiomPool.filter(q=>q.priority!==3).map(q=>[q.id,false]))];
+const idiomBefore=JSON.stringify(idiomPool);
+for(const n of [5,10,20])for(const h of idiomHistories)for(let i=0;i<12;i++)assertIdiomBlocks(balance3(run(idiomPool,n,h,3)),n);
+assertIdiomBlocks(balance3(idiomPool),40);
+assert.equal(JSON.stringify(idiomPool),idiomBefore);
+const idiomPolicy=worker.match(/const jpnIdiomPolicy=([^;]+);/)[1];
+const checkIdiomPolicy=(pool,opts={})=>vm.runInNewContext(idiomPolicy,{pool,requested:"国語",mode:"normal",params:new URLSearchParams(),count:"10",limit:10,...opts},{timeout:1000});
+assert(checkIdiomPolicy(idiomPool));assert(checkIdiomPolicy(idiomPool,{count:"all",limit:40}));
+assert(checkIdiomPolicy(idiomPool.map(q=>({...q,field_name:"慣用句",topic_name:"意味・用法",display_major:"語彙",display_minor:"慣用句"}))));
+assert(!checkIdiomPolicy(idiomPool,{mode:"review"}));assert(!checkIdiomPolicy(idiomPool,{params:new URLSearchParams("practice_set=JPN-READ-SET-1")}));
+assert(!checkIdiomPolicy(idiomPool,{params:new URLSearchParams("scope_preview=1")}));
+assert(!checkIdiomPolicy([...idiomPool,fictionPool[0]]));assert(!checkIdiomPolicy(idiomPool.map(q=>({...q,subject:"数学"}))));assert(!checkIdiomPolicy([]));
+console.log("PASS Japanese idiom three-star policy: exact 40-ID fixture, 180 sampled sessions, 8 full blocks and legacy exclusions");
