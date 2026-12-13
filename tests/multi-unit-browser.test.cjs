@@ -841,6 +841,52 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const malformed=await page.goto(ppgUrl()+'&range='+encodeURIComponent(JSON.stringify(['文法','過去形'])));assert.equal(malformed.status(),400);
   ppgMissing=true;const missing=await page.goto(ppgUrl());assert.equal(missing.status(),409);ppgMissing=false;
   console.log('PASS opt-in English PPG 30, five-question blocks, legacy and fail-closed at '+width+'px');
+  // REG: metadata never inserts questions. Exercise partial approved feeds and the complete
+  // curriculum scope via the actual Worker and the existing social home selector.
+  const regIds=Array.from({length:30},(_,i)=>'SHR-HS-GEO-20261214-REG-'+String(i+1).padStart(3,'0'));
+  const regPriority3=new Set([1,3,5,7,10,12,15,17,19,21,24,26,27,29].map(i=>regIds[i-1]));
+  let regAvailable=0;
+  const regCsv=()=>scopeHeader+'\n'+[...regIds.slice(0,regAvailable).map(id=>scopedRow(id,'社会','中1〜中3','地理','地域の在り方')),scopedRow('reg-unrelated','社会','中1','地理','九州地方'),scopedRow('reg-unreviewed','社会','中1〜中3','地理','地域の在り方')].join('\n')+'\n';
+  for(const pattern of [/\/study\.html(?:\?|$)/,/\/api\/question-catalog\.json(?:\?|$)/])await page.route(pattern,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(regCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const regUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',from:'configure',mode,count,range:JSON.stringify(['地理','地域調査','地域の在り方'])});
+  await page.goto(regUrl());assert(await page.locator('#mode-empty').isVisible());
+  for(const available of [5,10,30]){
+    regAvailable=available;
+    await page.goto(regUrl());
+    assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id).sort()),regIds.slice(0,available).sort());
+    assert(await fit(),'REG quiz overflow '+width);
+  }
+  await page.evaluate(ids=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(ids.map(id=>[id,{correct:true,subject:'社会',major:'地理',minor:'地域の在り方'}]))})),[...regPriority3]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(regUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.equal(order.length,n==='all'?30:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>regIds.includes(q.id)&&((q.p===3)===regPriority3.has(q.id))));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'REG star block '+width+' '+n);
+  }
+  await page.goto(regUrl('all','unseen'));
+  assert.equal(await page.evaluate(()=>selected.length),16);
+  await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();
+  await page.locator('#range-none').click();
+  await page.getByRole('button',{name:'地理の単元を展開',exact:true}).click();
+  await page.getByRole('button',{name:'地域調査の単元を展開',exact:true}).click();
+  await page.getByRole('checkbox',{name:'地域の在り方',exact:true}).check();
+  assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+  await page.locator('[data-n="5"]').click();
+  await page.locator('#start').click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>selected.length),5);
+  assert(await page.evaluate(()=>selected.every(q=>q.social_reg_scope===true)&&selected.some(q=>q.priority===3)));
+  const firstReg=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').first().click();
+  assert.match(await page.locator('#answer').innerText(),/正解/);
+  const regHistory=await page.evaluate(id=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers[id],firstReg);
+  assert.equal(regHistory.correct,true);
+  console.log('PASS REG approved-only partial feeds, 30-question priority blocks, social selector and grading at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
