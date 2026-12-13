@@ -253,9 +253,9 @@ const subjects=["国語","数学","英語","理科","社会"];
 let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10";
 // BEGIN CATALOG MODEL
 const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
-function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.major}
+function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.subject==="理科"?(q.science_display_major||q.major):q.major}
 function publicUnitLabel(subject,unit){return subject==="国語"&&unit==="過去問実出題漢字"?"入試漢字・過去問参考演習":unit}
-function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.subject==="国語"?(q.display_minor||q.minor):q.minor}
+function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.subject==="国語"?(q.display_minor||q.minor):q.subject==="理科"?(q.science_display_minor||q.minor):q.minor}
 function chapterEntries(minors,major){const order=socialChapterOrder[major]||[];return Object.entries(minors||{}).sort((a,b)=>(order.includes(a[0])?order.indexOf(a[0]):999)-(order.includes(b[0])?order.indexOf(b[0]):999)||a[0].localeCompare(b[0],"ja"))}
 function buildCatalog(payload){
   if(!payload||payload.schema!==1||!Array.isArray(payload.questions))throw Error("invalid catalog");
@@ -387,7 +387,7 @@ function unitProgress(questions,history){
   return out;
 }
 
-const rangeStorageKey=()=> "shirunoera.range."+(subject==="国語"?"jp-v2":"v1")+"."+subject;
+const rangeStorageKey=()=> "shirunoera.range."+(subject==="国語"?"jp-v2":subject==="理科"?"sci-smr-v1":"v1")+"."+subject;
 let japaneseRangeNeedsReview=false;
 function saveRange(){
   if(catalogState!=="ready"||!subject)return;
@@ -412,6 +412,22 @@ function restoreRange(){
         saved={...old,ranges:safe?exact.map(l=>l.path):[]};
         japaneseRangeNeedsReview=!safe;
       }else{saved={...old,ranges:[]};japaneseRangeNeedsReview=true}
+    }
+  }catch(e){}}
+  // Preserve an old science selection only if its exact ID membership can be represented.
+  if(subject==="理科"&&!saved){try{
+    const old=JSON.parse(localStorage.getItem("shirunoera.range.v1.理科")||"null");
+    if(old&&Array.isArray(old.ranges)){
+      if(old.all===true)saved={...old,ranges:[]};
+      else{
+        const qs=[...catalogById.values()].filter(q=>q.subject==="理科");
+        const wanted=new Set(qs.filter(q=>old.ranges.some(p=>Array.isArray(p)&&p.length>0&&pathPrefix(p,[q.major,q.minor]))).map(q=>q.id));
+        const exact=leaves.filter(l=>{const group=qs.filter(q=>pathPrefix(l.path,questionPath(q)));return group.length>0&&group.every(q=>wanted.has(q.id))});
+        const covered=qs.filter(q=>exact.some(l=>pathPrefix(l.path,questionPath(q))));
+        const safe=wanted.size>0&&covered.length===wanted.size;
+        saved={...old,ranges:safe?exact.map(l=>l.path):[]};
+        japaneseRangeNeedsReview=!safe;
+      }
     }
   }catch(e){}}
   const valid=saved&&Array.isArray(saved.ranges);
@@ -460,7 +476,7 @@ function refreshCount(){
   }
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
   if(chosen.size>0)japaneseRangeNeedsReview=false;
-  byId("mode-note").textContent=japaneseRangeNeedsReview?"国語の単元分類が更新されました。学習範囲を選び直してください。":modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
+  byId("mode-note").textContent=japaneseRangeNeedsReview?subject+"の単元分類が更新されました。学習範囲を選び直してください。":modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
   byId("available").textContent=catalogState==="ready"?"選択中："+count+"問 ／ 公開済み："+totalFor(taxonomy,subject)+"問":"公開問題数を確認できません。";
   for(const btn of document.querySelectorAll("[data-n]")){const n=btn.dataset.n;btn.disabled=catalogState!=="ready"||count===0||(n!=="all"&&Number(n)>count);btn.title=btn.disabled?"選択できる問題数を超えています":""}
   const current=document.querySelector('[data-n="'+amount+'"]');
@@ -522,7 +538,7 @@ byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).m
 byId("range-none").addEventListener("click",()=>{chosen.clear();refreshCount();saveRange()});
 byId("back").addEventListener("click",()=>{byId("configure").classList.remove("active");byId("home").classList.remove("hidden");subject="";const url=new URL(location.href);if(url.searchParams.has("subject")){url.searchParams.delete("subject");history.replaceState(null,"",url)}window.scrollTo(0,0)});
 document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=btn.dataset.n;refreshCount();saveRange()}));
-byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
+byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
 byId("catalog-retry").addEventListener("click",loadCatalog);
 byId("configure-retry").addEventListener("click",loadCatalog);
 const requestedSubject=new URLSearchParams(location.search).get("subject");
@@ -598,7 +614,7 @@ function render(){
   const list=Object.entries(weak).filter(([,s])=>s.total>=5&&s.correct<s.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total||b[1].total-a[1].total).slice(0,5);
   const node=byId("weak-units");node.replaceChildren();
   if(!list.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":"5問以上回答し、間違いが残っている単元はありません。";node.append(li)}
-  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:{})}).toString();const label=[s,major,publicUnitLabel(s,minor)].join(" / ");a.textContent=label+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",label+"の間違えた問題を復習");li.append(a);node.append(li)}
+  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:s==="理科"?{classification:"sci-smr-v1",range:selectionKey([major,minor])}:{})}).toString();const label=[s,major,publicUnitLabel(s,minor)].join(" / ");a.textContent=label+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",label+"の間違えた問題を復習");li.append(a);node.append(li)}
 }
 byId("reset-learning").addEventListener("click",()=>{
   if(!window.confirm("この端末の全5教科の一問一答の解答履歴・正答率・学習進捗をリセットします。チェックした問題は残ります。元に戻せません。実行しますか？"))return;
