@@ -3275,6 +3275,24 @@ function englishPpgSet(params,approved){
   const rows=Object.keys(REVIEWED_ENG_PPG_PRIORITY).map(id=>byId.get(id));
   return rows.every(q=>q&&q.subject==="英語"&&["中3","中1〜中3"].includes(q.grade)&&q.field_name==="文法"&&["現在完了","現在完了進行形"].includes(q.topic_name))?rows:[];
 }
+// Reviewed focus sets use exact approved IDs; raw classification remains unchanged.
+const REVIEWED_MAT_ANGLE_PRIORITY=Object.freeze({"SC-MAT-GEO-000007":2,"SC-MAT-GEO-000035":1,"SC-MAT-GEO-000066":1,"SC-MAT-GEO-000068":1,"SC-MAT-GEO-000200":3,"SC-MAT-GEO-000201":2,"SC-MAT-GEO-000202":3,"SC-MAT-GAP-STD-000025":2,"SC-MAT-GAP23-000002":3,"SHR-HS-MAT-20261210-ANGLE-01":3,"SHR-HS-MAT-20261210-ANGLE-02":1,"SHR-HS-MAT-20261210-ANGLE-03":2,"SHR-HS-MAT-20261210-ANGLE-04":2,"SHR-HS-MAT-20261210-ANGLE-05":3,"SHR-HS-MAT-20261210-ANGLE-06":2,"SHR-HS-MAT-20261210-ANGLE-07":1,"SHR-HS-MAT-20261210-ANGLE-08":2,"SHR-HS-MAT-20261210-ANGLE-09":3,"SHR-HS-MAT-20261210-ANGLE-10":2,"SHR-HS-MAT-20261210-ANGLE-11":3,"SHR-HS-MAT-20261210-ANGLE-12":2,"SHR-HS-MAT-20261210-ANGLE-13":2,"SHR-HS-MAT-20261210-ANGLE-14":2,"SHR-HS-MAT-20261210-ANGLE-15":3,"SHR-HS-MAT-20261210-ANGLE-16":2,"SHR-HS-MAT-20261210-ANGLE-17":2,"SHR-HS-MAT-20261210-ANGLE-18":3,"SHR-HS-MAT-20261210-ANGLE-19":2,"SHR-HS-MAT-20261210-ANGLE-20":3,"SHR-HS-MAT-20261210-ANGLE-21":2,"SHR-HS-MAT-20261210-ANGLE-22":2,"SHR-HS-MAT-20261210-ANGLE-23":3,"SHR-HS-MAT-20261210-ANGLE-24":2,"SHR-HS-MAT-20261210-ANGLE-25":3,"SHR-HS-MAT-20261210-ANGLE-26":3});
+function mathAngleMeta(q){
+  if(q.subject==="数学"&&Object.hasOwn(REVIEWED_MAT_ANGLE_PRIORITY,q.id))return {math_angle_priority:REVIEWED_MAT_ANGLE_PRIORITY[q.id]};
+  return {};
+}
+function mathAngleSet(params,approved){
+  if(!params.getAll("classification").includes("mat-angle-v1"))return null;
+  const one=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
+  const valid=one("subject","数学")&&one("classification","mat-angle-v1")&&one("range",JSON.stringify(["図形","平行線・角","中2"]))&&
+    params.getAll("mode").length===1&&["normal","unseen","wrong","marked"].includes(params.get("mode"))&&
+    params.getAll("count").length===1&&["5","10","20","all"].includes(params.get("count"))&&
+    !params.has("practice_set")&&!params.has("scope_preview");
+  if(!valid)throw Error("Invalid math angle practice set");
+  const byId=new Map(approved.map(q=>[q.id,q]));
+  const rows=Object.keys(REVIEWED_MAT_ANGLE_PRIORITY).map(id=>byId.get(id));
+  return rows.every(q=>q&&q.subject==="数学"&&q.grade==="中2"&&q.field_name==="図形"&&["平行線・角","平面図形","角","平行線"].includes(q.topic_name))?rows:[];
+}
 function questionPriority(q){return [1,2,3].includes(q.priority)?q.priority:(q.subject==="数学"&&Object.hasOwn(REVIEWED_MAT_REG_PRIORITY,q.id))?REVIEWED_MAT_REG_PRIORITY[q.id]:(q.subject==="理科"&&Object.hasOwn(REVIEWED_SCI_SMR_PRIORITY,q.id))?REVIEWED_SCI_SMR_PRIORITY[q.id]:(q.subject==="国語"&&Object.hasOwn(JPN_PUBLIC_PRIORITY,q.id))?JPN_PUBLIC_PRIORITY[q.id]:Object.hasOwn(ADDED_PUBLIC_PRIORITY,q.id)?ADDED_PUBLIC_PRIORITY[q.id]:Object.hasOwn(PUBLIC_PRIORITY,q.id)?PUBLIC_PRIORITY[q.id]:(q.subject==="社会"&&Object.hasOwn(REVIEWED_GEO_GAP14_METADATA,q.id)?REVIEWED_GEO_GAP14_METADATA[q.id].priority:null);}
 // Japanese display-only classification. Raw approved CSV and learning records remain unchanged.
 const JPN_DISPLAY_ALIASES = Object.freeze({"ことわざ / 意味・用法":["語彙","ことわざ"],"四字熟語 / 語彙・用法":["語彙","四字熟語"],"慣用句 / 意味・用法":["語彙","慣用句"],"漢字 / 読み":["漢字","漢字の読み"],"漢字 / 漢字の書き":["漢字","書き取り・文脈"],"語彙 / 同音異義語":["漢字","同音異義語"],"文法 / 接続詞":["文法","接続語"],"文法 / 接続詞・接続関係":["文法","接続語"],"文法 / 敬語":["文法","敬語・語法"],"敬語 / 尊敬語":["文法","敬語・語法"],"敬語 / 尊敬語・謙譲語":["文法","敬語・語法"],"敬語 / 意味・用法":["文法","敬語・語法"],"敬語 / 用法":["文法","敬語・語法"],"敬語 / 謙譲語":["文法","敬語・語法"],"古文 / 主語の把握":["古典","古文読解"],"文法 / 主述":["文法","文節・文の成分"],"文法 / 助詞":["文法","品詞"],"文法 / 文の成分":["文法","文節・文の成分"],"文法 / 文節":["文法","文節・文の成分"],"文法 / 連体修飾":["文法","文節・文の成分"],"読解 / 主張と根拠":["読解","説明文・論説文"],"読解 / 論理構成":["読解","説明文・論説文"],"表現 / 意見文":["表現","理由・根拠記述"]});
@@ -3347,7 +3365,7 @@ function filterPreviewStudy(approved,scope){
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
-  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
@@ -3683,7 +3701,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
     // Reserve as many distinct basic items as possible for complete five-question blocks.
     // Preserve the history-aware choice, replacing only the minimum number of non-basic items.
-    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)):pool.every(q=>q.subject==="国語"))){
+    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)||pool.every(q=>q.subject==="数学"&&q.math_angle_scope===true)):pool.every(q=>q.subject==="国語"))){
       const target=Math.min(limit/5,pool.filter(q=>q.priority===requiredPriority).length);
       let missing=Math.max(0,target-chosen.filter(q=>q.priority===requiredPriority).length);
       const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
@@ -3727,7 +3745,9 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const mode=params.get("mode")||"normal",data=modeData(mode);
     const ppgRequested=params.getAll("classification").includes("eng-ppg-v1");
     const ppgScope=ppgRequested&&requested==="英語"&&params.getAll("subject").length===1&&params.getAll("classification").length===1&&ranges.length===1&&JSON.stringify(ranges[0])===JSON.stringify(["文法","現在完了進行形","中3"])&&!params.has("practice_set")&&!params.has("scope_preview");
-    const pool=ppgRequested?(ppgScope?questions.filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_ppg_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.english_ppg_priority,english_ppg_scope:true})):[]):questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&!(requested==="数学"&&params.get("classification")==="mat-reg-v1"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate)&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2","sci-smr-v1","mat-reg-v1"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
+    const angleRequested=params.getAll("classification").includes("mat-angle-v1");
+    const angleScope=angleRequested&&requested==="数学"&&params.getAll("subject").length===1&&params.getAll("classification").length===1&&ranges.length===1&&JSON.stringify(ranges[0])===JSON.stringify(["図形","平行線・角","中2"])&&!params.has("practice_set")&&!params.has("scope_preview");
+    const pool=angleRequested?(angleScope?questions.filter(q=>q.subject==="数学"&&[1,2,3].includes(q.math_angle_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.math_angle_priority,math_angle_scope:true})):[]):ppgRequested?(ppgScope?questions.filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_ppg_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.english_ppg_priority,english_ppg_scope:true})):[]):questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&!(requested==="数学"&&params.get("classification")==="mat-reg-v1"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate)&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2","sci-smr-v1","mat-reg-v1"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
@@ -3736,12 +3756,13 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const smrPolicy=requested==="理科"&&mode==="normal"&&pool.length>0&&pool.every(q=>(q.science_display_major==="生命"&&q.science_display_minor==="刺激と反応")||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
     const mathRegPolicy=requested==="数学"&&mode==="normal"&&pool.length>0&&pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
     const ppgPolicy=ppgScope&&mode==="normal"&&pool.length>0&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
-    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy;
+    const anglePolicy=angleScope&&mode==="normal"&&pool.length>0&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
+    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy||anglePolicy;
     if(limit>0){
       const items=count==="all"?pool:selectQuizQuestions(pool,limit,starPolicy?3:basicPolicy);
       begin(starPolicy?balanceFiveQuestionBlocks(items,3):fixedReading||longBasic?balanceFiveQuestionBlocks(items):items,starPolicy||fixedReading||longBasic,starPolicy?3:longBasic);
     }
-    else if(params.has("mode")||params.has("range")||ppgRequested){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
+    else if(params.has("mode")||params.has("range")||ppgRequested||angleRequested){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
   }
   </script></body></html>`;
 }
@@ -3772,6 +3793,12 @@ export default {
         const params=url.searchParams;
         const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
         const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        let angleSet;
+        try{angleSet=mathAngleSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
+        if(angleSet!==null){
+          if(angleSet.length!==35)return new Response("現在、この演習セットの全35問を確認できません。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          return new Response(approvedOnlyHtml(angleSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        }
         let ppgSet;
         try{ppgSet=englishPpgSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
         if(ppgSet!==null){
@@ -3835,7 +3862,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q)}:{})}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q)}:{})}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
