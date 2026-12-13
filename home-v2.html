@@ -323,7 +323,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   refresh();
 }
 
-function mathGradePath(q){return q.subject==="数学"&&q.major==="数と式"&&q.minor==="規則性"?[q.major,q.minor,q.grade||"学年確認中"]:null}
+function mathGradePath(q){return q.subject==="数学"&&q.major==="数と式"&&q.minor==="規則性"?[q.major,q.minor,q.math_display_grade||q.grade||"学年確認中"]:null}
 function selectionTree(pool,s){
   const groups=new Map();
   for(const q of pool){
@@ -378,7 +378,7 @@ let tree=[],chosen=new Set(),rangeControls=[],mode="normal";
 const modeLabels={normal:"通常",wrong:"間違い",unseen:"未回答",marked:"チェック"};
 const modeNotes={normal:"未回答や間違えた問題を優先して出題します。",wrong:"最後の回答が不正解だった問題だけ。",unseen:"まだ回答したことのない問題だけ。",marked:"問題画面でチェックした問題だけ。"};
 function questionPath(q){return mathGradePath(q)||(q.subject==="社会"?[q.major,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[displayMajor(q),displayMinor(q)])}
-function eligibleQuestions(){const data=modeData(mode);return [...catalogById.values()].filter(q=>q.subject===subject&&modeMatch(q,mode,data))}
+function eligibleQuestions(){const data=modeData(mode);return [...catalogById.values()].filter(q=>q.subject===subject&&modeMatch(q,mode,data)&&!(subject==="数学"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate))}
 function unitProgress(questions,history){
   const out=new Map();
   for(const q of questions){
@@ -543,7 +543,7 @@ byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).m
 byId("range-none").addEventListener("click",()=>{chosen.clear();refreshCount();saveRange()});
 byId("back").addEventListener("click",()=>{byId("configure").classList.remove("active");byId("home").classList.remove("hidden");subject="";const url=new URL(location.href);if(url.searchParams.has("subject")){url.searchParams.delete("subject");history.replaceState(null,"",url)}window.scrollTo(0,0)});
 document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=btn.dataset.n;refreshCount();saveRange()}));
-byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
+byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");else if(subject==="数学")qs.set("classification","mat-reg-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
 byId("catalog-retry").addEventListener("click",loadCatalog);
 byId("configure-retry").addEventListener("click",loadCatalog);
 const requestedSubject=new URLSearchParams(location.search).get("subject");
