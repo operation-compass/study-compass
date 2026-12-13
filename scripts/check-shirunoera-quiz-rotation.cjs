@@ -193,3 +193,23 @@ assert(!checkIdiomPolicy(idiomPool,{mode:"review"}));assert(!checkIdiomPolicy(id
 assert(!checkIdiomPolicy(idiomPool,{params:new URLSearchParams("scope_preview=1")}));
 assert(!checkIdiomPolicy([...idiomPool,fictionPool[0]]));assert(!checkIdiomPolicy(idiomPool.map(q=>({...q,subject:"数学"}))));assert(!checkIdiomPolicy([]));
 console.log("PASS Japanese idiom three-star policy: exact 40-ID fixture, 180 sampled sessions, 8 full blocks and legacy exclusions");
+
+ 
+// Expository reading: existing 35 approved IDs, no priority or membership edits.
+const expIds=["SC-JPN-REA-000060","SC-JPN-REA-000061","SC-JPN-REA-000063","SC-JPN-REA-000071","SC-JPN-REA-000073","SC-JPN-GAP4-STD-000003","SC-JPN-REA-000067","SC-JPN-GAP29-000004","SC-JPN-REA-000062","SC-JPN-REA-000068",...Array.from({length:11},(_,i)=>"SC-JPN-GAP47-"+String(28+i).padStart(6,"0")),"SC-JPN-REA-000072","SC-JPN-REA-000077","SC-JPN-REA-000008","SC-JPN-REA-000009","SC-JPN-REA-000010","SC-JPN-REA-000075",...Array.from({length:4},(_,i)=>"SC-JPN-GAP-STD-"+String(17+i).padStart(6,"0")),"SC-JPN-GAP25-000005","SC-JPN-END-20261206-005","SC-JPN-END-20261206-006","SC-JPN-END-20261206-007"];
+const expExpected=[1,2,1,3,1,1,3,3,1,3,2,2,2,3,2,3,3,3,2,3,3,1,3,3,3,3,3,2,2,3,2,3,2,3,3];
+const expPool=expIds.map((id,i)=>{assert.equal(fixedPriority[id],expExpected[i],id);return {id,priority:fixedPriority[id],subject:"国語",field_name:"読解",topic_name:"説明文・論説文"};});
+assert.equal(expPool.length,35);assert.equal(new Set(expIds).size,35);assert.deepEqual([1,2,3].map(n=>expPool.filter(q=>q.priority===n).length),[6,10,19]);
+const assertExpBlocks=(rows,n)=>{assert.equal(rows.length,n);assert.equal(new Set(rows.map(q=>q.id)).size,n);assert(rows.every(q=>expPool.includes(q)));for(let i=0;i<n;i+=5)assert(rows.slice(i,i+5).some(q=>q.priority===3),"expository missing three-star block "+i);};
+const expHistories=[null,saved(expPool.map(q=>[q.id,true])),saved(expPool.map(q=>[q.id,false])),saved(expPool.filter(q=>q.priority===3).map(q=>[q.id,true])),saved(expPool.filter(q=>q.priority!==3).map(q=>[q.id,false]))];
+const expBefore=JSON.stringify(expPool);
+for(const n of [5,10,20])for(const h of expHistories)for(let i=0;i<12;i++)assertExpBlocks(balance3(run(expPool,n,h,3)),n);
+assertExpBlocks(balance3(expPool),35);assert.equal(JSON.stringify(expPool),expBefore);
+const expPolicy=worker.match(/const jpnExpositoryPolicy=([^;]+);/)[1];
+const checkExpPolicy=(pool,opts={})=>vm.runInNewContext(expPolicy,{pool,requested:"国語",mode:"normal",params:new URLSearchParams(),count:"10",limit:10,...opts},{timeout:1000});
+assert(checkExpPolicy(expPool));assert(checkExpPolicy(expPool,{count:"all",limit:35}));
+assert(checkExpPolicy(expPool.map(q=>({...q,topic_name:"主張と根拠",display_major:"読解",display_minor:"説明文・論説文"}))));
+assert(!checkExpPolicy(expPool,{mode:"review"}));assert(!checkExpPolicy(expPool,{params:new URLSearchParams("practice_set=JPN-READ-SET-1")}));
+assert(!checkExpPolicy(expPool,{params:new URLSearchParams("scope_preview=1")}));
+assert(!checkExpPolicy([...expPool,fictionPool[0]]));assert(!checkExpPolicy(expPool.map(q=>({...q,subject:"数学"}))));assert(!checkExpPolicy([]));
+console.log("PASS Japanese expository three-star policy: exact 35-ID fixture, 180 sampled sessions, 7 full blocks and legacy exclusions");
