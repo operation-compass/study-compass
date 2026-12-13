@@ -847,7 +847,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const angleStars=new Set(['SC-MAT-GAP23-000002','SC-MAT-GEO-000200','SC-MAT-GEO-000202',...['01','05','09','11','15','18','20','23','25','26'].map(n=>'SHR-HS-MAT-20261210-ANGLE-'+n)]);
   const angleRaw=id=>id===angleExtras[0]?'角':id===angleExtras[3]?'平行線':angleExtras.includes(id)?'平面図形':'平行線・角';
   let angleMissing=false;
-  const angleCsv=()=>scopeHeader+'\n'+[...angleIds.filter((id,i)=>!angleMissing||i!==0),'angle-unrelated'].map(id=>scopedRow(id,'数学','中2','図形',id==='angle-unrelated'?'平面図形':angleRaw(id))).join('\n')+'\n';
+  const angleCsv=()=>scopeHeader+'\n'+[...angleIds.filter((id,i)=>!angleMissing||i!==0),'SC-MAT-GAP-STD-000024','angle-unrelated'].map(id=>scopedRow(id,'数学','中2','図形',id==='angle-unrelated'?'平面図形':angleRaw(id))).join('\n')+'\n';
   const angleRoute=async route=>{
     const orig=globalThis.fetch;let res;
     try{globalThis.fetch=async()=>new Response(angleCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=orig}
@@ -881,7 +881,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   for(let i=1;i<5;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
   await page.locator('#review-wrong').click();assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[firstAngle]);
   await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'数学',major:'図形',unit:'平行線・角',count:'all',mode:'normal'}));
-  assert.equal(await page.evaluate(()=>selected.length),29);
+  assert.equal(await page.evaluate(()=>selected.length),30);assert(await page.evaluate(()=>selected.some(q=>q.id==='SC-MAT-GAP-STD-000024')));
   const angleBad=await page.goto(angleUrl()+'&range='+encodeURIComponent(JSON.stringify(['図形','角'])));assert.equal(angleBad.status(),400);
   angleMissing=true;const angleAbsent=await page.goto(angleUrl());assert.equal(angleAbsent.status(),409);angleMissing=false;
   console.log('PASS math angles 35, complete-catalog links, star blocks, legacy and fail-closed at '+width+'px');
