@@ -872,11 +872,20 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.goto(regUrl('all','unseen'));
   assert.equal(await page.evaluate(()=>selected.length),16);
   await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();
+  await page.locator('#configure.active').waitFor();
+  // An earlier social test persists marked mode; the normal-session fixture
+  // must explicitly select normal without clearing the learner's saved history.
+  assert.equal(await page.locator('[data-mode="marked"]').getAttribute('aria-pressed'),'true');
   await page.locator('#range-none').click();
   await page.getByRole('button',{name:'地理の単元を展開',exact:true}).click();
   await page.getByRole('button',{name:'地域調査の単元を展開',exact:true}).click();
   await page.getByRole('checkbox',{name:'地域の在り方',exact:true}).check();
+  assert.match(await page.locator('#available').innerText(),/選択中：0問/);
+  assert(await page.locator('#start').isDisabled());
+  await page.locator('[data-mode="normal"]').click();
+  assert.equal(await page.locator('[data-mode="normal"]').getAttribute('aria-pressed'),'true');
   assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+  assert(!(await page.locator('#start').isDisabled()));
   await page.locator('[data-n="5"]').click();
   await page.locator('#start').click();await page.waitForURL('**/study.html?*');
   assert.equal(await page.evaluate(()=>selected.length),5);
