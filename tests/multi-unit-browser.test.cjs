@@ -779,6 +779,47 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(await fit(),'configured subject quiz overflow '+width);
   console.log('PASS configured subject delivery, multi-range and unseen history at '+width+'px');
   console.log('PASS actual scoped Worker quiz route, history, skip, review, bookmark and payload isolation at '+width+'px');
+  // Opt-in English PPG set: exact membership, both selection and ordering policies,
+  // history isolation and fail-closed behavior, using the actual Worker route.
+  const ppgIds=['SC-ENG-GAP3-APP-000006','SC-ENG-GAP29-000001','SC-ENG-PRI56-000005','SC-ENG-PER-20261205-010','SC-ENG-PER-20261205-012',
+    ...Array.from({length:24},(_,i)=>'SHR-HS-ENG-20261206-PPG-'+String(i+1).padStart(3,'0')),'SHR-HS-ENG-20261206-PPG-026'];
+  const ppgReserve=['SC-ENG-PRI73-000008','SHR-HS-ENG-20261206-PPG-025','SHR-HS-ENG-20261206-PPG-027'];
+  const ppgPriority3=new Set(['SC-ENG-PRI56-000005','SC-ENG-PER-20261205-012',...['003','006','007','010','015','017','018','019','020','022','024','026'].map(n=>'SHR-HS-ENG-20261206-PPG-'+n)]);
+  const ppgRawPerfect=new Set(['SC-ENG-GAP3-APP-000006','SC-ENG-PER-20261205-010','SC-ENG-PER-20261205-012']);
+  const ppgGrade3=new Set(['SC-ENG-GAP3-APP-000006','SC-ENG-PRI56-000005','SC-ENG-PER-20261205-010','SC-ENG-PER-20261205-012']);
+  let ppgMissing=false;
+  const ppgCsv=()=>scopeHeader+'\n'+[...ppgIds.filter((id,i)=>!ppgMissing||i!==0),...ppgReserve,'ppg-unrelated'].map(id=>scopedRow(id,'英語',ppgGrade3.has(id)?'中3':'中1〜中3','文法',ppgRawPerfect.has(id)||id==='ppg-unrelated'?'現在完了':'現在完了進行形')).join('\n')+'\n';
+  await page.route(/\/study\.html(?:\?|$)/,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(ppgCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const ppgUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'英語',classification:'eng-ppg-v1',from:'configure',mode,count,range:JSON.stringify(['文法','現在完了進行形','中3'])});
+  await page.goto(ppgUrl());
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id).sort()),ppgIds.slice().sort());
+  await page.evaluate(ids=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(ids.map(id=>[id,{correct:true,subject:'英語',major:'文法',minor:'現在完了進行形'}]))})),[...ppgPriority3]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(ppgUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.equal(order.length,n==='all'?30:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>ppgIds.includes(q.id)&&((q.p===3)===ppgPriority3.has(q.id))));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'PPG star block '+width+' '+n);
+    assert(await fit(),'PPG quiz overflow '+width);
+  }
+  await page.goto(ppgUrl('all','unseen'));
+  assert.equal(await page.evaluate(()=>selected.length),16);
+  await page.goto(ppgUrl('5'));
+  const firstPpg=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').nth(1).click();await page.locator('#next').click();
+  for(let i=1;i<5;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
+  await page.locator('#review-wrong').click();assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[firstPpg]);
+  // Existing raw links retain all 30 raw PPG IDs, including the three reserve items.
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'英語',major:'文法',unit:'現在完了進行形',count:'all',mode:'normal'}));
+  const legacyPpg=await page.evaluate(()=>selected.map(q=>q.id));assert.equal(legacyPpg.length,30);assert(ppgReserve.every(id=>legacyPpg.includes(id)));
+  const malformed=await page.goto(ppgUrl()+'&range='+encodeURIComponent(JSON.stringify(['文法','過去形'])));assert.equal(malformed.status(),400);
+  ppgMissing=true;const missing=await page.goto(ppgUrl());assert.equal(missing.status(),409);ppgMissing=false;
+  console.log('PASS opt-in English PPG 30, five-question blocks, legacy and fail-closed at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
