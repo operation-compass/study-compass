@@ -6642,6 +6642,125 @@
           "新規注文の期限と変更の期限は別。"
         ]
       ]
+    },
+    {
+      "id": "ENG-010",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "一般動詞"
+      ],
+      "title": "動作を表す文の肯定・否定・疑問を組み立てる。",
+      "overview": "一般動詞は play や like など、動作や状態を表す動詞です。現在形は習慣・現在の状態・一般的な事実を表します。肯定文では主語が三人称単数のとき動詞に原則 s・es を付け、否定文・疑問文では do または does を使って動詞を原形にします。主語と文の種類を確認してから語形と語順を決めましょう。",
+      "points": [
+        "現在の習慣・状態・一般的事実",
+        "三人称単数現在",
+        "s・es・ies と不規則な形",
+        "do・does と原形",
+        "否定文・疑問文・短い答え",
+        "頻度の副詞",
+        "疑問詞が主語の文",
+        "一般動詞 do と助動詞 do"
+      ],
+      "terms": [
+        [
+          "一般動詞",
+          "be動詞以外で動作や状態などを表す動詞。"
+        ],
+        [
+          "三人称単数",
+          "I・you以外の単数の人や物。he、she、it、Ken、my motherなど。"
+        ],
+        [
+          "原形",
+          "動詞の基本形。do・doesの後ろでは原形を使う。"
+        ],
+        [
+          "助動詞 do・does",
+          "一般動詞の現在形の疑問文や否定文を作る語。"
+        ],
+        [
+          "頻度の副詞",
+          "usually、often、sometimesなど、動作の頻度を表す語。一般動詞の前が基本。"
+        ]
+      ],
+      "exam": [
+        "肯定文：I・you・複数主語は原形、三人称単数は原則s。watch→watches、study→studies、enjoy→enjoys、have→has、go→goes、do→does。",
+        "否定文：主語＋don't/doesn't＋原形。疑問文：Do/Does＋主語＋原形？ 主語に合わせて短い答えを作る。",
+        "Whoが主語のときは通常do・doesを置かず、Who teaches English? のように単数扱いの動詞を用いる。",
+        "What does your father do? では最初のdoesは助動詞、後ろのdoは一般動詞。職業を尋ねる表現にもなる。",
+        "have no books と don't have any books は「本を1冊も持っていない」を表す。",
+        "usuallyやsometimesは一般動詞の前に置くのが基本。be動詞の場合は通常その後ろ。"
+      ],
+      "examples": [
+        [
+          "肯定",
+          "He ( play ) soccer every day.",
+          "plays。三人称単数現在。"
+        ],
+        [
+          "語形",
+          "She ( study ) English.",
+          "studies。子音字＋yをiesにする。"
+        ],
+        [
+          "否定",
+          "Tom likes cats.を否定文に。",
+          "Tom does not like cats."
+        ],
+        [
+          "疑問",
+          "They live here.を疑問文に。",
+          "Do they live here?"
+        ],
+        [
+          "語形の比較",
+          "Miki ( enjoy ) music and ( fix ) bikes.",
+          "enjoys / fixes。母音字＋yにはs、xで終わるfixにはesを付ける。"
+        ],
+        [
+          "短い答え",
+          "Does this shop open at nine? に否定の短い答えを。",
+          "No, it doesn't. 主語this shopはitで受ける。"
+        ],
+        [
+          "頻度",
+          "「彼女はよく本を読みます」を英語に。",
+          "She often reads books. oftenは一般動詞readsの前。"
+        ],
+        [
+          "疑問詞とdo",
+          "Who ( teach ) math here? / What does Emi ( do ) after lunch?",
+          "teaches / do。Whoが主語の疑問文と、doesを用いる疑問文を区別する。"
+        ]
+      ],
+      "checks": [
+        [
+          "I ( play / plays ) tennis.",
+          "play",
+          "主語Iでは原形。"
+        ],
+        [
+          "She ( have ) a pen.",
+          "has",
+          "haveの三人称単数現在形。"
+        ],
+        [
+          "He ( go ) to school every day.",
+          "goes",
+          "goにはesを付ける。"
+        ],
+        [
+          "Does he ( likes / like ) music?",
+          "like",
+          "doesの後は原形。"
+        ],
+        [
+          "We play tennis.を否定文に。",
+          "We do not play tennis.",
+          "複数主語なのでdo not。"
+        ]
+      ]
     }
   ]
 }
