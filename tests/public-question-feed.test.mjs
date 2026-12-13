@@ -754,11 +754,15 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_PUBLIC_PRIORITY, questionPriority, parsePublicCsv, approvedOnlyHtml };').toString('base64'));
   const map=api.JPN_PUBLIC_PRIORITY;
   const ids=Object.keys(map);
-  assert.equal(ids.length,1305);
+  assert.equal(ids.length,1310);
   assert.equal(Object.isFrozen(map),true);
-  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,644,357]);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,644,362]);
   const fictionIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1));
   assert.deepEqual(fictionIds.map(id=>map[id]),[3,2,2,3,2]);
+  const idiomIds=['078','081','083','088','090'].map(x=>'SC-JPN-GAP48-000'+x);
+  const revisedIds=['SC-JPN-GAP27-000015','SC-JPN-GAP27-000017','SC-JPN-GAP48-000082'];
+  assert.deepEqual(idiomIds.map(id=>map[id]),[3,2,2,2,3]);
+  assert.deepEqual(revisedIds.map(id=>map[id]),[3,3,3]);
   for(const id of ids){
     const priority=map[id];
     assert([1,2,3].includes(priority));
@@ -775,7 +779,7 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   assert.equal(catalog.status,200);
   const lines=(await catalog.text()).trim().split('\n');
   assert.equal(lines.length,4,'priority map does not publish absent questions');
-  assert(fictionIds.every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
+  assert([...fictionIds,...idiomIds].every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
   assert.match(lines[1],/,"1"$/);
   assert.match(lines[2],/,"3"$/);
   assert.match(lines[3],/,""$/);
@@ -792,6 +796,11 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   const fictionEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(fictionCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
   assert.deepEqual(fictionEmbedded.map(q=>q.id),fictionIds);
   assert.deepEqual(fictionEmbedded.map(q=>q.priority),[3,2,2,3,2]);
+  const idiomCsv=HEADER+'\n'+[...idiomIds,...revisedIds].map(id=>fields(id,'国語')).join('\n')+'\n';
+  const idiomRaw=await probe(new Response(idiomCsv));assert.equal(await idiomRaw.text(),idiomCsv);
+  const idiomEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(idiomCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(idiomEmbedded.map(q=>q.id),[...idiomIds,...revisedIds]);
+  assert.deepEqual(idiomEmbedded.map(q=>q.priority),[3,2,2,2,3,3,3,3]);
 });
 
 
