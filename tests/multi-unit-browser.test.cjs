@@ -989,6 +989,52 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',mode:'normal',count:'all'}));
   assert(await page.evaluate(()=>selected.length===1&&selected[0].id==='bas-ancient'&&selected[0].unit_id==='SC-SOC-G1-ANC'&&!selected[0].social_bas_scope));
   console.log('PASS BAS approved-only partial feeds, 30-question priority blocks, retained IDs, unit mapping, selector and grading at '+width+'px');
+  // SUR: exact reviewed fieldwork IDs only, no injected questions, raw learning keys retained.
+  const surIds=Array.from({length:30},(_,i)=>'SHR-HS-GEO-20261214-SUR-'+String(i+1).padStart(3,'0'));
+  const surPriority3=new Set([1,2,5,7,9,11,13,15,17,20,21,25,27,30].map(i=>surIds[i-1]));
+  let surAvailable=0;
+  const surCsv=()=>scopeHeader+'\n'+[...surIds.slice(0,surAvailable).map(id=>scopedRow(id,'社会','中1〜中3','地理','地域調査の手法')),scopedRow('sur-unreviewed','社会','中1〜中3','地理','地域調査の手法'),scopedRow('sur-unrelated','社会','中1','地理','九州地方'),scopedRow(regIds[0],'社会','中1〜中3','地理','地域の在り方')].join('\n')+'\n';
+  for(const pattern of [/\/study\.html(?:\?|$)/,/\/api\/question-catalog\.json(?:\?|$)/])await page.route(pattern,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(surCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const surUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',from:'configure',mode,count,range:JSON.stringify(['地理','地域調査','地域調査の手法'])});
+  await page.goto(surUrl());assert(await page.locator('#mode-empty').isVisible());
+  for(const available of [5,10,15,20,25,30]){
+    surAvailable=available;await page.goto(surUrl());
+    assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id).sort()),surIds.slice(0,available).sort());
+    assert(await fit(),'SUR quiz overflow '+width);
+  }
+  await page.evaluate(ids=>{const key='shirunoera.learning.v1';const data=JSON.parse(localStorage.getItem(key));for(const id of ids)data.answers[id]={correct:true,subject:'社会',major:'地理',minor:'地域調査の手法'};localStorage.setItem(key,JSON.stringify(data));},[...surPriority3]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(surUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority,scope:q.social_sur_scope})));
+    assert.equal(order.length,n==='all'?30:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>q.scope===true&&surIds.includes(q.id)&&q.p===(surPriority3.has(q.id)?3:2)));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'SUR star block '+width+' '+n);
+  }
+  await page.goto(surUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),16);
+  await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();await page.locator('#configure.active').waitFor();
+  await page.locator('[data-mode="normal"]').click();await page.locator('#range-none').click();
+  await page.getByRole('button',{name:'地理の単元を展開',exact:true}).click();
+  await page.getByRole('button',{name:'地域調査の単元を展開',exact:true}).click();
+  await page.getByRole('checkbox',{name:'地域調査の手法',exact:true}).check();
+  assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+  assert(await fit(),'SUR selector overflow '+width);
+  await page.locator('[data-n="5"]').click();await page.locator('#start').click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>selected.length),5);
+  assert(await page.evaluate(()=>selected.every(q=>q.social_sur_scope===true)&&selected.some(q=>q.priority===3)));
+  const firstSur=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').first().click();assert.match(await page.locator('#answer').innerText(),/正解/);
+  const surHistory=await page.evaluate(id=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers[id],firstSur);
+  assert.equal(surHistory.correct,true);assert.equal(surHistory.major,'地理');assert.equal(surHistory.minor,'地域調査の手法');
+  // Other approved rows retain their legacy path; no mixed-range priority migration.
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'地理',unit:'地域調査の手法',mode:'normal',count:'all'}));
+  assert.equal(await page.evaluate(()=>selected.length),31);
+  assert(await page.evaluate(()=>selected.some(q=>q.id==='sur-unreviewed'&&!q.social_sur_scope)));
+  console.log('PASS SUR approved-only partial feeds, 30-question priority blocks, social selector, raw learning history and grading at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
