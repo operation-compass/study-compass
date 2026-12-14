@@ -967,7 +967,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     assert.equal(order.length,n==='all'?30:Number(n));
     assert.equal(new Set(order.map(q=>q.id)).size,order.length);
     assert(order.every(q=>q.scope===true&&surIds.includes(q.id)&&q.p===(surPriority3.has(q.id)?3:2)));
-    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'SUR star bsurk '+width+' '+n);
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'SUR star block '+width+' '+n);
   }
   await page.goto(surUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),16);
   await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();await page.locator('#configure.active').waitFor();
@@ -988,7 +988,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'地理',unit:'地域調査の手法',mode:'normal',count:'all'}));
   assert.equal(await page.evaluate(()=>selected.length),31);
   assert(await page.evaluate(()=>selected.some(q=>q.id==='sur-unreviewed'&&!q.social_sur_scope)));
-  console.log('PASS SUR approved-only partial feeds, 30-question priority bsurks, social selector, raw learning history and grading at '+width+'px');
+  console.log('PASS SUR approved-only partial feeds, 30-question priority blocks, social selector, raw learning history and grading at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
