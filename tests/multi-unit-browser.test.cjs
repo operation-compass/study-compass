@@ -943,6 +943,52 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.evaluate(()=>selected.length),31);
   assert(await page.evaluate(()=>selected.some(q=>q.id==='loc-unreviewed'&&!q.social_loc_scope)));
   console.log('PASS LOC approved-only partial feeds, 30-question priority blocks, social selector, raw history and grading at '+width+'px');
+
+  // BAS: 25 new and five retained legacy IDs; no unapproved questions.
+  const basIds=["SHR-HS-HIS-20261214-BAS-001","SHR-HS-HIS-20261214-BAS-002","SHR-HS-HIS-20261214-BAS-003","SHR-HS-HIS-20261214-BAS-004","SHR-HS-HIS-20261214-BAS-005","SHR-HS-HIS-20261214-BAS-006","SHR-HS-HIS-20261214-BAS-007","SHR-HS-HIS-20261214-BAS-008","SHR-HS-HIS-20261214-BAS-009","SHR-HS-HIS-20261214-BAS-010","SHR-HS-HIS-20261214-BAS-011","SHR-HS-HIS-20261214-BAS-012","SHR-HS-HIS-20261214-BAS-013","SHR-HS-HIS-20261214-BAS-014","SHR-HS-HIS-20261214-BAS-015","SHR-HS-HIS-20261214-BAS-016","SHR-HS-HIS-20261214-BAS-017","SHR-HS-HIS-20261214-BAS-018","SHR-HS-HIS-20261214-BAS-019","SHR-HS-HIS-20261214-BAS-020","SHR-HS-HIS-20261214-BAS-021","SHR-HS-HIS-20261214-BAS-022","SHR-HS-HIS-20261214-BAS-023","SHR-HS-HIS-20261214-BAS-024","SHR-HS-HIS-20261214-BAS-025","SC-SOC-HIS-EXT-000081","SC-SOC-HIS-EXT-000082","SC-SOC-HIS-EXT-000083","SC-SOC-HIS-EXT-000085","SC-SOC-HIS-EXT-000084"];
+  const basPriority3=new Set(["SHR-HS-HIS-20261214-BAS-001","SHR-HS-HIS-20261214-BAS-003","SHR-HS-HIS-20261214-BAS-005","SHR-HS-HIS-20261214-BAS-007","SHR-HS-HIS-20261214-BAS-009","SHR-HS-HIS-20261214-BAS-011","SHR-HS-HIS-20261214-BAS-013","SHR-HS-HIS-20261214-BAS-016","SHR-HS-HIS-20261214-BAS-019","SHR-HS-HIS-20261214-BAS-021","SHR-HS-HIS-20261214-BAS-023","SHR-HS-HIS-20261214-BAS-025","SC-SOC-HIS-EXT-000082","SC-SOC-HIS-EXT-000083","SC-SOC-HIS-EXT-000085"]);
+  let basAvailable=0;
+  const basCsv=()=>scopeHeader+'\n'+[...basIds.slice(0,basAvailable).map(id=>scopedRow(id,'社会','中1','歴史','年代と史料の活用')),scopedRow('bas-unreviewed','社会','中1','歴史','年代と史料の活用'),scopedRow(locIds[0],'社会','中1〜中3','歴史','身近な地域の歴史'),scopedRow('bas-ancient','社会','中1','歴史','旧石器時代')].join('\n')+'\n';
+  for(const pattern of [/\/study\.html(?:\?|$)/,/\/api\/question-catalog\.json(?:\?|$)/])await page.route(pattern,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(basCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const basUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',from:'configure',mode,count,range:JSON.stringify(['歴史','歴史の学び方','年代と史料の活用'])});
+  await page.goto(basUrl());assert(await page.locator('#mode-empty').isVisible());
+  for(const available of [5,10,15,20,25,30]){
+    basAvailable=available;await page.goto(basUrl());
+    assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id).sort()),basIds.slice(0,available).sort());
+    assert(await page.evaluate(()=>selected.every(q=>q.unit_id==='SC-SOC-G1-HIS-BAS'&&q.unit==='歴史')));
+    assert(await fit(),'BAS quiz overflow '+width);
+  }
+  await page.evaluate(ids=>{const key='shirunoera.learning.v1';const data=JSON.parse(localStorage.getItem(key));for(const id of ids)data.answers[id]={correct:true,subject:'社会',major:'歴史',minor:'近現代'};localStorage.setItem(key,JSON.stringify(data));},[...basPriority3]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(basUrl(n));const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority,scope:q.social_bas_scope})));
+    assert.equal(order.length,n==='all'?30:Number(n));assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>q.scope===true&&basIds.includes(q.id)&&q.p===(basPriority3.has(q.id)?3:2)));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'BAS star block '+width+' '+n);
+  }
+  await page.goto(basUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),15);
+  await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();await page.locator('#configure.active').waitFor();
+  await page.locator('[data-mode="normal"]').click();await page.locator('#range-none').click();
+  await page.getByRole('button',{name:'歴史の単元を展開',exact:true}).click();
+  await page.getByRole('button',{name:'歴史の学び方の単元を展開',exact:true}).click();
+  await page.getByRole('checkbox',{name:'年代と史料の活用',exact:true}).check();
+  assert.match(await page.locator('#available').innerText(),/選択中：30問/);assert(await fit(),'BAS selector overflow '+width);
+  await page.locator('[data-n="5"]').click();await page.locator('#start').click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>selected.length),5);
+  assert(await page.evaluate(()=>selected.every(q=>q.social_bas_scope===true)&&selected.some(q=>q.priority===3)));
+  const firstBas=await page.evaluate(()=>selected[0].id);await page.locator('#choices button').first().click();
+  assert.match(await page.locator('#answer').innerText(),/正解/);
+  const basHistory=await page.evaluate(id=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers[id],firstBas);
+  assert.equal(basHistory.correct,true);assert.equal(basHistory.major,'歴史');assert.equal(basHistory.minor,'年代と史料の活用');
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'歴史',unit:'年代と史料の活用',mode:'normal',count:'all'}));
+  assert.equal(await page.evaluate(()=>selected.length),31);
+  assert(await page.evaluate(()=>selected.some(q=>q.id==='bas-unreviewed'&&!q.social_bas_scope&&q.unit_id==='SC-SOC-G1-ANC')));
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',mode:'normal',count:'all'}));
+  assert(await page.evaluate(()=>selected.length===1&&selected[0].id==='bas-ancient'&&selected[0].unit_id==='SC-SOC-G1-ANC'&&!selected[0].social_bas_scope));
+  console.log('PASS BAS approved-only partial feeds, 30-question priority blocks, retained IDs, unit mapping, selector and grading at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
