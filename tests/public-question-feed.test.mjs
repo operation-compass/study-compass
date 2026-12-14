@@ -754,15 +754,17 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_PUBLIC_PRIORITY, questionPriority, parsePublicCsv, approvedOnlyHtml };').toString('base64'));
   const map=api.JPN_PUBLIC_PRIORITY;
   const ids=Object.keys(map);
-  assert.equal(ids.length,1320);
+  assert.equal(ids.length,1325);
   assert.equal(Object.isFrozen(map),true);
-  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,648,368]);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,649,372]);
   const fictionIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1));
   assert.deepEqual(fictionIds.map(id=>map[id]),[3,2,2,3,2]);
   const argumentIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-ARG-00'+(i+1));
   assert.deepEqual(argumentIds.map(id=>map[id]),[3,3,3,2,2]);
   const dataIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-DAT-00'+(i+1));
   assert.deepEqual(dataIds.map(id=>map[id]),[3,3,3,2,2]);
+  const poetryIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-POE-00'+(i+1));
+  assert.deepEqual(poetryIds.map(id=>map[id]),[3,3,3,2,3]);
   const idiomIds=['078','081','083','088','090'].map(x=>'SC-JPN-GAP48-000'+x);
   const revisedIds=['SC-JPN-GAP27-000015','SC-JPN-GAP27-000017','SC-JPN-GAP48-000082'];
   assert.deepEqual(idiomIds.map(id=>map[id]),[3,2,2,2,3]);
@@ -783,7 +785,7 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   assert.equal(catalog.status,200);
   const lines=(await catalog.text()).trim().split('\n');
   assert.equal(lines.length,4,'priority map does not publish absent questions');
-  assert([...fictionIds,...idiomIds,...argumentIds,...dataIds].every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
+  assert([...fictionIds,...idiomIds,...argumentIds,...dataIds,...poetryIds].every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
   assert.match(lines[1],/,"1"$/);
   assert.match(lines[2],/,"3"$/);
   assert.match(lines[3],/,""$/);
@@ -815,6 +817,11 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   const dataEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(dataCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
   assert.deepEqual(dataEmbedded.map(q=>q.id),dataIds);
   assert.deepEqual(dataEmbedded.map(q=>q.priority),[3,3,3,2,2]);
+  const poetryCsv=HEADER+'\n'+poetryIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const poetryRaw=await probe(new Response(poetryCsv));assert.equal(await poetryRaw.text(),poetryCsv);
+  const poetryEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(poetryCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(poetryEmbedded.map(q=>q.id),poetryIds);
+  assert.deepEqual(poetryEmbedded.map(q=>q.priority),[3,3,3,2,3]);
 });
 
 
