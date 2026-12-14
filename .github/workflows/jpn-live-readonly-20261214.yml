@@ -1,0 +1,119 @@
+name: Japanese production QA (read only)
+on:
+  push:
+    branches: [owl/jpn-production-readonly-20261214]
+permissions:
+  contents: read
+jobs:
+  verify-live-japanese:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify approved production feed and actual quiz UI
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const base='https://shirunoera.occompass-info.workers.dev';
+          const specs=[
+            ['語彙','慣用句',40,['078','081','083','088','090'].map(x=>'SC-JPN-GAP48-000'+x)],
+            ['読解','小説・物語',35,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1))],
+            ['読解','説明文・論説文',40,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-ARG-00'+(i+1))],
+            ['読解','資料読解',35,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-DAT-00'+(i+1))],
+            ['読解','詩・短歌・俳句',35,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-POE-00'+(i+1))]
+          ];
+          const studyUrl=(major,minor,count)=>base+'/study.html?'+new URLSearchParams({subject:'国語',from:'configure',classification:'jp-v2',mode:'normal',count:String(count),range:JSON.stringify([major,minor])});
+          const scopeUrl=base+'/api/unit-questions.json?'+new URLSearchParams({subject:'国語',grade:'中3',major:'読解',minor:'詩・短歌・俳句'});
+          const api=await fetch(scopeUrl,{signal:AbortSignal.timeout(20000)});
+          assert.equal(api.status,200,'production unit API status');
+          const apiData=await api.json();
+          assert.equal(apiData.questions.length,35,'production poetry exact source count');
+          assert.equal(new Set(apiData.questions.map(q=>q.id)).size,35);
+          const html=await fetch(studyUrl('読解','詩・短歌・俳句','all'),{signal:AbortSignal.timeout(25000)});
+          assert.equal(html.status,200,'production learning page status');
+          const match=(await html.text()).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/);
+          assert(match,'approved-only payload marker');
+          const feed=JSON.parse(match[1]);
+          assert.equal(feed.length,1325,'expected Japanese subject snapshot');
+          assert.equal(new Set(feed.map(q=>q.id)).size,feed.length,'unique IDs');
+          assert(feed.every(q=>q.subject==='国語'));
+          const scope=(major,minor)=>feed.filter(q=>(q.display_major||q.field_name)===major&&(q.display_minor||q.topic_name)===minor);
+          for(const [major,minor,n,ids] of specs){
+            const rows=scope(major,minor);
+            assert.equal(rows.length,n,'unit count '+minor);
+            for(const id of ids)assert(rows.some(q=>q.id===id),'new ID absent '+id);
+            assert(rows.every(q=>q.options.length===4&&new Set(q.options).size===4&&q.options.filter(x=>x===q.answer).length===1),'invalid four-choice payload');
+            console.log('PASS live data',minor,n,'new IDs',ids.length);
+          }
+          const poetry=scope('読解','詩・短歌・俳句');
+          assert.equal(poetry.filter(q=>q.priority===3).length,8);
+          assert.deepEqual(new Set(apiData.questions.map(q=>q.id)),new Set(poetry.map(q=>q.id)),'API and learning payload membership');
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const [major,minor,n,ids] of specs){
+              const count=minor==='詩・短歌・俳句'?'all':5;
+              const total=count==='all'?n:count;
+              const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              try{
+                const page=await ctx.newPage();
+                const errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                const response=await page.goto(studyUrl(major,minor,count),{waitUntil:'domcontentloaded',timeout:35000});
+                assert.equal(response.status(),200);
+                await page.locator('#quiz').waitFor({state:'visible'});
+                const rows=scope(major,minor);
+                const seen=new Set();
+                let stars=0,correctCount=0;
+                for(let i=0;i<total;i++){
+                  const question=await page.locator('#question').textContent();
+                  const row=rows.find(q=>q.q===question);
+                  assert(row,'displayed question outside approved unit');
+                  assert(!seen.has(row.id),'duplicate quiz question');
+                  seen.add(row.id);
+                  const label=await page.locator('#question-priority').textContent();
+                  if(row.priority===3){assert(label.includes('★★★'));stars++;}
+                  if((i+1)%5===0){assert(stars>0,'missing three-star in block '+i);stars=0;}
+                  const choices=page.locator('#choices button');
+                  assert.equal(await choices.count(),4);
+                  const values=await choices.evaluateAll(bs=>bs.map(b=>b.dataset.value));
+                  assert.deepEqual(new Set(values),new Set(row.options));
+                  const expected=i%3!==1;
+                  const index=values.findIndex(x=>expected?x===row.answer:x!==row.answer);
+                  assert(index>=0);
+                  await choices.nth(index).click();
+                  const answer=await page.locator('#answer').textContent();
+                  assert(answer.includes(expected?'✓ 正解':'✕ 不正解'),'grading result mismatch');
+                  assert(answer.includes(row.answer),'answer panel mismatch');
+                  if(expected)correctCount++;
+                  const saved=await page.evaluate(id=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers[id],row.id);
+                  assert.equal(saved.correct,expected);
+                  assert.equal(saved.attempts,1);
+                  assert.equal(saved.firstCorrect,expected);
+                  await page.locator('#next').click();
+                }
+                await page.locator('#results').waitFor({state:'visible'});
+                const result=await page.locator('#result-score').textContent();
+                assert(result.includes('全'+total+'問中 '+correctCount+'問正解'),'result summary mismatch');
+                assert.equal(errors.length,0,'uncaught browser error');
+                if(count==='all')for(const id of ids)assert(seen.has(id),'new poetry ID not actually displayed '+id);
+                console.log('PASS mobile grading, storage, rotation, result',minor,total,'correct',correctCount);
+              } finally{await ctx.close();}
+            }
+            const ctx=await browser.newContext({viewport:{width:1280,height:900}});
+            try{
+              const page=await ctx.newPage();
+              const r=await page.goto(studyUrl('読解','詩・短歌・俳句',5),{waitUntil:'domcontentloaded',timeout:35000});
+              assert.equal(r.status(),200);
+              await page.locator('#quiz').waitFor({state:'visible'});
+              assert.equal(await page.locator('#choices button').count(),4);
+              console.log('PASS desktop live quiz rendering');
+            } finally{await ctx.close();}
+          } finally{await browser.close();}
+          JS
