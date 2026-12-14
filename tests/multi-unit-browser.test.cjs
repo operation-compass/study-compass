@@ -1035,6 +1035,51 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.evaluate(()=>selected.length),31);
   assert(await page.evaluate(()=>selected.some(q=>q.id==='sur-unreviewed'&&!q.social_sur_scope)));
   console.log('PASS SUR approved-only partial feeds, 30-question priority blocks, social selector, raw learning history and grading at '+width+'px');
+  const culIds=Array.from({length:30},(_,i)=>'SHR-HS-CIV-20261214-CUL-'+String(i+1).padStart(3,'0'));
+  const culPriority3=new Set([1,3,6,7,8,10,13,14,18,21,23,26,28,30].map(i=>culIds[i-1]));
+  let culAvailable=0;
+  const culCsv=()=>scopeHeader+'\n'+[...culIds.slice(0,culAvailable).map(id=>scopedRow(id,'社会','中3','公民','現代社会と文化')),scopedRow('cul-unreviewed','社会','中3','公民','現代社会と文化'),scopedRow('cul-unrelated','社会','中3','公民','日本国憲法'),scopedRow(surIds[0],'社会','中1〜中3','地理','地域調査の手法')].join('\n')+'\n';
+  for(const pattern of [/\/study\.html(?:\?|$)/,/\/api\/question-catalog\.json(?:\?|$)/])await page.route(pattern,async route=>{
+    const originalFetch=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(culCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=originalFetch}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  });
+  const culUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',from:'configure',mode,count,range:JSON.stringify(['公民','現代社会と私たち','現代社会と文化'])});
+  await page.goto(culUrl());assert(await page.locator('#mode-empty').isVisible());
+  for(const available of [5,10,15,20,25,30]){
+    culAvailable=available;await page.goto(culUrl());
+    assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id).sort()),culIds.slice(0,available).sort());
+    assert(await fit(),'CUL quiz overflow '+width);
+  }
+  await page.evaluate(ids=>{const key='shirunoera.learning.v1';const data=JSON.parse(localStorage.getItem(key));for(const id of ids)data.answers[id]={correct:true,subject:'社会',major:'公民',minor:'現代社会と文化'};localStorage.setItem(key,JSON.stringify(data));},[...culPriority3]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(culUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority,scope:q.social_cul_scope})));
+    assert.equal(order.length,n==='all'?30:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>q.scope===true&&culIds.includes(q.id)&&q.p===(culPriority3.has(q.id)?3:2)));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'CUL star block '+width+' '+n);
+  }
+  await page.goto(culUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),16);
+  await page.goto('https://test.invalid/high-school?subject=社会');await catalogReady();await page.locator('#configure.active').waitFor();
+  await page.locator('[data-mode="normal"]').click();await page.locator('#range-none').click();
+  await page.getByRole('button',{name:'公民の単元を展開',exact:true}).click();
+  await page.getByRole('button',{name:'現代社会と私たちの単元を展開',exact:true}).click();
+  await page.getByRole('checkbox',{name:'現代社会と文化',exact:true}).check();
+  assert.match(await page.locator('#available').innerText(),/選択中：30問/);
+  assert(await fit(),'CUL selector overflow '+width);
+  await page.locator('[data-n="5"]').click();await page.locator('#start').click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>selected.length),5);
+  assert(await page.evaluate(()=>selected.every(q=>q.social_cul_scope===true)&&selected.some(q=>q.priority===3)));
+  const firstCul=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').first().click();assert.match(await page.locator('#answer').innerText(),/正解/);
+  const culHistory=await page.evaluate(id=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')).answers[id],firstCul);
+  assert.equal(culHistory.correct,true);assert.equal(culHistory.major,'公民');assert.equal(culHistory.minor,'現代社会と文化');
+  // Other approved rows retain their legacy path; no mixed-range priority migration.
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'社会',major:'公民',unit:'現代社会と文化',mode:'normal',count:'all'}));
+  assert.equal(await page.evaluate(()=>selected.length),31);
+  assert(await page.evaluate(()=>selected.some(q=>q.id==='cul-unreviewed'&&!q.social_cul_scope)));
+  console.log('PASS CUL approved-only partial feeds, 30-question priority blocks, social selector, raw learning history and grading at '+width+'px');
   assert.deepEqual(errors,[],'uncaught browser errors at '+width);
   await context.close();
   console.log('PASS browser selection, real quiz, history, return, review modes, bookmark, text contrast >= 4.5, all five subjects at '+width+'px');
