@@ -841,6 +841,50 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const malformed=await page.goto(ppgUrl()+'&range='+encodeURIComponent(JSON.stringify(['文法','過去形'])));assert.equal(malformed.status(),400);
   ppgMissing=true;const missing=await page.goto(ppgUrl());assert.equal(missing.status(),409);ppgMissing=false;
   console.log('PASS opt-in English PPG 30, five-question blocks, legacy and fail-closed at '+width+'px');
+  // Math focus set: exact 35 IDs, six cross-category prerequisites, and legacy isolation.
+  const angleExtras=['SC-MAT-GEO-000007','SC-MAT-GEO-000035','SC-MAT-GEO-000066','SC-MAT-GEO-000068','SC-MAT-GAP-STD-000025','SC-MAT-GAP23-000002'];
+  const angleIds=[...angleExtras,'SC-MAT-GEO-000200','SC-MAT-GEO-000201','SC-MAT-GEO-000202',...Array.from({length:26},(_,i)=>'SHR-HS-MAT-20261210-ANGLE-'+String(i+1).padStart(2,'0'))];
+  const angleStars=new Set(['SC-MAT-GAP23-000002','SC-MAT-GEO-000200','SC-MAT-GEO-000202',...['01','05','09','11','15','18','20','23','25','26'].map(n=>'SHR-HS-MAT-20261210-ANGLE-'+n)]);
+  const angleRaw=id=>id===angleExtras[0]?'角':id===angleExtras[3]?'平行線':angleExtras.includes(id)?'平面図形':'平行線・角';
+  let angleMissing=false;
+  const angleCsv=()=>scopeHeader+'\n'+[...angleIds.filter((id,i)=>!angleMissing||i!==0),'SC-MAT-GAP-STD-000024','angle-unrelated'].map(id=>scopedRow(id,'数学','中2','図形',id==='angle-unrelated'?'平面図形':angleRaw(id))).join('\n')+'\n';
+  const angleRoute=async route=>{
+    const orig=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(angleCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=orig}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  };
+  await page.route(/\/study\.html(?:\?|$)/,angleRoute);
+  await page.route(/\/api\/question-catalog\.json(?:\?|$)/,angleRoute);
+  const angleUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'数学',classification:'mat-angle-v1',from:'configure',count,mode,range:JSON.stringify(['図形','平行線・角','中2'])});
+  angleMissing=true;await page.goto('https://test.invalid/high-school?subject=数学');await catalogReady();
+  assert(await page.locator('#mat-angle-set').isHidden());
+  angleMissing=false;await page.reload();await catalogReady();
+  assert(await page.locator('#mat-angle-set').isVisible());assert(await page.locator('#eng-ppg-set').isHidden());
+  assert.equal(await page.locator('#mat-angle-links a').count(),4);
+  const angleRangeBefore=await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.数学'));
+  await page.locator('#mat-angle-links a').last().click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.数学')),angleRangeBefore);
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id).sort()),angleIds.slice().sort());
+  await page.evaluate(ids=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(ids.map(id=>[id,{correct:true,subject:'数学',major:'図形',minor:'平行線・角'}]))})),[...angleStars]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(angleUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.equal(order.length,n==='all'?35:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>angleIds.includes(q.id)&&((q.p===3)===angleStars.has(q.id))));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'angle star block '+width+' '+n);
+    assert(await fit(),'angle quiz overflow '+width);
+  }
+  await page.goto(angleUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),22);
+  await page.goto(angleUrl('5'));const firstAngle=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').nth(1).click();await page.locator('#next').click();
+  for(let i=1;i<5;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
+  await page.locator('#review-wrong').click();assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[firstAngle]);
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'数学',major:'図形',unit:'平行線・角',count:'all',mode:'normal'}));
+  assert.equal(await page.evaluate(()=>selected.length),30);assert(await page.evaluate(()=>selected.some(q=>q.id==='SC-MAT-GAP-STD-000024')));
+  const angleBad=await page.goto(angleUrl()+'&range='+encodeURIComponent(JSON.stringify(['図形','角'])));assert.equal(angleBad.status(),400);
+  angleMissing=true;const angleAbsent=await page.goto(angleUrl());assert.equal(angleAbsent.status(),409);angleMissing=false;
+  console.log('PASS math angles 35, complete-catalog links, star blocks, legacy and fail-closed at '+width+'px');
   // REG: metadata never inserts questions. Exercise partial approved feeds and the complete
   // curriculum scope via the actual Worker and the existing social home selector.
   const regIds=Array.from({length:30},(_,i)=>'SHR-HS-GEO-20261214-REG-'+String(i+1).padStart(3,'0'));
