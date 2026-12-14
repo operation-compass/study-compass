@@ -885,6 +885,59 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const angleBad=await page.goto(angleUrl()+'&range='+encodeURIComponent(JSON.stringify(['図形','角'])));assert.equal(angleBad.status(),400);
   angleMissing=true;const angleAbsent=await page.goto(angleUrl());assert.equal(angleAbsent.status(),409);angleMissing=false;
   console.log('PASS math angles 35, complete-catalog links, star blocks, legacy and fail-closed at '+width+'px');
+  // English data-reading: 29 grade-3 IDs and one explicitly reviewed cross-grade alias.
+  const dataIds=["SC-ENG-LAG-000039","SC-ENG-PRI77-000008","SHR-ENG-DATA-20261211-001","SHR-ENG-DATA-20261211-002","SHR-ENG-DATA-20261211-003","SHR-ENG-DATA-20261211-004","SHR-ENG-DATA-20261211-005","SHR-ENG-DATA-20261211-006","SHR-ENG-DATA-20261211-007","SHR-ENG-DATA-20261211-008","SHR-ENG-DATA-20261211-009","SHR-ENG-DATA-20261211-010","SHR-ENG-DATA-20261211-011","SHR-ENG-DATA-20261211-012","SHR-ENG-DATA-20261211-013","SHR-ENG-DATA-20261211-014","SHR-ENG-DATA-20261211-015","SHR-ENG-DATA-20261211-016","SHR-ENG-DATA-20261211-017","SHR-ENG-DATA-20261211-018","SHR-ENG-DATA-20261211-019","SHR-ENG-DATA-20261211-020","SHR-ENG-DATA-20261211-021","SHR-ENG-DATA-20261211-022","SHR-ENG-DATA-20261211-023","SHR-ENG-DATA-20261211-024","SHR-ENG-DATA-20261211-025","SHR-ENG-DATA-20261211-026","SHR-ENG-DATA-20261211-027","SHR-ENG-DATA-20261211-028"];
+  const dataStars=new Set(["SHR-ENG-DATA-20261211-001","SHR-ENG-DATA-20261211-002","SHR-ENG-DATA-20261211-006","SHR-ENG-DATA-20261211-007","SHR-ENG-DATA-20261211-008","SHR-ENG-DATA-20261211-009","SHR-ENG-DATA-20261211-010","SHR-ENG-DATA-20261211-013","SHR-ENG-DATA-20261211-014","SHR-ENG-DATA-20261211-015","SHR-ENG-DATA-20261211-018","SHR-ENG-DATA-20261211-019","SHR-ENG-DATA-20261211-020","SHR-ENG-DATA-20261211-021","SHR-ENG-DATA-20261211-022","SHR-ENG-DATA-20261211-025","SHR-ENG-DATA-20261211-026","SHR-ENG-DATA-20261211-027","SHR-ENG-DATA-20261211-028"]);
+  const dataAlias='SC-ENG-PRI77-000008';
+  let dataMissing=false,dataBadAlias=false;
+  const dataRow=id=>{
+    const alias=id===dataAlias;
+    const row=scopedRow(id,'英語',alias?(dataBadAlias?'中1':'中1〜中3'):'中3',alias?'読むこと':'長文読解',alias?'資料・比較':'資料読み取り');
+    return row.replace(',4択,'+id+',',',4択,"Day | Visitors\nFriday | 18\nSaturday | 25\nWhich day had more visitors?",');
+  };
+  const dataCsv=()=>scopeHeader+'\n'+[...dataIds.filter((id,i)=>!dataMissing||i!==0),'data-reserve'].map(dataRow).join('\n')+'\n';
+  const dataRoute=async route=>{
+    const orig=globalThis.fetch;let res;
+    try{globalThis.fetch=async()=>new Response(dataCsv());res=await api.default.fetch(new Request(route.request().url()),{})}finally{globalThis.fetch=orig}
+    return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()});
+  };
+  await page.route(/\/study\.html(?:\?|$)/,dataRoute);
+  await page.route(/\/api\/question-catalog\.json(?:\?|$)/,dataRoute);
+  const dataUrl=(count='all',mode='normal')=>'https://test.invalid/study.html?'+new URLSearchParams({subject:'英語',classification:'eng-data-v1',from:'configure',count,mode,range:JSON.stringify(['長文読解','資料読み取り','中3対策'])});
+  dataMissing=true;await page.goto('https://test.invalid/high-school?subject=英語');await catalogReady();
+  assert(await page.locator('#eng-data-set').isHidden());
+  dataMissing=false;await page.reload();await catalogReady();
+  assert(await page.locator('#eng-data-set').isVisible());assert(await page.locator('#mat-angle-set').isHidden());
+  assert.equal(await page.locator('#eng-data-links a').count(),4);
+  const dataRangeBefore=await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語'));
+  await page.locator('#eng-data-links a').last().click();await page.waitForURL('**/study.html?*');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('shirunoera.range.v1.英語')),dataRangeBefore);
+  assert.deepEqual(await page.evaluate(()=>questions.map(q=>q.id).sort()),dataIds.slice().sort());
+  await page.evaluate(ids=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(ids.map(id=>[id,{correct:true,subject:'英語',major:'長文読解',minor:'資料読み取り'}]))})),[...dataStars]);
+  for(const n of ['5','10','20','all']){
+    await page.goto(dataUrl(n));
+    const order=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
+    assert.equal(order.length,n==='all'?30:Number(n));
+    assert.equal(new Set(order.map(q=>q.id)).size,order.length);
+    assert(order.every(q=>dataIds.includes(q.id)&&((q.p===3)===dataStars.has(q.id))));
+    for(let i=0;i<order.length;i+=5)assert(order.slice(i,i+5).some(q=>q.p===3),'data star block '+width+' '+n);
+    assert.equal(await page.locator('#question').evaluate(e=>getComputedStyle(e).whiteSpace),'pre-wrap');
+    assert((await page.locator('#question').textContent()).includes('\nFriday'));
+    assert(await fit(),'data quiz overflow '+width);
+  }
+  await page.goto(dataUrl('all','unseen'));assert.equal(await page.evaluate(()=>selected.length),11);
+  await page.goto(dataUrl('5'));const firstData=await page.evaluate(()=>selected[0].id);
+  await page.locator('#choices button').nth(1).click();await page.locator('#next').click();
+  for(let i=1;i<5;i++){await page.locator('#skip-question').click();await page.locator('#next').click()}
+  await page.locator('#review-wrong').click();assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[firstData]);
+  await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject:'英語',major:'長文読解',unit:'資料読み取り',count:'all',mode:'normal'}));
+  assert.equal(await page.evaluate(()=>selected.length),30);assert(await page.evaluate(()=>selected.some(q=>q.id==='data-reserve')));
+  const dataBad=await page.goto(dataUrl()+'&range='+encodeURIComponent(JSON.stringify(['文法','過去形'])));assert.equal(dataBad.status(),400);
+  dataMissing=true;const dataAbsent=await page.goto(dataUrl());assert.equal(dataAbsent.status(),409);dataMissing=false;
+  dataBadAlias=true;const dataAliasBad=await page.goto(dataUrl());assert.equal(dataAliasBad.status(),409);
+  await page.goto('https://test.invalid/high-school?subject=英語');await catalogReady();assert(await page.locator('#eng-data-set').isHidden());
+  dataBadAlias=false;
+  console.log('PASS English data 30, multiline, star blocks, exact alias, legacy and fail-closed at '+width+'px');
   // REG: metadata never inserts questions. Exercise partial approved feeds and the complete
   // curriculum scope via the actual Worker and the existing social home selector.
   const regIds=Array.from({length:30},(_,i)=>'SHR-HS-GEO-20261214-REG-'+String(i+1).padStart(3,'0'));
