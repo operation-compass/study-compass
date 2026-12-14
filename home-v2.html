@@ -235,6 +235,7 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
     <p class="note" id="available" aria-live="polite"></p><button id="configure-retry" type="button" class="back" hidden>公開問題を再取得</button><p id="unit-progress-note" class="note">学習済み・正答率はこの端末の最新回答から集計します。</p>
     <div id="eng-ppg-set" hidden><p class="note"><strong>中3｜現在完了進行形・重点演習30問</strong><br>5問ごとに最重要問題（★★★）を含む専用演習です。通常の範囲選択・復習は下から利用できます。</p><div id="eng-ppg-links" aria-label="重点演習の問題数" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div id="mat-angle-set" hidden><p class="note"><strong>中2｜平行線・角・重点演習35問</strong><br>5問ごとに最重要問題（★★★）を含む専用演習です。通常の範囲選択・復習は下から利用できます。</p><div id="mat-angle-links" aria-label="重点演習の問題数" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div id="eng-data-set" hidden><p class="note"><strong>中3対策｜資料読み取り・重点演習30問</strong><br>表・資料の読み取りを練習します。5問ごとに最重要問題（★★★）を含む専用演習です。</p><div id="eng-data-links" aria-label="資料読み取り重点演習の問題数" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
     <div id="range-tree" aria-label="出題範囲"></div>
     <p class="hint">分野を開いて単元を複数選択できます。回答結果はこの端末に記録されます。</p>
     <div class="startbar"><div class="startbar-inner">
@@ -521,8 +522,11 @@ function updateEnglishPpgSet(){
 function updateMathAngleSet(){
   updateFocusSet({blockId:"mat-angle-set",linksId:"mat-angle-links",course:"数学",priorityKey:"math_angle_priority",total:35,classification:"mat-angle-v1",path:["図形","平行線・角","中2"],label:"平行線・角"});
 }
+function updateEnglishDataSet(){
+  updateFocusSet({blockId:"eng-data-set",linksId:"eng-data-links",course:"英語",priorityKey:"english_data_priority",total:30,classification:"eng-data-v1",path:["長文読解","資料読み取り","中3対策"],label:"資料読み取り"});
+}
 function updateConfiguredSubject(){
-  updateEnglishPpgSet();updateMathAngleSet();
+  updateEnglishPpgSet();updateMathAngleSet();updateEnglishDataSet();
   if(!subject)return;
   const ready=catalogState==="ready",retry=byId("configure-retry");
   retry.hidden=catalogState!=="error";

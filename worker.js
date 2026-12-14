@@ -3319,6 +3319,25 @@ function mathAngleSet(params,approved){
   const rows=Object.keys(REVIEWED_MAT_ANGLE_PRIORITY).map(id=>byId.get(id));
   return rows.every(q=>q&&q.subject==="数学"&&q.grade==="中2"&&q.field_name==="図形"&&["平行線・角","平面図形","角","平行線"].includes(q.topic_name))?rows:[];
 }
+// Reviewed grade-3 exam practice: exact approved IDs, including one cross-grade legacy alias.
+const REVIEWED_ENG_DATA_PRIORITY=Object.freeze({"SC-ENG-LAG-000039":1,"SC-ENG-PRI77-000008":1,"SHR-ENG-DATA-20261211-001":3,"SHR-ENG-DATA-20261211-002":3,"SHR-ENG-DATA-20261211-003":2,"SHR-ENG-DATA-20261211-004":2,"SHR-ENG-DATA-20261211-005":2,"SHR-ENG-DATA-20261211-006":3,"SHR-ENG-DATA-20261211-007":3,"SHR-ENG-DATA-20261211-008":3,"SHR-ENG-DATA-20261211-009":3,"SHR-ENG-DATA-20261211-010":3,"SHR-ENG-DATA-20261211-011":2,"SHR-ENG-DATA-20261211-012":2,"SHR-ENG-DATA-20261211-013":3,"SHR-ENG-DATA-20261211-014":3,"SHR-ENG-DATA-20261211-015":3,"SHR-ENG-DATA-20261211-016":2,"SHR-ENG-DATA-20261211-017":2,"SHR-ENG-DATA-20261211-018":3,"SHR-ENG-DATA-20261211-019":3,"SHR-ENG-DATA-20261211-020":3,"SHR-ENG-DATA-20261211-021":3,"SHR-ENG-DATA-20261211-022":3,"SHR-ENG-DATA-20261211-023":2,"SHR-ENG-DATA-20261211-024":2,"SHR-ENG-DATA-20261211-025":3,"SHR-ENG-DATA-20261211-026":3,"SHR-ENG-DATA-20261211-027":3,"SHR-ENG-DATA-20261211-028":3});
+function englishDataMeta(q){
+  if(q.subject!=="英語"||!Object.hasOwn(REVIEWED_ENG_DATA_PRIORITY,q.id))return {};
+  const valid=q.id==="SC-ENG-PRI77-000008"?(q.grade==="中1〜中3"&&q.field_name==="読むこと"&&q.topic_name==="資料・比較"):(q.grade==="中3"&&q.field_name==="長文読解"&&q.topic_name==="資料読み取り");
+  return valid?{english_data_priority:REVIEWED_ENG_DATA_PRIORITY[q.id]}:{};
+}
+function englishDataSet(params,approved){
+  if(!params.getAll("classification").includes("eng-data-v1"))return null;
+  const one=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
+  const valid=one("subject","英語")&&one("classification","eng-data-v1")&&one("range",JSON.stringify(["長文読解","資料読み取り","中3対策"]))&&
+    params.getAll("mode").length===1&&["normal","unseen","wrong","marked"].includes(params.get("mode"))&&
+    params.getAll("count").length===1&&["5","10","20","all"].includes(params.get("count"))&&
+    !params.has("practice_set")&&!params.has("scope_preview");
+  if(!valid)throw Error("Invalid English data practice set");
+  const byId=new Map(approved.map(q=>[q.id,q]));
+  const rows=Object.keys(REVIEWED_ENG_DATA_PRIORITY).map(id=>byId.get(id));
+  return rows.every(q=>q&&[1,2,3].includes(englishDataMeta(q).english_data_priority))?rows:[];
+}
 // Reviewed C(4) display/priority metadata only. Questions must still come from the approved CSV.
 const REVIEWED_SOC_REG_PRIORITY=Object.freeze({"SHR-HS-GEO-20261214-REG-001":3,"SHR-HS-GEO-20261214-REG-002":2,"SHR-HS-GEO-20261214-REG-003":3,"SHR-HS-GEO-20261214-REG-004":2,"SHR-HS-GEO-20261214-REG-005":3,"SHR-HS-GEO-20261214-REG-006":2,"SHR-HS-GEO-20261214-REG-007":3,"SHR-HS-GEO-20261214-REG-008":2,"SHR-HS-GEO-20261214-REG-009":2,"SHR-HS-GEO-20261214-REG-010":3,"SHR-HS-GEO-20261214-REG-011":2,"SHR-HS-GEO-20261214-REG-012":3,"SHR-HS-GEO-20261214-REG-013":2,"SHR-HS-GEO-20261214-REG-014":2,"SHR-HS-GEO-20261214-REG-015":3,"SHR-HS-GEO-20261214-REG-016":2,"SHR-HS-GEO-20261214-REG-017":3,"SHR-HS-GEO-20261214-REG-018":2,"SHR-HS-GEO-20261214-REG-019":3,"SHR-HS-GEO-20261214-REG-020":2,"SHR-HS-GEO-20261214-REG-021":3,"SHR-HS-GEO-20261214-REG-022":2,"SHR-HS-GEO-20261214-REG-023":2,"SHR-HS-GEO-20261214-REG-024":3,"SHR-HS-GEO-20261214-REG-025":2,"SHR-HS-GEO-20261214-REG-026":3,"SHR-HS-GEO-20261214-REG-027":3,"SHR-HS-GEO-20261214-REG-028":2,"SHR-HS-GEO-20261214-REG-029":3,"SHR-HS-GEO-20261214-REG-030":2});
 function socialRegPriority(q){return q.subject==="社会"&&q.field_name==="地理"&&q.topic_name==="地域の在り方"&&q.grade==="中1〜中3"&&Object.hasOwn(REVIEWED_SOC_REG_PRIORITY,q.id)?REVIEWED_SOC_REG_PRIORITY[q.id]:null;}
@@ -3413,7 +3432,7 @@ function filterPreviewStudy(approved,scope){
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
-  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
@@ -3678,7 +3697,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase,sessionPreserveOrder,sessionBasicBlocks);
   function renderProgress(){el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";}
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();el("question").textContent=q.q;const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
+  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();el("question").textContent=q.q;el("question").style.whiteSpace=q.english_data_scope===true?"pre-wrap":"";const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     q.options.forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct){score++;if(q.subject==="国語")renderProgress()}sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
@@ -3749,7 +3768,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     while(chosen.length<limit&&previouslyCorrect.length)chosen.push(previouslyCorrect.pop());
     // Reserve as many distinct basic items as possible for complete five-question blocks.
     // Preserve the history-aware choice, replacing only the minimum number of non-basic items.
-    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)||pool.every(q=>q.subject==="数学"&&q.math_angle_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_reg_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_loc_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_bas_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_sur_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_cul_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_frm_scope===true)||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="説明文・論説文")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="資料読解")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="詩・短歌・俳句")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")):pool.every(q=>q.subject==="国語"))){
+    if(ensureBasic&&[5,10,20].includes(limit)&&chosen.length===limit&&(requiredPriority===3?(pool.every(q=>q.subject==="理科"&&(q.science_display_minor==="刺激と反応"||(q.field_name==="生命"&&q.topic_name==="刺激と反応")))||pool.every(q=>q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")||pool.every(q=>q.subject==="英語"&&q.english_ppg_scope===true)||pool.every(q=>q.subject==="数学"&&q.math_angle_scope===true)||pool.every(q=>q.subject==="英語"&&q.english_data_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_reg_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_loc_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_bas_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_sur_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_cul_scope===true)||pool.every(q=>q.subject==="社会"&&q.social_frm_scope===true)||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="小説・物語")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="説明文・論説文")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="資料読解")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="読解"&&(q.display_minor||q.topic_name)==="詩・短歌・俳句")||pool.every(q=>q.subject==="国語"&&(q.display_major||q.field_name)==="語彙"&&(q.display_minor||q.topic_name)==="慣用句")):pool.every(q=>q.subject==="国語"))){
       const target=Math.min(limit/5,pool.filter(q=>q.priority===requiredPriority).length);
       let missing=Math.max(0,target-chosen.filter(q=>q.priority===requiredPriority).length);
       const groupOf=q=>history[q.id]?.correct===false?0:history[q.id]?.correct===true?2:1;
@@ -3795,7 +3814,9 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const ppgScope=ppgRequested&&requested==="英語"&&params.getAll("subject").length===1&&params.getAll("classification").length===1&&ranges.length===1&&JSON.stringify(ranges[0])===JSON.stringify(["文法","現在完了進行形","中3"])&&!params.has("practice_set")&&!params.has("scope_preview");
     const angleRequested=params.getAll("classification").includes("mat-angle-v1");
     const angleScope=angleRequested&&requested==="数学"&&params.getAll("subject").length===1&&params.getAll("classification").length===1&&ranges.length===1&&JSON.stringify(ranges[0])===JSON.stringify(["図形","平行線・角","中2"])&&!params.has("practice_set")&&!params.has("scope_preview");
-    const pool=angleRequested?(angleScope?questions.filter(q=>q.subject==="数学"&&[1,2,3].includes(q.math_angle_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.math_angle_priority,math_angle_scope:true})):[]):ppgRequested?(ppgScope?questions.filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_ppg_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.english_ppg_priority,english_ppg_scope:true})):[]):questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&!(requested==="数学"&&params.get("classification")==="mat-reg-v1"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate)&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2","sci-smr-v1","mat-reg-v1"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
+    const engDataRequested=params.getAll("classification").includes("eng-data-v1");
+    const engDataScope=engDataRequested&&requested==="英語"&&params.getAll("subject").length===1&&params.getAll("classification").length===1&&ranges.length===1&&JSON.stringify(ranges[0])===JSON.stringify(["長文読解","資料読み取り","中3対策"])&&!params.has("practice_set")&&!params.has("scope_preview");
+    const pool=engDataRequested?(engDataScope?questions.filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_data_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.english_data_priority,english_data_scope:true})):[]):angleRequested?(angleScope?questions.filter(q=>q.subject==="数学"&&[1,2,3].includes(q.math_angle_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.math_angle_priority,math_angle_scope:true})):[]):ppgRequested?(ppgScope?questions.filter(q=>q.subject==="英語"&&[1,2,3].includes(q.english_ppg_priority)&&modeMatch(q,mode,data)).map(q=>({...q,priority:q.english_ppg_priority,english_ppg_scope:true})):[]):questions.filter(q=>modeMatch(q,mode,data)&&q.subject===requested&&!(requested==="数学"&&params.get("classification")==="mat-reg-v1"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate)&&(params.has("range")?selectedRangeMatch(q,ranges,["jp-v1","jp-v2","sci-smr-v1","mat-reg-v1"].includes(params.get("classification"))?params.get("classification"):false):((major==="all"||q.field_name===major)&&(requested==="社会"?socialRangeMatch(q,sections,chapters,minor):(minor==="all"||q.topic_name===minor)))));
     const limit=count==="all"?pool.length:Math.min(pool.length,["5","10","20"].includes(count)?Number(count):10);
     const fixedReading=requested==="国語"&&mode==="normal"&&count==="all"&&pool.length===30&&["JPN-READ-SET-1","JPN-READ-SET-2"].includes(params.get("practice_set"));
     const basicPolicy=requested==="国語"&&mode==="normal"&&["5","10","20"].includes(count)&&limit===Number(count)&&!params.has("practice_set");
@@ -3816,12 +3837,13 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const socialCulPolicy=requested==="社会"&&mode==="normal"&&!params.has("practice_set")&&!params.has("scope_preview")&&pool.length>0&&pool.every(q=>q.subject==="社会"&&q.social_cul_scope===true)&&(count==="all"||["5","10","20"].includes(count));
     const socialFrmPolicy=requested==="社会"&&mode==="normal"&&!params.has("practice_set")&&!params.has("scope_preview")&&pool.length>0&&pool.every(q=>q.subject==="社会"&&q.social_frm_scope===true)&&(count==="all"||["5","10","20"].includes(count));
     const anglePolicy=angleScope&&mode==="normal"&&pool.length>0&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
-    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy||jpnNovelPolicy||jpnArgumentPolicy||jpnDataPolicy||jpnPoetryPolicy||jpnIdiomPolicy||socialRegPolicy||socialLocPolicy||socialBasPolicy||socialSurPolicy||socialCulPolicy||socialFrmPolicy||anglePolicy;
+    const engDataPolicy=engDataScope&&mode==="normal"&&pool.length>0&&(count==="all"||(["5","10","20"].includes(count)&&limit===Number(count)));
+    const starPolicy=smrPolicy||mathRegPolicy||ppgPolicy||jpnNovelPolicy||jpnArgumentPolicy||jpnDataPolicy||jpnPoetryPolicy||jpnIdiomPolicy||socialRegPolicy||socialLocPolicy||socialBasPolicy||socialSurPolicy||socialCulPolicy||socialFrmPolicy||anglePolicy||engDataPolicy;
     if(limit>0){
       const items=count==="all"?pool:selectQuizQuestions(pool,limit,starPolicy?3:basicPolicy);
       begin(starPolicy?balanceFiveQuestionBlocks(items,3):fixedReading||longBasic?balanceFiveQuestionBlocks(items):items,starPolicy||fixedReading||longBasic,starPolicy?3:longBasic);
     }
-    else if(params.has("mode")||params.has("range")||ppgRequested||angleRequested){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
+    else if(params.has("mode")||params.has("range")||ppgRequested||angleRequested||engDataRequested){el("units").hidden=true;el("subjects").hidden=true;const msg=el("mode-empty");msg.hidden=false;msg.textContent="条件に合う問題がありません。";const a=document.createElement("a");a.href="/high-school?"+new URLSearchParams({subject:requested});a.textContent=" 出題条件を選び直す";msg.append(a)}
   }
   </script></body></html>`;
 }
@@ -3852,6 +3874,12 @@ export default {
         const params=url.searchParams;
         const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
         const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        let engDataSet;
+        try{engDataSet=englishDataSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
+        if(engDataSet!==null){
+          if(engDataSet.length!==30)return new Response("現在、この演習セットの全30問を確認できません。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          return new Response(approvedOnlyHtml(engDataSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        }
         let angleSet;
         try{angleSet=mathAngleSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
         if(angleSet!==null){
@@ -3921,7 +3949,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q)}:{})}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q)}:{})}:{})}));
         return new Response(JSON.stringify({schema:1,questions}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
