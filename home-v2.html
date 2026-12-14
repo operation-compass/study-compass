@@ -253,7 +253,7 @@ const byId=id=>document.getElementById(id);
 const subjects=["国語","数学","英語","理科","社会"];
 let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10";
 // BEGIN CATALOG MODEL
-const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
+const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["歴史の学び方","原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
 function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.subject==="理科"?(q.science_display_major||q.major):q.major}
 function publicUnitLabel(subject,unit){return subject==="国語"&&unit==="過去問実出題漢字"?"入試漢字・過去問参考演習":unit}
 function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):q.subject==="国語"?(q.display_minor||q.minor):q.subject==="理科"?(q.science_display_minor||q.minor):q.minor}
