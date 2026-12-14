@@ -7,7 +7,7 @@ permissions:
 jobs:
   verify-live-japanese:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -29,6 +29,7 @@ jobs:
             ['読解','資料読解',35,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-DAT-00'+(i+1))],
             ['読解','詩・短歌・俳句',35,Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-POE-00'+(i+1))]
           ];
+          const allUnitSpecs=[["漢字","過去問実出題漢字",30],["漢字","熟語の読み",60],["漢字","書き取り・文脈",35],["漢字","同音異義語",35],["漢字","同訓異字",30],["漢字","入試対策漢字",50],["漢字","文脈で読む漢字",40],["語彙","ことわざ",40],["語彙","慣用句",40],["語彙","故事成語",40],["語彙","語句・熟語",30],["語彙","四字熟語・意味",50],["語彙","四字熟語・実践",45],["語彙","熟語の構成",30],["語彙","読解頻出語",30],["語彙","類義語・対義語",35],["文法","敬語・語法",30],["文法","接続語",40],["文法","品詞",35],["文法","文節・文の成分",30],["文法","文法基礎",40],["古典","漢文",35],["古典","古語・歴史的仮名遣い",35],["古典","古文",40],["古典","古文読解",40],["古典","古文文法",35],["読解","詩・短歌・俳句",35],["読解","資料読解",35],["読解","小説・物語",35],["読解","説明文・論説文",40],["読解","読解基礎",40],["表現","条件作文",30],["表現","表現技法",35],["表現","文章構成",30],["表現","要約・記述",30],["表現","理由・根拠記述",35]];
           const studyUrl=(major,minor,count)=>base+'/study.html?'+new URLSearchParams({subject:'国語',from:'configure',classification:'jp-v2',mode:'normal',count:String(count),range:JSON.stringify([major,minor])});
           const scopeUrl=base+'/api/unit-questions.json?'+new URLSearchParams({subject:'国語',grade:'中3',major:'読解',minor:'詩・短歌・俳句'});
           const api=await fetch(scopeUrl,{signal:AbortSignal.timeout(20000)});
@@ -52,13 +53,29 @@ jobs:
             assert(rows.every(q=>q.options.length===4&&new Set(q.options).size===4&&q.options.filter(x=>x===q.answer).length===1),'invalid four-choice payload');
             console.log('PASS live data',minor,n,'new IDs',ids.length);
           }
+          const checkedIds=new Set();
+          for(const [major,minor,n] of allUnitSpecs){
+            const rows=scope(major,minor);
+            assert.equal(rows.length,n,'display mapping unit count '+major+'/'+minor);
+            for(const q of rows){
+              assert(!checkedIds.has(q.id),'display mapping overlap '+q.id);
+              checkedIds.add(q.id);
+              assert(q.options.length===4&&new Set(q.options).size===4&&q.options.filter(x=>x===q.answer).length===1&&q.ex,'invalid four-choice payload '+q.id);
+              assert([1,2,3].includes(q.priority),'missing priority '+q.id);
+            }
+          }
+          assert.equal(checkedIds.size,1325,'display classification exhaustive');
+          console.log('PASS all 36 display unit counts, 1325 unique IDs, choices, answers, explanations, priorities');
           const poetry=scope('読解','詩・短歌・俳句');
           assert.equal(poetry.filter(q=>q.priority===3).length,8);
           assert.deepEqual(new Set(apiData.questions.map(q=>q.id)),new Set(poetry.map(q=>q.id)),'API and learning payload membership');
           const browser=await chromium.launch({headless:true});
           try{
-            for(const [major,minor,n,ids] of specs){
-              const count=minor==='詩・短歌・俳句'?'all':5;
+            const allSeen=new Set();
+            for(const [major,minor,n] of allUnitSpecs){
+              const focus=specs.find(s=>s[0]===major&&s[1]===minor);
+              const ids=focus?.[3]||[];
+              const count=focus?'all':5;
               const total=count==='all'?n:count;
               const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
               try{
@@ -78,8 +95,11 @@ jobs:
                   assert(!seen.has(row.id),'duplicate quiz question');
                   seen.add(row.id);
                   const label=await page.locator('#question-priority').textContent();
-                  if(row.priority===3){assert(label.includes('★★★'));stars++;}
-                  if((i+1)%5===0){assert(stars>0,'missing three-star in block '+i);stars=0;}
+                  assert(label.includes('★'.repeat(row.priority)),'priority label missing');
+                  if(row.priority===3)stars++;
+                  if(focus&&(i+1)%5===0){assert(stars>0,'missing three-star in block '+i);stars=0;}
+                  if(allSeen.has(row.id))throw Error('cross-unit duplicate displayed '+row.id);
+                  allSeen.add(row.id);
                   const choices=page.locator('#choices button');
                   assert.equal(await choices.count(),4);
                   const values=await choices.evaluateAll(bs=>bs.map(b=>b.dataset.value));
@@ -102,10 +122,12 @@ jobs:
                 const result=await page.locator('#result-score').textContent();
                 assert(result.includes('全'+total+'問中 '+correctCount+'問正解'),'result summary mismatch');
                 assert.equal(errors.length,0,'uncaught browser error');
-                if(count==='all')for(const id of ids)assert(seen.has(id),'new poetry ID not actually displayed '+id);
+                if(count==='all'){assert.equal(seen.size,n);for(const id of ids)assert(seen.has(id),'new ID not actually displayed '+id);}
                 console.log('PASS mobile grading, storage, rotation, result',minor,total,'correct',correctCount);
               } finally{await ctx.close();}
             }
+            assert.equal(allSeen.size,340,'185 full focus + 155 sample other units');
+            console.log('PASS all 36 live unit routes, 340 distinct displayed questions, all 25 new IDs');
             const ctx=await browser.newContext({viewport:{width:1280,height:900}});
             try{
               const page=await ctx.newPage();
