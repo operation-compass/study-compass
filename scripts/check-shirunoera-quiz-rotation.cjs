@@ -193,3 +193,19 @@ assert(!checkIdiomPolicy(idiomPool,{mode:"review"}));assert(!checkIdiomPolicy(id
 assert(!checkIdiomPolicy(idiomPool,{params:new URLSearchParams("scope_preview=1")}));
 assert(!checkIdiomPolicy([...idiomPool,fictionPool[0]]));assert(!checkIdiomPolicy(idiomPool.map(q=>({...q,subject:"数学"}))));assert(!checkIdiomPolicy([]));
 console.log("PASS Japanese idiom three-star policy: exact 40-ID fixture, 180 sampled sessions, 8 full blocks and legacy exclusions");
+
+// Argument-reading: exact 35 current feed IDs plus 5 reviewed candidates; absent metadata does not publish rows.
+const argumentFixture=[["SC-JPN-REA-000060",1],["SC-JPN-REA-000061",2],["SC-JPN-REA-000063",1],["SC-JPN-REA-000071",3],["SC-JPN-REA-000073",1],["SC-JPN-GAP4-STD-000003",1],["SC-JPN-REA-000067",3],["SC-JPN-GAP29-000004",3],["SC-JPN-REA-000062",1],["SC-JPN-REA-000068",3],["SC-JPN-GAP47-000028",2],["SC-JPN-GAP47-000029",2],["SC-JPN-GAP47-000030",2],["SC-JPN-GAP47-000031",3],["SC-JPN-GAP47-000032",2],["SC-JPN-GAP47-000033",3],["SC-JPN-GAP47-000034",3],["SC-JPN-GAP47-000035",3],["SC-JPN-GAP47-000036",2],["SC-JPN-GAP47-000037",3],["SC-JPN-GAP47-000038",3],["SC-JPN-REA-000072",1],["SC-JPN-REA-000077",3],["SC-JPN-REA-000008",3],["SC-JPN-REA-000009",3],["SC-JPN-REA-000010",3],["SC-JPN-REA-000075",3],["SC-JPN-GAP-STD-000017",2],["SC-JPN-GAP-STD-000018",2],["SC-JPN-GAP-STD-000019",3],["SC-JPN-GAP-STD-000020",2],["SC-JPN-GAP25-000005",3],["SC-JPN-END-20261206-005",2],["SC-JPN-END-20261206-006",3],["SC-JPN-END-20261206-007",3],["SHR-HS-JPN-20261214-ARG-001",3],["SHR-HS-JPN-20261214-ARG-002",3],["SHR-HS-JPN-20261214-ARG-003",3],["SHR-HS-JPN-20261214-ARG-004",2],["SHR-HS-JPN-20261214-ARG-005",2]];
+const argumentPool=argumentFixture.map(([id,priority])=>{assert.equal(fixedPriority[id],priority,id);return {id,priority,subject:"国語",field_name:"読解",topic_name:"説明文・論説文"};});
+assert.equal(argumentPool.length,40);assert.equal(new Set(argumentPool.map(q=>q.id)).size,40);assert.equal(argumentPool.filter(q=>q.priority===3).length,22);
+const assertArgumentBlocks=(rows,n)=>{assert.equal(rows.length,n);assert.equal(new Set(rows.map(q=>q.id)).size,n);assert(rows.every(q=>argumentPool.includes(q)));for(let i=0;i<n;i+=5)assert(rows.slice(i,i+5).some(q=>q.priority===3),"argument missing three-star block "+i);};
+const argumentHistories=[null,saved(argumentPool.map(q=>[q.id,true])),saved(argumentPool.map(q=>[q.id,false])),saved(argumentPool.filter(q=>q.priority===3).map(q=>[q.id,true])),saved(argumentPool.filter(q=>q.priority!==3).map(q=>[q.id,false]))];
+const argumentBefore=JSON.stringify(argumentPool);
+for(const n of [5,10,20])for(const h of argumentHistories)for(let i=0;i<12;i++)assertArgumentBlocks(balance3(run(argumentPool,n,h,3)),n);
+assertArgumentBlocks(balance3(argumentPool),40);assert.equal(JSON.stringify(argumentPool),argumentBefore);
+const argumentPolicy=worker.match(/const jpnArgumentPolicy=([^;]+);/)[1];
+const checkArgumentPolicy=(pool,opts={})=>vm.runInNewContext(argumentPolicy,{pool,requested:"国語",mode:"normal",params:new URLSearchParams(),count:"10",limit:10,...opts},{timeout:1000});
+assert(checkArgumentPolicy(argumentPool));assert(checkArgumentPolicy(argumentPool,{count:"all",limit:40}));
+assert(checkArgumentPolicy(argumentPool.map(q=>({...q,topic_name:"論理構成",display_major:"読解",display_minor:"説明文・論説文"}))));
+assert(!checkArgumentPolicy(argumentPool,{mode:"review"}));assert(!checkArgumentPolicy(argumentPool,{params:new URLSearchParams("practice_set=JPN-READ-SET-1")}));assert(!checkArgumentPolicy(argumentPool,{params:new URLSearchParams("scope_preview=1")}));assert(!checkArgumentPolicy([...argumentPool,fictionPool[0]]));assert(!checkArgumentPolicy(argumentPool.map(q=>({...q,subject:"数学"}))));assert(!checkArgumentPolicy([]));
+console.log("PASS Japanese argument-reading three-star policy: exact 40-ID fixture, 180 sampled sessions, 8 full blocks and legacy exclusions");
