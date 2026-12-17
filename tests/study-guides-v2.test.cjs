@@ -6,6 +6,27 @@ const ctx=vm.createContext({URLSearchParams,AbortSignal});
 vm.runInContext(script,ctx);
 const data=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const rows=ctx.validate(data);
+ // Optional retired-ID mapping: current data remains unchanged and a synthetic
+ // consolidation verifies redirects without touching live question ranges.
+const pairs=[['JPN-010','JPN-009'],['JPN-025','JPN-019'],['JPN-022','JPN-021'],['JPN-027','JPN-005'],['JPN-028','JPN-005'],['JPN-033','JPN-026'],['JPN-035','JPN-034']];
+const retired=new Set(pairs.map(x=>x[0]));
+const isolated={...data,guides:rows.filter(g=>!retired.has(g.id)),guide_aliases:pairs};
+const isolatedRows=ctx.validate(isolated),aliases=ctx.validateGuideAliases(isolated,isolatedRows);
+assert.equal(ctx.validateGuideAliases(data,rows).size,0);
+for(const [oldId,targetId] of pairs){
+ assert(!isolatedRows.some(g=>g.id===oldId));
+ assert.equal(ctx.resolveGuide(isolatedRows,aliases,[oldId]).id,targetId);
+ assert.equal(ctx.resolveGuide(isolatedRows,aliases,[targetId]).id,targetId);
+}
+for(const ids of [[],['JPN-999'],['__proto__'],['constructor'],['JPN-010','JPN-009'],['JPN-010','JPN-010']])assert.equal(ctx.resolveGuide(isolatedRows,aliases,ids),null);
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[...pairs,pairs[0]]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-009','JPN-005']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','JPN-999']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','JPN-027'],['JPN-027','JPN-005']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','MAT-001']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['__proto__','JPN-009']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:{}},isolatedRows));
+
 assert(rows.length>=22);
 for(const id of ['MAT-001','MAT-002','MAT-003','MAT-004','MAT-005','MAT-006','MAT-007','MAT-008','MAT-009','SCI-001','SCI-002','SCI-003','SCI-004','SCI-005','SCI-006','SCI-007','SCI-008','SCI-009','GEO-001','CIV-001','ENG-001','JPN-001'])assert(rows.some(g=>g.id===id),'missing guide '+id);
 const q=(id,subject,major,minor)=>({id,subject,major,minor});
