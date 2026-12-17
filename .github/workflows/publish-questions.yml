@@ -59,7 +59,8 @@ jobs:
           [[ "$MODE" == 公開する ]] || args+=(--dry-run)
           [[ "$ALLOW_DECREASE" == true ]] && args+=(--allow-decrease)
           status=0
-          node scripts/build-published-questions.mjs "${args[@]}" > /dev/null || status=$?
+          # 結果はログにも出す（実行画面の Summary と同じ内容）。
+          node scripts/build-published-questions.mjs "${args[@]}" || status=$?
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
