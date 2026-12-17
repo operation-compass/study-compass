@@ -18,7 +18,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const context=await browser.newContext({viewport:{width,height:850}});
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   let feedStatus=200,dataStatus=200,feed=catalog,hold=null,catalogRequests=0;
+   let feedStatus=200,dataStatus=200,guideData=source,feed=catalog,hold=null,catalogRequests=0;
    const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v2'));
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());
@@ -27,7 +27,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
     if(u.pathname==='/study.html')return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Mock study route</title>'});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
-    if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
+    if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:guideData});
     if(u.pathname==='/api/question-catalog.json'){catalogRequests++;if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
     return route.fulfill({status:404,body:''});
    });
@@ -151,6 +151,42 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    feedStatus=200;await retry.click();await drillReady();assert.equal(await quiz().count(),5);
    assert.equal(await retry.count(),0);
    await page.goto(origin+'/study-guides.html?id=unknown');await ready();assert.equal(await quiz().count(),0);
+   // Isolated consolidation fixture: retired records removed, canonical content unchanged.
+   // Catalog remains synthetic and uses legacy paths; this is not new-DB acceptance.
+   const pairs=[['JPN-010','JPN-009'],['JPN-025','JPN-019'],['JPN-022','JPN-021'],['JPN-027','JPN-005'],['JPN-028','JPN-005'],['JPN-033','JPN-026'],['JPN-035','JPN-034']];
+   const retired=new Set(pairs.map(x=>x[0]));
+   guideData={...source,guides:rows.filter(g=>!retired.has(g.id)),guide_aliases:pairs};
+   await clearCache();feed=catalog;feedStatus=200;
+   await page.goto(origin+'/study-guides.html');await ready();
+   assert.equal(await page.locator('.guide-unit-list article').count(),rows.length-pairs.length);
+   for(const [oldId,targetId] of pairs){
+    assert.equal(await page.locator('a[href="/study-guides.html?id='+oldId+'"]').count(),0);
+    const target=rows.find(g=>g.id===targetId);assert(target);
+    await page.goto(origin+'/study-guides.html?id='+oldId);await ready();await drillReady();
+    assert.equal(await page.locator('#heading').innerText(),target.path.at(-1));
+    assert.equal(await page.locator('#drill details').count(),5);
+    assert(await fit(),'retired URL overflow '+oldId+' '+width);
+    for(const href of await quiz().evaluateAll(a=>a.map(x=>x.href))){
+     const p=new URL(href).searchParams;
+     assert.equal(p.get('guide_id'),targetId);assert.equal(p.get('range'),JSON.stringify(target.path));
+    }
+    await page.goto(url(target));await ready();await drillReady();
+    assert.equal(await page.locator('#heading').innerText(),target.path.at(-1));
+    assert.equal(await page.locator('#drill details').count(),5);
+    await page.goto(origin+'/study-guides.html');await ready();
+   }
+   for(const query of ['id=JPN-999','id=__proto__','id=constructor','id=JPN-010&id=JPN-009','id=JPN-010&id=JPN-010']){
+    await page.goto(origin+'/study-guides.html?'+query);await ready();
+    assert.equal(await page.locator('#heading').innerText(),'解説準備中');
+    assert.equal(await quiz().count(),0);
+   }
+   for(const invalid of [[...pairs,pairs[0]],[['JPN-010','JPN-999']],[['JPN-009','JPN-005']],[['JPN-010','MAT-001']]]){
+    guideData={...guideData,guide_aliases:invalid};
+    await page.goto(origin+'/study-guides.html?id=JPN-010');await ready();
+    assert.match(await page.locator('#status').innerText(),/取得できません/);
+    assert.equal(await quiz().count(),0);
+   }
+   guideData=source;
    dataStatus=503;await page.goto(origin+'/study-guides.html');await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
    assert.deepEqual(errors,[],'page errors '+width);
    await context.close();console.log('PASS guide browser '+width+'px');
