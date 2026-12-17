@@ -5,6 +5,21 @@ const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB
 // Limit is UTF-16 string code units (not UTF-8 bytes); keep strict parsing and fail-closed behavior.
 const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
 
+// Published snapshot written by the manual "publish questions" workflow (data/published/questions.csv).
+// Students read this file, not the live sheet. Until the first publish run creates it, fall back to the sheet.
+const PUBLISHED_CSV_PATH = "/data/published/questions.csv";
+async function fetchPublicFeed(env, ms) {
+  try {
+    const asset = await env?.ASSETS?.fetch(new Request("https://assets.local" + PUBLISHED_CSV_PATH));
+    if (asset && asset.ok) {
+      const text = await asset.text();
+      const first = text.replace(/^\uFEFF/, "").split(/\r?\n/, 1)[0];
+      if (first === PUBLIC_HEADER || first === PUBLIC_HEADER + ",priority") return new Response(text, {status: 200});
+    }
+  } catch (_) {}
+  return fetch(PUBLIC_URL, { signal: AbortSignal.timeout(ms) });
+}
+
 // Read only the isolated publication tab. Never read MASTER or review sheets.
 function parsePublicRows(csv) {
   const rows = []; let row = [], cell = "", quoted = false, hasEmptyRecord = false;
@@ -212,14 +227,14 @@ function currentStudyQuestions(csv){
   studyValidatedSnapshot={csv,questions};
   return questions;
 }
-async function addPublishedQuestions(html, maxQuestions = Infinity) {
+async function addPublishedQuestions(html, env, maxQuestions = Infinity) {
   const marker = "const SOCIAL = ", from = html.indexOf(marker);
   if (from < 0) return html;
   const begin = from + marker.length, end = html.indexOf(";", begin);
   if (end < 0) return html;
   const existing = JSON.parse(html.slice(begin,end));
   if (!Array.isArray(existing)) return html;
-  const upstream = await fetch(PUBLIC_URL, { signal: AbortSignal.timeout(3500) });
+  const upstream = await fetchPublicFeed(env, 3500);
   if (!upstream.ok) return html;
   const csv = await upstream.text();
   if (csv.length > MAX_PUBLIC_CSV_CHARS) return html;
@@ -3863,7 +3878,7 @@ export default {
         return new Response("学習範囲の指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
       try {
-        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
         const approved=currentStudyQuestions(csv);
@@ -3914,7 +3929,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/api/lesson-counts.json") {
       const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
       try {
-        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
         if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
@@ -3937,7 +3952,7 @@ export default {
     if (request.method === "GET" && ["/api/question-catalog.json","/api/question-catalog.csv"].includes(url.pathname)) {
       const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
       try {
-        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
         if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
@@ -3968,7 +3983,7 @@ export default {
         return reply({error:"Specify one exact subject, grade, major and minor"},400);
       }
       try {
-        const upstream=await fetch(PUBLIC_URL,{signal:AbortSignal.timeout(5000)});
+        const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
         if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
@@ -3984,9 +3999,8 @@ export default {
 
     // Only the separately reviewed WEB QUESTIONS publication sheet is readable here.
     if (request.method === "GET" && url.pathname === "/api/questions.csv") {
-      const urlCsv = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
       try {
-        const upstream = await fetch(urlCsv, { headers: { Accept: "text/csv" } });
+        const upstream = await fetchPublicFeed(env, 5000);
         if (!upstream.ok) throw new Error("csv unavailable");
         const csv = await upstream.text();
         const legacyCsv=legacyPublicCsv(csv);
@@ -4018,7 +4032,7 @@ export default {
       // Roll out one verified public question on the ordinary learning route.
       // The opt-in preview can test all published questions before wider rollout.
       try {
-        html = await addPublishedQuestions(html);
+        html = await addPublishedQuestions(html, env);
       } catch (_) { /* preserve the working legacy questions on malformed public data */ }
       // HTML length changes when approved questions are appended; stale asset headers must not be reused.
       headers.delete("Content-Length");
