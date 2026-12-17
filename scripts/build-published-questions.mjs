@@ -8,7 +8,8 @@
 //        [--allow-decrease] [--report report.md] [--today YYYY-MM-DD]
 //
 // ルール（設計書「問題公開ルート再設計」）:
-// - シートに check1_answer / check2_content 列が無い間は、全行を①②OKとして扱う（既存の公開問題はOK）。
+// - シートに check1_answer / check2_content 列が無い間は、公開中と同じ内容の行だけを継続する。
+//   新しい問題・内容を変えた問題は①②が確認できないため公開しない（チェック待ち）。
 // - 列がある場合は、①②の両方がOKの行だけを公開する。どちらかが「保留」なら非公開にする。
 // - チェックした後に問題の中身が変わったのに checked_at が同じなら「要再チェック」。前回公開した内容を残す。
 // - ③は worker.js と同じ検査関数で1行ずつ確認し、不合格の行だけを見送る（他の行は公開する）。
@@ -139,9 +140,13 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
       if (problem) { keep('③表示チェック不合格：' + reasonJa(problem)); continue; }
       nextLedger.questions[id] = {fingerprint: fp, checked_at: checkedAt, checked_by: 'checked_by' in col ? get(cells, 'checked_by') : ''};
     } else {
+      // チェック列が無い間：①②を確認できないので、公開中と同じ内容の行だけを継続する。
+      if (!prev) { report.waiting++; continue; }
+      const same = BASE_COLUMNS.every((c, i) => (prev[i] ?? '') === rec[c]);
+      if (!same) { keep('チェック列が無いため内容の変更は反映しません（①②のチェック後に公開できます）'); continue; }
       const problem = checkRow(api, outHeader, candidate);
       if (problem) { keep('③表示チェック不合格：' + reasonJa(problem)); continue; }
-      nextLedger.questions[id] = {fingerprint: fp, checked_at: 'legacy', checked_by: ''};
+      nextLedger.questions[id] = ledger.questions[id] ?? {fingerprint: fp, checked_at: 'legacy', checked_by: ''};
     }
     out.push(candidate);
     if (!prev) report.added.push({line, id});
@@ -165,11 +170,11 @@ export function renderReport(r, {dryRun}) {
   const lines = [];
   lines.push(`# 問題公開の結果（${dryRun ? '確認だけ・サイトは変わりません' : '公開'}）`, '');
   if (r.blocked) lines.push(`**止めました：** 公開中の問題が ${r.held.length + r.removed.length} 問減ります（上限 ${r.decreaseLimit} 問）。シートの誤削除がないか確認してください。意図した変更なら「大きく減っても公開する」をオンにして実行し直してください。`, '');
-  lines.push(`- チェックの扱い：${r.checkMode ? 'シートの①②の列を見て判定' : 'チェック列がまだ無いため、全行を①②OKとして扱いました'}`);
+  lines.push(`- チェックの扱い：${r.checkMode ? 'シートの①②の列を見て判定' : 'チェック列がまだ無いため、公開中と同じ内容の問題だけを継続しました（新規・変更はチェック待ち）'}`);
   lines.push(`- 公開中の問題：${r.previousTotal} 問 → ${r.total} 問`);
   lines.push(`- 追加：${r.added.length} 問 ／ 更新：${r.updated.length} 問 ／ 変更なし：${r.unchanged} 問`);
   lines.push(`- 非公開にした（保留）：${r.held.length} 問 ／ シートから消えた：${r.removed.length} 問`);
-  lines.push(`- 前回の内容のまま継続：${r.keptOld.length} 問（要再チェック・③不合格）／ ①②未記入で公開を継続：${r.continued} 問`);
+  lines.push(`- 前回の内容のまま継続：${r.keptOld.length} 問（要再チェック・③不合格・チェック前の変更）／ ①②未記入で公開を継続：${r.continued} 問`);
   lines.push(`- 見送り：${r.skipped.length} 問 ／ チェック待ち（新規）：${r.waiting} 問`, '');
   const table = (title, items, withReason = true) => {
     if (!items.length) return;

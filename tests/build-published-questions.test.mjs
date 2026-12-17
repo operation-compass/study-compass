@@ -11,32 +11,47 @@ const H = BASE_COLUMNS;
 const q = (id, over = {}) => ({question_id: id, version: 'v1', subject: '社会', grade: '中3', unit_major: '公民', unit_minor: '政治', question_type: '4択', question_text: id + 'の問題文', choice_a: 'ア', choice_b: 'イ', choice_c: 'ウ', choice_d: 'エ', correct_answer: 'ア', explanation: '解説', source_url: 'https://example.org', ...over});
 const sheet = (recs, extra = []) => toCsv([...H, ...extra], recs.map(r => [...H, ...extra].map(c => r[c] ?? '')));
 const ids = csv => parseCsv(csv).slice(1).map(r => r[0]);
+// 公開中の問題（前回の公開ファイル）を直接作る
+const live = recs => toCsv(H, recs.map(r => H.map(c => r[c] ?? '')));
+const CHK = ['check1_answer', 'check2_content'];
+const ok = r => ({...r, check1_answer: 'OK', check2_content: 'OK'});
 
-test('チェック列が無い間は全行を公開し、worker.jsの形式で出力する', async () => {
-  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('A2')])});
+test('チェック列が無い間は、公開中と同じ内容の問題だけを継続し、新規・変更は公開しない', async () => {
+  const r = await buildPublished({previousCsv: live([q('A1'), q('A2'), q('A3')]), sheetCsv: sheet([q('A1'), q('A2', {explanation: 'チェック前に書き換えた解説'}), q('NEW')])});
+  assert.equal(r.report.checkMode, false);
   assert.deepEqual(ids(r.csv), ['A1', 'A2']);
   assert.deepEqual(parseCsv(r.csv)[0], H);
-  assert.equal(r.report.checkMode, false);
-  assert.equal(r.report.added.length, 2);
+  assert.equal(parseCsv(r.csv)[2][13], '解説');
+  assert.equal(r.report.unchanged, 1);
+  assert.equal(r.report.added.length, 0);
+  assert.equal(r.report.updated.length, 0);
+  assert.match(r.report.keptOld[0].reason, /チェック列が無いため/);
+  assert.equal(r.report.waiting, 1);
+  assert.deepEqual(r.report.removed.map(x => x.id), ['A3']);
+});
+
+test('チェック列が無く公開ファイルもまだ無いときは、何も公開しない', async () => {
+  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('A2')])});
+  assert.deepEqual(ids(r.csv), []);
+  assert.equal(r.report.waiting, 2);
 });
 
 test('③不合格の行だけ見送り、ほかは公開する', async () => {
-  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('BAD', {correct_answer: 'オ'}), q('A3', {choice_b: 'ア'}), q('A4')])});
+  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('BAD', {correct_answer: 'オ'}), q('A3', {choice_b: 'ア'}), q('A4')].map(ok), CHK)});
   assert.deepEqual(ids(r.csv), ['A1', 'A4']);
   assert.deepEqual(r.report.skipped.map(x => x.id), ['BAD', 'A3']);
   assert.match(r.report.skipped[0].reason, /③表示チェック不合格/);
 });
 
 test('同じIDが2回あれば2回目を見送る', async () => {
-  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('A1', {question_text: '別'})])});
+  const r = await buildPublished({sheetCsv: sheet([q('A1'), q('A1', {question_text: '別'})].map(ok), CHK)});
   assert.deepEqual(ids(r.csv), ['A1']);
   assert.equal(r.report.skipped[0].reason, '同じ問題IDがシートに2回以上あります');
 });
 
 test('①②が両方OKの行だけ公開し、保留は非公開、未記入の既存問題は継続する', async () => {
-  const first = await buildPublished({sheetCsv: sheet([q('OLD1'), q('OLD2')])});
   const extra = ['check1_answer', 'check2_content', 'checked_by', 'checked_at'];
-  const r = await buildPublished({previousCsv: first.csv, ledger: first.ledger, sheetCsv: sheet([
+  const r = await buildPublished({previousCsv: live([q('OLD1'), q('OLD2')]), sheetCsv: sheet([
     q('OLD1'),
     q('OLD2', {check1_answer: '保留'}),
     q('NEW1', {check1_answer: 'OK', check2_content: 'OK', checked_by: 'オウル', checked_at: '2026-12-16'}),
@@ -63,8 +78,7 @@ test('チェック後に中身が変わったら前回の内容を残し、check
 });
 
 test('公開中の問題を不合格の内容に書き換えたら、前回の内容のまま残す', async () => {
-  const a = await buildPublished({sheetCsv: sheet([q('Y1')])});
-  const b = await buildPublished({previousCsv: a.csv, ledger: a.ledger, sheetCsv: sheet([q('Y1', {source_url: ''})])});
+  const b = await buildPublished({previousCsv: live([q('Y1')]), sheetCsv: sheet([ok(q('Y1', {source_url: ''}))], CHK)});
   assert.deepEqual(ids(b.csv), ['Y1']);
   assert.equal(parseCsv(b.csv)[1][14], 'https://example.org');
   assert.equal(b.report.keptOld.length, 1);
@@ -72,14 +86,14 @@ test('公開中の問題を不合格の内容に書き換えたら、前回の�
 
 test('公開中の問題が大きく減るときは止め、許可すれば進む', async () => {
   const many = Array.from({length: 30}, (_, i) => q('M' + i));
-  const a = await buildPublished({sheetCsv: sheet(many)});
+  const a = live(many);
   const shrunk = sheet(many.slice(0, 5));
-  assert.equal((await buildPublished({previousCsv: a.csv, ledger: a.ledger, sheetCsv: shrunk})).report.blocked, true);
-  assert.equal((await buildPublished({previousCsv: a.csv, ledger: a.ledger, sheetCsv: shrunk, allowDecrease: true})).report.blocked, false);
+  assert.equal((await buildPublished({previousCsv: a, sheetCsv: shrunk})).report.blocked, true);
+  assert.equal((await buildPublished({previousCsv: a, sheetCsv: shrunk, allowDecrease: true})).report.blocked, false);
 });
 
 test('シートに右側の列が増えても公開ファイルは worker.js の形式のまま', async () => {
-  const r = await buildPublished({sheetCsv: sheet([q('Z1', {priority: '3', exam: '高校受験', set_id: 'S'})], ['priority', 'exam', 'set_id'])});
+  const r = await buildPublished({sheetCsv: sheet([ok(q('Z1', {priority: '3', exam: '高校受験', set_id: 'S'}))], ['priority', 'exam', 'set_id', ...CHK])});
   assert.deepEqual(parseCsv(r.csv)[0], [...H, 'priority']);
   assert.equal(parseCsv(r.csv)[1][15], '3');
 });
@@ -91,7 +105,7 @@ test('必要な列が足りないシートはエラーにする', async () => {
 test('コマンド：確認だけではファイルを書かず、公開ではファイルとチェック台帳を書く', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'publish-'));
   const sheetPath = path.join(dir, 'sheet.csv');
-  fs.writeFileSync(sheetPath, sheet([q('C1')]));
+  fs.writeFileSync(sheetPath, sheet([ok(q('C1'))], CHK));
   const script = new URL('../scripts/build-published-questions.mjs', import.meta.url).pathname;
   execFileSync('node', [script, '--sheet', sheetPath, '--out', dir, '--dry-run']);
   assert.equal(fs.existsSync(path.join(dir, 'questions.csv')), false);
@@ -103,7 +117,7 @@ test('コマンド：確認だけではファイルを書かず、公開では�
 test('worker.js は公開ファイルがあればシートではなくそれを読む', async () => {
   const src = fs.readFileSync(new URL('../worker.js', import.meta.url), 'utf8');
   const {default: worker} = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
-  const published = (await buildPublished({sheetCsv: sheet([q('FILE1')])})).csv;
+  const published = (await buildPublished({sheetCsv: sheet([ok(q('FILE1'))], CHK)})).csv;
   const env = {ASSETS: {fetch: async req => new URL(req.url).pathname === '/data/published/questions.csv' ? new Response(published) : new Response('asset')}};
   const prior = globalThis.fetch; let sheetHits = 0;
   globalThis.fetch = async () => { sheetHits++; return new Response('should not be used', {status: 500}); };
