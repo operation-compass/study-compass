@@ -1,7 +1,7 @@
 name: 問題を公開する
 
 # 公開ボタン。GitHub の Actions 画面（スマホの GitHub アプリでも可）から手動で実行する。
-# シートを読み、①②のチェックと③の自動検査に合格した問題だけを
+# 新DB（隔離・非公開）を読み、①②のチェックと③の自動検査に合格した問題だけを
 # data/published/questions.csv に書き出して main に入れ、サイトに反映する。
 # 自動では実行しない（schedule や push のきっかけは持たない）。
 on:
@@ -14,6 +14,13 @@ on:
           - 確認だけ（サイトは変わりません）
           - 公開する
         default: 確認だけ（サイトは変わりません）
+      source:
+        description: '読み込み先'
+        type: choice
+        options:
+          - 新DB
+          - 旧配信シート（元に戻すときだけ）
+        default: 新DB
       allow_decrease:
         description: '公開中の問題が大きく減っても公開する（シートの誤削除でないことを確認したときだけ）'
         type: boolean
@@ -32,19 +39,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: 公開は main からだけ
+        if: inputs.mode == '公開する' && github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::「公開する」は main からだけ実行できます（ほかのブランチでは「確認だけ」を使ってください）'
+          exit 1
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: シートを読み込む
         shell: bash
+        env:
+          SOURCE: ${{ inputs.source }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.NEW_DB_SERVICE_ACCOUNT }}
         run: |
           set -euo pipefail
-          url='https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822'
-          curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$url" -o "$RUNNER_TEMP/sheet.csv"
+          if [[ "$SOURCE" == 新DB ]]; then
+            node scripts/fetch-new-db.mjs --out "$RUNNER_TEMP/sheet.csv"
+          else
+            # 旧配信シート（2026-12-18 の新DB切替前の読み込み先）。元に戻すときだけ使う。
+            url='https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822'
+            curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$url" -o "$RUNNER_TEMP/sheet.csv"
+          fi
           echo "読み込んだ行数: $(wc -l < "$RUNNER_TEMP/sheet.csv")"
 
       - name: ①②の判定と③の自動検査
@@ -55,7 +75,7 @@ jobs:
           ALLOW_DECREASE: ${{ inputs.allow_decrease }}
         run: |
           set -euo pipefail
-          args=(--sheet "$RUNNER_TEMP/sheet.csv" --report "$RUNNER_TEMP/report.md")
+          args=(--sheet "$RUNNER_TEMP/sheet.csv" --report "$RUNNER_TEMP/report.md" --carryover data/published/carryover.json)
           [[ "$MODE" == 公開する ]] || args+=(--dry-run)
           [[ "$ALLOW_DECREASE" == true ]] && args+=(--allow-decrease)
           status=0

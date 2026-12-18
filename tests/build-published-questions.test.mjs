@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {buildPublished, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
+import {combineTabs, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB} from '../scripts/fetch-new-db.mjs';
 
 const H = BASE_COLUMNS;
 const q = (id, over = {}) => ({question_id: id, version: 'v1', subject: '社会', grade: '中3', unit_major: '公民', unit_minor: '政治', question_type: '4択', question_text: id + 'の問題文', choice_a: 'ア', choice_b: 'イ', choice_c: 'ウ', choice_d: 'エ', correct_answer: 'ア', explanation: '解説', source_url: 'https://example.org', ...over});
@@ -127,4 +128,73 @@ test('worker.js は公開ファイルがあればシートではなくそれを�
     assert.deepEqual(ids(await res.text()), ['FILE1']);
     assert.equal(sheetHits, 0);
   } finally { globalThis.fetch = prior; }
+});
+
+// ---- 新DB（row_mode 付き）と継続リスト ----
+
+const subjectTab = (name, recs) => ({name, values: [[...H, 'status', 'publish_flag', 'notes'], ...recs.map(r => [...H.map(c => r[c] ?? ''), r.status ?? 'PUBLIC', r.publish_flag ?? 'TRUE', 'メモ'])]});
+const DRAFT_COLS = [...H, 'formal_unit_id', 'check1_answer', 'check2_content', 'checked_by', 'checked_at', 'status', 'priority'];
+const draftTab = recs => ({name: DRAFT_TAB, values: [DRAFT_COLS, ...recs.map(r => DRAFT_COLS.map(c => r[c] ?? ''))]});
+const okDraft = (id, over = {}) => q(id, {check1_answer: 'OK', check2_content: 'OK', checked_by: 'オウル', checked_at: '2026-12-18', status: '①②OK', ...over});
+
+test('新DB：教科タブは公開中と同じ内容なら継続、取り下げ行は非公開、空き行は読み飛ばす', async () => {
+  const csv = combineTabs([
+    subjectTab(SUBJECT_TABS[4], [q('A1'), q('A2', {status: 'HOLD'}), q('A3', {publish_flag: 'FALSE'}), q('A4', {explanation: '新DBで書き換え'}), {question_id: ''}]),
+    draftTab([]),
+  ]);
+  assert.deepEqual(parseCsv(csv)[0], OUT_HEADER);
+  const r = await buildPublished({previousCsv: live([q('A1'), q('A2'), q('A3'), q('A4')]), sheetCsv: csv});
+  assert.deepEqual(ids(r.csv), ['A1', 'A4']);
+  assert.equal(parseCsv(r.csv)[2][13], '解説'); // 書き換えは①②が無いので反映しない
+  assert.deepEqual(r.report.held.map(x => x.id), ['A2', 'A3']);
+  assert.match(r.report.keptOld[0].reason, /チェック列が無いため/);
+  assert.equal(r.report.skipped.length, 0);
+  assert.deepEqual(parseCsv(r.csv)[0], H); // 公開ファイルの列は15列のまま
+});
+
+test('新DB：下書きは status「①②OK」・①②OK・checked_at がそろったときだけ公開する（status保留＋チェックOKは公開しない）', async () => {
+  const csv = combineTabs([subjectTab(SUBJECT_TABS[0], [q('OLD')]), draftTab([
+    okDraft('D1'),
+    okDraft('D2', {status: '保留'}),
+    okDraft('D3', {status: '下書き'}),
+    okDraft('D4', {checked_at: ''}),
+    okDraft('D5', {check2_content: '保留', status: '保留'}),
+    q('D6', {status: '下書き'}),
+    okDraft('D7', {correct_answer: 'オ'}),
+  ])]);
+  const r = await buildPublished({previousCsv: live([q('OLD')]), sheetCsv: csv});
+  assert.deepEqual(ids(r.csv), ['OLD', 'D1']);
+  assert.deepEqual(r.report.added.map(x => x.id), ['D1']);
+  assert.equal(r.report.waiting, 3); // D3, D4, D6
+  assert.deepEqual(r.report.skipped.map(x => x.id), ['D7']);
+  assert.equal(r.ledger.questions.D1.checked_by, 'オウル');
+});
+
+test('新DB：公開済みの下書きを保留にすると非公開、内容を変えたら checked_at 更新まで前回の内容', async () => {
+  const first = await buildPublished({sheetCsv: combineTabs([draftTab([okDraft('D1'), okDraft('D2')])])});
+  assert.deepEqual(ids(first.csv), ['D1', 'D2']);
+  const next = await buildPublished({previousCsv: first.csv, ledger: first.ledger, sheetCsv: combineTabs([draftTab([okDraft('D1', {status: '保留'}), okDraft('D2', {explanation: '書き換え'})])])});
+  assert.deepEqual(next.report.held.map(x => x.id), ['D1']);
+  assert.deepEqual(ids(next.csv), ['D2']);
+  assert.equal(parseCsv(next.csv)[1][13], '解説');
+});
+
+test('継続リストの問題はシートに無くても公開を続け、リスト外で消えた問題は数に入る', async () => {
+  const prev = live([q('A1'), q('C1'), q('C2'), q('GONE')]);
+  const r = await buildPublished({previousCsv: prev, sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[1], [q('A1')])]), carryover: ['C1', 'C2']});
+  assert.deepEqual(ids(r.csv), ['A1', 'C1', 'C2']);
+  assert.deepEqual(r.report.carried.map(x => x.id), ['C1', 'C2']);
+  assert.deepEqual(r.report.removed.map(x => x.id), ['GONE']);
+});
+
+test('新DB：必要な列が無いタブは止める', () => {
+  assert.throws(() => combineTabs([{name: SUBJECT_TABS[0], values: [[...H]]}]), /status, publish_flag/);
+  assert.throws(() => combineTabs([{name: DRAFT_TAB, values: [[...H, 'check1_answer']]}]), /check2_content/);
+});
+
+test('継続リスト（data/published/carryover.json）は公開中の問題だけを指している', () => {
+  const doc = JSON.parse(fs.readFileSync(new URL('../data/published/carryover.json', import.meta.url), 'utf8'));
+  const pub = new Set(ids(fs.readFileSync(new URL('../data/published/questions.csv', import.meta.url), 'utf8')));
+  assert.ok(doc.ids.length > 0);
+  for (const id of doc.ids) assert.ok(pub.has(id), id);
 });
