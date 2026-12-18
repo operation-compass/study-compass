@@ -47,7 +47,7 @@ async function main(){
   if(report.no_change){receipt.no_change=true;save();return;}
   const expected=Object.fromEntries(files.map(f=>[f,fs.readFileSync(path.join(out,f),'utf8')]));
   for(const f of files)fs.writeFileSync(path.join(root,f),expected[f]);
-  for(const script of ['check-question-release.cjs','check-history.cjs'])cp.execFileSync(process.execPath,[path.join(root,'scripts',script)],{cwd:root,stdio:'inherit'});
+  for(const script of ['check-question-release.cjs','check-history.cjs','check-beta.cjs'])cp.execFileSync(process.execPath,[path.join(root,'scripts',script)],{cwd:root,stdio:'inherit'});
   const changedPaths=git(['diff','--name-only'],root).split('\n').filter(Boolean).sort();assert.deepEqual(changedPaths,files.slice().sort(),'Unexpected live-tree change');
   // Fail closed: only a separately reviewed change on main may activate publication.
   const config=JSON.parse(fs.readFileSync(path.join(root,'data/publishing/auto-publication.json'),'utf8'));

@@ -73,6 +73,7 @@ jobs:
           cp "$RUNNER_TEMP/study-release/legacy-study.html" legacy-study.html
           node scripts/check-question-release.cjs
           node scripts/check-history.cjs
+          node scripts/check-beta.cjs
           # The proposal must touch only the two HTML snapshots.
           git diff --exit-code -- worker.js home-v2.html study-v2.css
       - name: Create limited review branch and draft PR

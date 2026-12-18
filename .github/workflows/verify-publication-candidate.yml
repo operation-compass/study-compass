@@ -61,3 +61,4 @@ jobs:
           node scripts/verify-publication-candidate.cjs ../audit-source ../candidate
           node scripts/check-question-release.cjs
           node scripts/check-history.cjs
+          node scripts/check-beta.cjs
