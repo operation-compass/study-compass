@@ -3909,8 +3909,8 @@ export default {
 
     // Review candidates are private to the release process, never public assets.
     // Block direct access to the old unreviewed embedded question bank.
-    // β学習ページは2026-12-18に終了（編集長判断）。古いリンクは高校受験ホームへ案内する。
-    if (["/beta.html","/practice-beta.html","/written-practice.html","/generated-practice.html"].includes(url.pathname)) return Response.redirect(new URL("/high-school", url.origin).toString(), 301);
+    // β学習ページと単元別の確認状況ページは2026-12-18に終了（編集長判断）。古いリンクは高校受験ホームへ案内する。
+    if (["/beta.html","/practice-beta.html","/written-practice.html","/generated-practice.html","/unit-review.html"].includes(url.pathname)) return Response.redirect(new URL("/high-school", url.origin).toString(), 301);
     if (url.pathname === "/legacy-study.html") return new Response("Not found", {status:404,headers:{"Cache-Control":"no-store"}});
     if (request.method === "GET" && url.pathname === "/study.html") {
       let previewScope;
