@@ -233,6 +233,17 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 .select-cross-title{font:600 16px/1.5 var(--mincho)}
 .select-cross-go{font-size:18px}
 @media(hover:hover){.select-cross:hover{background:var(--kami)}.select-cross:hover .select-cross-title{text-decoration:underline;text-underline-offset:5px}}
+
+/* スマホでは教科を1列のリストにする（3＋2の段組みをやめる・2026-12-18 編集長判断） */
+@media(max-width:520px){
+.subjects{grid-template-columns:1fr!important;gap:8px!important}
+.subject,.subject:nth-child(n){grid-column:auto!important;min-height:64px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto 16px;grid-template-areas:"name count arrow" "detail count arrow";align-items:center;column-gap:12px;row-gap:2px;text-align:left;padding:12px 14px 12px 16px!important;border-top:1px solid var(--kei)!important;border-left:4px solid var(--accent)!important}
+.subject strong{grid-area:name;font-size:19px!important;line-height:1.2}
+.subject .subject-detail{grid-area:detail;font-size:12px!important;padding:0!important}
+.subject .subject-count{grid-area:count;font-size:13px!important;padding:0!important;white-space:nowrap}
+.subject .arrow{grid-area:arrow;position:static!important;font-size:15px}
+@media(hover:hover){.subject:hover{border-top-color:var(--kei)!important}}
+}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><div class="header-sub">高校受験 一問一答</div></div></header>
 <main><div class="wrap"><section class="home" id="home">
@@ -253,11 +264,11 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   <div class="home-head"><h2 class="subject-heading">一問一答</h2><p>学びたい教科を選択</p></div>
   <div class="catalog-line"><p id="catalog-status" role="status" data-state="loading">最新の公開問題を確認しています…</p><button id="catalog-retry" type="button" hidden>再取得</button><a id="catalog-fallback" href="/study.html?mode=qa" hidden>一問一答を直接開く →</a></div>
   <div class="subjects" aria-label="まずは一問一答から始める">
-    <button class="subject" data-subject="国語" disabled><strong>国語</strong><span class="subject-detail">漢字・語彙・読解</span><span class="subject-count">—</span><span class="arrow" aria-hidden="true">↗</span></button>
-    <button class="subject" data-subject="数学" disabled><strong>数学</strong><span class="subject-detail">計算・関数・図形</span><span class="subject-count">—</span><span class="arrow" aria-hidden="true">↗</span></button>
-    <button class="subject" data-subject="英語" disabled><strong>英語</strong><span class="subject-detail">英文法</span><span class="subject-count">—</span><span class="arrow" aria-hidden="true">↗</span></button>
-    <button class="subject" data-subject="理科" disabled><strong>理科</strong><span class="subject-detail">物理・化学・生物・地学</span><span class="subject-count">—</span><span class="arrow" aria-hidden="true">↗</span></button>
-    <button class="subject" data-subject="社会" disabled><strong>社会</strong><span class="subject-detail">歴史・地理・公民</span><span class="subject-count">—</span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="国語" disabled><strong>国語</strong><span class="subject-detail">漢字・語彙・読解</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="数学" disabled><strong>数学</strong><span class="subject-detail">計算・関数・図形</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="英語" disabled><strong>英語</strong><span class="subject-detail">英文法</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="理科" disabled><strong>理科</strong><span class="subject-detail">物理・化学・生物・地学</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="社会" disabled><strong>社会</strong><span class="subject-detail">歴史・地理・公民</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
   </div>
   
   <section class="history" aria-labelledby="history-title">
@@ -546,7 +557,7 @@ function countFor(){return eligibleQuestions().filter(q=>chosen.has(selectionKey
 function refreshCount(){
   const eligible=eligibleQuestions(),count=eligible.filter(q=>chosen.has(selectionKey(questionPath(q)))).length;
   const totals=new Map();for(const q of eligible){const p=questionPath(q);for(let i=1;i<=p.length;i++){const k=selectionKey(p.slice(0,i));totals.set(k,(totals.get(k)||0)+1)}}
-  const history=modeData("wrong"),progressData=unitProgress([...catalogById.values()].filter(q=>q.subject===subject),history);
+  const history=modeData("wrong"),progressData=unitProgress([...catalogById.values()].filter(q=>q.subject===subject&&!(subject==="数学"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate)),history);
   for(const {input,keys,count:nodeCount,node,progress} of rangeControls){
     const n=keys.filter(k=>chosen.has(k)).length;input.checked=n===keys.length;input.indeterminate=n>0&&n<keys.length;const key=selectionKey(node.path);nodeCount.textContent=(totals.get(key)||0)+"問";
     const p=progressData.get(key);progress.replaceChildren();
@@ -560,7 +571,7 @@ function refreshCount(){
   for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
   if(chosen.size>0)japaneseRangeNeedsReview=false;
   byId("mode-note").textContent=japaneseRangeNeedsReview?subject+"の単元分類が更新されました。学習範囲を選び直してください。":modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
-  byId("available").textContent=catalogState==="ready"?"選択中："+count+"問 ／ 公開済み："+totalFor(taxonomy,subject)+"問":"公開問題数を確認できません。";
+  byId("available").textContent=catalogState==="ready"?"選択中："+count+"問":"";
   for(const btn of document.querySelectorAll("[data-n]")){const n=btn.dataset.n;btn.disabled=catalogState!=="ready"||count===0||(n!=="all"&&Number(n)>count);btn.title=btn.disabled?"選択できる問題数を超えています":""}
   const current=document.querySelector('[data-n="'+amount+'"]');
   if(count>0&&(!current||current.disabled))amount=count>=10?"10":count>=5?"5":"all";
@@ -572,10 +583,9 @@ function refreshCount(){
 function updateCatalogUI(){
   const status=byId("catalog-status"),retry=byId("catalog-retry"),fallback=byId("catalog-fallback");
   status.dataset.state=catalogState;
-  const total=subjects.reduce((n,s)=>n+totalFor(taxonomy,s),0);
-  status.textContent=catalogState==="ready"?"公開済みの5教科："+total+"問":catalogState==="loading"?"最新の公開問題を確認しています…":"公開問題数を取得できませんでした。学習記録は保持されています。";
+    status.textContent=catalogState==="loading"?"最新の問題を確認しています…":"";
   retry.hidden=catalogState!=="error";fallback.hidden=catalogState!=="error";
-  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?n+"問":"準備中"):"—"});
+  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;const solvable=n-[...catalogById.values()].filter(q=>q.subject===btn.dataset.subject&&q.math_legacy_duplicate).length;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?solvable+"問":"準備中"):""});
 }
 // Reuse the same opt-in panel behavior without altering legacy taxonomy or saved ranges.
 function updateFocusSet({blockId,linksId,course,priorityKey,total,classification,path,label}){
@@ -613,8 +623,8 @@ function updateConfiguredSubject(){
   tree=[];chosen=new Set();rangeControls=[];
   byId("range-tree").replaceChildren();
   byId("mode-note").textContent="公開問題を確認してから出題条件を選べます。";
-  byId("available").textContent=catalogState==="loading"?"最新の公開問題を読み込んでいます…":"公開問題数を取得できませんでした。再取得してください。";
-  byId("sticky-count").textContent="公開問題数：未確認";
+  byId("available").textContent=catalogState==="loading"?"最新の公開問題を読み込んでいます…":"問題を読み込めませんでした。もう一度お試しください。";
+  byId("sticky-count").textContent="";
   for(const btn of document.querySelectorAll("[data-n]")){btn.disabled=true;btn.setAttribute("aria-pressed","false")}
   byId("start").disabled=true;
   byId("start").textContent=catalogState==="loading"?"公開問題を確認中…":"公開問題を再取得してください";
