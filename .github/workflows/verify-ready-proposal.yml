@@ -67,7 +67,6 @@ jobs:
             fi
             node scripts/check-question-release.cjs
             node scripts/check-history.cjs
-            node scripts/check-beta.cjs
             echo "No fully attested READY question; baseline checks passed. No proposal, push or deploy."
             exit 0
           fi
@@ -76,7 +75,6 @@ jobs:
           cp "$RUNNER_TEMP/study-pr-dry-run/legacy-study.html" legacy-study.html
           node scripts/check-question-release.cjs
           node scripts/check-history.cjs
-          node scripts/check-beta.cjs
           git diff --name-only -- index.html legacy-study.html
           git diff --exit-code -- worker.js home-v2.html study-v2.css
           node -e 'const r=require(process.env.RUNNER_TEMP+"/study-pr-dry-run/release-report.json"); if(r.files.length!==2||r.files.some(f=>f.edited.length+f.added.length>5))process.exit(1);console.log(JSON.stringify(r.files));'

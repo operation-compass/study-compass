@@ -31,7 +31,6 @@ jobs:
           node tests/live-catalog-home.test.cjs
           node scripts/check-question-release.cjs
           node scripts/check-history.cjs
-          node scripts/check-beta.cjs
           node scripts/check-home-safety.cjs
           node scripts/check-shirunoera-quiz-rotation.cjs
           node scripts/check-approval-contract.cjs

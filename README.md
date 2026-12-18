@@ -23,12 +23,6 @@
 教材は確認中です。4択の結果だけで、数学の途中式・記述力・入試得点そのものを判定したとは表示しません。
 
 
-## β学習メニュー
-公開サイト: https://study-compass.occompass-info.workers.dev/
+## β学習メニュー（終了）
+2026-12-18 編集長判断で終了しました。旧URL（beta.html・practice-beta.html・written-practice.html・generated-practice.html）は高校受験ホーム（/high-school）へ転送します。
 
-- β入口: https://study-compass.occompass-info.workers.dev/beta.html
-- β学習ハブ: https://study-compass.occompass-info.workers.dev/practice-beta.html
-- 記述式トレーニング: https://study-compass.occompass-info.workers.dev/written-practice.html
-- 生成資料トレーニング: https://study-compass.occompass-info.workers.dev/generated-practice.html
-
-現在は本体 index.html を変更せず、独立ページでβ検証しています。
