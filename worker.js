@@ -3448,7 +3448,7 @@ function filterPreviewStudy(approved,scope){
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 function approvedOnlyHtml(questions) {
   const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><style>
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #b78563;outline-offset:3px}
@@ -3524,7 +3524,45 @@ body{--muted:#52434c;--ink:#30232b;--wine:#622b45;color-scheme:light}
 #next,.results-actions .primary,.quiz-head{background:#622b45;color:#fff}
 .quiz-head small{color:#fff}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #164b70;outline-offset:2px}
-</style></head><body><header class="site-header"><div class="header-inner"><div class="brand">SHIRUNOERA</div><a href="/high-school" class="home-link">高校受験へ戻る ↗</a></div></header><div class="hero-strip"><small>高校受験</small><h1>一問一答で、知識を確かに。</h1></div>
+
+/* ===== SHIRUNOERA brand 2026-12 (round 2: study page) — 墨・紙・灰・罫。この層が最終値。 ===== */
+:root{--sumi:#141414;--kami:#F5F2EB;--hai:#6B6760;--kei:#D9D4CB;--white:#FFFDF8;--edge:#9C978E;--mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP","BIZ UDPMincho",serif;--latin:"Inter","Helvetica Neue",Arial,sans-serif;--wine:var(--sumi);--ink:var(--sumi);--muted:var(--hai);--line:var(--kei);--paper:var(--white);--accent:var(--hai);--serif:var(--mincho)}
+body{--wine:var(--sumi);--ink:var(--sumi);--muted:#57534C;background:var(--kami);color:var(--sumi)}
+a{color:var(--sumi)}
+.site-header{background:var(--kami);border-top:0;border-bottom:1px solid var(--kei)}
+.brand{line-height:0}.brand img{display:block;width:clamp(150px,22vw,200px);height:auto}
+.home-link{color:var(--sumi)}
+.hero-strip{background:var(--kami);color:var(--sumi);border-bottom:1px solid var(--kei)}
+.hero-strip small{color:var(--hai)}.hero-strip h1{font-family:var(--mincho)}
+.tag{color:var(--hai)}
+.card,.results-card,.video-card,#quiz,#selector{background:var(--white);border-color:var(--kei);box-shadow:none}
+#selector h2,.results-card h2{font-family:var(--mincho);color:var(--sumi)}
+#selector button,#mark-question,.quiz-nav button{background:var(--white);color:var(--sumi);border-color:var(--edge)}
+#selector button:hover{background:var(--kami)}
+#selector button[aria-pressed="true"],#mark-question[aria-pressed=true]{background:var(--sumi);color:var(--kami);border-color:var(--sumi)}
+#mark-question:disabled{background:#E7E3DB;color:#57534C}
+.quiz-head{background:var(--sumi);color:var(--kami)}.quiz-head small{color:#C9C4BA;font-family:var(--latin)}
+.quiz-question-label,#question-priority{color:var(--sumi)}
+#progress{color:#57534C}
+#question{color:var(--sumi);border-left-color:var(--sumi)}
+#choices button{background:var(--white);color:var(--sumi);border-color:var(--edge)}
+#choices button:hover:not(:disabled){background:var(--kami);border-color:var(--sumi)}
+#choices button.ok{background:#E3EFE6;color:#173E27;border-color:#2A6A4F}
+#choices button.bad{background:#F7E3DF;color:#7E2A1C;border-color:#B5412F}
+#answer{background:var(--kami);color:var(--sumi);border-color:var(--edge)}
+#answer strong{color:var(--sumi)}
+#next,.results-actions .primary,.results-actions .primary:hover{background:var(--sumi);color:var(--kami);border-color:var(--sumi)}
+.results-actions button,.results-actions a{background:var(--white);color:var(--sumi);border-color:var(--sumi)}
+.results-eyebrow{color:var(--hai)}
+.result-score{color:var(--sumi);font-family:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;font-style:normal}
+.result-score.jpn-total{font-family:inherit}
+.video-card h3{color:var(--sumi)}.video-placeholder{background:var(--kami);color:var(--hai)}
+.answer-figure figcaption{color:var(--hai)}.answer-figure img{border-color:var(--kei)}
+.social-range label{border-color:var(--kei)}
+footer{background:var(--sumi);color:var(--kami);font-family:var(--latin);letter-spacing:.12em;margin-top:24px}
+#skip-question{background:var(--white);color:var(--sumi);border-color:var(--edge)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1F3F73;outline-offset:2px}
+</style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="SHIRUNOERA 総合ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="200" height="21"></a><a href="/high-school" class="home-link">高校受験へ戻る ↗</a></div></header><div class="hero-strip"><small>高校受験</small><h1>一問一答で、知識を確かに。</h1></div>
   <main><div class="tag">監査済み・公開承認済みの問題のみ表示</div>
   <section id="selector" class="card"><h2>教科を選ぶ</h2><p id="mode-empty" class="muted" role="status" hidden></p><div id="subjects"></div><div id="units" hidden><h3 id="unit-title">単元を選ぶ</h3><div id="unit-buttons"></div></div><p id="empty" class="muted" hidden>現在、公開できる問題はありません。監査完了後に追加されます。</p></section>
   <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small>学習モード</small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a id="return-guide" hidden>この単元の解説に戻る</a><a class="primary" href="/high-school">学習記録へ戻る ↗</a></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
