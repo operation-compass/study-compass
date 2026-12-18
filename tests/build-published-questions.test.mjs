@@ -198,3 +198,12 @@ test('継続リスト（data/published/carryover.json）は公開中の問題だ
   assert.ok(doc.ids.length > 0);
   for (const id of doc.ids) assert.ok(pub.has(id), id);
 });
+
+test('シートの並び順が変わっても、公開中の問題は前回の順番のまま、新しい問題は末尾に足す', async () => {
+  const prev = live([q('A1'), q('A2'), q('A3')]);
+  const csv = combineTabs([subjectTab(SUBJECT_TABS[0], [q('A3'), q('A1')]), subjectTab(SUBJECT_TABS[1], [q('A2')]), draftTab([okDraft('N2'), okDraft('N1')])]);
+  const r = await buildPublished({previousCsv: prev, sheetCsv: csv, carryover: []});
+  assert.deepEqual(ids(r.csv), ['A1', 'A2', 'A3', 'N2', 'N1']);
+  const carried = await buildPublished({previousCsv: prev, sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[0], [q('A3'), q('A1')])]), carryover: ['A2']});
+  assert.deepEqual(ids(carried.csv), ['A1', 'A2', 'A3']);
+});
