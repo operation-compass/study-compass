@@ -279,7 +279,7 @@ jobs:
           cmp lessons.html /tmp/shirunoera-lessons/live.html
           cmp assets/editorial/lessons.json /tmp/shirunoera-lessons/live.json
           python3 - "$BROWSER" "$BASE" <<'PY'
-          import json, pathlib, subprocess, sys, urllib.parse
+          import json, pathlib, subprocess, sys, time, urllib.parse
           from html.parser import HTMLParser
           browser, base = sys.argv[1:]
           out = pathlib.Path('/tmp/shirunoera-lessons')
@@ -331,12 +331,18 @@ jobs:
               args = [browser, '--headless', '--no-sandbox', '--disable-gpu',
                       '--hide-scrollbars', '--virtual-time-budget=15000',
                       '--window-size='+size]
-              result = subprocess.run(args + ['--dump-dom', url], capture_output=True, timeout=60, check=True)
-              html = result.stdout.decode('utf-8', errors='replace')
+              # 問題データの読み込みが確認側で間に合わないことがあるため、読み込み途中・取得失敗の表示だけは最大3回まで読み直す。
+              transient = ('解説データを取得できません','解説と公開問題を確認しています。','公開問題数を確認中です。','公開問題数：確認中','公開問題数：確認できません','公開問題数を確認できません')
+              for attempt in range(1, 4):
+                  result = subprocess.run(args + ['--dump-dom', url], capture_output=True, timeout=60, check=True)
+                  html = result.stdout.decode('utf-8', errors='replace')
+                  page = Page()
+                  page.feed(html)
+                  visible = ' '.join(page.text)
+                  if attempt == 3 or not any(t in visible for t in transient): break
+                  print('RETRY', name, 'attempt', attempt, 'data still loading or unavailable')
+                  time.sleep(3)
               (out / (name+'.html')).write_text(html, encoding='utf-8')
-              page = Page()
-              page.feed(html)
-              visible = ' '.join(page.text)
               assert '解説データを取得できません' not in visible, name + ': lesson data unavailable'
               assert '解説と公開問題を確認しています。' not in visible, name + ': loading did not finish'
               assert '公開問題数を確認中です。' not in visible and '公開問題数：確認中' not in visible, name + ': question count still pending'
