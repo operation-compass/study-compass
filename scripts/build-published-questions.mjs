@@ -14,6 +14,7 @@
 // - チェックした後に問題の中身が変わったのに checked_at が同じなら「要再チェック」。前回公開した内容を残す。
 // - ③は worker.js と同じ検査関数で1行ずつ確認し、不合格の行だけを見送る（他の行は公開する）。
 // - 公開中の問題が大きく減るときは止める（--allow-decrease で解除）。
+// - 公開中の問題の掲載順は前回のまま。新しい問題は末尾に足す。
 // - row_mode 列がある場合（新DBを読むとき。scripts/fetch-new-db.mjs が付ける）は行ごとに判定する。
 //   legacy＝移行済みの問題（公開中と同じ内容なら継続）、hold＝新DBで取り下げた問題（非公開）、
 //   check＝下書きタブの問題（①②とstatusで判定）。
@@ -175,6 +176,12 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
       if (ledger.questions[id]) nextLedger.questions[id] = ledger.questions[id];
     } else report.removed.push({id, reason: 'シートから行がなくなりました'});
   }
+
+  // 掲載順を守る：公開中の問題は前回の順番のまま、新しい問題はシートの順で末尾に足す。
+  // （シートの並び順が変わっても、生徒に出る問題の順番は変えない）
+  const prevIndex = new Map([...previous.keys()].map((id, i) => [id, i]));
+  const order = row => prevIndex.has(row[0]) ? prevIndex.get(row[0]) : Infinity;
+  out.sort((x, y) => order(x) - order(y));
 
   // 最終確認：出来上がったファイル全体を worker.js がそのまま読めること。
   const csv = toCsv(outHeader, out);
