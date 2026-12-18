@@ -258,9 +258,11 @@ jobs:
                   if self.capture:self.status+=data
           p=Dashboard();p.feed(html)
           assert len(p.subjects)==5 and len({s for s,_ in p.subjects})==5
-          assert re.search(r'公開済みの5教科：[0-9]+問',p.status),p.status
+          # 合計行は2026-12-18に削除（編集長判断）。各教科カードの問題数で確認する。
+          counts=re.findall(r'<span class="subject-count">([0-9]+)問</span>',html)
+          assert len(counts)==5 and all(int(n)>0 for n in counts),counts
           assert '2026年11月23日時点' not in html
-          print('Rendered dashboard:',p.status)
+          print('Rendered dashboard subject counts:',counts)
           PY
 
       - name: Verify editorial lesson pages after deployment
