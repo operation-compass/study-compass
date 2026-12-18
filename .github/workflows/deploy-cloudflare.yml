@@ -345,13 +345,22 @@ jobs:
                   assert page.chapters == len({r['display_chapter'] for r in rows}), name
                   assert len([a for a in page.links if a.startswith('/lessons.html?')]) == len(rows), name
               else:
-                  assert {'basics','editorial','video','drill'} <= page.ids, name
+                  # 基礎知識と演習は必須。記事と動画は公開データがあるときだけ表示する（未公開のものは出さない）。
+                  assert {'basics','drill'} <= page.ids, name
+                  import re
+                  want_article = bool(row and row.get('web_enabled') and row.get('article_published') and re.fullmatch(r'https://note\.com/shirunoera/n/n[a-z0-9]+', row.get('note_url') or ''))
+                  want_video = bool(row and row.get('web_enabled') and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}', row.get('video_url') or ''))
+                  assert ('editorial' in page.ids) == want_article, name + ': article section should be ' + ('shown' if want_article else 'hidden')
+                  assert ('video' in page.ids) == want_video, name + ': video section should be ' + ('shown' if want_video else 'hidden')
                   assert '公開問題数を確認できません' not in visible, name + ': question catalog unavailable'
                   for a in page.links:
                       if a.startswith('/study.html?'):
                           q = urllib.parse.parse_qs(urllib.parse.urlsplit(a).query)
                           assert q.get('subject') == ['社会'] and len(q.get('range',[])) == 1, name
-              if row and row.get('cover_web_url'):
+              if row and not name.startswith('index') and 'editorial' not in page.ids:
+                  # 未公開の記事は表紙もnoteリンクも出さない。
+                  assert not page.covers and (not row.get('note_url') or row['note_url'] not in page.links), name + ': unpublished article exposed'
+              if row and row.get('cover_web_url') and 'editorial' in page.ids:
                   expected = base + row['cover_web_url']
                   assert any(a.get('src') == expected and a.get('alt') == row['cover_alt'] and a.get('loading') == 'lazy' for a in page.covers), name + ': optimized cover not rendered'
                   assert row['note_url'] in page.links, name + ': note link missing'
