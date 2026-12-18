@@ -38,7 +38,13 @@ function select(){const W=1000,H=460;let s=`<rect width="${W}" height="${H}" fil
   s+=g;x+=w+(lean?78:3);});
  s+=lab('SHIRUNOERA SELECT',HAI,W-60,430,'end',12,5);
  return [W,H,`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`];}
-const jobs={hero:hero(),'high-school':tile('H','HIGH SCHOOL',true,true),university:tile('U','UNIVERSITY',false),'school-test':tile('T','SCHOOL TEST',false),certification:tile('C','CERTIFICATION',false),select:select()};
+// 高校受験ホームのスマホ用（16:7）
+function tileWide(){const W=1120,H=490;let s=`<rect width="${W}" height="${H}" fill="${SUMI}"/><rect x="28" y="28" width="${W-56}" height="${H-56}" fill="none" stroke="#3A3835"/>`;
+ s+=`<text x="${W/2}" y="330" fill="${KAMI}" font-family="Bod" font-size="250" text-anchor="middle">H</text>`;
+ SUB.forEach((c,i)=>{s+=`<rect x="${W/2-110+i*44}" y="74" width="36" height="5" fill="${c}"/>`;});
+ s+=`<line x1="430" y1="372" x2="690" y2="372" stroke="#3A3835"/>`+lab('HIGH SCHOOL','#A9A398',W/2,410,'middle',15,6);
+ return [W,H,`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`];}
+const jobs={'high-school-wide':tileWide(),hero:hero(),'high-school':tile('H','HIGH SCHOOL',true,true),university:tile('U','UNIVERSITY',false),'school-test':tile('T','SCHOOL TEST',false),certification:tile('C','CERTIFICATION',false),select:select()};
 (async()=>{const b=await chromium.launch();
 for(const [name,[W,H,svg]] of Object.entries(jobs)){const p=await b.newPage({viewport:{width:W,height:H}});
  await p.setContent(`<html><head><style>${css}</style></head><body style="--w:${W}px;--h:${H}px">${svg}</body></html>`);await p.evaluate(()=>document.fonts.ready);
