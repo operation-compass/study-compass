@@ -64,7 +64,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1,'guide touch area '+width);
   const styles=await guide.evaluate(e=>({shadow:getComputedStyle(e).boxShadow,bg:getComputedStyle(e.parentElement).backgroundColor,color:getComputedStyle(e.querySelector('h2')).color,overflow:e.scrollWidth>e.clientWidth+1}));
   assert.equal(styles.shadow,'none');
-  assert.equal(styles.color,'rgb(98, 43, 69)');
+  assert.equal(styles.color,'rgb(20, 20, 20)');
   assert(!styles.overflow,'guide overflows '+width);
   await guide.focus();
   assert(await guide.evaluate(e=>document.activeElement===e));
