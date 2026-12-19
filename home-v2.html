@@ -244,6 +244,13 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 .subject .arrow{grid-area:arrow;position:static!important;font-size:15px}
 @media(hover:hover){.subject:hover{border-top-color:var(--kei)!important}}
 }
+
+/* 読みやすさ・押しやすさ（2026-12-19）：意味のある説明文は12px以上、押す場所は高さ44px以上 */
+.history-stat small{font-size:12px!important}
+.header-sub{font-size:11px!important}
+#study-guide-scope,.record-legend,#analytics-note,.traffic-notice{font-size:12px!important}
+#untouched-subjects a{display:inline-flex;align-items:center;min-height:44px}
+#home>a.back{display:inline-flex;align-items:center;min-height:44px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><div class="header-sub">高校受験 一問一答</div></div></header>
 <main><div class="wrap"><section class="home" id="home">
