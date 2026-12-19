@@ -4,6 +4,8 @@
 // - 行は行番号ではなくキー列（question_id など）で探す。書く前に「今の値」が expect と一致するか確かめ、
 //   1つでも違えば何も書かずに止まる。
 // - 公開承認・権利・監査チェックの列は書き換えない（編集長の判断事項）。
+// - 問題文など中身を含む変更は、非公開のシート（private_payload）に置き、リポジトリには番号と指紋（sha256）だけを書く。
+//   その変更の値はログに出さない。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 
@@ -20,6 +22,7 @@ export function validateChangeFile(cf) {
   if (!cf.description) err.push('description がありません');
   if (!cf.approved_by) err.push('approved_by（誰の承認か）がありません');
   if (!Array.isArray(cf.changes) || cf.changes.length === 0) err.push('changes が空です');
+  if (cf.private_payload && (!/^[A-Za-z0-9_-]{20,}$/.test(cf.private_payload.sheet_id || '') || !/^[0-9a-f]{64}$/.test(cf.private_payload.sha256 || ''))) err.push('private_payload には sheet_id と sha256（64桁）が必要です');
   for (const [i, c] of (cf.changes || []).entries()) {
     const at = `changes[${i}]`;
     if (!ALLOWED_TABS.includes(c.tab)) err.push(`${at}: タブ「${c.tab}」は対象外`);
@@ -32,7 +35,9 @@ export function validateChangeFile(cf) {
     if (c.type === 'append_row' && (!c.values || typeof c.values !== 'object')) err.push(`${at}: values がありません`);
     if (c.type === 'append_row' && c.snapshot) for (const k of ['tab', 'key_column', 'key', 'into']) if (!c.snapshot[k]) err.push(`${at}: snapshot.${k} がありません`);
     const cols = c.type === 'append_row' ? Object.keys(c.values || {}) : [c.column];
-    for (const col of cols) if (PROTECTED_COLUMNS.includes(col) && !(c.type === 'append_row' && ['FALSE', ''].includes(norm(c.values[col]).toUpperCase()))) err.push(`${at}: 列「${col}」は書き換え禁止（編集長の判断事項）`);
+    // 新しい行は「未承認・未確認」の初期値でだけ追加できる（権利は PENDING）
+    const initialOk = col => c.type === 'append_row' && (['FALSE', ''].includes(norm(c.values[col]).toUpperCase()) || (col === 'rights_status' && norm(c.values[col]) === 'PENDING'));
+    for (const col of cols) if (PROTECTED_COLUMNS.includes(col) && !initialOk(col)) err.push(`${at}: 列「${col}」は書き換え禁止（編集長の判断事項）`);
   }
   return err;
 }
@@ -57,6 +62,7 @@ export function plan(cf, tabs) {
     if (hit.length === 0 && alias) hit = rows.map((r, i) => [r, i]).filter(([r]) => norm(r[ki]) === alias);
     return {hit};
   };
+  const hide = (c, v) => c._private ? '（非公開）' : v;
   for (const c of cf.changes.filter(c => c.type === 'set')) {
     const h = headers[c.tab];
     const ci = h.indexOf(c.column), f = find(c.tab, c.key_column, c.key);
@@ -65,16 +71,17 @@ export function plan(cf, tabs) {
     const hit = f.hit;
     if (hit.length !== 1) { errors.push(`${c.tab}: ${c.key_column}=${c.key} の行が ${hit.length} 件（1件であるべき）`); continue; }
     const [row, i] = hit[0], cur = norm(row[ci]);
-    if (cur === norm(c.value)) { same.push(`${c.tab} ${c.key} ${c.column}: 既に ${norm(c.value)}`); continue; }
-    if (cur !== norm(c.expect)) { errors.push(`${c.tab} ${c.key} ${c.column}: 今の値「${cur}」が expect「${norm(c.expect)}」と違う`); continue; }
-    sets.push({tab: c.tab, key: c.key, column: c.column, from: cur, value: c.value, range: `'${c.tab}'!${colLetter(ci)}${i + 2}`});
+    if (cur === norm(c.value)) { same.push(`${c.tab} ${c.key} ${c.column}: 既に ${hide(c, norm(c.value))}`); continue; }
+    if (cur !== norm(c.expect)) { errors.push(`${c.tab} ${c.key} ${c.column}: 今の値「${hide(c, cur)}」が expect「${hide(c, norm(c.expect))}」と違う`); continue; }
+    sets.push({tab: c.tab, key: c.key, column: c.column, from: hide(c, cur), value: c.value, shown: hide(c, c.value), range: `'${c.tab}'!${colLetter(ci)}${i + 2}`});
   }
   for (const c of cf.changes.filter(c => c.type === 'append_row')) {
     const h = headers[c.tab], rows = tabs[c.tab].slice(1);
     for (const k of Object.keys(c.values)) if (!h.includes(k)) errors.push(`${c.tab}: 追記先に列 ${k} がない`);
-    const idCol = h[0], idVal = norm(c.values[idCol]);
-    if (!idVal) { errors.push(`${c.tab}: 追記行の先頭列 ${idCol} が空`); continue; }
-    if (rows.some(r => norm(r[0]) === idVal)) { same.push(`${c.tab}: ${idVal} は既に記録済み`); continue; }
+    // 重複の確認に使う列（既定は先頭列。単元表のように先頭列が共通の表では key_column を指定する）
+    const idCol = c.key_column || h[0], idIdx = h.indexOf(idCol), idVal = norm(c.values[idCol]);
+    if (idIdx < 0 || !idVal) { errors.push(`${c.tab}: 追記行の確認用の列 ${idCol} が空かない`); continue; }
+    if (rows.some(r => norm(r[idIdx]) === idVal)) { same.push(`${c.tab}: ${idVal} は既に記録済み`); continue; }
     const values = {...c.values};
     if (c.snapshot) {
       // 版を上げる前の行を、そのまま記録に残す（中身はシートの中だけに書き、ログには出さない）
@@ -95,7 +102,7 @@ export function report(cf, p, mode) {
     `列の追加 ${p.adds.length} / 値の変更 ${p.sets.length} / 記録の追記 ${p.appends.length} / 変更不要 ${p.same.length} / エラー ${p.errors.length}`, ''];
   if (p.errors.length) L.push('### エラー（何も書き込みません）', ...p.errors.map(e => '- ' + e), '');
   if (p.adds.length) L.push('### 列の追加', ...p.adds.map(a => `- ${a.tab}: ${a.column}`), '');
-  if (p.sets.length) L.push('### 値の変更', ...p.sets.map(s => `- ${s.tab} ${s.key} ${s.column}: 「${s.from}」→「${s.value}」`), '');
+  if (p.sets.length) L.push('### 値の変更', ...p.sets.map(s => `- ${s.tab} ${s.key} ${s.column}: 「${s.from}」→「${s.shown}」`), '');
   if (p.appends.length) L.push('### 記録の追記', ...p.appends.map(a => `- ${a.tab}: ${a.id}`), '');
   return L.join('\n');
 }
@@ -132,6 +139,20 @@ async function main() {
   const sa = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '{}');
   if (!sa.client_email) throw Error('サービスアカウントの鍵がありません');
   const tk = await token(sa);
+  if (cf.private_payload) {
+    // 非公開シートのA列（1行に1つの変更をJSONで）を読み、指紋が一致するときだけ使う
+    const {sheet_id, sha256} = cf.private_payload;
+    const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheet_id}/values/A:A?valueRenderOption=UNFORMATTED_VALUE`, {headers: {authorization: `Bearer ${tk}`}});
+    if (!r.ok) throw Error(`非公開の本文シートを読めません（${r.status}）。サービスアカウントに「閲覧者」で共有してください`);
+    const lines = ((await r.json()).values || []).map(v => String(v[0] ?? '')).filter(Boolean);
+    const got = crypto.createHash('sha256').update(lines.join('\n'), 'utf8').digest('hex');
+    if (got !== sha256) throw Error('非公開の本文が、監査した内容と一致しません（指紋が違う）。書き込みを止めました');
+    const extra = lines.map(l => ({...JSON.parse(l), _private: true}));
+    const bad2 = validateChangeFile({...cf, changes: extra});
+    if (bad2.length) throw Error('非公開の本文の形式エラー:\n' + bad2.join('\n'));
+    cf.changes = [...extra, ...cf.changes];
+    console.log(`非公開の本文：${extra.length}件（指紋一致）`);
+  }
   const tabs = await readTabs(tk);
   const p = plan(cf, tabs);
   const out = s => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + '\n'); };
