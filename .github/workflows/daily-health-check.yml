@@ -1,0 +1,28 @@
+name: 毎日の本番点検（読み取りのみ）
+# 本番サイトが開けるか、問題数が公開ファイルと一致しているかを毎日確認する。
+# 読み取りだけで、サイトの変更・問題の公開・データの書き込みは一切しない。
+# 失敗するとワークフローが赤くなり、GitHub の通知で気づける。
+on:
+  schedule:
+    - cron: '23 22 * * *'   # 毎日 7:23（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-health-check
+  cancel-in-progress: true
+jobs:
+  check:
+    if: github.repository == 'operation-compass/study-compass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 本番を点検する
+        run: node scripts/daily-health-check.mjs
