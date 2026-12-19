@@ -50,3 +50,29 @@ test('公開承認・権利・監査チェックの列は書き換え禁止、�
   assert.ok(validateChangeFile(base([{type: 'add_column', tab: 'LAB_RECOVERY_TEST', column: 'x'}])).some(e => e.includes('対象外')));
   assert.ok(validateChangeFile({...base([]), operation_id: 'bad'}).length >= 2);
 });
+
+test('キー列そのものを書き換える（仮ID→正式ID）：書き込み後の照合・再実行でも行を見失わない', () => {
+  const t = tabs(); t.QUESTION_MASTER[0].push('test_question_id');
+  const cf = base([
+    {type: 'set', tab: 'QUESTION_MASTER', key_column: 'question_id', key: 'TEST-UNI-101-00000005', column: 'test_question_id', expect: '', value: 'TEST-UNI-101-00000005'},
+    {type: 'set', tab: 'QUESTION_MASTER', key_column: 'question_id', key: 'TEST-UNI-101-00000005', column: 'question_id', expect: 'TEST-UNI-101-00000005', value: 'UNI-101-00000005'},
+  ]);
+  const p = plan(cf, t);
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(p.sets.map(s => s.range), ["'QUESTION_MASTER'!E3", "'QUESTION_MASTER'!A3"]);
+  t.QUESTION_MASTER[2][4] = 'TEST-UNI-101-00000005'; t.QUESTION_MASTER[2][0] = 'UNI-101-00000005';
+  const after = plan(cf, t);
+  assert.deepEqual(after.errors, []); assert.equal(after.sets.length, 0); assert.equal(after.same.length, 2);
+});
+
+test('版を上げる前の行を記録に保全する（書く前の値・版の確認つき）', () => {
+  const t = tabs();
+  const snap = v => ({type: 'append_row', tab: 'OPERATION_LOG', values: {operation_id: 'OP-5-REV04', question_id: 'TEST-UNI-101-00000005', publish_approved: 'FALSE'},
+    snapshot: {tab: 'QUESTION_MASTER', key_column: 'question_id', key: 'TEST-UNI-101-00000005', into: 'note', prefix: '旧版=', require_version: v}});
+  const p = plan(base([snap('3')]), t);
+  assert.deepEqual(p.errors, []);
+  assert.equal(p.appends[0].row[3], '旧版=["TEST-UNI-101-00000005",3,"TEST-UNI-JH-A08","PENDING"]');
+  assert.equal(plan(base([snap('2')]), t).errors.length, 1);
+  t.OPERATION_LOG.push(['OP-5-REV04', 'TEST-UNI-101-00000005', false, 'x']);
+  assert.equal(plan(base([snap('2')]), t).same.length, 1);
+});

@@ -30,6 +30,7 @@ export function validateChangeFile(cf) {
       if (!('expect' in c) || !('value' in c)) err.push(`${at}: expect と value の両方が必要です`);
     }
     if (c.type === 'append_row' && (!c.values || typeof c.values !== 'object')) err.push(`${at}: values がありません`);
+    if (c.type === 'append_row' && c.snapshot) for (const k of ['tab', 'key_column', 'key', 'into']) if (!c.snapshot[k]) err.push(`${at}: snapshot.${k} がありません`);
     const cols = c.type === 'append_row' ? Object.keys(c.values || {}) : [c.column];
     for (const col of cols) if (PROTECTED_COLUMNS.includes(col) && !(c.type === 'append_row' && ['FALSE', ''].includes(norm(c.values[col]).toUpperCase()))) err.push(`${at}: 列「${col}」は書き換え禁止（編集長の判断事項）`);
   }
@@ -46,12 +47,22 @@ export function plan(cf, tabs) {
     adds.push({tab: c.tab, column: c.column, index: h.length});
     h.push(c.column);
   }
+  // キー列そのものを書き換える変更（例：仮IDから正式IDへ）。書き込み後の照合や再実行では、新しい値で行を探す
+  const renamed = new Map(cf.changes.filter(c => c.type === 'set' && c.column === c.key_column).map(c => [`${c.tab}\u0000${c.key_column}\u0000${norm(c.key)}`, norm(c.value)]));
+  const find = (tab, keyCol, key) => {
+    const h = headers[tab], rows = tabs[tab].slice(1), ki = h.indexOf(keyCol);
+    if (ki < 0) return {missing: true};
+    let hit = rows.map((r, i) => [r, i]).filter(([r]) => norm(r[ki]) === norm(key));
+    const alias = renamed.get(`${tab}\u0000${keyCol}\u0000${norm(key)}`);
+    if (hit.length === 0 && alias) hit = rows.map((r, i) => [r, i]).filter(([r]) => norm(r[ki]) === alias);
+    return {hit};
+  };
   for (const c of cf.changes.filter(c => c.type === 'set')) {
-    const h = headers[c.tab], rows = tabs[c.tab].slice(1);
-    const ki = h.indexOf(c.key_column), ci = h.indexOf(c.column);
-    if (ki < 0) { errors.push(`${c.tab}: キー列 ${c.key_column} がない`); continue; }
+    const h = headers[c.tab];
+    const ci = h.indexOf(c.column), f = find(c.tab, c.key_column, c.key);
+    if (f.missing) { errors.push(`${c.tab}: キー列 ${c.key_column} がない`); continue; }
     if (ci < 0) { errors.push(`${c.tab}: 列 ${c.column} がない`); continue; }
-    const hit = rows.map((r, i) => [r, i]).filter(([r]) => norm(r[ki]) === norm(c.key));
+    const hit = f.hit;
     if (hit.length !== 1) { errors.push(`${c.tab}: ${c.key_column}=${c.key} の行が ${hit.length} 件（1件であるべき）`); continue; }
     const [row, i] = hit[0], cur = norm(row[ci]);
     if (cur === norm(c.value)) { same.push(`${c.tab} ${c.key} ${c.column}: 既に ${norm(c.value)}`); continue; }
@@ -64,7 +75,17 @@ export function plan(cf, tabs) {
     const idCol = h[0], idVal = norm(c.values[idCol]);
     if (!idVal) { errors.push(`${c.tab}: 追記行の先頭列 ${idCol} が空`); continue; }
     if (rows.some(r => norm(r[0]) === idVal)) { same.push(`${c.tab}: ${idVal} は既に記録済み`); continue; }
-    appends.push({tab: c.tab, id: idVal, row: h.map(k => k in c.values ? c.values[k] : '')});
+    const values = {...c.values};
+    if (c.snapshot) {
+      // 版を上げる前の行を、そのまま記録に残す（中身はシートの中だけに書き、ログには出さない）
+      const sn = c.snapshot, f = find(sn.tab, sn.key_column, sn.key);
+      if (f.missing || f.hit.length !== 1) { errors.push(`${c.tab}: 保全する行 ${sn.tab} ${sn.key_column}=${sn.key} が ${f.missing ? 0 : f.hit.length} 件（1件であるべき）`); continue; }
+      if (!h.includes(sn.into)) { errors.push(`${c.tab}: 保全先の列 ${sn.into} がない`); continue; }
+      const sh = headers[sn.tab], row = f.hit[0][0];
+      if (sn.require_version !== undefined && norm(row[sh.indexOf('version')]) !== norm(sn.require_version)) { errors.push(`${c.tab}: 保全する行の version が ${norm(row[sh.indexOf('version')])}（${norm(sn.require_version)} であるべき）`); continue; }
+      values[sn.into] = (sn.prefix || '') + JSON.stringify(sh.map((_, j) => row[j] === undefined || row[j] === null ? '' : row[j]));
+    }
+    appends.push({tab: c.tab, id: idVal, row: h.map(k => k in values ? values[k] : '')});
   }
   return {errors, adds, sets, appends, same};
 }
