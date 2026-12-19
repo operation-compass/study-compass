@@ -1,0 +1,244 @@
+{
+ "operation_id": "UNIDB-20261219-BATCH01",
+ "description": "第1便10問（UNI-101-00000051〜60）と知識10件を登録し、Q20の問題文からヒント漏れの語を外してv3にする。本文は非公開シートから読む",
+ "approved_by": "編集長（2026-12-19 本文を非公開シートに置く登録方式を承認・登録はフォックスに委任）",
+ "private_payload": {
+  "sheet_id": "1gWkAuHhp5CRpFvfNk8_43EZ2ernmQjDspc6qgFGoZR0",
+  "sha256": "ece68d67ec450eaaadc25569334c4e31d3a38015d1184ba729bdddb14e195303"
+ },
+ "changes": [
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000051",
+    "question_id": "UNI-101-00000051",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 52,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000052",
+    "question_id": "UNI-101-00000052",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 53,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000053",
+    "question_id": "UNI-101-00000053",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 54,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000054",
+    "question_id": "UNI-101-00000054",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 55,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000055",
+    "question_id": "UNI-101-00000055",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 56,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000056",
+    "question_id": "UNI-101-00000056",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 57,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000057",
+    "question_id": "UNI-101-00000057",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 58,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000058",
+    "question_id": "UNI-101-00000058",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 59,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000059",
+    "question_id": "UNI-101-00000059",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 60,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000060",
+    "question_id": "UNI-101-00000060",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 61,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第1便（オウル作問・フォックス全問監査で内容合格）。権利PENDING・範囲CORE暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000020-REV03",
+    "question_id": "UNI-101-00000020",
+    "version": 3,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 61,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false
+   },
+   "snapshot": {
+    "tab": "QUESTION_MASTER",
+    "key_column": "question_id",
+    "key": "UNI-101-00000020",
+    "into": "note",
+    "require_version": "2",
+    "prefix": "Q60（白河上皇の院政開始）へのヒント漏れを防ぐため、問題文から「白河」を外した（オウル同意）。選択肢・正答・解説は変更なし。旧v2全列="
+   }
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "UNI-101-00000020",
+   "column": "version",
+   "expect": "2",
+   "value": 3
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "備考",
+   "expect": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番51",
+   "value": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番61"
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/19 第1便10問の登録",
+    "内容": "UNI-101-00000051〜60（A08 3／A09 3／A10 3／B01 1）、知識10件を単元表に追加、Q20をv3へ",
+    "状態": "REVIEW_REQUIRED",
+    "備考": "オウル作問・フォックス全問監査で内容合格。権利PENDING（言い回し照合は52・54・58のみ）・公開FALSE・範囲CORE暫定。本文は非公開シート経由で登録"
+   }
+  }
+ ]
+}

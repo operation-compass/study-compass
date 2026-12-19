@@ -76,3 +76,22 @@ test('版を上げる前の行を記録に保全する（書く前の値・版�
   t.OPERATION_LOG.push(['OP-5-REV04', 'TEST-UNI-101-00000005', false, 'x']);
   assert.equal(plan(base([snap('2')]), t).same.length, 1);
 });
+
+test('非公開の変更は、ログ用の表示で値を伏せる', () => {
+  const c = {type: 'set', tab: 'QUESTION_MASTER', key_column: 'question_id', key: 'TEST-UNI-101-00000005', column: 'unit_id', expect: 'TEST-UNI-JH-A08', value: 'ひみつ', _private: true};
+  const p = plan(base([c]), tabs());
+  assert.equal(p.sets[0].value, 'ひみつ'); assert.equal(p.sets[0].shown, '（非公開）'); assert.equal(p.sets[0].from, '（非公開）');
+  const bad = plan(base([{...c, expect: 'ちがう'}]), tabs());
+  assert.ok(!bad.errors[0].includes('ちがう') && !bad.errors[0].includes('TEST-UNI-JH-A08'));
+  assert.ok(validateChangeFile({...base([c]), private_payload: {sheet_id: 'x', sha256: 'y'}}).length > 0);
+});
+
+test('新しい行は権利 PENDING で追加でき、それ以外の権利の値は拒む。重複確認の列を指定できる', () => {
+  const row = r => ({type: 'append_row', tab: 'QUESTION_MASTER', values: {question_id: 'UNI-101-00000051', rights_status: r}});
+  assert.deepEqual(validateChangeFile(base([row('PENDING')])), []);
+  assert.equal(validateChangeFile(base([row('CLEARED')])).length, 1);
+  const t = tabs(); t.UNIT_MASTER.push(['TEST-UNI', 'TEST-UNI-JH-A08']);
+  const p = plan(base([{type: 'append_row', tab: 'UNIT_MASTER', key_column: 'unit_id', values: {course_id: 'TEST-UNI', unit_id: 'TEST-UNI-JH-A10'}},
+    {type: 'append_row', tab: 'UNIT_MASTER', values: {course_id: 'TEST-UNI', unit_id: 'TEST-UNI-JH-A09'}}]), t);
+  assert.equal(p.appends.length, 1); assert.equal(p.same.length, 1);
+});
