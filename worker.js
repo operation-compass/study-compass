@@ -3544,7 +3544,8 @@ a{color:var(--sumi)}
 .quiz-head{background:var(--sumi);color:var(--kami)}.quiz-head small{color:#C9C4BA;font-family:var(--latin)}
 .quiz-question-label,#question-priority{color:var(--sumi)}
 #progress{color:#57534C}
-#question{color:var(--sumi);border-left-color:var(--sumi)}
+#question{color:var(--sumi);border-left-color:var(--sumi)}#question.has-passage{font-weight:400;font-size:inherit;border-left:0;padding-left:0}#question .q-passage{background:var(--white,#FFFDF8);border:1px solid var(--kei,#D9D4CB);padding:14px 16px 16px;margin:0}#question .q-body{margin:6px 0 0;font-weight:400;font-size:clamp(16px,1.9vw,18px);line-height:1.95;white-space:pre-line;color:var(--sumi,#141414)}#question .q-ask{margin:18px 0 0;padding-left:14px;border-left:3px solid var(--sumi,#141414);font-weight:650;font-size:clamp(18px,2.3vw,22px);line-height:1.7}#question .q-label{display:block;font:600 11px/1.4 "Inter",system-ui,sans-serif;letter-spacing:.12em;color:var(--hai,#6B6760)}#question .q-ask .q-label{margin-bottom:4px}
+
 #choices button{background:var(--white);color:var(--sumi);border-color:var(--edge)}
 #choices button:hover:not(:disabled){background:var(--kami);border-color:var(--sumi)}
 #choices button.ok{background:#E3EFE6;color:#173E27;border-color:#2A6A4F}
@@ -3750,7 +3751,21 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   el("review-skipped").onclick=()=>{const ids=new Set(sessionSkipped);begin(selected.filter(q=>ids.has(q.id)))};
   el("retry-all").onclick=()=>begin(sessionBase,sessionPreserveOrder,sessionBasicBlocks);
   function renderProgress(){el("progress").textContent=(current+1)+" / "+selected.length+" 問　・　正解 "+score+" 問";}
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();el("question").textContent=q.q;el("question").style.whiteSpace=q.english_data_scope===true?"pre-wrap":"";const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
+  // 国語の長文（【設問】で本文と設問が分かれている問題）は、本文を通常の太さ、設問だけを強調して表示する（2026-12-19）。
+  function renderQuestionText(box,q){
+    const text=String(q.q||""),i=text.lastIndexOf("【設問】");
+    box.classList.remove("has-passage");box.style.whiteSpace=q.english_data_scope===true?"pre-wrap":"";
+    if(q.subject!=="国語"||i<=0||!text.slice(i+4).trim()){box.textContent=text;return}
+    let body=text.slice(0,i).trim(),label="本文";const m=body.match(/^【([^】]{1,12})】/);if(m){label=m[1];body=body.slice(m[0].length).trim()}
+    const passage=document.createElement("div");passage.className="q-passage";
+    const tag=document.createElement("span");tag.className="q-label";tag.textContent=label;
+    const p=document.createElement("p");p.className="q-body";p.textContent=body;passage.append(tag,p);
+    const ask=document.createElement("p");ask.className="q-ask";
+    const tag2=document.createElement("span");tag2.className="q-label";tag2.textContent="設問";
+    ask.append(tag2,document.createTextNode(text.slice(i+4).trim()));
+    box.classList.add("has-passage");box.replaceChildren(passage,ask);
+  }
+  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();renderQuestionText(el("question"),q);const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     q.options.forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct){score++;if(q.subject==="国語")renderProgress()}sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
