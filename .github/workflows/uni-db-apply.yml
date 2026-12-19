@@ -1,0 +1,45 @@
+name: 大学DBに書き込む（レビュー済みの変更ファイル）
+# 大学DB（非公開保存試験シート）に、data/uni-db/changes/ の変更ファイルを反映する。
+# - 手動実行のみ（定期実行なし）。本番サイトのデプロイ・問題公開とは無関係。
+# - 「確認だけ」は書き込まずに計画を表示する。「書き込む」は書く前に今の値を照合し、
+#   1つでも違えば何も書かずに止まる。書いた後も読み直して照合する。
+# - リポジトリは公開なので、ログにはシートの中身（問題文など）を出さない。
+on:
+  workflow_dispatch:
+    inputs:
+      change_file:
+        description: '変更ファイル（data/uni-db/changes/〜.json）'
+        required: true
+        type: string
+      mode:
+        description: '確認だけ／書き込む'
+        required: true
+        default: '確認だけ'
+        type: choice
+        options: ['確認だけ', '書き込む']
+permissions:
+  contents: read
+concurrency:
+  group: uni-db-write
+  cancel-in-progress: false
+jobs:
+  apply:
+    if: github.repository == 'operation-compass/study-compass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: テスト
+        run: node --test tests/uni-db-apply.test.mjs
+      - name: 大学DBに反映する
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.NEW_DB_SERVICE_ACCOUNT }}
+          CHANGE_FILE: ${{ inputs.change_file }}
+          MODE: ${{ inputs.mode }}
+        run: node scripts/uni-db-apply.mjs "$CHANGE_FILE" "$MODE"

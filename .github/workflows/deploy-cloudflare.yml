@@ -3,6 +3,8 @@ name: Deploy SHIRUNOERA to Cloudflare Workers
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/uni-db/**'
   workflow_dispatch:
 
 permissions:
