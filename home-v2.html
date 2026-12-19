@@ -346,7 +346,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 "use strict";
 const byId=id=>document.getElementById(id);
 const subjects=["国語","数学","英語","理科","社会"];
-let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10";
+let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10",preferredAmount="10";
 // BEGIN CATALOG MODEL
 const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["歴史の学び方","原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
 function displayMajor(q){return q.subject==="国語"?(q.display_major||q.major):q.subject==="理科"?(q.science_display_major||q.major):q.major}
@@ -492,7 +492,7 @@ const rangeStorageKey=()=> "shirunoera.range."+(subject==="国語"?"jp-v2":subje
 let japaneseRangeNeedsReview=false;
 function saveRange(){
   if(catalogState!=="ready"||!subject)return;
-  try{localStorage.setItem(rangeStorageKey(),JSON.stringify({ranges:compactSelection(tree,chosen),amount,mode,all:chosen.size===leafNodes(tree).length}))}catch(e){}
+  try{localStorage.setItem(rangeStorageKey(),JSON.stringify({ranges:compactSelection(tree,chosen),amount:preferredAmount,mode,all:chosen.size===leafNodes(tree).length}))}catch(e){}
 }
 function restoreRange(){
   const leaves=leafNodes(tree);
@@ -533,7 +533,7 @@ function restoreRange(){
   }catch(e){}}
   const valid=saved&&Array.isArray(saved.ranges);
   chosen=new Set(leaves.filter(l=>!valid||saved.all===true||saved.ranges.some(p=>pathPrefix(p,l.path))).map(l=>selectionKey(l.path)));
-  amount=valid&&["5","10","20","all"].includes(saved.amount)?saved.amount:"10";
+  amount=preferredAmount=valid&&["5","10","20","all"].includes(saved.amount)?saved.amount:"10";
   mode=valid&&Object.hasOwn(modeLabels,saved.mode)?saved.mode:"normal";
 }
 function renderRange(){
@@ -580,8 +580,10 @@ function refreshCount(){
   byId("mode-note").textContent=japaneseRangeNeedsReview?subject+"の単元分類が更新されました。学習範囲を選び直してください。":modeData(mode)===null?"この端末の記録を読み取れません。通常モードで学習できます。":modeNotes[mode];
   byId("available").textContent=catalogState==="ready"?"選択中："+count+"問":"";
   for(const btn of document.querySelectorAll("[data-n]")){const n=btn.dataset.n;btn.disabled=catalogState!=="ready"||count===0||(n!=="all"&&Number(n)>count);btn.title=btn.disabled?"選択できる問題数を超えています":""}
-  const current=document.querySelector('[data-n="'+amount+'"]');
-  if(count>0&&(!current||current.disabled))amount=count>=10?"10":count>=5?"5":"all";
+  // 選んだ問題数（preferredAmount）は覚えておき、一時的に選べないときだけ別の数で代用する。
+  // 問題の少ないモードに切り替えたあと通常モードに戻っても、選んだ「5問」などに戻す（2026-12-19）。
+  const wanted=document.querySelector('[data-n="'+preferredAmount+'"]');
+  if(count>0)amount=wanted&&!wanted.disabled?preferredAmount:count>=10?"10":count>=5?"5":"all";
   document.querySelectorAll("[data-n]").forEach(btn=>btn.setAttribute("aria-pressed",String(!btn.disabled&&btn.dataset.n===amount)));
   byId("sticky-count").textContent="選択中："+count+"問";
   byId("start").disabled=catalogState!=="ready"||count===0;
@@ -638,7 +640,7 @@ function updateConfiguredSubject(){
 }
 function openSubject(value){
   if(!subjects.includes(value))return;
-  subject=value;amount="10";mode="normal";
+  subject=value;amount=preferredAmount="10";mode="normal";
   byId("home").classList.add("hidden");byId("configure").classList.add("active");byId("subject-title").textContent=subject+"の一問一答";
   updateConfiguredSubject();window.scrollTo(0,0);
 }
@@ -661,7 +663,7 @@ document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("clic
 byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).map(l=>selectionKey(l.path)));refreshCount();saveRange()});
 byId("range-none").addEventListener("click",()=>{chosen.clear();refreshCount();saveRange()});
 byId("back").addEventListener("click",()=>{byId("configure").classList.remove("active");byId("home").classList.remove("hidden");subject="";const url=new URL(location.href);if(url.searchParams.has("subject")){url.searchParams.delete("subject");history.replaceState(null,"",url)}window.scrollTo(0,0)});
-document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=btn.dataset.n;refreshCount();saveRange()}));
+document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=preferredAmount=btn.dataset.n;refreshCount();saveRange()}));
 byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");else if(subject==="数学")qs.set("classification","mat-reg-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
 byId("catalog-retry").addEventListener("click",loadCatalog);
 byId("configure-retry").addEventListener("click",loadCatalog);
