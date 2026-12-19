@@ -6,6 +6,57 @@ const ctx=vm.createContext({URLSearchParams,AbortSignal});
 vm.runInContext(script,ctx);
 const data=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const rows=ctx.validate(data);
+ // Verify actual worker return resolver against all 13 historical origins.
+const workerSource=fs.readFileSync('worker.js','utf8');
+const resolverStart=workerSource.indexOf('  function guideReturnTarget(');
+const resolverEnd=workerSource.indexOf('  let verifiedGuideOrigin',resolverStart);
+assert(resolverStart>=0&&resolverEnd>resolverStart);
+const resolveReturn=vm.runInNewContext(workerSource.slice(resolverStart,resolverEnd)+';guideReturnTarget');
+const canonicalPaths={
+ 'JPN-009':['語彙','四字熟語'],'JPN-019':['表現・書くこと','文章構成と表現技法'],
+ 'JPN-021':['表現・書くこと','要約・根拠の記述'],'JPN-005':['古典・言語文化','古文の読解'],
+ 'JPN-026':['漢字','漢字の読み'],'JPN-034':['語彙','語句の意味と用法']
+};
+const returnAliases=[['JPN-010','JPN-009'],['JPN-025','JPN-019'],['JPN-022','JPN-021'],['JPN-027','JPN-005'],['JPN-028','JPN-005'],['JPN-033','JPN-026'],['JPN-035','JPN-034']];
+const returnAliasMap=new Map(returnAliases);
+const legacyRoutes=rows.filter(g=>returnAliasMap.has(g.id)||Object.hasOwn(canonicalPaths,g.id)).map(g=>({id:g.id,target_id:returnAliasMap.get(g.id)||g.id,subject:g.subject,path:g.path}));
+assert.equal(legacyRoutes.length,13);
+const returnFixture={...data,guides:rows.filter(g=>!returnAliasMap.has(g.id)).map(g=>Object.hasOwn(canonicalPaths,g.id)?{...g,path:canonicalPaths[g.id]}:g),guide_aliases:returnAliases,guide_legacy_routes:legacyRoutes};
+for(const l of legacyRoutes){
+ assert.equal(resolveReturn(data,l.id,l.path),l.id);
+ assert.equal(resolveReturn(returnFixture,l.id,l.path),l.target_id);
+ assert.equal(resolveReturn(returnFixture,l.id,['無関係','無関係']),null);
+ assert.equal(resolveReturn({...returnFixture,guide_legacy_routes:undefined},l.id,l.path),null);
+}
+for(const [id,path] of Object.entries(canonicalPaths))assert.equal(resolveReturn(returnFixture,id,path),id);
+const firstLegacy=legacyRoutes[0];
+for(const invalid of [
+ {...returnFixture,guide_legacy_routes:[...legacyRoutes,firstLegacy]},
+ {...returnFixture,guide_aliases:[...returnAliases,['JPN-999','MAT-001']]},
+ {...returnFixture,guide_legacy_routes:legacyRoutes.map((l,i)=>i===0?{...l,target_id:'JPN-001'}:l)}
+])assert.equal(resolveReturn(invalid,firstLegacy.id,firstLegacy.path),null);
+
+ // Optional retired-ID mapping: current data remains unchanged and a synthetic
+ // consolidation verifies redirects without touching live question ranges.
+const pairs=[['JPN-010','JPN-009'],['JPN-025','JPN-019'],['JPN-022','JPN-021'],['JPN-027','JPN-005'],['JPN-028','JPN-005'],['JPN-033','JPN-026'],['JPN-035','JPN-034']];
+const retired=new Set(pairs.map(x=>x[0]));
+const isolated={...data,guides:rows.filter(g=>!retired.has(g.id)),guide_aliases:pairs};
+const isolatedRows=ctx.validate(isolated),aliases=ctx.validateGuideAliases(isolated,isolatedRows);
+assert.equal(ctx.validateGuideAliases(data,rows).size,0);
+for(const [oldId,targetId] of pairs){
+ assert(!isolatedRows.some(g=>g.id===oldId));
+ assert.equal(ctx.resolveGuide(isolatedRows,aliases,[oldId]).id,targetId);
+ assert.equal(ctx.resolveGuide(isolatedRows,aliases,[targetId]).id,targetId);
+}
+for(const ids of [[],['JPN-999'],['__proto__'],['constructor'],['JPN-010','JPN-009'],['JPN-010','JPN-010']])assert.equal(ctx.resolveGuide(isolatedRows,aliases,ids),null);
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[...pairs,pairs[0]]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-009','JPN-005']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','JPN-999']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','JPN-027'],['JPN-027','JPN-005']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['JPN-010','MAT-001']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:[['__proto__','JPN-009']]},isolatedRows));
+assert.throws(()=>ctx.validateGuideAliases({...isolated,guide_aliases:{}},isolatedRows));
+
 assert(rows.length>=22);
 for(const id of ['MAT-001','MAT-002','MAT-003','MAT-004','MAT-005','MAT-006','MAT-007','MAT-008','MAT-009','SCI-001','SCI-002','SCI-003','SCI-004','SCI-005','SCI-006','SCI-007','SCI-008','SCI-009','GEO-001','CIV-001','ENG-001','JPN-001'])assert(rows.some(g=>g.id===id),'missing guide '+id);
 const q=(id,subject,major,minor)=>({id,subject,major,minor});

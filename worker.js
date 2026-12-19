@@ -3716,6 +3716,41 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     container.append(range,status,start);renderSocialRange(range,pool,socialOrder[field]||[],refresh,false);
   }
   function begin(items,preserveOrder=false,basicBlocks=false){if(!items.length)return;hideGuideReturn();sessionPreserveOrder=preserveOrder;sessionBasicBlocks=basicBlocks;selected=preserveOrder?items.slice():items.slice().sort((a,b)=>(b.priority||0)-(a.priority||0));const note=el("basic-block-note");note.hidden=true;note.textContent="";if(basicBlocks){const requiredPriority=basicBlocks===3?3:1;const total=Math.floor(selected.length/5);let covered=0;for(let i=0;i<total*5;i+=5)if(selected.slice(i,i+5).some(q=>q.priority===requiredPriority))covered++;if(covered<total){note.textContent=(requiredPriority===3?"最重要問題（★★★）":"基本問題（★1）")+"の候補が限られるため、5問ずつの"+total+"組中"+covered+"組に配置しています。";note.hidden=false}}sessionBase=selected.slice();sessionAnswers=[];sessionSkipped=[];current=0;score=0;el("results").hidden=true;el("selector").hidden=true;el("quiz").hidden=false;show()}
+  // Return only from an exact, declared legacy ID/range pair; never expand the question pool.
+  // Optional metadata is absent until the separate migration and publication gates are met.
+  function guideReturnTarget(data,id,range){
+    if(!Array.isArray(data?.guides))return null;
+    const active=new Map();
+    const validId=v=>typeof v==="string"&&/^JPN-[0-9]{3}$/.test(v);
+    const validPath=p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==="string"&&v.length>0);
+    const equalPath=(a,b)=>validPath(a)&&validPath(b)&&a[0]===b[0]&&a[1]===b[1];
+    for(const g of data.guides){
+      if(!g||typeof g.id!=="string"||active.has(g.id))return null;
+      active.set(g.id,g);
+    }
+    const current=active.get(id);
+    if(current?.subject==="国語"&&equalPath(current.path,range))return id;
+    if(!Array.isArray(data.guide_aliases)||!Array.isArray(data.guide_legacy_routes)||data.guide_aliases.length>500||data.guide_legacy_routes.length>500)return null;
+    const aliases=new Map();
+    for(const pair of data.guide_aliases){
+      if(!Array.isArray(pair)||pair.length!==2||!pair.every(validId))return null;
+      const [oldId,targetId]=pair;
+      if(active.has(oldId)||aliases.has(oldId)||active.get(targetId)?.subject!=="国語")return null;
+      aliases.set(oldId,targetId);
+    }
+    const seen=new Set();
+    let target=null;
+    for(const route of data.guide_legacy_routes){
+      if(!route||!validId(route.id)||!validId(route.target_id)||!validPath(route.path)||route.subject!=="国語")return null;
+      const canonical=active.has(route.id)?route.id:aliases.get(route.id);
+      if(canonical!==route.target_id||active.get(canonical)?.subject!=="国語")return null;
+      const key=JSON.stringify([route.id,route.path]);
+      if(seen.has(key))return null;
+      seen.add(key);
+      if(route.id===id&&equalPath(route.path,range))target=canonical;
+    }
+    return target;
+  }
   let verifiedGuideOrigin=null;
   function hideGuideReturn(){const link=el("return-guide");link.hidden=true;link.removeAttribute("href")}
   async function refreshGuideReturn(){
@@ -3730,17 +3765,16 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     if(!snapshot.length||!snapshot.every(q=>q.subject==="国語"&&selectedRangeMatch(q,[range],"jp-v2")))return;
     const key=JSON.stringify([id,range]);
     try{
-      if(verifiedGuideOrigin!==key){
+      if(verifiedGuideOrigin?.key!==key){
         const response=await fetch("/assets/editorial/guides-v2.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
         if(!response.ok)return;
         const data=await response.json();
-        if(!Array.isArray(data?.guides))return;
-        const matches=data.guides.filter(g=>g?.id===id);
-        if(matches.length!==1||matches[0].subject!=="国語"||JSON.stringify(matches[0].path)!==JSON.stringify(range))return;
-        verifiedGuideOrigin=key;
+        const target=guideReturnTarget(data,id,range);
+        if(!target)return;
+        verifiedGuideOrigin={key,target};
       }
       if(selected!==snapshot||el("results").hidden)return;
-      const link=el("return-guide");link.href="/study-guides.html?"+new URLSearchParams({id});link.hidden=false;
+      const link=el("return-guide");link.href="/study-guides.html?"+new URLSearchParams({id:verifiedGuideOrigin.target});link.hidden=false;
     }catch{/* Optional navigation must not interrupt results or review. */}
   }
   function showResults(){el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=false;const total=sessionAnswers.length;const wrong=sessionAnswers.filter(x=>!x.correct);const skipped=sessionSkipped.length;const pct=total?Math.round(score/total*100):null;const japanese=selected.length>0&&selected.every(q=>q.subject==="国語");el("result-score").classList.toggle("jpn-total",japanese);const accuracy=el("result-accuracy");accuracy.hidden=!japanese;accuracy.textContent="";

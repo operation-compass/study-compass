@@ -411,7 +411,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   console.log('PASS Japanese instant score before next, mixed final correct, skip review and result totals at '+width+'px');
 
   // A return link is permitted only for an exact validated Japanese guide origin.
-  const returnData=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
+  let returnData=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
   let returnFetches=0,returnStatus=200;
   await page.route('**/assets/editorial/guides-v2.json',route=>{returnFetches++;return route.fulfill({status:returnStatus,contentType:'application/json',body:returnData})});
   const guideParams=()=>new URLSearchParams({subject:'国語',major:'all',unit:'all',mode:'normal',count:'5',from:'configure',classification:'jp-v2',range:JSON.stringify(['文法','品詞']),guide_id:'JPN-001'});
@@ -457,6 +457,25 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(legacyRows)}));
   const legacyGuide=guideParams();legacyGuide.set('range',JSON.stringify(['漢字','過去問実出題漢字']));legacyGuide.set('guide_id','JPN-032');
   await playReturn(legacyGuide,true,1,'JPN-032');
+  // Retired guide and retained guide with a renamed path. Old sessions may
+  // return to the canonical content, but may not change the selected questions.
+  const originalReturnData=returnData;
+  const oldGuideData=JSON.parse(originalReturnData);
+  const keep=oldGuideData.guides.find(g=>g.id==='JPN-026'),retired=oldGuideData.guides.find(g=>g.id==='JPN-033');
+  assert(keep&&retired);
+  const aliasFixture={...oldGuideData,guides:oldGuideData.guides.filter(g=>g.id!==retired.id).map(g=>g.id===keep.id?{...g,path:['漢字','漢字の読み']}:g),guide_aliases:[[retired.id,keep.id]],guide_legacy_routes:[keep,retired].map(g=>({id:g.id,target_id:keep.id,subject:g.subject,path:g.path}))};
+  for(const old of [keep,retired]){
+    const fixtureRows=Array.from({length:5},(_,i)=>q('guide-legacy-'+old.id+'-'+i,'国語',...old.path));
+    const display=api.japaneseDisplay(fixtureRows[0]);assert.deepEqual([display.display_major,display.display_minor],old.path);
+    await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(fixtureRows)}));
+    const p=guideParams();p.set('guide_id',old.id);p.set('range',JSON.stringify(old.path));
+    returnData=JSON.stringify(aliasFixture);
+    await playReturn(p,true,1,keep.id);
+    const otherId=old.id===keep.id?retired.id:keep.id;
+    const mismatched=new URLSearchParams(p);mismatched.set('guide_id',otherId);await playReturn(mismatched,false,1);
+    returnData=JSON.stringify({...aliasFixture,guide_legacy_routes:[]});await playReturn(p,false,1);
+  }
+  returnData=originalReturnData;
   const otherRows=[q('return-math','数学','関数','一次関数')];
   await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(otherRows)}));
   const other=guideParams();other.set('subject','数学');other.set('range',JSON.stringify(['関数','一次関数']));
