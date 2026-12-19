@@ -1,0 +1,927 @@
+{
+ "operation_id": "UNIDB-20261219-SCOPE-LEVEL",
+ "description": "範囲（scope_level）と確定状態（scope_status）の列を追加し、50問に暫定値を記入する",
+ "approved_by": "編集長（2026-12-19 範囲方針の決定・列追加はフォックスに委任）",
+ "changes": [
+  {
+   "type": "add_column",
+   "tab": "QUESTION_MASTER",
+   "column": "scope_level"
+  },
+  {
+   "type": "add_column",
+   "tab": "QUESTION_MASTER",
+   "column": "scope_status"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000001",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000001",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000002",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000002",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000003",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000003",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000004",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000004",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000005",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000005",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000006",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000006",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000007",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000007",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000008",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000008",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000009",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000009",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000010",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000010",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000011",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000011",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000012",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000012",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000013",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000013",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000014",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000014",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000015",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000015",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000016",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000016",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000017",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000017",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000018",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000018",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000019",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000019",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000020",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000020",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000021",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000021",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000022",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000022",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000023",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000023",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000024",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000024",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000025",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000025",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000026",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000026",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000027",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000027",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000028",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000028",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000029",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000029",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000030",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000030",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000031",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000031",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000032",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000032",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000033",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000033",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000034",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000034",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000035",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000035",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000036",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000036",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000037",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000037",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000038",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000038",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000039",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000039",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000040",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000040",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000041",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000041",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000042",
+   "column": "scope_level",
+   "expect": "",
+   "value": "CORE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000042",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000043",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000043",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000044",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000044",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000045",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000045",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000046",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000046",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000047",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000047",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000048",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000048",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000049",
+   "column": "scope_level",
+   "expect": "",
+   "value": "ADVANCED_SCOPE"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000049",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000050",
+   "column": "scope_level",
+   "expect": "",
+   "value": "KYOTSU"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000050",
+   "column": "scope_status",
+   "expect": "",
+   "value": "PROVISIONAL"
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/19 範囲列の追加（暫定）",
+    "内容": "QUESTION_MASTERにscope_level・scope_statusを追加し50問に暫定値を記入",
+    "状態": "PROVISIONAL",
+    "備考": "編集長決定（共通テストの範囲を土台・発展を区別、教科書照合は後日＝B案）。値はフォックス下書き＋オウル修正（CORE 12／KYOTSU 27／ADVANCED_SCOPE 11）。教科書照合後に scope_status を CONFIRMED へ。版は変更しない（分類情報のみ）。"
+   }
+  }
+ ]
+}
