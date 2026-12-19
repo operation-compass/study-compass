@@ -1,0 +1,966 @@
+{
+ "operation_id": "UNIDB-20261219-FORMAL-ID",
+ "description": "50問の仮ID（TEST-UNI-101-）を正式ID（UNI-101-、連番維持）に移し、旧IDを test_question_id 列に残す",
+ "approved_by": "編集長（2026-12-19 正式IDの移行をフォックスに委任）",
+ "changes": [
+  {
+   "type": "add_column",
+   "tab": "QUESTION_MASTER",
+   "column": "test_question_id"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000001",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000001"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000001",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000001",
+   "value": "UNI-101-00000001"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000002",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000002"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000002",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000002",
+   "value": "UNI-101-00000002"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000003",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000003"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000003",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000003",
+   "value": "UNI-101-00000003"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000004",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000004"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000004",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000004",
+   "value": "UNI-101-00000004"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000005",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000005"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000005",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000005",
+   "value": "UNI-101-00000005"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000006",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000006"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000006",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000006",
+   "value": "UNI-101-00000006"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000007",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000007"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000007",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000007",
+   "value": "UNI-101-00000007"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000008",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000008"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000008",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000008",
+   "value": "UNI-101-00000008"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000009",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000009"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000009",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000009",
+   "value": "UNI-101-00000009"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000010",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000010"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000010",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000010",
+   "value": "UNI-101-00000010"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000011",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000011"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000011",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000011",
+   "value": "UNI-101-00000011"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000012",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000012"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000012",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000012",
+   "value": "UNI-101-00000012"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000013",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000013"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000013",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000013",
+   "value": "UNI-101-00000013"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000014",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000014"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000014",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000014",
+   "value": "UNI-101-00000014"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000015",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000015"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000015",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000015",
+   "value": "UNI-101-00000015"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000016",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000016"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000016",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000016",
+   "value": "UNI-101-00000016"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000017",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000017"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000017",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000017",
+   "value": "UNI-101-00000017"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000018",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000018"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000018",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000018",
+   "value": "UNI-101-00000018"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000019",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000019"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000019",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000019",
+   "value": "UNI-101-00000019"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000020",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000020"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000020",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000020",
+   "value": "UNI-101-00000020"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000021",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000021"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000021",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000021",
+   "value": "UNI-101-00000021"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000022",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000022"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000022",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000022",
+   "value": "UNI-101-00000022"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000023",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000023"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000023",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000023",
+   "value": "UNI-101-00000023"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000024",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000024"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000024",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000024",
+   "value": "UNI-101-00000024"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000025",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000025"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000025",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000025",
+   "value": "UNI-101-00000025"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000026",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000026"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000026",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000026",
+   "value": "UNI-101-00000026"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000027",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000027"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000027",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000027",
+   "value": "UNI-101-00000027"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000028",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000028"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000028",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000028",
+   "value": "UNI-101-00000028"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000029",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000029"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000029",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000029",
+   "value": "UNI-101-00000029"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000030",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000030"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000030",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000030",
+   "value": "UNI-101-00000030"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000031",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000031"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000031",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000031",
+   "value": "UNI-101-00000031"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000032",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000032"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000032",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000032",
+   "value": "UNI-101-00000032"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000033",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000033"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000033",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000033",
+   "value": "UNI-101-00000033"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000034",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000034"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000034",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000034",
+   "value": "UNI-101-00000034"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000035",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000035"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000035",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000035",
+   "value": "UNI-101-00000035"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000036",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000036"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000036",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000036",
+   "value": "UNI-101-00000036"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000037",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000037"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000037",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000037",
+   "value": "UNI-101-00000037"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000038",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000038"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000038",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000038",
+   "value": "UNI-101-00000038"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000039",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000039"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000039",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000039",
+   "value": "UNI-101-00000039"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000040",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000040"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000040",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000040",
+   "value": "UNI-101-00000040"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000041",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000041"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000041",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000041",
+   "value": "UNI-101-00000041"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000042",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000042"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000042",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000042",
+   "value": "UNI-101-00000042"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000043",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000043"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000043",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000043",
+   "value": "UNI-101-00000043"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000044",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000044"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000044",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000044",
+   "value": "UNI-101-00000044"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000045",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000045"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000045",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000045",
+   "value": "UNI-101-00000045"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000046",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000046"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000046",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000046",
+   "value": "UNI-101-00000046"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000047",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000047"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000047",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000047",
+   "value": "UNI-101-00000047"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000048",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000048"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000048",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000048",
+   "value": "UNI-101-00000048"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000049",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000049"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000049",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000049",
+   "value": "UNI-101-00000049"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000050",
+   "column": "test_question_id",
+   "expect": "",
+   "value": "TEST-UNI-101-00000050"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "TEST-UNI-101-00000050",
+   "column": "question_id",
+   "expect": "TEST-UNI-101-00000050",
+   "value": "UNI-101-00000050"
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "内容",
+   "expect": "TEST-UNI-101-00000001",
+   "value": "UNI-101-00000001"
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "状態",
+   "expect": "仮ID",
+   "value": "正式ID"
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "備考",
+   "expect": "正式ID未発行",
+   "value": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番51"
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-20261219-FORMAL-ID",
+    "question_id": "UNI-101-00000001〜UNI-101-00000050",
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 51,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "50問のquestion_idをTEST-UNI-101-→UNI-101-へ（連番維持）。旧IDはtest_question_id列に保存。本文・単元・版・権利・承認は変更なし。単元・知識・科目のIDは未移行（TEST-のまま）"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/19 正式IDへの移行",
+    "内容": "50問のquestion_idをUNI-101-00000001〜00000050へ。旧IDはtest_question_id列",
+    "状態": "FORMAL_ID",
+    "備考": "編集長委任（12/19）。本文・単元・版・権利PENDING・公開FALSEは変更なし。単元・知識・科目IDはTEST-のまま（正式形式は未判断）"
+   }
+  }
+ ]
+}

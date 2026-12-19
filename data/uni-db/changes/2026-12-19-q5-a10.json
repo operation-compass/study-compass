@@ -1,0 +1,78 @@
+{
+ "operation_id": "UNIDB-20261219-Q5-A10",
+ "description": "Q5（UNI-101-00000005）の単元をA08からA10へ移し、版をv3からv4に上げる。旧v3の全列を記録に残す",
+ "approved_by": "編集長（2026-12-19 Q5の単元移動をフォックスに委任）",
+ "changes": [
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000005-REV04",
+    "question_id": "UNI-101-00000005",
+    "version": 4,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 51,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false
+   },
+   "snapshot": {
+    "tab": "QUESTION_MASTER",
+    "key_column": "question_id",
+    "key": "UNI-101-00000005",
+    "into": "note",
+    "require_version": "3",
+    "prefix": "Q5の単元をA08→A10へ移動（単元表V3.1・外交の境界ルール、オウル指示v3→v4）。本文・選択肢・正答・解説は変更なし。旧v3全列="
+   }
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "UNI-101-00000005",
+   "column": "unit_id",
+   "expect": "TEST-UNI-JH-A08",
+   "value": "TEST-UNI-JH-A10"
+  },
+  {
+   "type": "set",
+   "tab": "QUESTION_MASTER",
+   "key_column": "question_id",
+   "key": "UNI-101-00000005",
+   "column": "version",
+   "expect": "3",
+   "value": 4
+  },
+  {
+   "type": "set",
+   "tab": "UNIT_MASTER",
+   "key_column": "knowledge_id",
+   "key": "TEST-K-KENTOSHI",
+   "column": "unit_id",
+   "expect": "TEST-UNI-JH-A08",
+   "value": "TEST-UNI-JH-A10"
+  },
+  {
+   "type": "set",
+   "tab": "UNIT_MASTER",
+   "key_column": "knowledge_id",
+   "key": "TEST-K-KENTOSHI",
+   "column": "unit_name",
+   "expect": "平安時代の政治",
+   "value": "平安文化と対外交流"
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/19 Q5の単元移動（v4）",
+    "内容": "UNI-101-00000005をA08→A10、知識TEST-K-KENTOSHIもA10へ",
+    "状態": "REVIEW_REQUIRED",
+    "備考": "編集長委任（12/19）。旧v3全列はOPERATION_LOGのOP-101-00000005-REV04に保全。本文は変更なし"
+   }
+  }
+ ]
+}
