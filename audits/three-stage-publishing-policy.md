@@ -1,5 +1,7 @@
 # Study COMPASS: three-stage audit and incremental release policy v2.0
 
+> **2026-12-16 更新：この文書の公開ルートは停止しました。** 現在の公開ルートは `docs/publish-route.md`（3つのチェック＋手動の公開ボタン）です。以下は旧ルートの記録として残しています。
+
 Canonical policy: Google Drive rulebook v2.0 addendum dated 2026-10-16. Google Sheets problem MASTER is the sole question source. This supersedes this file's former human-approval-only draft. Preserve existing questions, IDs, order, learning history, COMPASS LISTEN, Operation COMPASS templates and scheduled tasks.
 
 ## Independent stages for the exact question version and SHA

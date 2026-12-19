@@ -1,0 +1,128 @@
+name: 問題を公開する
+
+# 公開ボタン。GitHub の Actions 画面（スマホの GitHub アプリでも可）から手動で実行する。
+# 新DB（隔離・非公開）を読み、①②のチェックと③の自動検査に合格した問題だけを
+# data/published/questions.csv に書き出して main に入れ、サイトに反映する。
+# 自動では実行しない（schedule や push のきっかけは持たない）。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '実行内容'
+        type: choice
+        options:
+          - 確認だけ（サイトは変わりません）
+          - 公開する
+        default: 確認だけ（サイトは変わりません）
+      source:
+        description: '読み込み先'
+        type: choice
+        options:
+          - 新DB
+          - 旧配信シート（元に戻すときだけ）
+        default: 新DB
+      allow_decrease:
+        description: '公開中の問題が大きく減っても公開する（シートの誤削除でないことを確認したときだけ）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-questions
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 公開は main からだけ
+        if: inputs.mode == '公開する' && github.ref != 'refs/heads/main'
+        run: |
+          echo '::error::「公開する」は main からだけ実行できます（ほかのブランチでは「確認だけ」を使ってください）'
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: シートを読み込む
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.source }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.NEW_DB_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [[ "$SOURCE" == 新DB ]]; then
+            node scripts/fetch-new-db.mjs --out "$RUNNER_TEMP/sheet.csv"
+          else
+            # 旧配信シート（2026-12-18 の新DB切替前の読み込み先）。元に戻すときだけ使う。
+            url='https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822'
+            curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$url" -o "$RUNNER_TEMP/sheet.csv"
+          fi
+          echo "読み込んだ行数: $(wc -l < "$RUNNER_TEMP/sheet.csv")"
+
+      - name: ①②の判定と③の自動検査
+        id: build
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          ALLOW_DECREASE: ${{ inputs.allow_decrease }}
+        run: |
+          set -euo pipefail
+          args=(--sheet "$RUNNER_TEMP/sheet.csv" --report "$RUNNER_TEMP/report.md" --carryover data/published/carryover.json)
+          [[ "$MODE" == 公開する ]] || args+=(--dry-run)
+          [[ "$ALLOW_DECREASE" == true ]] && args+=(--allow-decrease)
+          status=0
+          # 結果はログにも出す（実行画面の Summary と同じ内容）。
+          node scripts/build-published-questions.mjs "${args[@]}" || status=$?
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: 結果を保存する
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/report.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: 公開前のチェック
+        if: inputs.mode == '公開する' && steps.build.outputs.changed == 'true'
+        run: |
+          node --check worker.js
+          node --test tests/public-question-feed.test.mjs
+          node --test tests/build-published-questions.test.mjs
+          node scripts/check-home-safety.cjs
+          node scripts/check-shirunoera-quiz-rotation.cjs
+
+      - name: main に入れてサイトに反映する
+        if: inputs.mode == '公開する' && steps.build.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOTAL: ${{ steps.build.outputs.total }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/published/questions.csv data/published/check-ledger.json
+          git commit -q -m "問題を公開（公開中 ${TOTAL} 問）" -m "公開ボタンの実行: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            [[ $i -eq 3 ]] && { echo '::error::main に入れられませんでした'; exit 1; }
+            git pull --rebase -q origin main
+          done
+          # GITHUB_TOKEN による push では他のワークフローが動かないため、デプロイを明示的に起動する。
+          gh workflow run deploy-cloudflare.yml --ref main
+          echo "サイトへの反映を開始しました（Deploy SHIRUNOERA to Cloudflare Workers）。" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 変更なし
+        if: inputs.mode == '公開する' && steps.build.outputs.changed != 'true'
+        run: echo "公開中の問題に変更はありませんでした。サイトはそのままです。" >> "$GITHUB_STEP_SUMMARY"

@@ -750,13 +750,25 @@ function parsePublicCsv(csv) {
 });
 
 
-test('Japanese learning priority uses only matched approved IDs and retains the 15-column feed',async()=>{
+test('Japanese learning priority uses reviewed IDs without publishing missing rows and retains the 15-column feed',async()=>{
   const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { JPN_PUBLIC_PRIORITY, questionPriority, parsePublicCsv, approvedOnlyHtml };').toString('base64'));
   const map=api.JPN_PUBLIC_PRIORITY;
   const ids=Object.keys(map);
-  assert.equal(ids.length,1300);
+  assert.equal(ids.length,1325);
   assert.equal(Object.isFrozen(map),true);
-  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,641,355]);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,649,372]);
+  const fictionIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1));
+  assert.deepEqual(fictionIds.map(id=>map[id]),[3,2,2,3,2]);
+  const argumentIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-ARG-00'+(i+1));
+  assert.deepEqual(argumentIds.map(id=>map[id]),[3,3,3,2,2]);
+  const dataIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-DAT-00'+(i+1));
+  assert.deepEqual(dataIds.map(id=>map[id]),[3,3,3,2,2]);
+  const poetryIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-POE-00'+(i+1));
+  assert.deepEqual(poetryIds.map(id=>map[id]),[3,3,3,2,3]);
+  const idiomIds=['078','081','083','088','090'].map(x=>'SC-JPN-GAP48-000'+x);
+  const revisedIds=['SC-JPN-GAP27-000015','SC-JPN-GAP27-000017','SC-JPN-GAP48-000082'];
+  assert.deepEqual(idiomIds.map(id=>map[id]),[3,2,2,2,3]);
+  assert.deepEqual(revisedIds.map(id=>map[id]),[3,3,3]);
   for(const id of ids){
     const priority=map[id];
     assert([1,2,3].includes(priority));
@@ -773,6 +785,7 @@ test('Japanese learning priority uses only matched approved IDs and retains the 
   assert.equal(catalog.status,200);
   const lines=(await catalog.text()).trim().split('\n');
   assert.equal(lines.length,4,'priority map does not publish absent questions');
+  assert([...fictionIds,...idiomIds,...argumentIds,...dataIds,...poetryIds].every(id=>!lines.join('\n').includes(id)),'candidate priority metadata alone cannot publish rows');
   assert.match(lines[1],/,"1"$/);
   assert.match(lines[2],/,"3"$/);
   assert.match(lines[3],/,""$/);
@@ -784,4 +797,176 @@ test('Japanese learning priority uses only matched approved IDs and retains the 
   assert.deepEqual(embedded.map(q=>q.priority),[1,3,null]);
   assert.deepEqual(embedded.map(q=>q.answer),['正答','正答','正答']);
   assert.deepEqual(embedded.map(q=>q.id),questions.map(q=>q.id));
+  const fictionCsv=HEADER+'\n'+fictionIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const fictionRaw=await probe(new Response(fictionCsv));assert.equal(await fictionRaw.text(),fictionCsv);
+  const fictionEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(fictionCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(fictionEmbedded.map(q=>q.id),fictionIds);
+  assert.deepEqual(fictionEmbedded.map(q=>q.priority),[3,2,2,3,2]);
+  const idiomCsv=HEADER+'\n'+[...idiomIds,...revisedIds].map(id=>fields(id,'国語')).join('\n')+'\n';
+  const idiomRaw=await probe(new Response(idiomCsv));assert.equal(await idiomRaw.text(),idiomCsv);
+  const idiomEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(idiomCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(idiomEmbedded.map(q=>q.id),[...idiomIds,...revisedIds]);
+  assert.deepEqual(idiomEmbedded.map(q=>q.priority),[3,2,2,2,3,3,3,3]);
+  const argumentCsv=HEADER+'\n'+argumentIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const argumentRaw=await probe(new Response(argumentCsv));assert.equal(await argumentRaw.text(),argumentCsv);
+  const argumentEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(argumentCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(argumentEmbedded.map(q=>q.id),argumentIds);
+  assert.deepEqual(argumentEmbedded.map(q=>q.priority),[3,3,3,2,2]);
+  const dataCsv=HEADER+'\n'+dataIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const dataRaw=await probe(new Response(dataCsv));assert.equal(await dataRaw.text(),dataCsv);
+  const dataEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(dataCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(dataEmbedded.map(q=>q.id),dataIds);
+  assert.deepEqual(dataEmbedded.map(q=>q.priority),[3,3,3,2,2]);
+  const poetryCsv=HEADER+'\n'+poetryIds.map(id=>fields(id,'国語')).join('\n')+'\n';
+  const poetryRaw=await probe(new Response(poetryCsv));assert.equal(await poetryRaw.text(),poetryCsv);
+  const poetryEmbedded=JSON.parse(api.approvedOnlyHtml(api.parsePublicCsv(poetryCsv)).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]);
+  assert.deepEqual(poetryEmbedded.map(q=>q.id),poetryIds);
+  assert.deepEqual(poetryEmbedded.map(q=>q.priority),[3,3,3,2,3]);
+});
+
+
+// Frozen immediately preceding parser for equivalent output and comparable CPU measurements.
+test('structural scan retains approved feed semantics and measures previous parser on a large fixture',async()=>{
+  const {parsePublicRows:nextRows,parsePublicCsv:nextCsv}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { parsePublicRows, parsePublicCsv };').toString('base64'));
+  const PUBLIC_HEADER=HEADER;
+function priorRows(csv) {
+  const rows = [], row = []; let cell = "", quoted = false, hasEmptyRecord = false;
+  // Scan runs of ordinary characters instead of concatenating one UTF-16 unit at a time.
+  const tokens = /[^",\r\n]+|["\r\n,]/g;
+  let match;
+  while ((match = tokens.exec(csv)) !== null) {
+    const c = match[0], i = match.index;
+    if (quoted) {
+      if (c === '"' && csv[i + 1] === '"') { cell += '"'; tokens.lastIndex++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') {
+      if (cell) throw Error("Invalid CSV quote");
+      quoted = true;
+    } else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && csv[i + 1] === "\n") tokens.lastIndex++;
+      row.push(cell); if (row.some(x => x !== "")) rows.push(row.slice()); else if (row.length > 1) hasEmptyRecord = true;
+      row.length = 0; cell = "";
+    } else cell += c;
+  }
+  if (quoted) throw Error("Unclosed CSV quote");
+  row.push(cell); if (row.some(x => x !== "")) rows.push(row); else if (row.length > 1) hasEmptyRecord = true;
+  const legacy = PUBLIC_HEADER.split(",");
+  if (!rows.length) throw Error("Unexpected public schema");
+  const actual = rows[0].map((v,i)=>i===0?v.replace(/^\uFEFF/,""):v);
+  const hasPriority = actual.length===legacy.length+1 && actual[legacy.length]==="priority";
+  const header = hasPriority ? [...legacy,"priority"] : legacy;
+  if (actual.length!==header.length || actual.some((v,i)=>v!==header[i])) throw Error("Unexpected public schema");
+  if(rows.slice(1).some(cells=>cells.length!==header.length)) throw Error("Bad public question row");
+  return {header, rows:rows.slice(1), hasPriority, hasEmptyRecord};
+}
+
+function priorCsv(csv) {
+  const parsed=priorRows(csv);
+  const {header, rows}=parsed;
+  const ids = new Set();
+  return rows.map(cells => {
+    if (cells.length !== header.length) throw Error("Bad public question row");
+    // Header order has already been strictly validated by parsePublicRows.
+    const q = {question_id:cells[0],subject:cells[2],grade:cells[3],unit_major:cells[4],unit_minor:cells[5],question_type:cells[6],question_text:cells[7],choice_a:cells[8],choice_b:cells[9],choice_c:cells[10],choice_d:cells[11],correct_answer:cells[12],explanation:cells[13],source_url:cells[14],priority:cells[15]};
+    if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
+    ids.add(q.question_id);
+    const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
+    const key = q.correct_answer.trim().toUpperCase();
+    const at = ["A","B","C","D"].indexOf(key);
+    const answer = at >= 0 ? options[at] : q.correct_answer;
+    if (options.some(x=>!x || !x.trim()) || new Set(options.map(x=>x.trim())).size !== 4 || options.filter(x=>x.trim()===answer.trim()).length !== 1 || !q.source_url.trim() || !q.explanation.trim() || q.question_type !== "4択") throw Error("Bad public answer or missing audit fields");
+    // Grade ranges are valid in the publication schema. Do not infer a period from a range.
+    const history = q.subject === "社会" && q.unit_major === "歴史";
+    const rangeGrade = q.grade === "中1〜中3";
+    const period = rangeGrade ? (["古代","中世","近現代"].includes(q.unit_minor) ? q.unit_minor : null) : (q.grade === "中1" ? "古代" : q.grade === "中2" ? "中世" : q.grade === "中3" ? "近現代" : null);
+    const socialUnit = history ? (period === "古代" ? "SC-SOC-G1-ANC" : period === "中世" ? "SC-SOC-G2-MED" : period === "近現代" ? "SC-SOC-G3-MOD" : null) : null;
+    if (history && !socialUnit && !rangeGrade) throw Error("Unmapped published history grade");
+    return { id:q.question_id, subject:q.subject, grade:q.grade,
+      unit:q.unit_major === "歴史" ? (period ? "歴史・" + period : "歴史") : q.unit_major,
+      unit_id: socialUnit || undefined,
+      field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
+      answer, options, ex:q.explanation, priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null };
+  });
+}
+
+  const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
+  const base=i=>[String(i),'1',['国語','数学','英語','理科','社会'][i%5],'中1','基礎','単元','4択','【本文】読解の問題, 文章内の「引用」と "引用"\r\n次の行。😀'.repeat(2),' 正答 ','誤答1','誤答2','誤答3','A','解説、根拠を確認する。'.repeat(3),'https://example.org'];
+  const csv=HEADER+'\r\n'+Array.from({length:7879},(_,i)=>base(i).map((v,j)=>(i+j)%3===0||/[",\r\n]/.test(v)?quote(v):v).join(',')).join('\r\n')+'\r\n';
+  const legacy=priorCsv(csv);
+  assert.equal(legacy.length,7879);
+  assert.deepEqual(nextRows(csv),priorRows(csv));
+  assert.deepEqual(nextCsv(csv),legacy);
+  for(const correct of ['A','b',' 正答 ','誤答1','Z','']){
+    const cells=base(1);cells[12]=correct;
+    const input=HEADER+'\n'+cells.map(quote).join(',');
+    const result=fn=>{try{return {value:fn(input)}}catch(e){return {error:e.message}}};
+    assert.deepEqual(result(nextCsv),result(priorCsv));
+  }
+  for(const bad of [[' x ','x'],['','x'],['x','x ']]){
+    const cells=base(2);cells[8]=bad[0];cells[9]=bad[1];
+    const input=HEADER+'\n'+cells.map(quote).join(',');
+    assert.throws(()=>nextCsv(input),/Bad public answer/);
+    assert.throws(()=>priorCsv(input),/Bad public answer/);
+  }
+  const durations=[[],[]],functions=[priorCsv,nextCsv];
+  // Both warmed and alternated to reduce run-order bias. Do not make a noisy timing ratio a CI gate.
+  for(const fn of functions)fn(csv);
+  for(let run=0;run<9;run++)for(const index of (run%2===0?[0,1]:[1,0])){
+    const start=performance.now(),rows=functions[index](csv);
+    durations[index].push(performance.now()-start);assert.equal(rows.length,7879);
+  }
+  const median=arr=>arr.slice().sort((a,b)=>a-b)[4];
+  const before=median(durations[0]),after=median(durations[1]);
+  console.log('Parser benchmark fixture rows',legacy.length,'chars',csv.length,'prior median ms',before.toFixed(2),'new median ms',after.toFixed(2),'ratio',(after/before).toFixed(3));
+});
+
+
+test('study snapshot reuse requires a successful fresh export with exactly the same body',async()=>{
+  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport {currentStudyQuestions};').toString('base64'));
+  const row=(id,subject='国語',ex='解説',question='問題')=>[id,'1',subject,'中1','基本','単元','4択',question,'正答','誤答1','誤答2','誤答3','A',ex,'https://example.org'].join(',');
+  const old=HEADER+'\n'+row('j1')+'\n'+row('j2')+'\n'+row('m1','数学')+'\n';
+  const changed=HEADER+'\n'+row('j1','国語','解説','改訂')+'\n'+row('m1','数学')+'\n';
+  const broken=changed+row('bad','数学','')+'\n';
+  const first=api.currentStudyQuestions(old);
+  assert.strictEqual(api.currentStudyQuestions(old),first);
+  const second=api.currentStudyQuestions(changed);
+  assert.notStrictEqual(second,first);assert.deepEqual(second.map(q=>q.id),['j1','m1']);assert.equal(second[0].q,'改訂');
+  assert.throws(()=>api.currentStudyQuestions(broken),/Bad public answer/);
+  assert.notStrictEqual(api.currentStudyQuestions(changed),second,'invalid fresh input clears cached snapshot');
+  assert.throws(()=>api.currentStudyQuestions('x'.repeat(4*1024*1024+1)),/Public data too large/);
+  const path='/study.html?subject='+encodeURIComponent('国語')+'&from=configure&count=5';
+  let calls=0;
+  const request=async(body,status=200)=>{
+    const prior=globalThis.fetch;
+    globalThis.fetch=async()=>{calls++;return new Response(body,{status})};
+    try{return await api.default.fetch(new Request('https://study.example'+path),env)}
+    finally{globalThis.fetch=prior}
+  };
+  const ids=async res=>{assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');return JSON.parse((await res.text()).match(/const questions=(\[[\s\S]*?\]);const socialOrder=/)[1]).map(q=>[q.id,q.q])};
+  assert.deepEqual(await ids(await request(old)),[['j1','問題'],['j2','問題']]);
+  assert.deepEqual(await ids(await request(old)),[['j1','問題'],['j2','問題']]);
+  assert.deepEqual(await ids(await request(changed)),[['j1','改訂']]);
+  assert.equal((await request(broken)).status,503,'invalid unrelated row must fail closed even on warm isolate');
+  assert.equal((await request('unavailable',503)).status,503,'no stale fallback when upstream fails');
+  assert.equal((await request('x'.repeat(4*1024*1024+1))).status,503);
+  assert.deepEqual(await ids(await request(changed)),[['j1','改訂']]);
+  assert.equal(calls,7,'every request performs a fresh upstream fetch');
+});
+
+test('English reading priority follows the reviewed question and version',async()=>{
+  const source=src+'\nexport { parsePublicCsv, questionPriority, ENGLISH_READING_V1_PRIORITY };';
+  const api=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+  const id='SHR-ENG-CHANGE-20261211-014';
+  const row=[id,'v1.0','英語','中3','長文読解','変化把握','4択','Question?','Monday','Tuesday','Wednesday','Friday','B','説明','https://example.org'];
+  const priority=(fields,header=HEADER)=>api.questionPriority(api.parsePublicCsv(header+'\n'+fields.join(','))[0]);
+  const values=Object.values(api.ENGLISH_READING_V1_PRIORITY);
+  assert.equal(values.length,107);
+  assert.deepEqual([2,3].map(n=>values.filter(v=>v===n).length),[48,59]);
+  assert.equal(priority(row),3);
+  assert.equal(priority([id,'v2.0',...row.slice(2)]),null);
+  assert.equal(priority([id,'v1.0','数学',...row.slice(3)]),null);
+  assert.equal(priority(['unreviewed',...row.slice(1)]),null);
+  assert.equal(priority([...row,'1'],HEADER+',priority'),1);
 });

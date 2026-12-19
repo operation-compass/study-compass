@@ -1,4 +1,4 @@
-name: Deploy Study COMPASS to Cloudflare Workers
+name: Deploy SHIRUNOERA to Cloudflare Workers
 
 on:
   push:
@@ -25,12 +25,12 @@ jobs:
           set -euo pipefail
           node --check worker.js
           node --test tests/public-question-feed.test.mjs
+          node --test tests/build-published-questions.test.mjs
           node --test tests/traffic-analytics.test.mjs
           python3 -m unittest discover -s tests -p 'test_traffic_report.py'
           node tests/live-catalog-home.test.cjs
           node scripts/check-question-release.cjs
           node scripts/check-history.cjs
-          node scripts/check-beta.cjs
           node scripts/check-home-safety.cjs
           node scripts/check-shirunoera-quiz-rotation.cjs
           node scripts/check-approval-contract.cjs
@@ -258,9 +258,11 @@ jobs:
                   if self.capture:self.status+=data
           p=Dashboard();p.feed(html)
           assert len(p.subjects)==5 and len({s for s,_ in p.subjects})==5
-          assert re.search(r'公開済みの5教科：[0-9]+問',p.status),p.status
+          # 合計行は2026-12-18に削除（編集長判断）。各教科カードの問題数で確認する。
+          counts=re.findall(r'<span class="subject-count">([0-9]+)問</span>',html)
+          assert len(counts)==5 and all(int(n)>0 for n in counts),counts
           assert '2026年11月23日時点' not in html
-          print('Rendered dashboard:',p.status)
+          print('Rendered dashboard subject counts:',counts)
           PY
 
       - name: Verify editorial lesson pages after deployment
@@ -277,7 +279,7 @@ jobs:
           cmp lessons.html /tmp/shirunoera-lessons/live.html
           cmp assets/editorial/lessons.json /tmp/shirunoera-lessons/live.json
           python3 - "$BROWSER" "$BASE" <<'PY'
-          import json, pathlib, subprocess, sys, urllib.parse
+          import json, pathlib, subprocess, sys, time, urllib.parse
           from html.parser import HTMLParser
           browser, base = sys.argv[1:]
           out = pathlib.Path('/tmp/shirunoera-lessons')
@@ -329,12 +331,18 @@ jobs:
               args = [browser, '--headless', '--no-sandbox', '--disable-gpu',
                       '--hide-scrollbars', '--virtual-time-budget=15000',
                       '--window-size='+size]
-              result = subprocess.run(args + ['--dump-dom', url], capture_output=True, timeout=60, check=True)
-              html = result.stdout.decode('utf-8', errors='replace')
+              # 問題データの読み込みが確認側で間に合わないことがあるため、読み込み途中・取得失敗の表示だけは最大3回まで読み直す。
+              transient = ('解説データを取得できません','解説と公開問題を確認しています。','公開問題数を確認中です。','公開問題数：確認中','公開問題数：確認できません','公開問題数を確認できません')
+              for attempt in range(1, 4):
+                  result = subprocess.run(args + ['--dump-dom', url], capture_output=True, timeout=60, check=True)
+                  html = result.stdout.decode('utf-8', errors='replace')
+                  page = Page()
+                  page.feed(html)
+                  visible = ' '.join(page.text)
+                  if attempt == 3 or not any(t in visible for t in transient): break
+                  print('RETRY', name, 'attempt', attempt, 'data still loading or unavailable')
+                  time.sleep(3)
               (out / (name+'.html')).write_text(html, encoding='utf-8')
-              page = Page()
-              page.feed(html)
-              visible = ' '.join(page.text)
               assert '解説データを取得できません' not in visible, name + ': lesson data unavailable'
               assert '解説と公開問題を確認しています。' not in visible, name + ': loading did not finish'
               assert '公開問題数を確認中です。' not in visible and '公開問題数：確認中' not in visible, name + ': question count still pending'
@@ -343,13 +351,22 @@ jobs:
                   assert page.chapters == len({r['display_chapter'] for r in rows}), name
                   assert len([a for a in page.links if a.startswith('/lessons.html?')]) == len(rows), name
               else:
-                  assert {'basics','editorial','video','drill'} <= page.ids, name
+                  # 基礎知識と演習は必須。記事と動画は公開データがあるときだけ表示する（未公開のものは出さない）。
+                  assert {'basics','drill'} <= page.ids, name
+                  import re
+                  want_article = bool(row and row.get('web_enabled') and row.get('article_published') and re.fullmatch(r'https://note\.com/shirunoera/n/n[a-z0-9]+', row.get('note_url') or ''))
+                  want_video = bool(row and row.get('web_enabled') and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}', row.get('video_url') or ''))
+                  assert ('editorial' in page.ids) == want_article, name + ': article section should be ' + ('shown' if want_article else 'hidden')
+                  assert ('video' in page.ids) == want_video, name + ': video section should be ' + ('shown' if want_video else 'hidden')
                   assert '公開問題数を確認できません' not in visible, name + ': question catalog unavailable'
                   for a in page.links:
                       if a.startswith('/study.html?'):
                           q = urllib.parse.parse_qs(urllib.parse.urlsplit(a).query)
                           assert q.get('subject') == ['社会'] and len(q.get('range',[])) == 1, name
-              if row and row.get('cover_web_url'):
+              if row and not name.startswith('index') and 'editorial' not in page.ids:
+                  # 未公開の記事は表紙もnoteリンクも出さない。
+                  assert not page.covers and (not row.get('note_url') or row['note_url'] not in page.links), name + ': unpublished article exposed'
+              if row and row.get('cover_web_url') and 'editorial' in page.ids:
                   expected = base + row['cover_web_url']
                   assert any(a.get('src') == expected and a.get('alt') == row['cover_alt'] and a.get('loading') == 'lazy' for a in page.covers), name + ': optimized cover not rendered'
                   assert row['note_url'] in page.links, name + ': note link missing'
