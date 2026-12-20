@@ -57,6 +57,13 @@ const src=fs.readFileSync('worker.js','utf8');
    const text=await page.evaluate(()=>document.querySelector('#range-tree').textContent);
    assert.ok(text.includes('間接疑問')&&text.includes('長文読解'),'English range tree is rendered');
    for(const gone of ['文法・会話','読むこと','要旨把握'])assert.equal(text.includes(gone),false,gone+' should not be listed at '+width);
+   // 1〜2問の単元は英作文系の下に畳まれ、開けば今までどおり選べる
+   const few=await page.evaluate(()=>[...document.querySelectorAll('#range-tree details.range-few')].map(d=>({label:d.querySelector('summary').textContent,n:d.querySelectorAll('.range-node').length})));
+   assert.ok(few.length>=1&&few.every(f=>/^1〜2問の単元（[0-9]+）$/.test(f.label)&&f.n>=3),JSON.stringify(few));
+   await page.goto('https://study.example/high-school?subject=数学');
+   await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
+   const mathText=await page.evaluate(()=>document.querySelector('#range-tree').textContent);
+   assert.ok(mathText.includes('データの活用（総合）'),'math unit with the same name as its field is renamed');
    assert.deepEqual(errors,[]);
    await context.close();
    console.log('PASS English/math display units at '+width+'px (31 間接疑問, old range 1, 長文読解 '+reading+')');
