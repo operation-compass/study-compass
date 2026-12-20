@@ -57,5 +57,19 @@ const csv=HEADER+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n';
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS 〇✖ trial: home link, 5 questions, feedback, result, no learning.v1 at '+width+'px');
  }
+ // 表裏の組（IDの末尾 -P01A／-P01B）は1回の5問に1本だけ。組3つ＋単独2本＝5グループなら、毎回すべて1本ずつ。
+ {const pr=[];for(let g=1;g<=3;g++)for(const s of ['A','B'])pr.push(['SC-TF-P0'+g+s,'1','社会','中1','歴史','縄文時代','〇✖','ID:SC-TF-P0'+g+s,'〇','✖','','',s==='A'?'A':'B','解説。','https://example.org']);
+  for(let i=1;i<=2;i++)pr.push(['SC-TF-S0'+i,'1','社会','中1','歴史','縄文時代','〇✖','ID:SC-TF-S0'+i,'〇','✖','','','A','解説。','https://example.org']);
+  const pcsv=HEADER+'\n'+pr.map(r=>r.join(',')).join('\n')+'\n';
+  globalThis.fetch=async()=>new Response(pcsv);
+  const html=(await call('/tf.html?subject='+encodeURIComponent('社会'))).body;globalThis.fetch=prior;
+  const page=await browser.newPage();
+  for(let n=0;n<30;n++){
+   await page.setContent(html);
+   const seen=[];for(let i=0;i<5;i++){seen.push((await page.locator('#stem').innerText()).replace('ID:',''));await page.locator('.answers button').first().click();await page.locator('#next').click()}
+   const groups=seen.map(id=>id.replace(/(-P\d+)[A-Z]$/,'$1'));
+   assert.equal(new Set(groups).size,5,'pair shown twice: '+seen.join(' '));
+  }
+  await page.close();console.log('PASS 〇✖ pairs never share one 5-question set (30 runs)');}
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
