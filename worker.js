@@ -1,9 +1,12 @@
 const PUBLIC_HEADER = "question_id,version,subject,grade,unit_major,unit_minor,question_type,question_text,choice_a,choice_b,choice_c,choice_d,correct_answer,explanation,source_url";
 const PUBLIC_URL = "https://docs.google.com/spreadsheets/d/1WFYJ-a5V1GBZzr99yglB4MUaW29z-qBze6cZ5m4cM8g/export?format=csv&gid=343531822";
 
-// Bounded temporary headroom for the growing approved-only publication feed.
+// Bounded headroom for the growing approved-only publication feed.
 // Limit is UTF-16 string code units (not UTF-8 bytes); keep strict parsing and fail-closed behavior.
-const MAX_PUBLIC_CSV_CHARS = 4 * 1024 * 1024;
+// Measured 2026-12-20: 8,810 questions = 2.68M units, strict parse about 35 ms and 5 MB heap in Node.
+// The publish build (scripts/build-published-questions.mjs) refuses a feed over this limit,
+// so a publish can never take the live site down by size alone.
+const MAX_PUBLIC_CSV_CHARS = 8 * 1024 * 1024;
 
 // Published snapshot written by the manual "publish questions" workflow (data/published/questions.csv).
 // Students read this file, not the live sheet. Until the first publish run creates it, fall back to the sheet.
@@ -3987,8 +3990,8 @@ export default {
         const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
-        const approved=parsePublicCsv(csv),counts=new Map();
+        // Same validated isolate-local snapshot as the study page: parse once per exact body.
+        const approved=currentStudyQuestions(csv),counts=new Map();
         for(const q of approved){
           if(q.subject!=="社会"||q.field_name!=="歴史")continue;
           const d=socialDisplay(q);
@@ -4010,8 +4013,7 @@ export default {
         const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
-        const approved=parsePublicCsv(csv);
+        const approved=currentStudyQuestions(csv);
         if(url.pathname==="/api/question-catalog.csv"){
           const columns=["id","subject","major","minor","display_chapter","display_section","priority"];
           const escapeCsv=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
@@ -4041,9 +4043,8 @@ export default {
         const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
         const csv=await upstream.text();
-        if(csv.length>MAX_PUBLIC_CSV_CHARS)throw Error("Public data too large");
         // Validate every row before filtering; an invalid unrelated row must also fail closed.
-        const approved=parsePublicCsv(csv);
+        const approved=currentStudyQuestions(csv);
         const questions=approved.filter(q=>q.subject===scope.subject&&q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)
           .map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}));
         return reply({schema:1,scope,questions});

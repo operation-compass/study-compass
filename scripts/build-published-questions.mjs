@@ -67,7 +67,7 @@ let workerApi;
 export async function loadWorkerValidator() {
   if (workerApi) return workerApi;
   const src = fs.readFileSync(path.join(root, 'worker.js'), 'utf8');
-  workerApi = await import('data:text/javascript;base64,' + Buffer.from(src + '\nexport {parsePublicCsv as __parsePublicCsv, PUBLIC_HEADER as __PUBLIC_HEADER};').toString('base64'));
+  workerApi = await import('data:text/javascript;base64,' + Buffer.from(src + '\nexport {parsePublicCsv as __parsePublicCsv, PUBLIC_HEADER as __PUBLIC_HEADER, MAX_PUBLIC_CSV_CHARS as __MAX_PUBLIC_CSV_CHARS};').toString('base64'));
   return workerApi;
 }
 
@@ -190,16 +190,23 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
   const lost = report.held.length + report.removed.length;
   const limit = Math.max(20, Math.floor(previous.size * 0.05));
   const blocked = previous.size > 0 && lost > limit && !allowDecrease;
+  // 大きさの確認：worker.js の上限（UTF-16の文字数）を超えるファイルはサイト全体を止めるので、公開しない。
+  // 「大きく減っても公開する」では解除しない。
+  const size = {chars: csv.length, limit: api.__MAX_PUBLIC_CSV_CHARS};
+  size.percent = Math.round(size.chars / size.limit * 100);
+  size.blocked = size.chars > size.limit;
   const changed = csv !== (previousCsv ?? '');
-  return {csv, ledger: nextLedger, report: {...report, total: out.length, previousTotal: previous.size, checkMode, perRow, blocked, decreaseLimit: limit, changed, today}};
+  return {csv, ledger: nextLedger, report: {...report, total: out.length, previousTotal: previous.size, checkMode, perRow, blocked: blocked || size.blocked, decreaseBlocked: blocked, size, decreaseLimit: limit, changed, today}};
 }
 
 export function renderReport(r, {dryRun}) {
   const lines = [];
   lines.push(`# 問題公開の結果（${dryRun ? '確認だけ・サイトは変わりません' : '公開'}）`, '');
-  if (r.blocked) lines.push(`**止めました：** 公開中の問題が ${r.held.length + r.removed.length} 問減ります（上限 ${r.decreaseLimit} 問）。シートの誤削除がないか確認してください。意図した変更なら「大きく減っても公開する」をオンにして実行し直してください。`, '');
+  if (r.size?.blocked) lines.push(`**止めました：** 公開データが ${r.size.chars.toLocaleString('en-US')} 字になり、サイトの上限 ${r.size.limit.toLocaleString('en-US')} 字を超えます。このまま公開するとサイトの問題がすべて表示されなくなります。フォックスに上限の見直しを依頼してください。`, '');
+  if (r.decreaseBlocked ?? (r.blocked && !r.size?.blocked)) lines.push(`**止めました：** 公開中の問題が ${r.held.length + r.removed.length} 問減ります（上限 ${r.decreaseLimit} 問）。シートの誤削除がないか確認してください。意図した変更なら「大きく減っても公開する」をオンにして実行し直してください。`, '');
   lines.push(`- チェックの扱い：${r.perRow ? '新DB：移行済みの問題は公開中と同じ内容なら継続、下書きタブは status「①②OK」と①②・checked_at で判定' : r.checkMode ? 'シートの①②の列を見て判定' : 'チェック列がまだ無いため、公開中と同じ内容の問題だけを継続しました（新規・変更はチェック待ち）'}`);
   lines.push(`- 公開中の問題：${r.previousTotal} 問 → ${r.total} 問`);
+  if (r.size) lines.push(`- 公開データの大きさ：${r.size.chars.toLocaleString('en-US')} 字／上限 ${r.size.limit.toLocaleString('en-US')} 字（${r.size.percent}%）${r.size.percent >= 80 && !r.size.blocked ? '　⚠ 上限の80%を超えました。早めにフォックスへ相談してください' : ''}`);
   lines.push(`- 追加：${r.added.length} 問 ／ 更新：${r.updated.length} 問 ／ 変更なし：${r.unchanged} 問`);
   lines.push(`- 非公開にした（保留）：${r.held.length} 問 ／ シートから消えた：${r.removed.length} 問`);
   lines.push(`- 前回の内容のまま継続：${r.keptOld.length} 問（要再チェック・③不合格・チェック前の変更）／ ①②未記入で公開を継続：${r.continued} 問`);
