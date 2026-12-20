@@ -20,6 +20,9 @@ import {BASE_COLUMNS, toCsv} from './build-published-questions.mjs';
 export const NEW_DB_ID = '1OzTuUKIjIjFX8GBhCyyLyt1d_mYW2y7tkLtf6ddfsMs';
 export const SUBJECT_TABS = ['02｜国語', '03｜数学', '04｜英語', '05｜理科', '06｜社会'];
 export const DRAFT_TAB = '10｜新規作問下書き';
+// 〇✖問題の保存先（2026-12-20 編集長決定）。列は下書きタブと同じで、扱いも下書きと同じ（①②OK・checked_at で公開）。
+// タブがまだ無いときは読み飛ばす（公開は止めない）。
+export const TF_TAB = '11｜〇✖下書き';
 const CHECK_COLUMNS = ['check1_answer', 'check2_content', 'checked_by', 'checked_at', 'status'];
 export const OUT_HEADER = [...BASE_COLUMNS, ...CHECK_COLUMNS, 'row_mode', 'source_tab'];
 
@@ -29,7 +32,7 @@ export function combineTabs(tabs) {
   for (const {name, values} of tabs) {
     const [head = [], ...rows] = values || [];
     const col = Object.fromEntries(head.map((h, i) => [String(h).trim(), i]));
-    const isDraft = name === DRAFT_TAB;
+    const isDraft = name === DRAFT_TAB || name === TF_TAB;
     const need = isDraft ? [...BASE_COLUMNS, ...CHECK_COLUMNS] : [...BASE_COLUMNS, 'status', 'publish_flag'];
     const missing = need.filter(c => !(c in col));
     if (missing.length) throw Error(`「${name}」に必要な列がありません: ${missing.join(', ')}`);
@@ -65,7 +68,11 @@ async function accessToken(sa) {
 
 export async function fetchTabs(sa, {retries = 3} = {}) {
   const token = await accessToken(sa);
-  const names = [...SUBJECT_TABS, DRAFT_TAB];
+  const meta = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${NEW_DB_ID}?fields=sheets.properties.title`, {headers: {authorization: `Bearer ${token}`}});
+  if (meta.status === 403 || meta.status === 404) throw Error(`新DBを読めません（${meta.status}）。新DBをサービスアカウントのメールアドレスに「閲覧者」で共有してください`);
+  if (!meta.ok) throw Error(`新DBの読み込みに失敗しました（${meta.status}）`);
+  const titles = new Set(((await meta.json()).sheets || []).map(x => x.properties && x.properties.title));
+  const names = [...SUBJECT_TABS, DRAFT_TAB, ...(titles.has(TF_TAB) ? [TF_TAB] : [])];
   const qs = names.map(n => 'ranges=' + encodeURIComponent(`'${n}'`)).join('&');
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${NEW_DB_ID}/values:batchGet?${qs}&valueRenderOption=FORMATTED_VALUE&majorDimension=ROWS`;
   for (let i = 1; ; i++) {
