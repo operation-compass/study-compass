@@ -231,12 +231,17 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert(await page.locator('#review-wrong').isHidden());
   await page.locator('#review-skipped').click();
   assert.equal(await page.locator('#question').innerText(),'SC-SOC-HIS-000325');
-  await page.locator('#choices button').first().click();
+  assert.match(await page.locator('#progress').innerText(),/^復習（飛ばした問題）　1 \/ 2 問/);
+  await page.evaluate(()=>[...document.querySelectorAll('#choices button')].find(b=>b.dataset.value===selected[current].answer).click());
+  assert.match(await page.locator('#progress').innerText(),/正解 1 問$/,'social counter updates right after a correct answer');
   assert(await page.locator('#skip-question').isHidden());
   await page.locator('#next').click();
   await page.locator('#skip-question').click();
   await page.locator('#next').click();
-  assert.match(await page.locator('#result-detail').innerText(),/正答率 100%.*スキップ 1問/s);
+  assert.match(await page.locator('#result-detail').innerText(),/正解 1問.*間違い 0問.*スキップ 1問/s);
+  assert.equal(await page.locator('#result-accuracy').innerText(),'回答した1問の正答率：100%');
+  assert(await page.locator('#review-skipped').evaluate(b=>b.classList.contains('primary')),'skip review is the primary next step');
+  assert(!(await page.locator('#return-home').evaluate(b=>b.classList.contains('primary'))));
   assert(await fit(),'priority/skip horizontal overflow at '+width);
   // One real published ID gets a same-origin answer-only diagram; it must never leak before answering.
   const imageId='SC-SOC-OLDSTONE53-00005',imagePath='/media/learning/ice-age-sea-level.svg';
@@ -381,7 +386,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       await page.locator('#retry-all').click();
       assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),ordered);
     }
-    assert.match(await page.locator('#progress').innerText(),/^1 \/ \d+ 問　・　正解 0 問$/);
+    assert.match(await page.locator('#progress').innerText(),/^(復習（(間違えた|飛ばした)問題）　)?1 \/ \d+ 問　・　正解 0 問$/);
   }
   // Alternating outcomes catch stale or accidentally reset counters after skips/errors.
   await page.goto('https://test.invalid/study.html?subject=国語&count=all');
@@ -403,9 +408,9 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   assert.equal(await page.locator('#result-accuracy').innerText(),'回答した4問の正答率：75%');
   await page.locator('#review-skipped').click();
   assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[mixedIds[3]]);
-  assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 0 問');
-  await page.locator('#choices button').first().click();
-  assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 1 問');
+  assert.equal(await page.locator('#progress').innerText(),'復習（飛ばした問題）　1 / 1 問　・　正解 0 問');
+  await page.evaluate(()=>[...document.querySelectorAll('#choices button')].find(b=>b.dataset.value===selected[current].answer).click());
+  assert.equal(await page.locator('#progress').innerText(),'復習（飛ばした問題）　1 / 1 問　・　正解 1 問');
   await page.locator('#next').click();
   assert.equal(await page.locator('#result-score').innerText(),'全1問中 1問正解');
   console.log('PASS Japanese instant score before next, mixed final correct, skip review and result totals at '+width+'px');
@@ -699,9 +704,9 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
       for(let i=1;i<30;i++){await page.locator('#skip-question').click();await page.locator('#next').click();}
       await page.locator('#review-wrong').click();
       assert.deepEqual(await page.evaluate(()=>selected.map(q=>q.id)),[ordered[0].id]);
-      assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 0 問');
-      await page.locator('#choices button').first().click();
-      assert.equal(await page.locator('#progress').innerText(),'1 / 1 問　・　正解 1 問');
+      assert.equal(await page.locator('#progress').innerText(),'復習（間違えた問題）　1 / 1 問　・　正解 0 問');
+      await page.evaluate(()=>[...document.querySelectorAll('#choices button')].find(b=>b.dataset.value===selected[current].answer).click());
+      assert.equal(await page.locator('#progress').innerText(),'復習（間違えた問題）　1 / 1 問　・　正解 1 問');
     }
   }
   await page.unroute('**/assets/editorial/guides-v2.json');

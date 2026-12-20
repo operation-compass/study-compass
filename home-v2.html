@@ -278,7 +278,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
     <button class="subject" data-subject="社会" disabled><strong>社会</strong><span class="subject-detail">歴史・地理・公民</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
   </div>
   
-  <section class="history" aria-labelledby="history-title">
+  <section id="history" class="history" aria-labelledby="history-title">
     <h2 id="history-title">学習記録</h2>
     <p class="history-desc">これまでの学習状況</p>
     <div class="history-overview" aria-label="学習結果">
@@ -655,6 +655,8 @@ async function loadCatalog(){
   }catch(e){catalogState="error";taxonomy=Object.create(null);catalogById=new Map()}
   finally{catalogRequestInFlight=false}
   updateCatalogUI();updateConfiguredSubject();document.dispatchEvent(new Event("shirunoera-catalog"));
+  // 一問一答の結果画面の「学習記録へ戻る」（#history）は、記録の表示がそろった後に記録の位置へ着地させる（2026-12-20）。
+  if(location.hash==="#history"&&!subject)requestAnimationFrame(()=>byId("history")?.scrollIntoView({block:"start"}));
 }
 document.querySelectorAll("[data-subject]").forEach(btn=>btn.addEventListener("click",()=>{
  if(btn.disabled)return;openSubject(btn.dataset.subject)
