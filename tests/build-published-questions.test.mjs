@@ -207,3 +207,21 @@ test('シートの並び順が変わっても、公開中の問題は前回の�
   const carried = await buildPublished({previousCsv: prev, sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[0], [q('A3'), q('A1')])]), carryover: ['A2']});
   assert.deepEqual(ids(carried.csv), ['A1', 'A2', 'A3']);
 });
+
+test('公開データの大きさを報告し、サイトの上限を超えるときは「大きく減っても公開する」でも止める', async () => {
+  const {renderReport} = await import('../scripts/build-published-questions.mjs');
+  const small = await buildPublished({sheetCsv: sheet([ok(q('S1'))], CHK)});
+  assert.equal(small.report.size.blocked, false);
+  assert.equal(small.report.blocked, false);
+  assert.equal(small.report.size.limit, 8 * 1024 * 1024);
+  assert.equal(small.report.size.chars, small.csv.length);
+  assert.match(renderReport(small.report, {dryRun: true}), /公開データの大きさ：[\d,]+ 字／上限 8,388,608 字（0%）/);
+  const huge = ok(q('S2', {explanation: 'あ'.repeat(8 * 1024 * 1024)}));
+  const big = await buildPublished({sheetCsv: sheet([huge], CHK), allowDecrease: true});
+  assert.equal(big.report.size.blocked, true);
+  assert.equal(big.report.decreaseBlocked, false);
+  assert.equal(big.report.blocked, true);
+  const md = renderReport(big.report, {dryRun: true});
+  assert.match(md, /サイトの上限 8,388,608 字を超えます/);
+  assert.doesNotMatch(md, /大きく減っても公開する/);
+});
