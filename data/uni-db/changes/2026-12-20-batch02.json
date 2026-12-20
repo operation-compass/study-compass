@@ -1,0 +1,210 @@
+{
+ "operation_id": "UNIDB-20261220-BATCH02",
+ "description": "第2便10問（UNI-101-00000061〜70）と知識10件を登録する。本文は非公開シートから読む",
+ "approved_by": "編集長（2026-12-20 第2便10問の登録を承認・登録はフォックスに委任）",
+ "private_payload": {
+  "sheet_id": "13WE3gwiT6M7tWhsYG9q3dTVF9XlmK0cuLKN0YVTkkHk",
+  "sha256": "1196d65a598ead5da0fb28508620b80a8995843387181f07cbde22a376650bd2"
+ },
+ "changes": [
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000061",
+    "question_id": "UNI-101-00000061",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 62,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（オウル作問・フォックス修正案、オウル同意）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000062",
+    "question_id": "UNI-101-00000062",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 63,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000063",
+    "question_id": "UNI-101-00000063",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 64,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000064",
+    "question_id": "UNI-101-00000064",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 65,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000065",
+    "question_id": "UNI-101-00000065",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 66,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000066",
+    "question_id": "UNI-101-00000066",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 67,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000067",
+    "question_id": "UNI-101-00000067",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 68,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000068",
+    "question_id": "UNI-101-00000068",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 69,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000069",
+    "question_id": "UNI-101-00000069",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 70,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000070",
+    "question_id": "UNI-101-00000070",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 71,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第2便（フォックス作問・オウル独立監査で史実確認）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "備考",
+   "expect": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番61",
+   "value": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番71"
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/20 第2便10問の登録",
+    "内容": "UNI-101-00000061〜70（A08 1／A09 2／A10 4／B01 3）、知識10件を単元表に追加",
+    "状態": "REVIEW_REQUIRED",
+    "備考": "Q61オウル作問、Q62〜70フォックス作問。オウル・フォックスの相互監査で内容合格。権利PENDING（言い回し照合：未）・公開FALSE・範囲暫定。本文は非公開シート経由で登録"
+   }
+  }
+ ]
+}
