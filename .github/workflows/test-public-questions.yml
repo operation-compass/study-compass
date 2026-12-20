@@ -11,6 +11,7 @@ on:
       - 'tests/public-question-feed.test.mjs'
       - 'tests/true-false-feed.test.mjs'
       - 'tests/true-false-browser.test.cjs'
+      - 'tests/true-false-polish-browser.test.cjs'
       - 'tests/eng-math-display-browser.test.cjs'
       - 'tests/study-explanations-browser.test.cjs'
       - 'tests/home-quick-start-browser.test.cjs'
@@ -57,6 +58,7 @@ jobs:
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/editorial-lessons-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/home-quick-start-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-browser.test.cjs
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-polish-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/eng-math-display-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/study-explanations-browser.test.cjs
       - name: Inspect existing question schema (field names only)
