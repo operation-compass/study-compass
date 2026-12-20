@@ -82,6 +82,7 @@ const REASON_JA = {
   'Bad public answer or missing audit fields': '選択肢が4つそろっていない・重複している、正答が選択肢にない、解説か出典が空、または4択ではありません',
   'Unmapped published history grade': '社会・歴史の学年が中1〜中3のどれにも当てはまりません',
   'Bad public question row': '列の数が合いません',
+  'Bad public true/false question': '〇✖問題の形が正しくありません（選択肢Aは〇・Bは✖・C/Dは空、正答はAかB、解説と出典が必要）',
 };
 const reasonJa = r => REASON_JA[r] || r;
 
