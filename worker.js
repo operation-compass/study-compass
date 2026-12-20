@@ -3482,7 +3482,9 @@ function filterPreviewStudy(approved,scope){
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 // 〇✖の一問一答ページ（2026-12-20 試作）。四択の学習記録（learning.v1）には書かない。
 function tfHtml(items,subject){
-  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  // 結果画面の「四択5問」は、その〇✖と同じ単元の四択の範囲（ホームの範囲と同じ道すじ）へつなぐ。
+  const range=q=>{if(q.subject==="社会"){const d=socialDisplay(q);return d.display_chapter&&d.display_section&&d.display_chapter!=="その他（分類確認中）"?[q.field_name,d.display_chapter,d.display_section]:[q.field_name]}return [q.field_name,q.topic_name]};
+  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r:range(q)}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
 <style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--ok:#1f6b45;--ng:#a3262f}
@@ -3494,30 +3496,49 @@ h1{font-size:1.15rem;margin:8px 0}#progress{color:var(--muted);font-size:.95rem}
 .answers button.correct{background:#e3f3ea;border-color:var(--ok)}.answers button.wrong{background:#fbe6e7;border-color:var(--ng)}.answers button:disabled{cursor:default}
 #feedback{margin-top:14px;line-height:1.7}#verdict{font-weight:700;margin:0}#verdict.ok{color:var(--ok)}#verdict.ng{color:var(--ng)}#ex{margin:6px 0 0}
 .primary{display:block;width:100%;margin-top:16px;padding:14px;font-size:1.05rem;border:0;border-radius:12px;background:var(--wine);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
-.sub{display:block;text-align:center;margin-top:12px;color:var(--wine)}#score{font-size:1.6rem;font-weight:700;margin:4px 0}</style></head><body><main>
+.sub{display:block;text-align:center;margin-top:12px;color:var(--wine)}#score{font-size:1.6rem;font-weight:700;margin:4px 0}
+.missed-title{font-weight:700;margin:12px 0 4px}#missed-list{margin:0;padding-left:1.2em;line-height:1.6}#missed-list li{margin:6px 0}#missed-list b{color:var(--ng)}#again{background:#fff;color:var(--wine);border:2px solid var(--wine)}</style></head><body><main>
 <header><a href="/high-school">← ホーム</a><span id="progress"></span></header><h1>${title}</h1>
 <section class="card" id="quiz"><p id="unit"></p><p id="stem"></p>
 <div class="answers" role="group" aria-label="〇か✖を選ぶ"><button type="button" data-v="〇" aria-label="〇（正しい）">〇</button><button type="button" data-v="✖" aria-label="✖（まちがい）">✖</button></div>
 <div id="feedback" hidden aria-live="polite"><p id="verdict"></p><p id="ex"></p><button type="button" class="primary" id="next">次の問題へ</button></div></section>
-<section class="card" id="result" hidden><p>〇✖の結果</p><p id="score"></p><p id="result-note"></p><button type="button" class="primary" id="again">もう5問 →</button><a class="sub" href="/high-school">ホームへ戻る</a></section>
+<section class="card" id="result" hidden><p>〇✖の結果</p><p id="score"></p><p id="result-note"></p><div id="missed" hidden><p class="missed-title">間違えた問題</p><ul id="missed-list"></ul></div><a class="primary" id="choice-link" hidden></a><button type="button" class="primary" id="again">もう5問 →</button><a class="sub" href="/high-school">ホームへ戻る</a></section>
 <script>"use strict";(function(){
 const all=${data},count=Math.max(1,Math.min(all.length,Number(new URLSearchParams(location.search).get("count"))||5));
-const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll(".answers button")];let set=[],i=0,score=0;
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll(".answers button")];let set=[],i=0,score=0,missed=[];
 // 同じ論点を〇と✖で問う組（IDの末尾が -P01A／-P01B など）は、1回の出題で1本だけにする。
-const group=id=>{const m=/^(.*-P[0-9]+)[A-Z]$/.exec(id);return m?m[1]:id};
-function pick(){const a=all.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}
-  const used=new Set(),out=[],rest=[];for(const q of a){const g=group(q.id);if(used.has(g)){rest.push(q);continue}used.add(g);out.push(q)}
-  return out.concat(rest).slice(0,count)}
+// IDに組の印がない組は、ここで組を決める（2026-12-20 ベアー点検：土偶の〇と✖が同じ回に出た）。
+const EXTRA_GROUPS={"SHR-JHS-TF-SOC-JOMON-S07":"SHR-JHS-TF-SOC-JOMON-DOGU","SHR-JHS-TF-SOC-JOMON-S08":"SHR-JHS-TF-SOC-JOMON-DOGU"};
+const group=id=>{if(Object.prototype.hasOwnProperty.call(EXTRA_GROUPS,id))return EXTRA_GROUPS[id];const m=/^(.*-P[0-9]+)[A-Z]$/.exec(id);return m?m[1]:id};
+// 直前の回に出た問題は、ほかに出せる問題があるうちは出さない。
+const LAST_KEY="shirunoera.tf.last.v1:"+${JSON.stringify(subject||"all")};
+const readLast=()=>{try{const v=JSON.parse(localStorage.getItem(LAST_KEY)||"[]");return new Set(Array.isArray(v)?v:[])}catch(e){return new Set()}};
+const saveLast=ids=>{try{localStorage.setItem(LAST_KEY,JSON.stringify(ids))}catch(e){}};
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+// 1回の中で〇と✖の数をおよそ半々にする（5問なら〇は2〜3本）。出せる問題が足りないときだけ条件をゆるめる。
+function pick(){const last=readLast(),a=shuffle(all.slice()),order=a.filter(q=>!last.has(q.id)).concat(a.filter(q=>last.has(q.id)));
+  const cap=Math.ceil(count*0.6),out=[],used=new Set(),n={"〇":0,"✖":0};
+  const take=(ok)=>{for(const q of order){if(out.length>=count)return;if(out.includes(q)||!ok(q))continue;out.push(q);used.add(group(q.id));n[q.a]=(n[q.a]||0)+1}};
+  take(q=>!used.has(group(q.id))&&(n[q.a]||0)<cap);
+  take(q=>!used.has(group(q.id)));
+  take(()=>true);
+  return shuffle(out)}
 function show(){const q=set[i];$("progress").textContent=(i+1)+"／"+set.length+"問　正解 "+score;$("unit").textContent="単元："+q.unit;$("stem").textContent=q.q;
   buttons.forEach(b=>{b.disabled=false;b.className=""});$("feedback").hidden=true}
-function answer(v){const q=set[i],ok=v===q.a;if(ok)score++;buttons.forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.className="correct";else if(b.dataset.v===v)b.className="wrong"});
+function answer(v){const q=set[i],ok=v===q.a;if(ok)score++;else missed.push(q);buttons.forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.className="correct";else if(b.dataset.v===v)b.className="wrong"});
   $("verdict").textContent=ok?"正解！　答えは「"+q.a+"」":"ざんねん。答えは「"+q.a+"」";$("verdict").className=ok?"ok":"ng";$("ex").textContent=q.ex;
   $("next").textContent=i+1<set.length?"次の問題へ":"結果を見る";$("feedback").hidden=false;$("progress").textContent=(i+1)+"／"+set.length+"問　正解 "+score;
   const n=$("next");n.focus({preventScroll:true});n.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-function start(){set=pick();i=0;score=0;$("quiz").hidden=false;$("result").hidden=true;show()}
+function start(){set=pick();saveLast(set.map(q=>q.id));i=0;score=0;missed=[];$("quiz").hidden=false;$("result").hidden=true;show()}
 buttons.forEach(b=>b.addEventListener("click",()=>answer(b.dataset.v)));
 $("next").addEventListener("click",()=>{if(++i<set.length)show();else{$("quiz").hidden=true;$("result").hidden=false;$("progress").textContent="";
-  $("score").textContent="全"+set.length+"問中"+score+"問正解";$("result-note").textContent=score===set.length?"全問正解！ 四択でも確かめてみよう。":"解説を読んだら、もう一度ためしてみよう。";$("again").focus()}});
+  $("score").textContent="全"+set.length+"問中"+score+"問正解";$("result-note").textContent=score===set.length?"全問正解！ 四択でも確かめてみよう。":"解説を読んだら、四択でも確かめてみよう。";
+  const list=$("missed-list");list.replaceChildren();for(const q of missed){const li=document.createElement("li"),b=document.createElement("b");b.textContent="答え「"+q.a+"」　";li.append(b,document.createTextNode(q.q));list.append(li)}$("missed").hidden=!missed.length;
+  // 間違えた問題があればその単元、なければ一番多く出た単元の四択5問へ。
+  const pool=missed.length?missed:set,tally=new Map();for(const q of pool){const k=JSON.stringify(q.r);tally.set(k,(tally.get(k)||0)+1)}
+  const best=[...tally.entries()].sort((x,y)=>y[1]-x[1])[0],r=best?JSON.parse(best[0]):null,link=$("choice-link");
+  if(r&&r.length&&${JSON.stringify(subject||"")}){const qs=new URLSearchParams({subject:${JSON.stringify(subject||"")},major:"all",unit:"all",count:"5",mode:"normal",from:"configure"});qs.append("range",JSON.stringify(r));link.href="/study.html?"+qs.toString();link.textContent=(r.length>1?r[r.length-1]+"の":"")+"四択5問 →";link.hidden=false}else link.hidden=true;
+  (link.hidden?$("again"):link).focus()}});
 $("again").addEventListener("click",start);start();})();</script></main></body></html>`;
 }
 function approvedOnlyHtml(questions) {
