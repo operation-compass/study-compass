@@ -251,11 +251,26 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 #study-guide-scope,.record-legend,#analytics-note,.traffic-notice{font-size:12px!important}
 #untouched-subjects a{display:inline-flex;align-items:center;min-height:44px}
 #home>a.back{display:inline-flex;align-items:center;min-height:44px}
+
+/* ホーム上部の「続きから／まずは5問」（2026-12-20・ベアー点検No1・2・14） */
+.quick-start{margin:18px 0 6px;padding:18px;border:1px solid var(--sumi,#141414);background:var(--white,#fff);border-radius:6px}
+.quick-start h2{margin:0;font-size:21px;font-family:var(--sans,sans-serif)}
+.quick-start p{margin:6px 0 0;color:var(--hai,#6B6760);font-size:14px}
+.quick-start-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.quick-start-actions button,.quick-start-actions a{min-height:52px;padding:12px 14px;border:1px solid var(--sumi,#141414);border-radius:6px;background:var(--white,#fff);color:var(--sumi,#141414);font:inherit;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.quick-start-actions .primary{background:var(--sumi,#141414);color:var(--kami,#F5F2EB);grid-column:1/-1}
+.quick-start-actions .quiet{border-color:var(--kei,#D9D4CB);font-weight:500;font-size:14px;min-height:44px}
+@media(max-width:520px){.quick-start-actions{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><div class="header-sub">高校受験 一問一答</div></div></header>
 <main><div class="wrap"><section class="home" id="home">
   <a href="/" class="back" style="display:inline-block;text-decoration:none">← 総合ホームへ戻る</a>
   <section class="hero-banner" aria-label="高校受験"><div class="banner-copy"><h1>高校受験</h1><p style="margin:12px 0 0">毎日の学習を、確かな力に。</p></div><picture><source media="(max-width:520px)" srcset="/assets/portal/high-school-wide.webp" width="1120" height="490"><img class="study-art" src="/assets/portal/high-school.webp" alt="" width="1440" height="1080" decoding="async"></picture></section>
+  <section id="quick-start" class="quick-start" aria-labelledby="quick-start-title" hidden>
+    <h2 id="quick-start-title">まずは5問から</h2>
+    <p id="quick-start-note"></p>
+    <div id="quick-start-actions" class="quick-start-actions"></div>
+  </section>
   <section class="study-guide-banner" aria-labelledby="study-guide-title">
     <a class="study-guide-link" href="/lessons.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
       <div class="study-guide-main">
@@ -270,7 +285,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   </section>
   <div class="home-head"><h2 class="subject-heading">一問一答</h2><p>学びたい教科を選択</p></div>
   <div class="catalog-line"><p id="catalog-status" role="status" data-state="loading">最新の公開問題を確認しています…</p><button id="catalog-retry" type="button" hidden>再取得</button><a id="catalog-fallback" href="/study.html?mode=qa" hidden>一問一答を直接開く →</a></div>
-  <div class="subjects" aria-label="まずは一問一答から始める">
+  <div class="subjects" id="subjects" aria-label="まずは一問一答から始める">
     <button class="subject" data-subject="国語" disabled><strong>国語</strong><span class="subject-detail">漢字・語彙・読解</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
     <button class="subject" data-subject="数学" disabled><strong>数学</strong><span class="subject-detail">計算・関数・図形</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
     <button class="subject" data-subject="英語" disabled><strong>英語</strong><span class="subject-detail">英文法</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
@@ -654,7 +669,7 @@ async function loadCatalog(){
     const next=buildCatalog(await res.json());taxonomy=next.units;catalogById=next.byQuestion;catalogState="ready";
   }catch(e){catalogState="error";taxonomy=Object.create(null);catalogById=new Map()}
   finally{catalogRequestInFlight=false}
-  updateCatalogUI();updateConfiguredSubject();document.dispatchEvent(new Event("shirunoera-catalog"));
+  updateCatalogUI();updateConfiguredSubject();renderQuickStart();document.dispatchEvent(new Event("shirunoera-catalog"));
   // 一問一答の結果画面の「学習記録へ戻る」（#history）は、記録の表示がそろった後に記録の位置へ着地させる（2026-12-20）。
   if(location.hash==="#history"&&!subject)requestAnimationFrame(()=>byId("history")?.scrollIntoView({block:"start"}));
 }
@@ -666,7 +681,43 @@ byId("range-all").addEventListener("click",()=>{chosen=new Set(leafNodes(tree).m
 byId("range-none").addEventListener("click",()=>{chosen.clear();refreshCount();saveRange()});
 byId("back").addEventListener("click",()=>{byId("configure").classList.remove("active");byId("home").classList.remove("hidden");subject="";const url=new URL(location.href);if(url.searchParams.has("subject")){url.searchParams.delete("subject");history.replaceState(null,"",url)}window.scrollTo(0,0)});
 document.querySelectorAll("[data-n]").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;amount=preferredAmount=btn.dataset.n;refreshCount();saveRange()}));
-byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=new URLSearchParams({subject,major:"all",unit:"all",count:amount,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");else if(subject==="数学")qs.set("classification","mat-reg-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));saveRange();location.assign("/study.html?"+qs.toString())});
+function studyQuery(count){const qs=new URLSearchParams({subject,major:"all",unit:"all",count,mode,from:"configure"});if(subject==="国語")qs.set("classification","jp-v2");else if(subject==="理科")qs.set("classification","sci-smr-v1");else if(subject==="数学")qs.set("classification","mat-reg-v1");if(chosen.size!==leafNodes(tree).length)for(const path of compactSelection(tree,chosen))qs.append("range",selectionKey(path));return qs}
+byId("start").addEventListener("click",()=>{if(catalogState!=="ready"||!countFor()||byId("start").disabled)return;const qs=studyQuery(amount);saveRange();location.assign("/study.html?"+qs.toString())});
+// ホーム上部の「続きから／まずは5問」：1回押すだけで5問を始める（2026-12-20）。
+// 範囲はその教科で前回選んだもの（なければ全範囲）。保存済みの範囲・問題数・モードの設定は書き換えない。
+function quickLearning(){try{const d=JSON.parse(localStorage.getItem("shirunoera.learning.v1")||"null");return d&&d.schema===1&&d.answers&&typeof d.answers==="object"&&!Array.isArray(d.answers)?d.answers:{}}catch(e){return {}}}
+function quickStart(value,wanted){
+  if(catalogState!=="ready"||!subjects.includes(value))return;
+  openSubject(value);
+  mode=wanted==="wrong"?"wrong":"normal";
+  // 解き直しは、カードに出した数と合うように教科の全範囲から出す。
+  if(mode==="wrong")chosen=new Set(leafNodes(tree).map(l=>selectionKey(l.path)));
+  if(!countFor()&&mode==="wrong")mode="normal";
+  if(!countFor()){chosen=new Set(leafNodes(tree).map(l=>selectionKey(l.path)));}
+  if(!countFor()){refreshCount();return}
+  location.assign("/study.html?"+studyQuery("5").toString());
+}
+function renderQuickStart(){
+  const box=byId("quick-start"),actions=byId("quick-start-actions");
+  if(catalogState!=="ready"){box.hidden=true;return}
+  const answers=quickLearning();let last=null;
+  for(const [id,a] of Object.entries(answers)){if(!a||typeof a.lastAnswered!=="string"||!catalogById.has(id)||!subjects.includes(a.subject))continue;if(!last||a.lastAnswered>last.lastAnswered)last=a}
+  const button=(label,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",fn);return b};
+  actions.replaceChildren();
+  if(last){
+    const wrong=Object.entries(answers).filter(([id,a])=>a&&a.subject===last.subject&&a.correct===false&&catalogById.has(id)).length;
+    byId("quick-start-title").textContent="続きから";
+    byId("quick-start-note").textContent="前回："+last.subject+(last.minor?"・"+last.minor:"")+"。前回選んだ範囲から5問出します。";
+    actions.append(button(last.subject+"の続きを5問 →","primary",()=>quickStart(last.subject,"normal")));
+    if(wrong>0)actions.append(button("間違えた問題を解き直す（"+wrong+"問）","",()=>quickStart(last.subject,"wrong")));
+    const other=document.createElement("a");other.className="quiet";other.href="#subjects";other.textContent="ほかの教科を選ぶ ↓";actions.append(other);
+  }else{
+    byId("quick-start-title").textContent="まずは5問から";
+    byId("quick-start-note").textContent="教科を押すと、すぐに5問はじまります。範囲はあとから選べます。";
+    for(const value of subjects){const n=totalFor(taxonomy,value);if(!n)continue;actions.append(button(value+"の5問 →","",()=>quickStart(value,"normal")))}
+  }
+  box.hidden=!actions.children.length;
+}
 byId("catalog-retry").addEventListener("click",loadCatalog);
 byId("configure-retry").addEventListener("click",loadCatalog);
 const requestedSubject=new URLSearchParams(location.search).get("subject");
