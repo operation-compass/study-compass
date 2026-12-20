@@ -18,8 +18,17 @@ const src=fs.readFileSync('worker.js','utf8');
  assert.equal(count('英語','文法 / 間接疑問'),31,'文法・会話／間接疑問文 joins 文法／間接疑問');
  assert.equal(count('英語','文法・会話 / 間接疑問文'),0);
  const units=new Map();for(const q of cat.questions.filter(q=>q.subject==='英語'))units.set(shown(q),(units.get(shown(q))||0)+1);
- assert.deepEqual([...units].filter(([,n])=>n<5),[],'no English unit under 5 questions');
- assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','英単語','英熟語','語彙・音声','長文読解'].sort());
+ // 英作文系（英作文・条件英作文・書くこと）は技能別の絞り込みを残すため保留（オウル確認 2026-12-20）。
+ const writing=/^(英作文|条件英作文|書くこと) \//;
+ assert.deepEqual([...units].filter(([k,n])=>n<5&&!writing.test(k)),[],'no non-writing English unit under 5 questions');
+ // オウルの設問照合による個別の表示先
+ const byId=id=>{const q=cat.questions.find(q=>q.id===id);return [q.display_major||q.major,q.display_minor||q.minor].join(' / ')};
+ assert.equal(byId('SC-MAT-DAT-000208'),'データの活用 / 平均値');
+ assert.equal(byId('SC-MAT-DAT-000209'),'データの活用 / 中央値');
+ assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 四分位数');
+ assert.equal(byId('SC-ENG-PRI77-000003'),'長文読解 / 時刻・資料読み取り');
+ assert.equal(byId('SC-ENG-PRI68-000004'),'会話表現 / 提案・応答');
+ assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','条件英作文','書くこと','英単語','英熟語','語彙・音声','長文読解'].sort());
  assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='数学'&&/データ|資料/.test(q.display_major||q.major)).map(q=>q.display_major||q.major))],['データの活用']);
  // raw identity is unchanged
  const one=cat.questions.find(q=>q.id==='SC-ENG-PRI57-000001');
@@ -47,7 +56,7 @@ const src=fs.readFileSync('worker.js','utf8');
    await page.waitForFunction(()=>document.querySelector('#catalog-status')?.dataset.state==='ready');
    const text=await page.evaluate(()=>document.querySelector('#range-tree').textContent);
    assert.ok(text.includes('間接疑問')&&text.includes('長文読解'),'English range tree is rendered');
-   for(const gone of ['文法・会話','読むこと','書くこと','要旨把握'])assert.equal(text.includes(gone),false,gone+' should not be listed at '+width);
+   for(const gone of ['文法・会話','読むこと','要旨把握'])assert.equal(text.includes(gone),false,gone+' should not be listed at '+width);
    assert.deepEqual(errors,[]);
    await context.close();
    console.log('PASS English/math display units at '+width+'px (31 間接疑問, old range 1, 長文読解 '+reading+')');
