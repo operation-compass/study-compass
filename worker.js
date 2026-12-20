@@ -3491,7 +3491,11 @@ h1{font-size:1.15rem;margin:8px 0}#progress{color:var(--muted);font-size:.95rem}
 <script>"use strict";(function(){
 const all=${data},count=Math.max(1,Math.min(all.length,Number(new URLSearchParams(location.search).get("count"))||5));
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll(".answers button")];let set=[],i=0,score=0;
-function pick(){const a=all.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a.slice(0,count)}
+// 同じ論点を〇と✖で問う組（IDの末尾が -P01A／-P01B など）は、1回の出題で1本だけにする。
+const group=id=>{const m=/^(.*-P[0-9]+)[A-Z]$/.exec(id);return m?m[1]:id};
+function pick(){const a=all.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}
+  const used=new Set(),out=[],rest=[];for(const q of a){const g=group(q.id);if(used.has(g)){rest.push(q);continue}used.add(g);out.push(q)}
+  return out.concat(rest).slice(0,count)}
 function show(){const q=set[i];$("progress").textContent=(i+1)+"／"+set.length+"問　正解 "+score;$("unit").textContent="単元："+q.unit;$("stem").textContent=q.q;
   buttons.forEach(b=>{b.disabled=false;b.className=""});$("feedback").hidden=true}
 function answer(v){const q=set[i],ok=v===q.a;if(ok)score++;buttons.forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.className="correct";else if(b.dataset.v===v)b.className="wrong"});
