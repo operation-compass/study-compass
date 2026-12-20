@@ -581,7 +581,13 @@ test('opt-in scoped study preserves exact question data and reduces HTML payload
   }
   assert.match(unit.html,/params\.has\("scope_preview"\)/);
   const api=await probe(new Response(csv),'/api/unit-questions.json?'+new URLSearchParams({subject:'社会',grade:'中1',major:'歴史',minor:'旧石器時代'}));
-  assert.deepEqual((await api.json()).questions,unit.questions);
+  // 解説はページ末尾に分けて送る（2026-12-20 軽量化）。本文データは解説を除いて一致し、解説は同じ順番で届く。
+  const apiQuestions=(await api.json()).questions;
+  assert.deepEqual(apiQuestions.map(({ex,...q})=>q),unit.questions);
+  const tail=unit.html.match(/<script>window\.__shirunoeraExplanations\((\[[\s\S]*?\])\)<\/script><\/body>/);
+  assert.ok(tail);
+  assert.deepEqual(JSON.parse(tail[1]),apiQuestions.map(q=>q.ex));
+  assert.equal(unit.questions.some(q=>'ex' in q),false);
 });
 test('scoped study fails closed for invalid scopes and invalid unrelated rows',async()=>{
   const base=new URLSearchParams({subject:'社会',major:'歴史',unit:'旧石器時代',scope_preview:'unit',grade:'中1'});
