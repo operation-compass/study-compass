@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {buildPublished, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
-import {combineTabs, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB} from '../scripts/fetch-new-db.mjs';
+import {combineTabs, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB, TF_TAB} from '../scripts/fetch-new-db.mjs';
 
 const H = BASE_COLUMNS;
 const q = (id, over = {}) => ({question_id: id, version: 'v1', subject: '社会', grade: '中3', unit_major: '公民', unit_minor: '政治', question_type: '4択', question_text: id + 'の問題文', choice_a: 'ア', choice_b: 'イ', choice_c: 'ウ', choice_d: 'エ', correct_answer: 'ア', explanation: '解説', source_url: 'https://example.org', ...over});
@@ -232,4 +232,15 @@ test('〇✖問題（試作）：正しい形の行は公開し、形が崩れ�
   assert.deepEqual(ids(r.csv), ['A1', 'TF1']);
   assert.deepEqual(r.report.skipped.map(x => x.id), ['TF2']);
   assert.match(r.report.skipped[0].reason, /〇✖問題の形が正しくありません/);
+});
+
+test('新DB：〇✖の専用タブ「11｜〇✖下書き」も下書きと同じ条件で公開し、タブが無くても他は公開できる', async () => {
+  const t = (id, over = {}) => okDraft(id, {question_type: '〇✖', choice_a: '〇', choice_b: '✖', choice_c: '', choice_d: '', correct_answer: 'A', ...over});
+  const tfTab = recs => ({name: TF_TAB, values: [DRAFT_COLS, ...recs.map(r => DRAFT_COLS.map(c => r[c] ?? ''))]});
+  const csv = combineTabs([draftTab([okDraft('D1')]), tfTab([t('TF1'), t('TF2', {status: '保留'}), t('TF3', {checked_at: ''})])]);
+  const r = await buildPublished({sheetCsv: csv});
+  assert.deepEqual(ids(r.csv), ['D1', 'TF1']);
+  assert.equal(parseCsv(csv).filter(x => x.at(-1) === TF_TAB).length, 3);
+  const without = await buildPublished({sheetCsv: combineTabs([draftTab([okDraft('D1')])])});
+  assert.deepEqual(ids(without.csv), ['D1']);
 });
