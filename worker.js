@@ -3416,6 +3416,18 @@ function scienceSmrDisplay(q){
   if(Object.hasOwn(SCI_SMR_LEGACY_IDS,q.id)||(q.field_name==="生命"&&q.topic_name==="刺激と反応"))return {science_display_major:"生命",science_display_minor:"刺激と反応"};
   return {};
 }
+// 英語・数学の表示用の分類（2026-12-20 編集長決定）。同じ内容の別名だけを画面上でまとめる。
+// 問題データ・問題ID・学習履歴は変えない。古いリンクの範囲（元の分類名）もそのまま使える。
+const ENG_MAT_DISPLAY_ALIASES = Object.freeze({"数学 / データ / データの活用":["データの活用","データの活用"],"数学 / データ / 中央値":["データの活用","中央値"],"数学 / データ / 四分位数":["データの活用","四分位数"],"数学 / データ / 平均":["データの活用","平均値"],"数学 / データ / 平均・中央値":["データの活用","平均値"],"数学 / データ / 平均値":["データの活用","平均値"],"数学 / データ / 度数分布":["データの活用","度数分布"],"数学 / データ / 標本調査":["データの活用","標本調査"],"数学 / データ / 標本調査応用":["データの活用","標本調査"],"数学 / データ / 相対度数":["データの活用","相対度数"],"数学 / データ / 箱ひげ図":["データの活用","箱ひげ図"],"数学 / データ / 累積度数":["データの活用","累積度数"],"数学 / データ / 資料の比較":["データの活用","資料の比較"],"数学 / 資料の活用 / 標本調査の推定":["データの活用","標本調査"],"英語 / 会話 / 予定調整":["会話表現","日常会話"],"英語 / 会話 / 提案の変更":["会話表現","提案・応答"],"英語 / 会話 / 提案への応答":["会話表現","提案・応答"],"英語 / 会話 / 断りと代案":["会話表現","提案・応答"],"英語 / 会話 / 発言の意図":["会話表現","提案・応答"],"英語 / 基本文と品詞 / 形容詞・副詞":["文法","形容詞・副詞"],"英語 / 基本文と品詞 / 文型と語順":["文法","文型と語順"],"英語 / 文の発展 / It is ... for ... to ... の文":["文法","It is ... for ... to ... の文"],"英語 / 文の発展 / 原形不定詞を含む文":["文法","原形不定詞を含む文"],"英語 / 文の発展 / 疑問詞＋不定詞":["文法","疑問詞＋不定詞"],"英語 / 文法 / 現在完了・期間":["文法","現在完了"],"英語 / 文法・会話 / 間接疑問文":["文法","間接疑問"],"英語 / 話すこと / 会話表現":["会話表現","日常会話"],"英語 / 読むこと / 事実と未確定情報":["長文読解","内容一致"],"英語 / 読むこと / 共通長文・持ち物":["長文読解","情報活用"],"英語 / 読むこと / 内容一致":["長文読解","内容一致"],"英語 / 読むこと / 因果関係":["長文読解","理由"],"英語 / 読むこと / 場所の照合":["長文読解","情報活用"],"英語 / 読むこと / 対比":["長文読解","内容一致"],"英語 / 読むこと / 情報抽出":["長文読解","情報活用"],"英語 / 読むこと / 情報検索":["長文読解","情報活用"],"英語 / 読むこと / 意見と根拠":["長文読解","内容一致"],"英語 / 読むこと / 意見の比較":["長文読解","内容一致"],"英語 / 読むこと / 指示語":["長文読解","指示理解"],"英語 / 読むこと / 条件を満たす選択":["長文読解","情報活用"],"英語 / 読むこと / 条件照合":["長文読解","情報活用"],"英語 / 読むこと / 根拠の判断":["長文読解","内容一致"],"英語 / 読むこと / 概要・要点・理由の把握":["長文読解","概要・要点・理由の把握"],"英語 / 読むこと / 理由把握":["長文読解","理由"],"英語 / 読むこと / 目的把握":["長文読解","目的"],"英語 / 読むこと / 確定と未確定":["長文読解","内容一致"],"英語 / 読むこと / 筆者の意図":["長文読解","推論"],"英語 / 読むこと / 表現・目的":["長文読解","目的"],"英語 / 読むこと / 複数意見の要旨":["長文読解","主旨"],"英語 / 読むこと / 複数条件":["長文読解","情報活用"],"英語 / 読むこと / 読解・内容一致":["長文読解","内容一致"],"英語 / 読むこと / 読解・実験条件":["長文読解","資料読み取り"],"英語 / 読むこと / 読解・実験結果":["長文読解","資料読み取り"],"英語 / 読むこと / 読解・時制":["長文読解","内容一致"],"英語 / 読むこと / 読解・期限比較":["長文読解","時刻・資料読み取り"],"英語 / 読むこと / 読解・根拠":["長文読解","内容一致"],"英語 / 読むこと / 読解・理由":["長文読解","理由"],"英語 / 読むこと / 資料・割合":["長文読解","資料読み取り"],"英語 / 読むこと / 資料・時刻比較":["長文読解","時刻・資料読み取り"],"英語 / 読むこと / 資料・時間計算":["長文読解","時刻・資料読み取り"],"英語 / 読むこと / 資料・比較":["長文読解","資料読み取り"],"英語 / 読むこと / 資料・目的把握":["長文読解","目的"],"英語 / 読むこと / 資料・確定判定":["長文読解","資料読み取り"],"英語 / 読むこと / 長文・持参物":["長文読解","情報活用"],"英語 / 読むこと / 長文・時刻":["長文読解","時刻・資料読み取り"],"英語 / 読むこと / 長文・比較":["長文読解","内容一致"],"英語 / 読むこと / 長文・計算":["長文読解","時刻・資料読み取り"],"英語 / 読解 / 反論の理解":["長文読解","推論"],"英語 / 読解 / 因果と目的":["長文読解","目的"],"英語 / 読解 / 情報整理":["長文読解","情報活用"],"英語 / 読解 / 数値情報":["長文読解","資料読み取り"],"英語 / 読解 / 時刻":["長文読解","時刻・資料読み取り"],"英語 / 読解 / 条件判断":["長文読解","情報活用"],"英語 / 読解 / 比較・判断":["長文読解","時刻・資料読み取り"],"英語 / 読解 / 理由と推測":["長文読解","理由"],"英語 / 読解 / 理由説明":["長文読解","理由"],"英語 / 読解 / 目的把握":["長文読解","目的"],"英語 / 読解 / 複合資料・割合":["長文読解","資料読み取り"],"英語 / 読解 / 複合資料・合計":["長文読解","資料読み取り"],"英語 / 読解 / 複数条件":["長文読解","情報活用"],"英語 / 読解 / 要旨":["長文読解","主旨"],"英語 / 読解 / 調査の限界":["長文読解","資料読み取り"],"英語 / 長文読解 / 主旨・助言":["長文読解","主旨"],"英語 / 長文読解 / 予約条件":["長文読解","情報活用"],"英語 / 長文読解 / 共通行事":["長文読解","情報活用"],"英語 / 長文読解 / 必要な持ち物":["長文読解","情報活用"],"英語 / 長文読解 / 持ち物":["長文読解","情報活用"],"英語 / 長文読解 / 数量把握":["長文読解","情報活用"],"英語 / 長文読解 / 数量計算":["長文読解","情報活用"],"英語 / 長文読解 / 時刻・状態":["長文読解","時刻・資料読み取り"],"英語 / 長文読解 / 時刻比較":["長文読解","時刻・資料読み取り"],"英語 / 長文読解 / 時刻計算":["長文読解","時刻・資料読み取り"],"英語 / 長文読解 / 時間比較":["長文読解","時刻・資料読み取り"],"英語 / 長文読解 / 条件と予算":["長文読解","金額計算"],"英語 / 長文読解 / 条件比較":["長文読解","内容一致"],"英語 / 長文読解 / 状況推論":["長文読解","推論"],"英語 / 長文読解 / 現在完了":["長文読解","内容一致"],"英語 / 長文読解 / 現在完了進行形":["長文読解","内容一致"],"英語 / 長文読解 / 理由推論":["長文読解","理由"],"英語 / 長文読解 / 目的推論":["長文読解","目的"],"英語 / 長文読解 / 要旨":["長文読解","主旨"],"英語 / 長文読解 / 要旨把握":["長文読解","主旨"]});
+// オウルが設問を照合して個別に決めたもの（同じ分類名でも問題ごとに表示先が違う）。
+const ENG_MAT_DISPLAY_IDS = Object.freeze({"SC-MAT-DAT-000208":["データの活用","平均値"],"SC-MAT-DAT-000210":["データの活用","平均値"],"SC-MAT-DAT-000209":["データの活用","中央値"]});
+function englishMathDisplay(q){
+  if(q.subject!=="英語"&&q.subject!=="数学")return {};
+  const key=q.subject+" / "+q.field_name+" / "+q.topic_name;
+  const pair=Object.hasOwn(ENG_MAT_DISPLAY_IDS,q.id)?ENG_MAT_DISPLAY_IDS[q.id]:Object.hasOwn(ENG_MAT_DISPLAY_ALIASES,key)?ENG_MAT_DISPLAY_ALIASES[key]:null;
+  if(!pair)return {};
+  return {display_major:pair[0],display_minor:pair[1]};
+}
 // Display-only legacy reserve: do not change raw grade, approved ID, answer or learning keys.
 function mathRegDisplay(q){
   if(q.subject==="数学"&&q.grade==="中3"&&q.field_name==="数と式"&&q.topic_name==="規則性"&&q.id==="SC-MAT-NUM-000161")return {math_display_grade:"旧問題（復習用）",math_legacy_duplicate:true};
@@ -3512,7 +3524,7 @@ function approvedOnlyHtml(questions) {
   // 解説（ex）は回答後にしか使わないので、ページの最後に分けて送る。最初の問題は解説の到着を待たずに表示される（2026-12-20 軽量化）。
   const esc=s=>s.replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   const explanations=esc(JSON.stringify(questions.map(q=>typeof q.ex==="string"?q.ex:"")));
-  const json = JSON.stringify(questions.map(({ex,...q})=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const json = JSON.stringify(questions.map(({ex,...q})=>({...q,...socialDisplay(q),...japaneseDisplay(q),...englishMathDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--ink:#29232a;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--blue:#294454;--accent:#bd9d88}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#faf8f4;color:var(--ink);line-height:1.65}a{color:var(--wine);text-decoration:none}
@@ -3942,6 +3954,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     const path=q.subject==="社会"?[q.field_name,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[q.field_name,q.topic_name];
     if(q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性")path.push((japaneseDisplayMode==="mat-reg-v1"?q.math_display_grade:null)||q.grade||"学年確認中");
     const legacy=q.subject==="社会"?socialLegacySection(q):null;
+    if((q.subject==="英語"||q.subject==="数学")&&q.display_major){const shown=[q.display_major,q.display_minor];return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&[shown,path].some(p=>prefix.length<=p.length&&prefix.every((v,i)=>typeof v==="string"&&v===p[i])))}
     const paths=q.subject==="国語"&&japaneseDisplayMode?[japaneseDisplayMode==="jp-v1"?[q.legacy_display_major||q.display_major||q.field_name,q.legacy_display_minor||q.display_minor||q.topic_name]:[q.display_major||q.field_name,q.display_minor||q.topic_name]]:legacy?[path,[q.field_name,...legacy]]:[path];
     return ranges.some(prefix=>Array.isArray(prefix)&&prefix.length>0&&paths.some(p=>prefix.length<=p.length&&prefix.every((v,i)=>typeof v==="string"&&v===p[i])));
   }
@@ -4105,7 +4118,7 @@ export default {
           return new Response(columns.join(",")+"\n"+lines.join("\n")+"\n",{headers:{...headers,"Content-Type":"text/csv; charset=utf-8"}});
         }
         const display=url.searchParams.get("display");
-        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q)}:{})}:{})}));
+        const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...englishMathDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q)}:{})}:{})}));
         // 〇✖は四択の目録に混ぜず、教科ごとの本数だけ添える（ホームの「〇✖5問」用）。
         const tf={};for(const q of approved.tf||[])tf[q.subject]=(tf[q.subject]||0)+1;
         return new Response(JSON.stringify({schema:1,questions,...(Object.keys(tf).length?{tf}:{})}),{headers});
@@ -4132,7 +4145,7 @@ export default {
         // Validate every row before filtering; an invalid unrelated row must also fail closed.
         const approved=currentStudyQuestions(csv);
         const questions=approved.filter(q=>q.subject===scope.subject&&q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)
-          .map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}));
+          .map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...englishMathDisplay(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}));
         return reply({schema:1,scope,questions});
       } catch (_) {
         return reply({error:"Published unit unavailable"},503);
