@@ -69,8 +69,11 @@ function parsePublicRows(csv) {
 }
 function legacyPublicCsv(csv){
   const parsed=parsePublicRows(csv);
+  // 〇✖問題は四択だけを前提にした旧形式のCSVには出さない（2026-12-20）。
+  const hasTf=parsed.rows.some(cells=>cells[6]===TF_TYPE);
+  if(hasTf)parsed.rows=parsed.rows.filter(cells=>cells[6]!==TF_TYPE);
   // Sheet exports can contain fully empty comma-delimited rows; do not expose phantom question IDs.
-  if(!parsed.hasPriority&&!parsed.hasEmptyRecord)return csv;
+  if(!hasTf&&!parsed.hasPriority&&!parsed.hasEmptyRecord)return csv;
   const escape=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   return PUBLIC_HEADER+"\n"+parsed.rows.map(cells=>cells.slice(0,15).map(escape).join(",")).join("\n")+"\n";
 }
@@ -185,16 +188,28 @@ const ENGLISH_READING_V1_PRIORITY = Object.freeze({
   "SHR-ENG-DATA-20261211-028": 3
 });
 
+// 〇✖問題（2026-12-20 試作）：question_type「〇✖」、選択肢は A=〇・B=✖ だけ、C・D は空、正答は A か B。
+// 検査済みの〇✖は返す配列の .tf に分けて持ち、四択の一覧（学習・目録・単元APIなど）には混ぜない。
+const TF_TYPE="〇✖";
+function parseTfRow(q){
+  const [a,b,c,d]=[q.choice_a,q.choice_b,q.choice_c,q.choice_d].map(v=>v.trim());
+  const key=q.correct_answer.trim().toUpperCase();
+  if(a!=="〇"||b!=="✖"||c||d||!["A","B"].includes(key)||!q.source_url.trim()||!q.explanation.trim())throw Error("Bad public true/false question");
+  return {id:q.question_id,subject:q.subject,grade:q.grade,unit:q.unit_major,field_name:q.unit_major,topic_name:q.unit_minor,q:q.question_text,
+    answer:key==="A"?"〇":"✖",options:["〇","✖"],ex:q.explanation,format:"tf",priority:/^[123]$/.test(q.priority??"")?Number(q.priority):null};
+}
 function parsePublicCsv(csv) {
   const parsed=parsePublicRows(csv);
   const {header, rows}=parsed;
   const ids = new Set();
-  return rows.map(cells => {
+  const tf=[];
+  const list=rows.map(cells => {
     if (cells.length !== header.length) throw Error("Bad public question row");
     // Header order has already been strictly validated by parsePublicRows.
     const q = {question_id:cells[0],subject:cells[2],grade:cells[3],unit_major:cells[4],unit_minor:cells[5],question_type:cells[6],question_text:cells[7],choice_a:cells[8],choice_b:cells[9],choice_c:cells[10],choice_d:cells[11],correct_answer:cells[12],explanation:cells[13],source_url:cells[14],priority:cells[15]};
     if (!q.question_id || ids.has(q.question_id) || !q.question_text || !q.subject || !q.grade || !q.unit_major || !q.unit_minor) throw Error("Bad public question");
     ids.add(q.question_id);
+    if (q.question_type === TF_TYPE) { tf.push(parseTfRow(q)); return null; }
     const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
     const key = q.correct_answer.trim().toUpperCase();
     const at = ["A","B","C","D"].indexOf(key);
@@ -218,6 +233,10 @@ function parsePublicCsv(csv) {
       field_name:q.unit_major, topic_name:q.unit_minor, q:q.question_text,
       answer, options, ex:q.explanation, priority: /^[123]$/.test(q.priority ?? "") ? Number(q.priority) : reviewedPriority };
   });
+  const questions=tf.length?list.filter(Boolean):list;
+  // 列挙しない（既存の四択の比較・JSON化に影響させない）。
+  Object.defineProperty(questions,"tf",{value:tf});
+  return questions;
 }
 // Single isolate-local memo of an already validated, exact upstream body.
 // Always fetch the current export before using it. No TTL, stale fallback, or shared storage.
@@ -3449,6 +3468,42 @@ function filterPreviewStudy(approved,scope){
     (q.grade===scope.grade&&q.field_name===scope.major&&q.topic_name===scope.minor)));
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
+// 〇✖の一問一答ページ（2026-12-20 試作）。四択の学習記録（learning.v1）には書かない。
+function tfHtml(items,subject){
+  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  const title=(subject?subject+"の":"")+"〇✖一問一答";
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
+<style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--ok:#1f6b45;--ng:#a3262f}
+*{box-sizing:border-box}body{margin:0}main{max-width:640px;margin:0 auto;padding:16px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}header a{color:var(--wine)}
+h1{font-size:1.15rem;margin:8px 0}#progress{color:var(--muted);font-size:.95rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+#unit{color:var(--muted);font-size:.85rem;margin:0 0 6px}#stem{font-size:1.12rem;line-height:1.7;margin:0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.answers button{font-size:2.4rem;line-height:1;padding:18px 0;border-radius:14px;border:2px solid var(--line);background:#fff;color:#29232a;cursor:pointer;min-height:84px}
+.answers button:focus-visible,.primary:focus-visible{outline:3px solid #294454;outline-offset:2px}.answers button[data-v="〇"]{color:var(--ok)}.answers button[data-v="✖"]{color:var(--ng)}
+.answers button.correct{background:#e3f3ea;border-color:var(--ok)}.answers button.wrong{background:#fbe6e7;border-color:var(--ng)}.answers button:disabled{cursor:default}
+#feedback{margin-top:14px;line-height:1.7}#verdict{font-weight:700;margin:0}#verdict.ok{color:var(--ok)}#verdict.ng{color:var(--ng)}#ex{margin:6px 0 0}
+.primary{display:block;width:100%;margin-top:16px;padding:14px;font-size:1.05rem;border:0;border-radius:12px;background:var(--wine);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.sub{display:block;text-align:center;margin-top:12px;color:var(--wine)}#score{font-size:1.6rem;font-weight:700;margin:4px 0}</style></head><body><main>
+<header><a href="/high-school">← ホーム</a><span id="progress"></span></header><h1>${title}</h1>
+<section class="card" id="quiz"><p id="unit"></p><p id="stem"></p>
+<div class="answers" role="group" aria-label="〇か✖を選ぶ"><button type="button" data-v="〇" aria-label="〇（正しい）">〇</button><button type="button" data-v="✖" aria-label="✖（まちがい）">✖</button></div>
+<div id="feedback" hidden aria-live="polite"><p id="verdict"></p><p id="ex"></p><button type="button" class="primary" id="next">次の問題へ</button></div></section>
+<section class="card" id="result" hidden><p>〇✖の結果</p><p id="score"></p><p id="result-note"></p><button type="button" class="primary" id="again">もう5問 →</button><a class="sub" href="/high-school">ホームへ戻る</a></section>
+<script>"use strict";(function(){
+const all=${data},count=Math.max(1,Math.min(all.length,Number(new URLSearchParams(location.search).get("count"))||5));
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll(".answers button")];let set=[],i=0,score=0;
+function pick(){const a=all.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a.slice(0,count)}
+function show(){const q=set[i];$("progress").textContent=(i+1)+"／"+set.length+"問　正解 "+score;$("unit").textContent="単元："+q.unit;$("stem").textContent=q.q;
+  buttons.forEach(b=>{b.disabled=false;b.className=""});$("feedback").hidden=true}
+function answer(v){const q=set[i],ok=v===q.a;if(ok)score++;buttons.forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.className="correct";else if(b.dataset.v===v)b.className="wrong"});
+  $("verdict").textContent=ok?"正解！　答えは「"+q.a+"」":"ざんねん。答えは「"+q.a+"」";$("verdict").className=ok?"ok":"ng";$("ex").textContent=q.ex;
+  $("next").textContent=i+1<set.length?"次の問題へ":"結果を見る";$("feedback").hidden=false;$("progress").textContent=(i+1)+"／"+set.length+"問　正解 "+score;
+  const n=$("next");n.focus({preventScroll:true});n.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function start(){set=pick();i=0;score=0;$("quiz").hidden=false;$("result").hidden=true;show()}
+buttons.forEach(b=>b.addEventListener("click",()=>answer(b.dataset.v)));
+$("next").addEventListener("click",()=>{if(++i<set.length)show();else{$("quiz").hidden=true;$("result").hidden=false;$("progress").textContent="";
+  $("score").textContent="全"+set.length+"問中"+score+"問正解";$("result-note").textContent=score===set.length?"全問正解！ 四択でも確かめてみよう。":"解説を読んだら、もう一度ためしてみよう。";$("again").focus()}});
+$("again").addEventListener("click",start);start();})();</script></main></body></html>`;
+}
 function approvedOnlyHtml(questions) {
   const json = JSON.stringify(questions.map(q=>({...q,...socialDisplay(q),...japaneseDisplay(q),...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q),...publishedExplanation(q),...answerImage(q),priority:questionPriority(q)}))).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIRUNOERA｜一問一答</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><style>
@@ -3989,6 +4044,18 @@ export default {
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
     }
+    if (request.method === "GET" && url.pathname === "/tf.html") {
+      const text=(body,status)=>new Response(body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+      const subject=url.searchParams.get("subject")||"";
+      if(subject&&!["国語","数学","英語","理科","社会"].includes(subject))return text("教科の指定が正しくありません。",400);
+      try{
+        const upstream=await fetchPublicFeed(env,5000);
+        if(!upstream.ok)throw Error("Public data unavailable");
+        const items=currentStudyQuestions(await upstream.text()).tf.filter(q=>!subject||q.subject===subject);
+        if(!items.length)return text("この教科の〇✖問題はまだ公開されていません。",404);
+        return new Response(tfHtml(items,subject),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+      }catch(_){return text("監査済み教材を読み込めません。公開を一時停止しています。",503)}
+    }
     if (url.pathname === "/data/staging" || url.pathname.startsWith("/data/staging/")) {
       return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
@@ -4032,7 +4099,9 @@ export default {
         }
         const display=url.searchParams.get("display");
         const questions=approved.map(q=>({id:q.id,subject:q.subject,major:q.field_name,minor:q.topic_name,...(display==="2"&&q.subject==="数学"&&q.field_name==="数と式"&&q.topic_name==="規則性"?{grade:q.grade}:{}),...(["1","2"].includes(display)?{...socialDisplay(q),...japaneseDisplay(q,display==="1"?1:2),...(display==="2"?{...scienceSmrDisplay(q),...mathRegDisplay(q),...englishPpgMeta(q),...mathAngleMeta(q),...englishDataMeta(q)}:{})}:{})}));
-        return new Response(JSON.stringify({schema:1,questions}),{headers});
+        // 〇✖は四択の目録に混ぜず、教科ごとの本数だけ添える（ホームの「〇✖5問」用）。
+        const tf={};for(const q of approved.tf||[])tf[q.subject]=(tf[q.subject]||0)+1;
+        return new Response(JSON.stringify({schema:1,questions,...(Object.keys(tf).length?{tf}:{})}),{headers});
       } catch (_) {
         return new Response(JSON.stringify({error:"Published catalog unavailable"}),{status:503,headers});
       }

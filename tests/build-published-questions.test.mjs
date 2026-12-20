@@ -225,3 +225,11 @@ test('公開データの大きさを報告し、サイトの上限を超える�
   assert.match(md, /サイトの上限 8,388,608 字を超えます/);
   assert.doesNotMatch(md, /大きく減っても公開する/);
 });
+
+test('〇✖問題（試作）：正しい形の行は公開し、形が崩れた行は理由つきで見送る', async () => {
+  const t = (id, over = {}) => q(id, {question_type: '〇✖', choice_a: '〇', choice_b: '✖', choice_c: '', choice_d: '', correct_answer: 'B', ...over});
+  const r = await buildPublished({sheetCsv: sheet([q('A1'), t('TF1'), t('TF2', {choice_c: 'ほか'})].map(ok), CHK)});
+  assert.deepEqual(ids(r.csv), ['A1', 'TF1']);
+  assert.deepEqual(r.report.skipped.map(x => x.id), ['TF2']);
+  assert.match(r.report.skipped[0].reason, /〇✖問題の形が正しくありません/);
+});

@@ -9,6 +9,9 @@ on:
       - 'data/published/**'
       - '.github/workflows/publish-questions.yml'
       - 'tests/public-question-feed.test.mjs'
+      - 'tests/true-false-feed.test.mjs'
+      - 'tests/true-false-browser.test.cjs'
+      - 'tests/home-quick-start-browser.test.cjs'
       - 'tests/multi-unit-browser.test.cjs'
       - 'scripts/benchmark-scoped-feed.cjs'
       - 'home-v2.html'
@@ -37,6 +40,7 @@ jobs:
         run: |
           node --test tests/public-question-feed.test.mjs
           node --test tests/build-published-questions.test.mjs
+          node --test tests/true-false-feed.test.mjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs
@@ -50,6 +54,7 @@ jobs:
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/multi-unit-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/editorial-lessons-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/home-quick-start-browser.test.cjs
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-browser.test.cjs
       - name: Inspect existing question schema (field names only)
         run: |
           node - <<'NODE'

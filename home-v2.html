@@ -659,15 +659,17 @@ function openSubject(value){
   byId("home").classList.add("hidden");byId("configure").classList.add("active");byId("subject-title").textContent=subject+"の一問一答";
   updateConfiguredSubject();window.scrollTo(0,0);
 }
-let catalogRequestInFlight=false;
+let catalogRequestInFlight=false,tfCounts={};
 async function loadCatalog(){
   if(catalogRequestInFlight)return;
   catalogRequestInFlight=true;catalogState="loading";updateCatalogUI();updateConfiguredSubject();
   try{
     const res=await fetch("/api/question-catalog.json?display=2",{cache:"no-store",signal:AbortSignal.timeout(10000)});
     if(!res.ok)throw Error("catalog unavailable");
-    const next=buildCatalog(await res.json());taxonomy=next.units;catalogById=next.byQuestion;catalogState="ready";
-  }catch(e){catalogState="error";taxonomy=Object.create(null);catalogById=new Map()}
+    const json=await res.json();
+    tfCounts=json&&json.tf&&typeof json.tf==="object"&&!Array.isArray(json.tf)?json.tf:{};
+    const next=buildCatalog(json);taxonomy=next.units;catalogById=next.byQuestion;catalogState="ready";
+  }catch(e){catalogState="error";taxonomy=Object.create(null);catalogById=new Map();tfCounts={}}
   finally{catalogRequestInFlight=false}
   updateCatalogUI();updateConfiguredSubject();renderQuickStart();document.dispatchEvent(new Event("shirunoera-catalog"));
   // 一問一答の結果画面の「学習記録へ戻る」（#history）は、記録の表示がそろった後に記録の位置へ着地させる（2026-12-20）。
@@ -716,6 +718,8 @@ function renderQuickStart(){
     byId("quick-start-note").textContent="教科を押すと、すぐに5問はじまります。範囲はあとから選べます。";
     for(const value of subjects){const n=totalFor(taxonomy,value);if(!n)continue;actions.append(button(value+"の5問 →","",()=>quickStart(value,"normal")))}
   }
+  // 〇✖（2026-12-20 試作）：公開されている教科だけ。四択の前の肩ならし。
+  for(const value of subjects){if(!(Number(tfCounts[value])>0))continue;const a=document.createElement("a");a.className="tf-start";a.href="/tf.html?subject="+encodeURIComponent(value)+"&count=5";a.textContent=value+"の〇✖5問 →";actions.insertBefore(a,actions.querySelector(".quiet"))}
   box.hidden=!actions.children.length;
 }
 byId("catalog-retry").addEventListener("click",loadCatalog);
