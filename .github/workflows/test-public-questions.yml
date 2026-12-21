@@ -12,6 +12,7 @@ on:
       - 'tests/true-false-feed.test.mjs'
       - 'tests/true-false-browser.test.cjs'
       - 'tests/true-false-polish-browser.test.cjs'
+      - 'tests/true-false-choice-link.test.mjs'
       - 'tests/eng-math-display-browser.test.cjs'
       - 'tests/study-explanations-browser.test.cjs'
       - 'tests/home-quick-start-browser.test.cjs'
@@ -44,6 +45,7 @@ jobs:
           node --test tests/public-question-feed.test.mjs
           node --test tests/build-published-questions.test.mjs
           node --test tests/true-false-feed.test.mjs
+          node --test tests/true-false-choice-link.test.mjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs
