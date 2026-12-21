@@ -3481,10 +3481,13 @@ function filterPreviewStudy(approved,scope){
 }
 // Approved-only learning interface: no embedded legacy question bank is served publicly.
 // 〇✖の一問一答ページ（2026-12-20 試作）。四択の学習記録（learning.v1）には書かない。
-function tfHtml(items,subject){
+function tfHtml(items,subject,choices=null){
   // 結果画面の「四択5問」は、その〇✖と同じ単元の四択の範囲（ホームの範囲と同じ道すじ）へつなぐ。
   const range=q=>{if(q.subject==="社会"){const d=socialDisplay(q);return d.display_chapter&&d.display_section&&d.display_chapter!=="その他（分類確認中）"?[q.field_name,d.display_chapter,d.display_section]:[q.field_name]}return [q.field_name,q.topic_name]};
-  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r:range(q)}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  // 行き先に四択が1問もない範囲は渡さない（結果画面の「四択5問」ボタンを出さない）。2026-12-21
+  const choicePaths=choices?choices.map(c=>{const ps=[];if(c.subject==="社会"){const d=socialDisplay(c);ps.push([c.field_name,d.display_chapter||"その他（分類確認中）",d.display_section||"分類確認中"])}else{ps.push([c.field_name,c.topic_name]);const m=englishMathDisplay(c);if(m.display_major)ps.push([m.display_major,m.display_minor]);const sc=scienceSmrDisplay(c);if(sc.science_display_major)ps.push([sc.science_display_major,sc.science_display_minor])}return {subject:c.subject,ps}}):null;
+  const reachable=q=>{const r=range(q);if(!choicePaths)return r;return choicePaths.some(c=>c.subject===q.subject&&c.ps.some(p=>r.length<=p.length&&r.every((v,i)=>v===p[i])))?r:null};
+  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r:reachable(q)}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
 <style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--ok:#1f6b45;--ng:#a3262f}
@@ -4092,9 +4095,9 @@ export default {
       try{
         const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
-        const items=currentStudyQuestions(await upstream.text()).tf.filter(q=>!subject||q.subject===subject);
+        const studied=currentStudyQuestions(await upstream.text()),items=studied.tf.filter(q=>!subject||q.subject===subject);
         if(!items.length)return text("この教科の〇✖問題はまだ公開されていません。",404);
-        return new Response(tfHtml(items,subject),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        return new Response(tfHtml(items,subject,studied),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
       }catch(_){return text("監査済み教材を読み込めません。公開を一時停止しています。",503)}
     }
     if (url.pathname === "/data/staging" || url.pathname.startsWith("/data/staging/")) {
