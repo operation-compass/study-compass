@@ -13,6 +13,10 @@ on:
       - 'tests/true-false-browser.test.cjs'
       - 'tests/true-false-polish-browser.test.cjs'
       - 'tests/true-false-choice-link.test.mjs'
+      - 'tests/unit-top.test.mjs'
+      - 'tests/unit-top-browser.test.cjs'
+      - 'study-guides.html'
+      - 'assets/editorial/guides-v2.json'
       - 'tests/eng-math-display-browser.test.cjs'
       - 'tests/study-explanations-browser.test.cjs'
       - 'tests/home-quick-start-browser.test.cjs'
@@ -46,6 +50,7 @@ jobs:
           node --test tests/build-published-questions.test.mjs
           node --test tests/true-false-feed.test.mjs
           node --test tests/true-false-choice-link.test.mjs
+          node --test tests/unit-top.test.mjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs
@@ -63,6 +68,7 @@ jobs:
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-polish-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/eng-math-display-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/study-explanations-browser.test.cjs
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/unit-top-browser.test.cjs
       - name: Inspect existing question schema (field names only)
         run: |
           node - <<'NODE'

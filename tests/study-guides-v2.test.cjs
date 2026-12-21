@@ -40,7 +40,14 @@ ctx.document={createElement:tag=>new Element(tag)};
 const descendants=n=>[n,...n.children.flatMap(descendants)];
 const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
 async function check(){
- for(const guide of rows){
+ for(const guide of rows.filter(g=>g.unit_top)){
+  // Unit-top guides never count by path: the unit top owns the fixed reviewed ID list.
+  let fetched=0;ctx.fetch=async()=>{fetched++;throw Error('must not fetch')};
+  const root=new Element('div');await ctx.drill(guide,root);
+  assert.equal(fetched,0,guide.id);assert.equal(links(root).length,0,guide.id);
+  assert.deepEqual(descendants(root).filter(x=>x.tag==='a'&&x.href.startsWith('/unit.html?')).map(x=>x.href),['/unit.html?'+new URLSearchParams({id:guide.unit_top})],guide.id);
+ }
+ for(const guide of rows.filter(g=>!g.unit_top)){
   const [major,minor]=guide.path;
   const fixture=(id)=>guide.subject==="社会"?{...q(id,guide.subject,major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:guide.subject==="国語"?{...q(id,guide.subject,"原分類","原単元"),display_major:major,display_minor:minor}:q(id,guide.subject,major,minor);
   for(const count of [0,1,4,5,10,20,35,60]){

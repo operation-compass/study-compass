@@ -84,7 +84,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
-    assert.equal(await toc.locator('a').count(),g.subject==='国語'?4:3);
+    assert.equal(await toc.locator('a').count(),g.subject==='国語'||g.unit_top?4:3);
     if(g.subject==='国語'){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);
@@ -95,7 +95,9 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
      assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
      await page.evaluate(()=>window.scrollTo(0,0));
     }
-    assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
+    // 単元トップ型の解説は、問題数ボタンを持たず単元トップへ案内する
+    if(g.unit_top)assert.equal(await page.locator('#practice a[href^="/unit.html?"]').getAttribute('href'),'/unit.html?id='+g.unit_top);
+    assert.equal(await quiz().count(),g.unit_top?0:(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
     const top=page.locator('#quick-practice a');
     assert.equal(await top.count(),quickEligible(g)?1:0);
     if(quickEligible(g)){
