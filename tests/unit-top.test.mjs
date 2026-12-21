@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const csv = fs.readFileSync('data/published/questions.csv', 'utf8');
 const api = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync('worker.js', 'utf8')).toString('base64'));
 const env = {ASSETS: {fetch: () => new Response('asset')}};
-const IDS = [...Array.from({length: 24}, (_, i) => 'SC-ENG-GAP23-' + String(i + 1).padStart(6, '0')), ...Array.from({length: 6}, (_, i) => 'SC-ENG-VOCPLUS-20261205-' + String(i + 1).padStart(3, '0'))];
+const IDS = ["SC-ENG-GAP23-000001", "SC-ENG-GAP23-000007", "SC-ENG-GAP27-000001", "SC-ENG-GAP30-000170", "SC-ENG-GAP30-000217", "SC-ENG-GAP23-000002", "SC-ENG-GAP23-000010", "SC-ENG-GAP27-000002", "SC-ENG-GAP30-000181", "SHR-ENG-EXVOC-20261208-001", "SC-ENG-GAP23-000003", "SC-ENG-GAP23-000011", "SC-ENG-GAP27-000005", "SC-ENG-GAP30-000187", "SHR-ENG-EXVOC-20261208-015", "SC-ENG-GAP23-000005", "SC-ENG-GAP23-000016", "SC-ENG-GAP27-000007", "SC-ENG-GAP30-000199", "SHR-ENG-EXVOC-20261208-005", "SC-ENG-GAP23-000013", "SC-ENG-GAP23-000017", "SC-ENG-GAP27-000012", "SC-ENG-GAP30-000201", "SC-ENG-GAP30-000225", "SC-ENG-VOCPLUS-20261205-003", "SC-ENG-VOCPLUS-20261205-006", "SC-ENG-GAP27-000015", "SC-ENG-GAP30-000215", "SC-ENG-GAP30-000070"];
 async function call(path, body = csv) {
   const prior = globalThis.fetch;
   globalThis.fetch = async () => new Response(body, {status: 200});
@@ -23,6 +23,9 @@ test('単元トップ：公開30問と5問・10問ボタン、解説への戻り
   assert.equal(r.status, 200);
   assert.match(r.body, /<h1>英単語の意味と用法<\/h1>/);
   assert.match(r.body, /公開問題 30問/);
+  assert.match(r.body, /訳を一つ覚える前に、前後を見る/);
+  assert.match(r.body, /Aya lent me a ruler/);
+  assert.equal(/副詞・接続詞・前置詞の意味を問う/.test(r.body), false, 'old note removed');
   const hrefs = [...r.body.matchAll(/class="count" href="([^"]+)"/g)].map(m => new URLSearchParams(m[1].replaceAll('&amp;', '&').split('?')[1]));
   assert.deepEqual(hrefs.map(p => p.get('count')), ['5', '10']);
   for (const p of hrefs) { assert.equal(p.get('unit_set'), 'SHR-JHS-U-ENG-001'); assert.equal(p.get('subject'), '英語'); assert.equal(p.has('range'), false); }

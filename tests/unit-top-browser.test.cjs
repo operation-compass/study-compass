@@ -8,7 +8,7 @@ const guidesHtml=fs.readFileSync('study-guides.html','utf8');
 const guides=fs.readFileSync('assets/editorial/guides-v2.json','utf8');
 const csv=fs.readFileSync('data/published/questions.csv','utf8');
 const src=fs.readFileSync('worker.js','utf8');
-const IDS=new Set([...Array.from({length:24},(_,i)=>'SC-ENG-GAP23-'+String(i+1).padStart(6,'0')),...Array.from({length:6},(_,i)=>'SC-ENG-VOCPLUS-20261205-'+String(i+1).padStart(3,'0'))]);
+const IDS=new Set(["SC-ENG-GAP23-000001", "SC-ENG-GAP23-000007", "SC-ENG-GAP27-000001", "SC-ENG-GAP30-000170", "SC-ENG-GAP30-000217", "SC-ENG-GAP23-000002", "SC-ENG-GAP23-000010", "SC-ENG-GAP27-000002", "SC-ENG-GAP30-000181", "SHR-ENG-EXVOC-20261208-001", "SC-ENG-GAP23-000003", "SC-ENG-GAP23-000011", "SC-ENG-GAP27-000005", "SC-ENG-GAP30-000187", "SHR-ENG-EXVOC-20261208-015", "SC-ENG-GAP23-000005", "SC-ENG-GAP23-000016", "SC-ENG-GAP27-000007", "SC-ENG-GAP30-000199", "SHR-ENG-EXVOC-20261208-005", "SC-ENG-GAP23-000013", "SC-ENG-GAP23-000017", "SC-ENG-GAP27-000012", "SC-ENG-GAP30-000201", "SC-ENG-GAP30-000225", "SC-ENG-VOCPLUS-20261205-003", "SC-ENG-VOCPLUS-20261205-006", "SC-ENG-GAP27-000015", "SC-ENG-GAP30-000215", "SC-ENG-GAP30-000070"]);
 const origin='https://study.example';
 (async()=>{
  const api=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
@@ -55,6 +55,7 @@ const origin='https://study.example';
   assert.equal(answered.length,5);assert(answered.every(id=>IDS.has(id)),'only fixed IDs: '+answered);
   assert.equal(store.schema,1);assert.deepEqual(store.answers['SC-ENG-PRI57-000001'],seed.answers['SC-ENG-PRI57-000001'],'existing record untouched');
   const unitRecord=store.answers[answered[0]];
+  assert.equal(await page.locator('#result-unit').innerText(),'単元：英単語の意味と用法','formal unit name on this route');
   // 4. 単元トップに戻って10問
   await Promise.all([page.waitForURL(u=>u.pathname==='/unit.html'),back.click()]);
   await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'&&u.searchParams.get('count')==='10'),page.getByRole('link',{name:'10問'}).click()]);
@@ -70,7 +71,10 @@ const origin='https://study.example';
   const legacyStore=await p2.evaluate(()=>JSON.parse(localStorage.getItem('shirunoera.learning.v1')));
   const legacyRecord=Object.values(legacyStore.answers)[0];
   assert.deepEqual(Object.keys(unitRecord).sort(),Object.keys(legacyRecord).sort(),'same record keys');
-  for(const k of ['subject','major','minor'])assert.equal(unitRecord[k],legacyRecord[k],k);
+  // 記録の分類は問題そのものの元の分類のまま（正式名で上書きしない）
+  const raw=JSON.parse(/const questions=(\[.*?\]);const socialOrder=/s.exec((await call('/study.html?subject=英語&major=all&unit=all&count=5&mode=normal&from=configure')).body)[1]).find(q=>q.id===answered[0]);
+  assert.deepEqual([unitRecord.subject,unitRecord.major,unitRecord.minor],[raw.subject,raw.field_name,raw.topic_name]);
+  assert.equal(legacyRecord.major,'英単語');assert.equal(legacyRecord.minor,'副詞・接続詞・前置詞');
   await ctx2.close();
   assert.deepEqual(errors,[]);
   console.log('unit-top browser: guide → unit top → 5問/10問 → score OK at 390px; record',JSON.stringify(unitRecord));
