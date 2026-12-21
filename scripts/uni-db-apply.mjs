@@ -97,6 +97,13 @@ export function plan(cf, tabs) {
   return {errors, adds, sets, appends, same};
 }
 
+// 追記を表ごとにまとめる（表の中の順番はそのまま）
+export function groupAppends(appends) {
+  const m = new Map();
+  for (const a of appends) { if (!m.has(a.tab)) m.set(a.tab, []); m.get(a.tab).push(a.row); }
+  return [...m.entries()];
+}
+
 export function report(cf, p, mode) {
   const L = [`## 大学DBへの書き込み（${mode}）`, '', `- 操作ID: ${cf.operation_id}`, `- 内容: ${cf.description}`, `- 承認: ${cf.approved_by}`, '',
     `列の追加 ${p.adds.length} / 値の変更 ${p.sets.length} / 記録の追記 ${p.appends.length} / 変更不要 ${p.same.length} / エラー ${p.errors.length}`, ''];
@@ -119,7 +126,14 @@ async function token(sa) {
   return (await res.json()).access_token;
 }
 async function api(tk, path, opt = {}) {
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${UNI_DB_ID}${path}`, {...opt, headers: {authorization: `Bearer ${tk}`, 'content-type': 'application/json'}});
+  let res;
+  // 429（1分あたりの上限）は書き込まれていないので、少し待ってやり直す（最大3回）
+  for (let n = 0; ; n++) {
+    res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${UNI_DB_ID}${path}`, {...opt, headers: {authorization: `Bearer ${tk}`, 'content-type': 'application/json'}});
+    if (res.status !== 429 || n >= 3) break;
+    console.log(`Sheets API の上限（429）。${30 * (n + 1)}秒待ってやり直します`);
+    await new Promise(r => setTimeout(r, 30000 * (n + 1)));
+  }
   if (res.status === 403 || res.status === 404) throw Error(`大学DBにアクセスできません（${res.status}）。大学DBをサービスアカウントのメールアドレスに「編集者」で共有してください`);
   if (!res.ok) throw Error(`Sheets API エラー（${res.status}）`);
   return res.json();
@@ -176,7 +190,8 @@ async function main() {
   const p2 = plan(cf, await readTabs(tk));
   if (p2.errors.length || p2.adds.length) { out('\n列追加後の再確認でエラー:\n' + p2.errors.join('\n')); process.exit(1); }
   if (p2.sets.length) await api(tk, '/values:batchUpdate', {method: 'POST', body: JSON.stringify({valueInputOption: 'RAW', data: p2.sets.map(s => ({range: s.range, values: [[s.value]]}))})});
-  for (const a of p2.appends) await api(tk, `/values/${encodeURIComponent(`'${a.tab}'!A1`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {method: 'POST', body: JSON.stringify({values: [a.row]})});
+  // 追記は表ごとにまとめて1回で送る（1行ずつだと、Googleの1分あたりの書き込み上限に当たる）
+  for (const [tab, rows] of groupAppends(p2.appends)) await api(tk, `/values/${encodeURIComponent(`'${tab}'!A1`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {method: 'POST', body: JSON.stringify({values: rows})});
   // 書き込み後の照合
   const p3 = plan(cf, await readTabs(tk));
   if (p3.errors.length || p3.adds.length || p3.sets.length || p3.appends.length) { out('\n書き込み後の照合で不一致があります。作業を止めて確認してください。'); process.exit(1); }

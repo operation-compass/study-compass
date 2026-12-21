@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {plan, validateChangeFile, colLetter} from '../scripts/uni-db-apply.mjs';
+import {plan, validateChangeFile, colLetter, groupAppends} from '../scripts/uni-db-apply.mjs';
 
 const tabs = () => ({
   HOME: [['項目', '内容', '状態', '備考']],
@@ -94,4 +94,9 @@ test('新しい行は権利 PENDING で追加でき、それ以外の権利の�
   const p = plan(base([{type: 'append_row', tab: 'UNIT_MASTER', key_column: 'unit_id', values: {course_id: 'TEST-UNI', unit_id: 'TEST-UNI-JH-A10'}},
     {type: 'append_row', tab: 'UNIT_MASTER', values: {course_id: 'TEST-UNI', unit_id: 'TEST-UNI-JH-A09'}}]), t);
   assert.equal(p.appends.length, 1); assert.equal(p.same.length, 1);
+});
+
+test('追記は表ごとにまとめ、表の中の順番を保つ（1行ずつ送らない）', () => {
+  const g = groupAppends([{tab: 'QUESTION_MASTER', row: ['Q1']}, {tab: 'OPERATION_LOG', row: ['O1']}, {tab: 'QUESTION_MASTER', row: ['Q2']}, {tab: 'HOME', row: ['H1']}, {tab: 'OPERATION_LOG', row: ['O2']}]);
+  assert.deepEqual(g, [['QUESTION_MASTER', [['Q1'], ['Q2']]], ['OPERATION_LOG', [['O1'], ['O2']]], ['HOME', [['H1']]]]);
 });
