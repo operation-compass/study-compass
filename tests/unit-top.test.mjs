@@ -25,6 +25,9 @@ test('単元トップ：公開30問と5問・10問ボタン、解説への戻り
   assert.match(r.body, /公開問題 30問/);
   assert.match(r.body, /訳を一つ覚える前に、前後を見る/);
   assert.match(r.body, /Aya lent me a ruler/);
+  assert.ok(r.body.indexOf('id="counts"') < r.body.indexOf('演習前のヒント'), '問題数ボタンが先、ヒントが後');
+  assert.match(r.body, /同じ定規でも/);
+  assert.equal(r.body.includes('across the bridge'), false, '固定30問の設問と同じ表現は使わない');
   assert.equal(/副詞・接続詞・前置詞の意味を問う/.test(r.body), false, 'old note removed');
   const hrefs = [...r.body.matchAll(/class="count" href="([^"]+)"/g)].map(m => new URLSearchParams(m[1].replaceAll('&amp;', '&').split('?')[1]));
   assert.deepEqual(hrefs.map(p => p.get('count')), ['5', '10']);

@@ -17,7 +17,10 @@ const origin='https://study.example';
  const call=async path=>{globalThis.fetch=async()=>new Response(csv,{status:200});try{const r=await api.default.fetch(new Request(origin+path),env);return {status:r.status,type:r.headers.get('content-type')||'text/plain',body:await r.text()}}finally{globalThis.fetch=prior}};
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
-  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const unitBody=(await call('/study.html?subject=英語&major=all&unit=all&count=5&mode=normal&from=configure&unit_set=SHR-JHS-U-ENG-001')).body;
+  const bank=JSON.parse(/const questions=(\[.*?\]);const socialOrder=/s.exec(unitBody)[1]);
+  for(const size of [{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}]){
+  const context=await browser.newContext(size);
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',async route=>{const u=new URL(route.request().url());
    if(u.origin!==origin)return route.fulfill({status:404,body:''});
@@ -37,14 +40,23 @@ const origin='https://study.example';
   // 2. 単元トップ
   await Promise.all([page.waitForURL(u=>u.pathname==='/unit.html'),toTop.click()]);
   assert.match(await page.locator('#count').innerText(),/公開問題 30問/);assert(await fits(),'unit top fits 390px');
-  const box=await page.locator('#counts a').first().boundingBox();assert(box.height>=44,'tap target');
+  const box=await page.locator('#counts a').first().boundingBox();assert(box.height>=44,'tap target');assert(box.y+box.height<=size.viewport.height,'count buttons visible without scrolling');
   // 3. 5問を選ぶ→採点
+  // 1問目だけわざと間違え、残りは正解する（採点の数字まで確かめる）
+  async function answer(right){
+   const text=(await page.locator('#question').innerText()).replace(/\s+/g,'');
+   const q=bank.find(q=>text.includes(q.q.replace(/\s+/g,'')));assert(q,'question from the fixed set: '+text);
+   const pick=right?q.answer:q.options.find(o=>o!==q.answer);
+   const labels=await page.locator('#choices button').allInnerTexts();
+   const at=labels.findIndex(t=>t.replace(/\s+/g,'').endsWith(pick.replace(/\s+/g,'')));assert(at>=0,labels.join('|'));
+   await page.locator('#choices button').nth(at).click();await page.locator('#next').click();
+  }
   async function run(n){
    await page.waitForFunction(n=>(document.querySelector('#progress')?.textContent||'').includes('1 / '+n+' 問'),n);
    assert(await fits(),'study fits 390px');
-   for(let i=0;i<n;i++){await page.locator('#choices button').first().click();await page.locator('#next').click()}
+   for(let i=0;i<n;i++)await answer(i>0);
    await page.locator('#results').waitFor({state:'visible'});
-   assert.match(await page.locator('#result-score').innerText(),new RegExp('全'+n+'問中 [0-9]+問正解'));
+   assert.match(await page.locator('#result-score').innerText(),new RegExp('全'+n+'問中 '+(n-1)+'問正解'));
   }
   await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'&&u.searchParams.get('count')==='5'),page.getByRole('link',{name:'5問'}).click()]);
   await run(5);
@@ -56,6 +68,12 @@ const origin='https://study.example';
   assert.equal(store.schema,1);assert.deepEqual(store.answers['SC-ENG-PRI57-000001'],seed.answers['SC-ENG-PRI57-000001'],'existing record untouched');
   const unitRecord=store.answers[answered[0]];
   assert.equal(await page.locator('#result-unit').innerText(),'単元：英単語の意味と用法','formal unit name on this route');
+  // 間違えた1問だけを復習しても、正式単元名と単元トップへの戻りが出る
+  await page.locator('#review-wrong').click();
+  await page.waitForFunction(()=>/1 \/ 1 問/.test(document.querySelector('#progress')?.textContent||''));
+  await answer(true);await page.locator('#results').waitFor({state:'visible'});await back.waitFor({state:'visible'});
+  assert.match(await page.locator('#result-score').innerText(),/全1問中 1問正解/);
+  assert.equal(await page.locator('#result-unit').innerText(),'単元：英単語の意味と用法');
   // 4. 単元トップに戻って10問
   await Promise.all([page.waitForURL(u=>u.pathname==='/unit.html'),back.click()]);
   await Promise.all([page.waitForURL(u=>u.pathname==='/study.html'&&u.searchParams.get('count')==='10'),page.getByRole('link',{name:'10問'}).click()]);
@@ -77,6 +95,8 @@ const origin='https://study.example';
   assert.equal(legacyRecord.major,'英単語');assert.equal(legacyRecord.minor,'副詞・接続詞・前置詞');
   await ctx2.close();
   assert.deepEqual(errors,[]);
-  console.log('unit-top browser: guide → unit top → 5問/10問 → score OK at 390px; record',JSON.stringify(unitRecord));
+  console.log('unit-top browser: guide → unit top → 5問/10問 → score → review OK at '+size.viewport.width+'px; record',JSON.stringify(unitRecord));
+  await context.close();
+  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

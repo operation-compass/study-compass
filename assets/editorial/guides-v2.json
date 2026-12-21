@@ -7011,28 +7011,16 @@
       ],
       "terms": [
         [
-          "decision / evidence",
-          "decision：決定。evidence：証拠・根拠。名詞として事柄を表す。"
+          "decision / evidence / achieve / improve",
+          "decision：決定。evidence：証拠・根拠。名詞として事柄を表す。achieve：達成する。improve：向上させる、向上する。動詞は文中の動作・状態を見る。"
         ],
         [
-          "achieve / improve",
-          "achieve：達成する。improve：向上させる、向上する。動詞は文中の動作・状態を見る。"
+          "available / necessary / light",
+          "available：利用できる、入手できる。necessary：必要な。形容詞の意味を文脈で判断する。light：光・明かり（名詞）、軽い（形容詞）など。同じつづりでも、文の中での働きによって意味が変わる。"
         ],
         [
-          "available / necessary",
-          "available：利用できる、入手できる。necessary：必要な。形容詞の意味を文脈で判断する。"
-        ],
-        [
-          "light",
-          "光・明かり（名詞）、軽い（形容詞）など。同じつづりでも役割によって意味が変わる。"
-        ],
-        [
-          "although / however",
-          "although：〜だけれども（後ろに節）。however：しかしながら（前後の文の関係）。"
-        ],
-        [
-          "therefore / otherwise",
-          "therefore：したがって。otherwise：そうしないと、さもなければ（文脈による）。"
+          "although / however / therefore / otherwise",
+          "although：〜だけれども（後ろに節）。however：しかしながら（前後の文の関係）。therefore：したがって。otherwise：そうしないと、さもなければ（文脈による）。"
         ],
         [
           "unless / while",
@@ -7059,12 +7047,8 @@
           "without：〜なしで。against：反対して、または接触・対抗など。"
         ],
         [
-          "especially / almost",
-          "especially：特に。almost：ほとんど、もう少しで。"
-        ],
-        [
-          "probably / perhaps",
-          "probably：おそらく。perhaps：たぶん、もしかすると。"
+          "especially / almost / probably / perhaps",
+          "especially：特に。almost：ほとんど、もう少しで。probably：おそらく。perhaps：たぶん、もしかすると。"
         ],
         [
           "already / recently / finally / immediately / suddenly",
@@ -7076,16 +7060,14 @@
         ]
       ],
       "exam": [
-        "The bag is light.（かばんは軽い）と Turn on the light.（明かりをつけて）では light の品詞と意味が異なる。",
-        "achieve a goal は目標を達成する、make a decision は決定する。単語の意味と組み合わせの両方を確認する。",
+        "同じつづりでも、文中で名詞か形容詞かを見分けると意味を選びやすい。achieve a goal（目標を達成する）、make a decision（決定する）のように、語の組み合わせも確認する。",
         "although は後ろに主語と動詞のある節を置く。however は独立した文同士の対比を示すことができる。",
         "therefore は理由から結果へ、otherwise は「そうしなければ」という別の結果へつなぐ。",
         "unless は「〜でない限り」。条件が何かを確かめ、否定を重ねて意味を逆にしない。",
         "during＋名詞など、while＋節が基本。within は決められた範囲・期限に収まることを表す。",
         "through は中を通る、across は横切る、toward は方向。toward だけで到着したとは断定できない。",
         "between は個々を区別した間、among はまとまりの中。between が常に二つだけとは限らない。",
-        "probably と perhaps は確かさ、especially と almost は程度・範囲の読み取りに関係する。",
-        "already・recently・finally・immediately・suddenly・usually は時や頻度、quietly・carefully・clearly は動作の様子を表す。"
+        "probably と perhaps は確かさ、especially と almost は程度・範囲の読み取りに関係する。already・recently・finally・immediately は時の手がかり、usually は頻度。suddenly は出来事が突然起こったこと、quietly・carefully・clearly は動作や話し方などの様子を表す。"
       ],
       "examples": [
         [
@@ -7124,9 +7106,9 @@
           "2日以内。within は示された期間を超えない期限を表す。"
         ],
         [
-          "様子と時期",
-          "She quietly left the room. / She suddenly left the room. 何が違う？",
-          "前者は静かに、後者は突然部屋を出た。動作の様子と起こり方が違う。"
+          "品詞と多義語",
+          "The bag is light. / Turn on the light. の light はそれぞれ何を表す？",
+          "前者は形容詞で「軽い」、後者は名詞で「明かり」。文中の働きから意味を判断する。"
         ]
       ],
       "checks": [
@@ -7143,7 +7125,7 @@
         [
           "The bottle is almost empty. の almost は？",
           "ほとんど",
-          "完全に空とは限らない。"
+          "「ほとんど空だ」という意味。完全に空ではなく、わずかに中身が残っている。"
         ],
         [
           "I have already sent the email. の already は？",
