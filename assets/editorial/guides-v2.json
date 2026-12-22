@@ -7877,6 +7877,4135 @@
         ],
         "sources": []
       }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-003",
+      "subject": "英語",
+      "path": [
+        "語彙・音声",
+        "発音・アクセント"
+      ],
+      "title": "英語の発音とアクセントは、文字ではなく音で考える",
+      "overview": "英語の綴りと音は一対一ではありません。例えばshipとsheepは母音が異なり、意味も違います。音節は発音のまとまり、語のアクセントはその中で強く目立つ部分です。発音記号と辞書音声を使い、音の区別・アクセント・語尾の規則を確認しましょう。カタカナだけで正確な発音を示すのは難しく、英語の地域差もあるため、ここでは辞書で確認できる代表的な発音を扱います。",
+      "points": [
+        "母音（ぼいん）",
+        "子音（しいん）",
+        "音節（おんせつ）",
+        "語強勢（ごきょうせい）",
+        "発音記号（はつおんきごう）"
+      ],
+      "terms": [
+        [
+          "母音（ぼいん）",
+          "息の流れを大きく妨げず出す音"
+        ],
+        [
+          "子音（しいん）",
+          "口や舌などで息の流れを変える音"
+        ],
+        [
+          "音節（おんせつ）",
+          "音のまとまり"
+        ],
+        [
+          "語強勢（ごきょうせい）",
+          "単語内で強く目立つ音節"
+        ],
+        [
+          "発音記号（はつおんきごう）",
+          "音を表す記号"
+        ],
+        [
+          "最小対（さいしょうつい）",
+          "一つの音の違いで意味が変わる語の組"
+        ]
+      ],
+      "exam": [
+        "綴りでなく実際の発音を比べる。",
+        "/ɪ/と/iː/は長さだけでなく母音の質も異なる。",
+        "アクセント記号/ˈ/の直後の音節を確認。",
+        "同綴りでも品詞で強勢や音が変わる場合がある。",
+        "複数形・三単現の-sは語末音により/s/・/z/・/ɪz/。",
+        "規則動詞の-edは語末音により/t/・/d/・/ɪd/。",
+        "発音・強勢には地域差・語ごとの例外があり、辞書音声で確認。"
+      ],
+      "examples": [
+        [
+          "発音・アクセント",
+          "ship / sheep の母音は同じ？",
+          "異なる。/ɪ/と/iː/。"
+        ],
+        [
+          "発音・アクセント",
+          "cat / city の最初のcは同じ音？",
+          "異なる。/k/と/s/。"
+        ],
+        [
+          "発音・アクセント",
+          "teacherの強勢は第1・第2音節のどちら？",
+          "第1。teachの部分が強く目立つ。"
+        ],
+        [
+          "発音・アクセント",
+          "aboutの強勢は？",
+          "第2音節。boutの部分。"
+        ],
+        [
+          "発音・アクセント",
+          "record（記録・名詞）とrecord（記録する・動詞）の代表的な強勢は？",
+          "名詞第1、動詞第2。"
+        ],
+        [
+          "発音・アクセント",
+          "catsとdogsの語尾-sは？",
+          "catsは/s/、dogsは/z/。直前の音の違い。"
+        ],
+        [
+          "発音・アクセント",
+          "washesの語尾は？",
+          "/ɪz/。/ʃ/の後で音節が増える。"
+        ],
+        [
+          "発音・アクセント",
+          "looked、played、wantedの-edを比べる。",
+          "/t/、/d/、/ɪd/。直前が/t/または/d/なら/ɪd/。"
+        ]
+      ],
+      "checks": [
+        [
+          "sitとseatの母音は同じ？",
+          "違う",
+          "/ɪ/と/iː/。"
+        ],
+        [
+          "bookの音節数は？",
+          "1",
+          "book は一つの母音を中心とする一音節の語です。"
+        ],
+        [
+          "beginの強勢は？",
+          "第2音節",
+          "be-GIN の後半に強勢があります。"
+        ],
+        [
+          "watchedの-edは？",
+          "/t/",
+          "直前は無声音/tʃ/。"
+        ],
+        [
+          "neededの-edは？",
+          "/ɪd/",
+          "直前が/d/。"
+        ]
+      ],
+      "hint": {
+        "title": "最初と最後が同じでも、別の単語",
+        "items": [
+          [
+            "ship /ʃɪp/ sheep /ʃiːp/",
+            "最初と最後の音は同じです。「船」と「羊」を聞き分ける鍵は、真ん中の母音の響きと長さです。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-007",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "代名詞"
+      ],
+      "title": "代名詞を使えば、同じ人や物を何度も言わなくていい",
+      "overview": "英語では一度話題にした人や物を、代名詞で指し直します。例えばYuki likes cats. She takes care of them.のSheはYuki、themはcatsです。主語なのか、動詞・前置詞の目的語なのか、持ち主を表すのかによって形が変わります。文中の働きと、何を指しているかをセットで確認しましょう。",
+      "points": [
+        "人称代名詞（にんしょうだいめいし）",
+        "主格（しゅかく）",
+        "目的格（もくてきかく）",
+        "所有格（しょゆうかく）",
+        "所有代名詞（しょゆうだいめいし）"
+      ],
+      "terms": [
+        [
+          "人称代名詞（にんしょうだいめいし）",
+          "人や物を指す語"
+        ],
+        [
+          "主格（しゅかく）",
+          "主語の形"
+        ],
+        [
+          "目的格（もくてきかく）",
+          "目的語の形"
+        ],
+        [
+          "所有格（しょゆうかく）",
+          "後ろの名詞の所有者を示す形"
+        ],
+        [
+          "所有代名詞（しょゆうだいめいし）",
+          "所有者と物を一語で表す"
+        ],
+        [
+          "再帰代名詞（さいきだいめいし）",
+          "自分自身を指す"
+        ],
+        [
+          "指示代名詞（しじだいめいし）",
+          "this/thatなど"
+        ],
+        [
+          "先行内容（せんこうないよう）",
+          "指し示される前の人・物・内容"
+        ]
+      ],
+      "exam": [
+        "I/my/me/mineなどは働きで選ぶ。",
+        "前置詞の後は目的格。",
+        "my bookとmineを混同しない。",
+        "this/thatとthese/thoseの数。",
+        "itは物だけでなく時刻・天気なども表す。",
+        "one/onesは同種のものの代わり、itは原則としてその特定のものを指す。",
+        "再帰代名詞では主語と目的語が同一の場合などを確認。"
+      ],
+      "examples": [
+        [
+          "代名詞",
+          "(She / Her) likes tennis.",
+          "She。主語の形。"
+        ],
+        [
+          "代名詞",
+          "I met (he / him) yesterday.",
+          "him。動詞の目的語。"
+        ],
+        [
+          "代名詞",
+          "This is (my / mine) notebook.",
+          "my。後ろに名詞がある。"
+        ],
+        [
+          "代名詞",
+          "This notebook is (my / mine).",
+          "mine。my notebookの代わり。"
+        ],
+        [
+          "代名詞",
+          "These shoes are old. I want new (one / ones).",
+          "ones。複数の靴。"
+        ],
+        [
+          "代名詞",
+          "Please give the map to (we / us).",
+          "us。前置詞の後は目的格。"
+        ],
+        [
+          "代名詞",
+          "(It / They) is sunny today.",
+          "It。天気。"
+        ],
+        [
+          "代名詞",
+          "Tom looked at (himself / themselves) in the mirror.",
+          "himself。主語Tom自身。"
+        ]
+      ],
+      "checks": [
+        [
+          "(They / Them) are classmates.",
+          "They",
+          "主語。"
+        ],
+        [
+          "Emi talked with (I / me).",
+          "me",
+          "目的格。"
+        ],
+        [
+          "This pen is (hers / her).",
+          "hers",
+          "所有代名詞。"
+        ],
+        [
+          "(This / These) are my glasses.",
+          "These",
+          "複数。"
+        ],
+        [
+          "I have a dog. I walk (it / them) every day.",
+          "it",
+          "特定の犬一匹。"
+        ]
+      ],
+      "hint": {
+        "title": "後ろに名詞がある？ ない？",
+        "items": [
+          [
+            "This is my seat. Is that yours?",
+            "my の直後には seat が必要です。yours は your seat を一語で表せます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-011",
+      "subject": "英語",
+      "path": [
+        "基本文と品詞",
+        "形容詞・副詞"
+      ],
+      "title": "形容詞と副詞で、英語の説明をもっと具体的にする",
+      "overview": "形容詞は主に人や物の性質・状態を説明し、副詞は動作の様子・頻度・程度などを説明します。a quiet roomは静かな部屋、speak quietlyは静かに話すです。どの語を説明しているのかを見ることが大切です。lookやfeelの後で主語の状態を説明する場合は形容詞を使い、動作の仕方を説明する場合は副詞を使います。",
+      "points": [
+        "形容詞（けいようし）",
+        "副詞（ふくし）",
+        "修飾（しゅうしょく）",
+        "補語（ほご）",
+        "頻度（ひんど）"
+      ],
+      "terms": [
+        [
+          "形容詞（けいようし）",
+          "名詞や主語の状態を説明"
+        ],
+        [
+          "副詞（ふくし）",
+          "動詞・形容詞・他の副詞・文などを修飾"
+        ],
+        [
+          "修飾（しゅうしょく）",
+          "性質や様子を付け加える"
+        ],
+        [
+          "補語（ほご）",
+          "主語や目的語の説明を補う"
+        ],
+        [
+          "頻度（ひんど）",
+          "どれくらいよくするか"
+        ],
+        [
+          "程度（ていど）",
+          "どのくらいか"
+        ],
+        [
+          "good/well",
+          "よい／上手に（wellには健康なという形容詞用法もある）"
+        ],
+        [
+          "hard/hardly",
+          "熱心に／ほとんど〜ない"
+        ]
+      ],
+      "exam": [
+        "形容詞は名詞の前または補語になる。",
+        "動作の様子は副詞。",
+        "good/wellの基本区別。",
+        "-lyで終わる語がすべて副詞とは限らない。",
+        "頻度の副詞は一般動詞の前、be動詞の後が基本。",
+        "somethingの修飾形容詞は後ろ。",
+        "enoughは形容詞・副詞の後、名詞の前が基本。"
+      ],
+      "examples": [
+        [
+          "形容詞・副詞",
+          "a (beautiful / beautifully) flower",
+          "beautiful。名詞を修飾。"
+        ],
+        [
+          "形容詞・副詞",
+          "She sings (beautiful / beautifully).",
+          "beautifully。歌う様子。"
+        ],
+        [
+          "形容詞・副詞",
+          "This soup smells (good / well).",
+          "good。スープの状態。"
+        ],
+        [
+          "形容詞・副詞",
+          "He plays soccer (good / well).",
+          "well。動作を説明。"
+        ],
+        [
+          "頻度",
+          "I (often play / play often) tennis after school. 一般動詞の前に頻度を表す語を置くと？",
+          "often play。I often play tennis after school. の順で、よくすることを伝えます。"
+        ],
+        [
+          "形容詞・副詞",
+          "We need something (cold / coldly) to drink.",
+          "cold。somethingの後ろから修飾。"
+        ],
+        [
+          "形容詞・副詞",
+          "She is (enough old / old enough) to join the club.",
+          "old enough。"
+        ],
+        [
+          "形容詞・副詞",
+          "I could (hard / hardly) hear him because of the noise.",
+          "hardly。「ほとんど聞こえなかった」。"
+        ]
+      ],
+      "checks": [
+        [
+          "He looks (happy / happily).",
+          "happy",
+          "主語の状態。"
+        ],
+        [
+          "She writes (careful / carefully).",
+          "carefully",
+          "動詞 writes の動作の様子を副詞で説明します。"
+        ],
+        [
+          "They are (usually / usual) busy.",
+          "usually",
+          "頻度。"
+        ],
+        [
+          "a (friendly / friendlily) teacher",
+          "friendly",
+          "形容詞。"
+        ],
+        [
+          "The train moves (fast / fastly).",
+          "fast",
+          "副詞もfast。"
+        ]
+      ],
+      "hint": {
+        "title": "説明しているのは、人？ 動き？",
+        "items": [
+          [
+            "She is a careful driver. She drives carefully.",
+            "driver という人の特徴には形容詞 careful、運転の仕方には副詞 carefully を使います。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-012",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "前置詞"
+      ],
+      "title": "前置詞で時間・場所・移動の関係を表す",
+      "overview": "前置詞は名詞などの前に置き、時間・場所・方向・手段などの関係を表す語です。atは時刻や地点、onは曜日や接触、inは月や年、内部を表すときなどに使います。例えばby fiveは5時までに、until fiveは5時までずっとです。同じ「まで」でも、期限と継続を表し分けます。",
+      "points": [
+        "前置詞（ぜんちし）",
+        "at",
+        "on",
+        "in",
+        "between"
+      ],
+      "terms": [
+        [
+          "前置詞（ぜんちし）",
+          "名詞などと他の語の関係を示す語"
+        ],
+        [
+          "at",
+          "時刻・地点など"
+        ],
+        [
+          "on",
+          "接触・曜日など"
+        ],
+        [
+          "in",
+          "内部・月年など"
+        ],
+        [
+          "between",
+          "区別された対象の間"
+        ],
+        [
+          "across",
+          "一方から他方へ横切って"
+        ],
+        [
+          "through",
+          "内部を通って"
+        ],
+        [
+          "for",
+          "期間の長さなど"
+        ],
+        [
+          "since",
+          "継続の起点"
+        ],
+        [
+          "during",
+          "ある期間内"
+        ],
+        [
+          "by",
+          "期限・手段など"
+        ],
+        [
+          "until",
+          "継続の終点"
+        ]
+      ],
+      "exam": [
+        "at seven/on Monday/in July。",
+        "on a wall/in a box。",
+        "acrossとthroughを区別。",
+        "by bus/on foot/with a pen。",
+        "forとsince、duringの使い分け。",
+        "byとuntilの意味差。",
+        "前置詞後は名詞・目的格・動名詞など。",
+        "熟語は語のまとまりで覚える。"
+      ],
+      "examples": [
+        [
+          "前置詞",
+          "The meeting begins ( ) eight.「8時に始まる」",
+          "at。時刻。"
+        ],
+        [
+          "前置詞",
+          "We will visit Kyoto ( ) Monday.",
+          "on。曜日。"
+        ],
+        [
+          "前置詞",
+          "My sister was born ( ) June.",
+          "in。月。"
+        ],
+        [
+          "前置詞",
+          "A cat is sitting ( ) the chair.「椅子の下」",
+          "under。"
+        ],
+        [
+          "前置詞",
+          "We walked ( ) the bridge and then ( ) the tunnel.「橋を渡り、トンネルを通り抜けた」",
+          "across / through。"
+        ],
+        [
+          "前置詞",
+          "She went to school ( ) bus and wrote a note ( ) a pen.",
+          "by / with。交通手段と道具。"
+        ],
+        [
+          "前置詞",
+          "He has lived here ( ) three years. / He has lived here ( ) last April.",
+          "for / since。長さと起点。"
+        ],
+        [
+          "前置詞",
+          "Please finish the work ( ) five and wait here ( ) six.「5時までに終え、6時までここで待つ」",
+          "by / until。期限と継続。"
+        ]
+      ],
+      "checks": [
+        [
+          "「金曜日に」",
+          "on Friday",
+          "曜日。"
+        ],
+        [
+          "「徒歩で」",
+          "on foot",
+          "定型表現。"
+        ],
+        [
+          "「授業中に」",
+          "during the lesson",
+          "期間内。"
+        ],
+        [
+          "「5時までにそれを提出する」",
+          "hand it in by five",
+          "期限。"
+        ],
+        [
+          "Thank you for (help) me.",
+          "helping",
+          "前置詞の後は動名詞。"
+        ]
+      ],
+      "hint": {
+        "title": "「5時までに」と「5時まで」",
+        "items": [
+          [
+            "Finish by five. Stay until five.",
+            "by は終わらせる期限、until は続ける動作の終点。午後4時に終えても最初の指示は守れますが、4時に帰ると二つ目の指示は守れません。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-013",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "接続詞"
+      ],
+      "title": "二つの出来事の関係を、意味と文の構造で判断する。",
+      "overview": "接続詞は単語・句・節をつなぎ、追加、対比、選択、理由、結果、時、条件などの関係を表します。and・but・or・soは等位の要素をつなぎ、because・when・ifなどは節を主節につなぎます。空欄問題では前後の意味関係と、後に続く語句の形を確認します。時・条件を表す副詞節では未来のことでも通常現在形を使います。thatはthinkなどの内容を表す節を導きます。",
+      "points": [
+        "and・but・or・soの関係",
+        "becauseとsoの理由・結果",
+        "althoughとbutの区別",
+        "whenとifの時・条件",
+        "before・after・while・until",
+        "時・条件の副詞節の現在形",
+        "thatが導く内容の節",
+        "becauseとbecause ofの形"
+      ],
+      "terms": [
+        [
+          "等位接続詞",
+          "同じ文法上の段階の語句・節をつなぐ接続詞。"
+        ],
+        [
+          "従属接続詞",
+          "節を主節に結び付ける接続詞。"
+        ],
+        [
+          "主節",
+          "文の中心となる節。"
+        ],
+        [
+          "従属節",
+          "主節に組み込まれ、時・理由などを表す節。"
+        ],
+        [
+          "譲歩",
+          "ある事実を認めながら、それから予想されることと異なる結果を示す関係。"
+        ],
+        [
+          "名詞節",
+          "文の中で名詞に似た働きをする節。"
+        ],
+        [
+          "both A and B など",
+          "both A and Bは「AもBも両方」、either A or Bは「AかBのどちらか」、neither A nor Bは「AもBも～ない」、not only A but also Bは「AだけでなくBも」。"
+        ],
+        [
+          "unless",
+          "「～しない限り」。例：We will not leave unless he comes."
+        ],
+        [
+          "as soon as",
+          "「～するとすぐに」。例：Please call me as soon as you arrive."
+        ],
+        [
+          "whether",
+          "「～かどうか」。例：I don’t know whether he will come."
+        ]
+      ],
+      "exam": [
+        "andは追加、butは対比・逆接、orは選択、soは結果。",
+        "becauseの後には理由、soの後には結果を置く。",
+        "同じ因果関係をbecauseとsoで二重につながない。althoughとbutも同様。",
+        "時・条件の副詞節では未来のことでも通常現在形を用いる。",
+        "「〜かどうか」のifや間接疑問のwhenにはwillを使える場合がある。",
+        "becauseの後は節、because ofの後は名詞など。",
+        "untilは継続の終点、byは期限。時刻の前では前置詞として使う。",
+        "thinkやhopeの後の内容を示すthatはしばしば省略できる。"
+      ],
+      "examples": [
+        [
+          "追加・対比",
+          "It was raining, ( and / but ) the game continued. 雨が降っていたが、試合は続いた。",
+          "but。予想に反する関係。"
+        ],
+        [
+          "因果",
+          "She stayed home because she was ill. をsoで書き換えよう。",
+          "She was ill, so she stayed home. 理由→結果。"
+        ],
+        [
+          "譲歩",
+          "Although it was cold, but we played outside. を直そう。",
+          "Although it was cold, we played outside. 同じ関係にbutを重ねない。"
+        ],
+        [
+          "時",
+          "I will call you when he (come / comes / will come) back.",
+          "comes。時を表す副詞節では通常現在形。"
+        ],
+        [
+          "条件",
+          "If she (has / will have / have) time tomorrow, she will join us.",
+          "has。条件を示す節。"
+        ],
+        [
+          "時間の関係",
+          "I went home (before / after) the meeting ended. 会議が終わった後に帰宅した。",
+          "after。会議が先、帰宅が後。"
+        ],
+        [
+          "becauseの形",
+          "The concert was canceled (because / because of) the snow.",
+          "because of。後ろは名詞句。"
+        ],
+        [
+          "that節",
+          "I know that he likes tennis. のthat節は何を表す？",
+          "knowの内容。彼がテニスを好きだと知っている。"
+        ]
+      ],
+      "checks": [
+        [
+          "「紅茶かジュースを選べる」You can choose tea ( ) juice.",
+          "or",
+          "選択を示す。"
+        ],
+        [
+          "I wore a coat ( ) it was cold. 寒かったのでコートを着た。",
+          "because",
+          "後ろが理由の節。"
+        ],
+        [
+          "Wait here ( ) the bus arrives. バスが来るまで待って。",
+          "until",
+          "継続の終点を示す。"
+        ],
+        [
+          "I will meet you when you (arrive / will arrive) at the station.",
+          "arrive",
+          "未来の時を示す副詞節。"
+        ],
+        [
+          "I don't know if it will rain tomorrow. のifは条件か。",
+          "いいえ。「〜かどうか」を表す。",
+          "knowの内容を示すのでwillも使える。"
+        ]
+      ],
+      "hint": {
+        "title": "後ろに来るのは、理由？ 結果？",
+        "items": [
+          [
+            "I went home because I was tired. I was tired, so I went home.",
+            "疲れたことが理由で、家に帰ったことが結果です。because は理由を、so は結果を後ろにつなぎます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-014",
+      "subject": "英語",
+      "path": [
+        "基本文と品詞",
+        "文型と語順"
+      ],
+      "title": "英文の語順には、意味を組み立てるルールがある",
+      "overview": "英語は語順が重要です。Dogs like cats.とCats like dogs.は、同じ単語を使っても意味が逆になります。主語S、動詞V、目的語O、補語Cの組み合わせを見れば、誰が何をするか、どのような状態かが分かります。5文型は基本的な英文を読み解くための目印です。すべての英文を無理に5種類へ押し込めるのではなく、文の骨格を見つけるために使いましょう。",
+      "points": [
+        "主語（しゅご）S",
+        "動詞（どうし）V",
+        "目的語（もくてきご）O",
+        "補語（ほご）C",
+        "修飾語（しゅうしょくご）"
+      ],
+      "terms": [
+        [
+          "主語（しゅご）S",
+          "文の中心となる人・物など"
+        ],
+        [
+          "動詞（どうし）V",
+          "動作や状態"
+        ],
+        [
+          "目的語（もくてきご）O",
+          "動作の対象など"
+        ],
+        [
+          "補語（ほご）C",
+          "主語や目的語の状態を説明"
+        ],
+        [
+          "修飾語（しゅうしょくご）",
+          "時・場所・様子などを付け加える語"
+        ],
+        [
+          "文型（ぶんけい）",
+          "文の基本構造"
+        ],
+        [
+          "語順（ごじゅん）",
+          "語の並ぶ順序"
+        ]
+      ],
+      "exam": [
+        "SV＝主語＋動詞。",
+        "SVC＝CがSの状態・性質を表す。",
+        "SVO＝Oは動詞の対象。",
+        "SVOO＝人に物を与えるなど。",
+        "SVOC＝CがOの状態・名称などを表す。",
+        "疑問・否定・命令文では基本肯定文と語順が異なる。",
+        "場所・時の修飾語を切り分ける。",
+        "動詞によって取れる文型が異なる。"
+      ],
+      "examples": [
+        [
+          "文型と語順",
+          "Birds fly.　文型を答えよう。",
+          "SV。BirdsがS、flyがV。"
+        ],
+        [
+          "文型と語順",
+          "The sky became dark.　文型を答えよう。",
+          "SVC。darkは空の状態。"
+        ],
+        [
+          "文型と語順",
+          "I read books.　文型を答えよう。",
+          "SVO。booksが目的語。"
+        ],
+        [
+          "文型と語順",
+          "She gave me a card.　文型を答えよう。",
+          "SVOO。meにa cardを与えた。"
+        ],
+        [
+          "文型と語順",
+          "We call our dog Pochi.　文型を答えよう。",
+          "SVOC。Pochiはour dogの名前。"
+        ],
+        [
+          "文型と語順",
+          "(English / every day / studies / Rina)を「リナは毎日英語を勉強する」の基本語順に。",
+          "Rina studies English every day."
+        ],
+        [
+          "文型と語順",
+          "Ken stays at home on Sundays. の骨格は？",
+          "Ken stays（SV）。場所と時は補足。"
+        ],
+        [
+          "文型と語順",
+          "My mother made me happy. のhappyの働きは？",
+          "C。meの状態を説明。"
+        ]
+      ],
+      "checks": [
+        [
+          "He is kind.　文型は？",
+          "SVC",
+          "kind が主語 He の状態を表します。"
+        ],
+        [
+          "I bought a bag.　文型は？",
+          "SVO",
+          "a bag は買った物で、動詞の目的語です。"
+        ],
+        [
+          "The baby slept.　文型は？",
+          "SV",
+          "主語と動詞だけで文が成立します。"
+        ],
+        [
+          "Tom showed us a picture.　文型は？",
+          "SVOO",
+          "us が見せた相手、a picture が見せた物です。"
+        ],
+        [
+          "We named the cat Momo.　文型は？",
+          "SVOC",
+          "Momoはthe catの名称。"
+        ]
+      ],
+      "hint": {
+        "title": "最後の二語は、どんな関係？",
+        "items": [
+          [
+            "She gave me a book. She made me happy.",
+            "a book は受け取った物。happy は me がどんな状態になったかを説明します。最後の二語の関係を比べましょう。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-017",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "未来表現"
+      ],
+      "title": "未来の予測・予定・約束を場面に合わせて表す。",
+      "overview": "未来を表す基本形にはwill＋動詞の原形とbe going to＋動詞の原形があります。willは予測、その場の意思決定、約束などに、be going toは前からの意図や現在の根拠に基づく予測などに使われます。両方が使える場面もあるので文脈を読みましょう。具体的な約束は現在進行形、時刻表などの予定は現在形でも表せます。否定・疑問・短い答えは、willとbe動詞のどちらを使うかで形が変わります。",
+      "points": [
+        "will＋動詞の原形",
+        "be going to＋動詞の原形",
+        "否定・疑問・短い答え",
+        "予測・申し出・約束",
+        "現在進行形と未来の約束",
+        "時刻表の現在形",
+        "未来を表す時の語"
+      ],
+      "terms": [
+        [
+          "will",
+          "未来の予測や意思などを表す助動詞。"
+        ],
+        [
+          "be going to",
+          "予定や根拠のある予測などを表す形。"
+        ],
+        [
+          "won’t",
+          "will notの短縮形。"
+        ],
+        [
+          "現在進行形",
+          "be＋動詞の-ing形。具体的な未来の予定にも使える。"
+        ],
+        [
+          "in two days",
+          "今から2日後。"
+        ],
+        [
+          "There will be",
+          "未来に何かが存在することを表す形。"
+        ]
+      ],
+      "exam": [
+        "willは主語によって変化せず、後ろは原形。形容詞の前はwill be＋形容詞。",
+        "否定はwill not（won’t）＋原形、疑問はWill＋主語＋原形。短い答えもwillを使う。",
+        "be going toでは主語に合わせam/is/areを使う。否定はbeの後にnot、疑問はbeを主語の前へ。",
+        "その場の申し出ではI’ll ...、既に決めた予定ではbe going toがよく使われる。現在の兆候からの予測にもgoing toを使える。",
+        "具体的な約束はWe are meeting ... tomorrow.、時刻表はThe train leaves ... tomorrow.など。",
+        "going to＋場所は移動、be going to＋動詞の原形は予定など。",
+        "in two daysは2日後、two days agoは2日前。",
+        "There will be＋名詞。名詞が複数でもwillの直後はbe。"
+      ],
+      "examples": [
+        [
+          "原形",
+          "She will (be / is) busy tomorrow.",
+          "be。willの後は原形。"
+        ],
+        [
+          "否定",
+          "He will visit us. を否定文に。",
+          "He will not visit us. / He won’t visit us."
+        ],
+        [
+          "疑問",
+          "They are going to play tennis. を疑問文に。",
+          "Are they going to play tennis? beを主語の前へ。"
+        ],
+        [
+          "短い答え",
+          "Are you going to read tonight? に肯定で答える。",
+          "Yes, I am."
+        ],
+        [
+          "申し出",
+          "A: These boxes are heavy. B: I’ll help you. Bの意図は？",
+          "その場で手伝うことを申し出ている。"
+        ],
+        [
+          "現在の根拠",
+          "Look at the dark clouds. It’s going to rain. 根拠は？",
+          "現在見えている暗い雲。"
+        ],
+        [
+          "具体的な予定",
+          "We’re meeting Emi at six tomorrow. は現在の動作？",
+          "未来の具体的な約束を表す。"
+        ],
+        [
+          "存在",
+          "「明日、会議が二つあるでしょう」を英語に。",
+          "There will be two meetings tomorrow."
+        ]
+      ],
+      "checks": [
+        [
+          "will notの短縮形は？",
+          "won’t",
+          "willn’tではない。"
+        ],
+        [
+          "be going toのtoの後は？",
+          "動詞の原形",
+          "動詞に-sや-ingを付けない。"
+        ],
+        [
+          "What time (will / do) she leave tomorrow?（willを使う）",
+          "will",
+          "疑問詞＋will＋主語＋原形。"
+        ],
+        [
+          "in three daysの意味は？",
+          "3日後",
+          "agoは前。"
+        ],
+        [
+          "時刻表どおりの予定を表す The bus leaves at eight tomorrow. の動詞の形は？",
+          "現在形",
+          "決まった未来の予定を表せる。"
+        ]
+      ],
+      "hint": {
+        "title": "前から決めていた？ 今決めた？",
+        "items": [
+          [
+            "I’m going to bake a cake. — I’ll help you!",
+            "前から考えていた計画を述べる人と、それを聞いて手伝うと申し出る人。会話の流れが表現を選ぶ手がかりです。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-018",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "助動詞"
+      ],
+      "title": "動詞の原形と、能力・許可・義務・判断を結び付ける。",
+      "overview": "can・must・shouldなどの助動詞は主動詞に能力、許可、義務、助言、推量などの意味を加えます。中心的な法助動詞の後は動詞の原形で、否定は助動詞の後にnot、疑問は助動詞を主語の前に置きます。have toは意味が似ていても一般動詞のように形が変わります。must not（禁止）とdon't have to（義務がない）を区別し、場面から助動詞の意味を判断しましょう。",
+      "points": [
+        "助動詞＋動詞の原形",
+        "否定・疑問・短い返答",
+        "canの能力・許可",
+        "couldの過去の能力・丁寧な依頼",
+        "must・have toの必要性",
+        "禁止と義務のないこと",
+        "shouldの助言",
+        "may・might・mustの推量"
+      ],
+      "terms": [
+        [
+          "法助動詞",
+          "can・mustなど、主動詞に話し手の判断や可能性などを加える語。"
+        ],
+        [
+          "主動詞",
+          "文の中心となる動作・状態を表す動詞。"
+        ],
+        [
+          "can",
+          "能力、許可などを表す。"
+        ],
+        [
+          "must",
+          "強い必要性・義務、根拠に基づく強い推量など。"
+        ],
+        [
+          "have to",
+          "必要性を表す表現。主語・時制で形が変わる。"
+        ],
+        [
+          "should",
+          "助言や望ましいと考える行動などを表す。"
+        ],
+        [
+          "Would you like ～?",
+          "「～はいかがですか」と物をすすめる表現。例：Would you like some tea?"
+        ]
+      ],
+      "exam": [
+        "中心的な法助動詞にも、その直後の動詞にも三単現のsを付けない。beの原形はbe。",
+        "疑問文は助動詞を主語の前へ。否定文は助動詞の後にnot。",
+        "must notはしてはいけない、don't have toはする必要がない。",
+        "have toは三単現でhas to、過去はhad to。疑問・否定にはdoなどを用いる。",
+        "couldは過去の能力だけでなく、現在の丁寧な依頼にも使える。",
+        "中心的な法助動詞をそのまま二つ重ねず、will be able toなどを使う。",
+        "mayは許可（May I use your pen?）と可能性（It may rain tomorrow.）を表す。mightも可能性を表す。mustの推量用法と義務は文脈で判断する。",
+        "Must I ～? に「その必要はない」と答えるときは No, you don’t have to. を使う。must notは禁止になるので使わない。"
+      ],
+      "examples": [
+        [
+          "原形",
+          "My sister can (sings / sing) well.",
+          "sing。canの後は原形。"
+        ],
+        [
+          "疑問文",
+          "She can cook. を疑問文に。",
+          "Can she cook? canを主語の前へ。"
+        ],
+        [
+          "禁止と不要",
+          "You must not use a calculator. / You don't have to use a calculator. の違いは？",
+          "前者は禁止。後者は使う義務がない。"
+        ],
+        [
+          "have to",
+          "(Do / Does) he have to leave now?",
+          "Does。heに対応する。haveは原形。"
+        ],
+        [
+          "過去の義務",
+          "昨日は早く起きなければならなかった。",
+          "I had to get up early yesterday. 過去の義務はhad to。"
+        ],
+        [
+          "依頼",
+          "Could you close the door? は過去の能力を尋ねているか。",
+          "ここでは「ドアを閉めていただけますか」という丁寧な依頼と読むのが自然です。"
+        ],
+        [
+          "助言",
+          "もう少し休んだ方がいい。",
+          "You should rest a little more. shouldは助言。"
+        ],
+        [
+          "推量",
+          "長い練習を終えた人について She must be tired. を訳そう。",
+          "彼女は疲れているに違いない。文脈上、強い推量。"
+        ]
+      ],
+      "checks": [
+        [
+          "You must (are / be) ready by nine.",
+          "be",
+          "助動詞の後は原形。"
+        ],
+        [
+          "Can he swim? に否定で短く答えよう。",
+          "No, he can't.",
+          "助動詞を使って答える。"
+        ],
+        [
+          "「持参する必要がない」You (must not / don't have to) bring lunch.",
+          "don't have to",
+          "禁止ではなく義務がない。"
+        ],
+        [
+          "She (have / has) to get up early.",
+          "has",
+          "have toは主語によって形が変わる。"
+        ],
+        [
+          "I will can drive someday. を標準的な英文に直そう。",
+          "I will be able to drive someday.",
+          "中心的な法助動詞を重ねない。"
+        ]
+      ],
+      "hint": {
+        "title": "「してはいけない」と「しなくてよい」",
+        "items": [
+          [
+            "You must not go. You don’t have to go.",
+            "一文目は「行ってはいけない」、二文目は「行かなくてもよい」。二文目では行くこと自体は禁止されていません。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-022",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "動名詞"
+      ],
+      "title": "動詞の-ing形を、行動を表す名詞のまとまりとして読む。",
+      "overview": "動名詞は動詞の-ing形が名詞のように働く形です。主語、動詞の目的語、補語、前置詞の目的語などに使えます。enjoyやfinishの後ろでは動名詞を使うのが基本です。同じ-ing形でも進行形や名詞を修飾する現在分詞とは働きが異なります。文中の位置と意味から判断しましょう。",
+      "points": [
+        "動名詞の基本形と綴り",
+        "主語・目的語・補語",
+        "前置詞＋動名詞",
+        "enjoy・finish・practice・keep",
+        "不定詞との使い分け",
+        "進行形・現在分詞との区別",
+        "stopなどの意味の違い"
+      ],
+      "terms": [
+        [
+          "動名詞",
+          "動詞の-ing形が名詞のように働く形。"
+        ],
+        [
+          "目的語",
+          "動詞の動作の対象などを示す要素。"
+        ],
+        [
+          "補語",
+          "主語などの内容や状態を説明する要素。"
+        ],
+        [
+          "前置詞",
+          "名詞などの前に置いて関係を表す語。"
+        ],
+        [
+          "現在分詞",
+          "-ing形のうち、名詞の修飾などに使われる形。"
+        ],
+        [
+          "進行形",
+          "be動詞＋-ing形で進行中の動作などを表す形。"
+        ],
+        [
+          "be used to ～ing",
+          "「～することに慣れている」。このtoは前置詞なので、後ろは動名詞。例：I am used to running in the rain."
+        ]
+      ],
+      "exam": [
+        "一つの行動を主語にすると通常は単数として扱う。",
+        "enjoy・finish・practice・keepの後ろに行動を置くときは-ing形が基本。",
+        "前置詞at・in・for・withoutなどの後ろに行動を置くときは動名詞。",
+        "look forward toのtoは前置詞。後ろに行動を置くなら-ing形。",
+        "make→making、swim→swimming、lie→lyingなどの綴りに注意。",
+        "likeなどは不定詞と動名詞の両方を使える場合がある。",
+        "stop walkingは歩くのをやめる、stop to talkは話すために立ち止まる。remember visitingは訪れたことを覚えている、remember to visitは忘れずに訪れる。try ～ingは試しに～してみる、try to ～は～しようとする。",
+        "How about ～ing? は「～するのはどうですか」、Would you mind ～ing? は「～していただけませんか」。by ～ingは「～することによって」、instead of ～ingは「～する代わりに」。"
+      ],
+      "examples": [
+        [
+          "主語",
+          "Making lunch (take / takes) time.",
+          "takes。一つの行動を主語とする。"
+        ],
+        [
+          "目的語",
+          "I enjoy (watch / watching / to watch) movies.",
+          "watching。enjoyの後ろは動名詞。"
+        ],
+        [
+          "補語",
+          "My hobby is collecting stamps. を訳す。",
+          "私の趣味は切手を集めることだ。collecting stampsは趣味の内容。"
+        ],
+        [
+          "前置詞",
+          "She is good at (solve) puzzles.",
+          "solving。前置詞atの後ろに動名詞。"
+        ],
+        [
+          "前置詞to",
+          "I am looking forward to (see) the exhibition.",
+          "seeing。look forward toのtoは前置詞。"
+        ],
+        [
+          "綴り",
+          "run、make、lie（横たわる）の-ing形は？",
+          "running、making、lying。"
+        ],
+        [
+          "進行形との区別",
+          "My hobby is painting pictures. / My father is painting pictures. の違いは？",
+          "前者は趣味の内容を表す動名詞、後者は進行形。"
+        ],
+        [
+          "意味の違い",
+          "We stopped walking. / We stopped to take a photo. を訳す。",
+          "歩くのをやめた／写真を撮るために立ち止まった。"
+        ]
+      ],
+      "checks": [
+        [
+          "We finished (clean) the classroom.",
+          "cleaning",
+          "finishの後ろは動名詞。"
+        ],
+        [
+          "Thank you for (teach) me.",
+          "teaching",
+          "前置詞forの後ろは動名詞。"
+        ],
+        [
+          "beginの-ing形は？",
+          "beginning",
+          "最後のnを重ねる。"
+        ],
+        [
+          "Reading books takes time. のReading booksの役割は？",
+          "主語",
+          "読むことを話題にしている。"
+        ],
+        [
+          "I enjoy to play chess. を訂正する。",
+          "I enjoy playing chess.",
+          "enjoyの後ろは-ing形。"
+        ]
+      ],
+      "hint": {
+        "title": "stop の後ろの形で、意味が変わる",
+        "items": [
+          [
+            "I stopped running. I stopped to drink water.",
+            "やめたのは走ること。立ち止まった目的は水を飲むこと。同じ stop でも後ろの形で意味が変わります。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-028",
+      "subject": "英語",
+      "path": [
+        "文の発展",
+        "疑問詞＋不定詞"
+      ],
+      "title": "疑問詞＋不定詞で「何を・どうすればいいか」を伝える",
+      "overview": "「どこへ行けばよいか」「何を選べばよいか」のように、行動についての疑問を文の中にまとめる形です。how to useは使い方、what to doは何をすべきかを表します。I know how to use it.なら、私はその使い方を知っている、という意味です。この構文は疑問詞の後にto＋動詞の原形を続けます。間接疑問文は主語と動詞を伴うので別の構造です。",
+      "points": [
+        "疑問詞（ぎもんし）",
+        "to不定詞（ふていし）",
+        "how to",
+        "what to",
+        "where to"
+      ],
+      "terms": [
+        [
+          "疑問詞（ぎもんし）",
+          "what・where・howなど"
+        ],
+        [
+          "to不定詞（ふていし）",
+          "to＋動詞原形"
+        ],
+        [
+          "how to",
+          "〜する方法"
+        ],
+        [
+          "what to",
+          "何を〜すべきか"
+        ],
+        [
+          "where to",
+          "どこに〜すべきか"
+        ],
+        [
+          "when to",
+          "いつ〜すべきか"
+        ],
+        [
+          "which to",
+          "どちらを〜すべきか"
+        ],
+        [
+          "whether to",
+          "〜するかどうか"
+        ]
+      ],
+      "exam": [
+        "疑問詞＋to＋原形。",
+        "how toは方法、what toは対象、where toは場所、when toは時期。",
+        "which＋名詞＋toも可能。",
+        "動作をする人は文脈や文の他の部分で判断。",
+        "疑問詞＋主語＋動詞との形の違い。",
+        "whyはふつうこの形で使わない。",
+        "疑問詞＋toのまとまりをknow、learn、decide、tellなどと組み合わせる。"
+      ],
+      "examples": [
+        [
+          "疑問詞＋不定詞",
+          "I know (how / what) to use this machine.「使い方」",
+          "how。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "I don't know what (do / to do).",
+          "to do。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "Please tell me where (to / should) get off.",
+          "to。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "We must decide when to leave. の意味は？",
+          "いつ出発するかを決めなければならない。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "She hasn't decided which book to buy. の疑問の内容は？",
+          "どの本を買うか。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "I can't decide whether to join the club.　意味を答えよう。",
+          "部に入るかどうか決められない。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "Can you show me how to make this dish?　頼んでいる内容は？",
+          "この料理の作り方を教えてくれますか。"
+        ],
+        [
+          "疑問詞＋不定詞",
+          "I know where she lives. / I know where to go. の差は？",
+          "彼女の住所・居住場所を知る／どこへ行くべきか知る。前者は間接疑問、後者は疑問詞＋不定詞。"
+        ]
+      ],
+      "checks": [
+        [
+          "「何を言えばよいか」",
+          "what to say",
+          "内容を尋ねる what に to と動詞の原形を続けます。"
+        ],
+        [
+          "「いつ始めればよいか」",
+          "when to start",
+          "時を示す when に to start を続けます。"
+        ],
+        [
+          "「どちらの道を選べばよいか」",
+          "which road to take",
+          "which road のまとまりを to take の前に置きます。"
+        ],
+        [
+          "I learned how to (swimming / swim).",
+          "swim",
+          "原形。"
+        ],
+        [
+          "Tell me where (to buy / buy to) a ticket.",
+          "to buy",
+          "where の後は to＋動詞の原形です。"
+        ]
+      ],
+      "hint": {
+        "title": "分かっているのは、何？",
+        "items": [
+          [
+            "I know how to get there, but I don’t know when to leave.",
+            "分かるのは行き方、まだ分からないのは出発時刻。how と when が求める情報の種類を変えます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-029",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "仮定法"
+      ],
+      "title": "現実と異なる仮定・願望を過去形で表す。",
+      "overview": "仮定法過去では、現在の事実と異なることや実現しにくい条件を、通常の過去形で表します。If＋主語＋過去形、主節はwouldやcould＋動詞の原形が基本です。be動詞は入試ではwereが典型です。I wish＋主語＋過去形やcouldは現在と異なる願望を表します。過去形だからといって過去の出来事とは限りません。実現し得る未来の条件を述べるif節の現在形と区別しましょう。",
+      "points": [
+        "If＋主語＋過去形",
+        "would/could＋動詞の原形",
+        "If I were youの形",
+        "if節の否定と位置",
+        "wish＋過去形・could",
+        "hopeとの違い",
+        "現実の条件と仮定の区別"
+      ],
+      "terms": [
+        [
+          "仮定法過去",
+          "現在の現実と異なる条件や、実現しにくい条件を過去形などで表す用法。"
+        ],
+        [
+          "if節",
+          "ifで始まり、条件を表す節。"
+        ],
+        [
+          "主節",
+          "条件に対する結果などを述べる中心の節。"
+        ],
+        [
+          "would",
+          "仮定の条件のもとで起こると考えられる行動や結果を表す助動詞。"
+        ],
+        [
+          "could",
+          "仮定の条件で可能になることなどを表す助動詞。"
+        ],
+        [
+          "wish",
+          "現実と異なることを願う表現に使う動詞。"
+        ]
+      ],
+      "exam": [
+        "If I had time, I would read. では過去形hadが現在と異なる条件を表す。未来の可能性が低い条件にもこの形を使える。",
+        "If I were you, ... は入試で重要。会話ではwasを用いる場合もあるが、定型表現や学校文法ではwereを優先する。",
+        "通常の仮定条件ではif節にwouldを置かず、主節のwould/couldの直後は原形。if節は主節の前後に置ける。",
+        "否定はIf she didn’t have ...、主節の否定はwouldn’t＋原形。",
+        "現在の事実と反対という文脈なら、仮定内容の反対が現実。実現しにくい未来の条件まで必ず事実と反対と断定しない。",
+        "wish＋過去形やcouldは現在と異なる願望。hopeは実現し得る期待に使う。",
+        "実現し得る未来の条件は通常If＋現在形、主節はwill＋原形など。",
+        "Where would you go if ...? のように主節の疑問文は疑問詞＋would＋主語＋原形。"
+      ],
+      "examples": [
+        [
+          "基本形",
+          "If I (have) more time, I would read every day.（現在と異なる仮定）",
+          "had。現在と異なる条件を過去形で表す。"
+        ],
+        [
+          "be動詞",
+          "「私があなたなら、先生に相談するのに」を英語に。",
+          "If I were you, I would talk to the teacher. wereを使う定型表現。"
+        ],
+        [
+          "能力と可能性",
+          "If we lived near the park, we (could / can) walk there.（仮定法）",
+          "could。仮定した条件で可能になることを述べる。"
+        ],
+        [
+          "否定",
+          "「もし彼に自転車がなければ、歩くだろう」を英語に。",
+          "If he didn’t have a bike, he would walk. if節の否定はdidn’t＋原形。"
+        ],
+        [
+          "現在の願望",
+          "I can’t swim well. I wish I (can) swim well.",
+          "could。今は十分に泳げないが、泳げればよいという願望。"
+        ],
+        [
+          "hopeとwish",
+          "I hope it will snow tomorrow. / I wish it were snowing now. の違いは？",
+          "前者は明日への期待、後者は今の状況と異なる願望。"
+        ],
+        [
+          "現実的な条件",
+          "If it (be) fine tomorrow, we will play outside.",
+          "is。実現し得る未来の条件ではif節は通常現在形。"
+        ],
+        [
+          "疑問文",
+          "「もし外国語を自由に話せたら、何をしますか」を英語に。",
+          "What would you do if you could speak a foreign language fluently? wouldの後は原形do。"
+        ]
+      ],
+      "checks": [
+        [
+          "仮定法過去のif節に通常使う動詞の形は？",
+          "過去形",
+          "現在と異なる仮定などを表す。"
+        ],
+        [
+          "If I ( ) you, I would wait.",
+          "were",
+          "If I were youが典型。"
+        ],
+        [
+          "wouldの直後の動詞の形は？",
+          "原形",
+          "would helpなど。"
+        ],
+        [
+          "I wish I had more money. の意味は？",
+          "もっとお金があればいいのに。",
+          "現在と異なる願望。"
+        ],
+        [
+          "If it rains tomorrow, I will stay home. はどんな条件？",
+          "実現し得る未来の条件",
+          "if節は現在形。"
+        ]
+      ],
+      "hint": {
+        "title": "過去形でも、過去の話とは限らない",
+        "items": [
+          [
+            "If I had a bike, I could get there faster.",
+            "今は自転車がない場面で、その反対を想像しています。had はここでは過去の出来事を伝えるための形ではありません。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-030",
+      "subject": "英語",
+      "path": [
+        "文の発展",
+        "原形不定詞を含む文"
+      ],
+      "title": "原形不定詞で、人がする動作を伝える",
+      "overview": "英語にはtoを付けない動詞の原形が文の中で使われる構造があります。My father let me use his computer.なら、父が私にコンピューターを使わせてくれた、という意味です。letやmakeの能動文では、人などを表す目的語の後に原形を続けます。seeやhearでは動作全体を見聞きしたことを表せ、-ing形では動作の途中に注目することができます。すべての動詞が同じ形を取るわけではありません。",
+      "points": [
+        "原形不定詞（げんけいふていし）",
+        "使役（しえき）",
+        "知覚（ちかく）",
+        "目的格（もくてきかく）",
+        "let A do"
+      ],
+      "terms": [
+        [
+          "原形不定詞（げんけいふていし）",
+          "toなしで用いる動詞の原形"
+        ],
+        [
+          "使役（しえき）",
+          "人などに行動させること"
+        ],
+        [
+          "知覚（ちかく）",
+          "見聞きなどで認識すること"
+        ],
+        [
+          "目的格（もくてきかく）",
+          "me/him/her等"
+        ],
+        [
+          "let A do",
+          "Aがすることを許す"
+        ],
+        [
+          "make A do",
+          "Aにさせる・そうなる原因となる"
+        ],
+        [
+          "help A (to) do",
+          "Aがするのを助ける"
+        ],
+        [
+          "see/hear A do",
+          "Aがするのを見る／聞く"
+        ]
+      ],
+      "exam": [
+        "能動のlet/make＋目的語＋原形。",
+        "helpではtoあり・なしの両方が可能。",
+        "see/hear＋目的語＋原形または-ing形で着目点が異なる。",
+        "want/tell/ask＋目的語＋to不定詞との対比。",
+        "目的語が代名詞なら目的格。",
+        "使役makeの受動態ではbe made to do。",
+        "will や can の後ろにも動詞の原形を置く。"
+      ],
+      "examples": [
+        [
+          "原形不定詞を含む文",
+          "My mother let me (use / to use) her phone.",
+          "use。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "The news made us (laugh / to laugh).",
+          "laugh。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "She helped me (carry / to carry) this box.",
+          "両方可。helpではtoあり・なしが可能。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "I saw him (cross / to cross) the street.",
+          "cross。横切る動作全体を見た。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "I saw him crossing the street. は何に注目？",
+          "横切っている途中の動作。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "The teacher told me (read / to read) the book.",
+          "to read。tellはtoを伴う。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "Please let (I / me) try.",
+          "me。目的語。"
+        ],
+        [
+          "原形不定詞を含む文",
+          "They made Ken clean the room. を受動に。",
+          "Ken was made to clean the room."
+        ]
+      ],
+      "checks": [
+        [
+          "Let her (go / to go).",
+          "go",
+          "let＋人＋動詞の原形。"
+        ],
+        [
+          "The story made him (smile / to smile).",
+          "smile",
+          "能動態の make＋人 の後は原形です。"
+        ],
+        [
+          "I heard her (sing / to sing) a song.",
+          "sing",
+          "hear＋人＋動詞の原形で、歌うのを聞いたと表します。"
+        ],
+        [
+          "My sister wants me (help / to help) her.",
+          "to help",
+          "want＋人＋to＋動詞の原形です。"
+        ],
+        [
+          "He helped me (find / to find) my bag.",
+          "両方可",
+          "help＋人 の後ろでは、to のある形もない形も使えます。"
+        ]
+      ],
+      "hint": {
+        "title": "許した？ 指示した？",
+        "items": [
+          [
+            "My coach let me play. My coach told me to play.",
+            "let はプレーを許可し、told はプレーするよう指示しています。後者だけに to が入ります。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-031",
+      "subject": "英語",
+      "path": [
+        "文の発展",
+        "It is ... for ... to ... の文"
+      ],
+      "title": "It is ... for ... to ... で「誰にとって何がどうか」を伝える",
+      "overview": "「私にとって早起きすることは難しい」と言うとき、It is difficult for me to get up early.と表します。先頭のItは特定の物を指すのではなく、後ろの長い動作を文の後方に置くための形式主語です。difficultが行動への評価、for meが行動をする人、to get up earlyがその行動を表します。誰が何をして、その行動をどう評価するのかを分けて読みましょう。",
+      "points": [
+        "形式主語（けいしきしゅご）",
+        "真主語（しんしゅご）",
+        "to不定詞（ふていし）",
+        "for＋人",
+        "目的格（もくてきかく）"
+      ],
+      "terms": [
+        [
+          "形式主語（けいしきしゅご）",
+          "後方の内容を受けるit"
+        ],
+        [
+          "真主語（しんしゅご）",
+          "実際の内容を表す後方の不定詞など"
+        ],
+        [
+          "to不定詞（ふていし）",
+          "to＋動詞原形"
+        ],
+        [
+          "for＋人",
+          "その行為をする人を示す表現"
+        ],
+        [
+          "目的格（もくてきかく）",
+          "me/him/herなど"
+        ],
+        [
+          "評価（ひょうか）",
+          "easy/difficult/importantなどによる行動の判断"
+        ]
+      ],
+      "exam": [
+        "It is＋形容詞＋for＋人＋to＋原形。",
+        "for後の代名詞は目的格。",
+        "誰が行う動作かと評価を分ける。",
+        "for＋人は文脈で明らかなら省略可能。",
+        "It wasなど時制も変えられる。",
+        "Is it ...? と疑問文にできる。",
+        "kindなど人の性質を評価する表現ではof＋人を使う構文がある。",
+        "too ... for ... toとは別構文。"
+      ],
+      "examples": [
+        [
+          "It is ... for ... to ... の文",
+          "It is important (study / to study) every day.",
+          "to study。"
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "It is easy for (he / him) to cook.",
+          "him。"
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "It is difficult for me to read this book. 読むのは誰？",
+          "私。"
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "It (is / are) necessary for us to help each other.",
+          "is。形式主語It。"
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "「私たちにとって早く出発することは大切です。」",
+          "It is important for us to leave early."
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "To learn English is useful. を形式主語で。",
+          "It is useful to learn English."
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "Is it easy for you to use this app?",
+          "あなたにとってこのアプリを使うのは簡単ですか。"
+        ],
+        [
+          "It is ... for ... to ... の文",
+          "It was kind (for / of) you to help me.",
+          "of。相手の親切な行為を評価。"
+        ]
+      ],
+      "checks": [
+        [
+          "It is hard for (she / her) to run fast.",
+          "her",
+          "前置詞 for の後ろは目的格です。"
+        ],
+        [
+          "It is fun (play / to play) tennis.",
+          "to play",
+          "この構文は to＋動詞の原形で行動を示します。"
+        ],
+        [
+          "「私にとってこの問題を解くのは難しい」",
+          "It is difficult for me to solve this problem.",
+          "行為者は for me、行為は to solve this problem です。"
+        ],
+        [
+          "It was important for them to arrive on time. 時制は？",
+          "過去",
+          "be動詞の was が過去を表します。"
+        ],
+        [
+          "It is easy for me to cook. の It は特定の物を指す？",
+          "この構文では特定の物を指さない",
+          "後ろの to cook が、簡単だと評価する内容を示します。"
+        ]
+      ],
+      "hint": {
+        "title": "難しいのは、何？ 誰にとって？",
+        "items": [
+          [
+            "It is hard for me to wake up early.",
+            "難しいのは「早起きすること」、そう感じるのは「私」です。for me と to wake up early に分けて読みます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-034",
+      "subject": "英語",
+      "path": [
+        "読むこと",
+        "概要・要点・理由の把握"
+      ],
+      "title": "英文の概要と要点を読み取るための三つの視点",
+      "overview": "長い英文で大切なのは、すべてを一語ずつ訳すことではなく、何についての話か、最も伝えたい内容は何か、それを支える理由は何かをつかむことです。最初の文や繰り返される語、but・because・so・for exampleなどを手掛かりにします。ただし筆者の結論が必ず最後にあるとは限りません。",
+      "points": [
+        "概要（がいよう）",
+        "要点（ようてん）",
+        "主題（しゅだい）",
+        "主張（しゅちょう）",
+        "根拠（こんきょ）"
+      ],
+      "terms": [
+        [
+          "概要（がいよう）",
+          "文章全体のおおまかな内容"
+        ],
+        [
+          "要点（ようてん）",
+          "中心となる重要な情報"
+        ],
+        [
+          "主題（しゅだい）",
+          "文章が扱う話題"
+        ],
+        [
+          "主張（しゅちょう）",
+          "筆者が伝えたい考え"
+        ],
+        [
+          "根拠（こんきょ）",
+          "考えを支える情報"
+        ],
+        [
+          "具体例（ぐたいれい）",
+          "考えを分かりやすくする例"
+        ],
+        [
+          "因果関係（いんがかんけい）",
+          "原因と結果のつながり"
+        ]
+      ],
+      "exam": [
+        "設問の要求が話題・要約・理由のどれか確認。",
+        "段落ごとに誰・何・どうしたを整理。",
+        "繰り返されるテーマを探す。",
+        "becauseは理由、soは結果など。",
+        "but/howeverの前後で考えがどう変わるか読む。",
+        "主張と具体例を区別。",
+        "要約は狭すぎる・広すぎる選択肢を除外。",
+        "本文にない一般論を付け加えない。"
+      ],
+      "examples": [
+        [
+          "概要・要点・理由の把握",
+          "Our town started a bike-share program. People can borrow bikes near the station. It helps them travel short distances. 主題は？",
+          "町の自転車シェア。貸出場所だけでは狭すぎる。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "I joined the art club because I wanted to learn how to draw. 入部した理由は？",
+          "絵の描き方を学びたかった。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "It was raining, so the class played inside. 雨は原因か結果か？",
+          "原因。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "I thought the book would be boring, but I enjoyed it. 最終的な感想は？",
+          "楽しめた。butで変化。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "We can reduce waste. For example, we can use the same bags many times. 主張と例は？",
+          "ごみを減らせる／袋を繰り返し使う。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "Last year, Mika was afraid of speaking English. She practiced every day. Now she speaks with visitors at school. 要点は？",
+          "練習により英語で交流できるようになった。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "Our school garden has flowers and vegetables. Students work together to take care of them. The garden helps us learn teamwork. 要点は？",
+          "学校の庭で協力を学ぶ。"
+        ],
+        [
+          "概要・要点・理由の把握",
+          "The library has a quiet room. It also offers events for children. People can learn and meet others there. 適切な題は？",
+          "A Place to Learn and Meet People。静かな部屋だけでは範囲が狭い。"
+        ]
+      ],
+      "checks": [
+        [
+          "becauseの後ろは何を示すことが多い？",
+          "理由",
+          "because 以下が理由を説明します。"
+        ],
+        [
+          "for exampleで始まる文は主張そのもの？",
+          "多くの場合具体例",
+          "前後を確認。"
+        ],
+        [
+          "I missed the bus, so I was late. 遅刻の理由は？",
+          "バスに乗り遅れた",
+          "so の前が原因、後が結果です。"
+        ],
+        [
+          "要約が一つの細部しか取り上げないときの問題は？",
+          "全体の要点を表していない可能性",
+          "具体例を外しても残る中心的な内容を探しましょう。"
+        ],
+        [
+          "本文にない情報で結論を補う？",
+          "補わない",
+          "本文根拠を確認。"
+        ]
+      ],
+      "hint": {
+        "title": "一番伝えたいことは、どれ？",
+        "items": [
+          [
+            "Our class started a book exchange. We now read more without buying new books.",
+            "中心にあるのは本の交換で読書量が増えたことです。「本を買わなかった」だけでは取り組みの効果が抜けます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-JPN-016",
+      "subject": "国語",
+      "path": [
+        "文法",
+        "助動詞"
+      ],
+      "title": "意味・接続・活用の三つから助動詞を識別する。",
+      "overview": "助動詞は活用する付属語で、打消・過去・推量・受身などの意味を添えます。直前の語の活用形と文脈を確認し、同じ形でも意味が異なる場合を区別します。",
+      "points": [
+        "打消・過去",
+        "推量・意志",
+        "受身・可能・自発・尊敬",
+        "使役",
+        "希望",
+        "断定・丁寧",
+        "伝聞・様態"
+      ],
+      "terms": [
+        [
+          "ない",
+          "打消。動詞の未然形に付く。"
+        ],
+        [
+          "た",
+          "過去・完了など。"
+        ],
+        [
+          "れる・られる",
+          "受身・可能・自発・尊敬を表す。"
+        ],
+        [
+          "せる・させる",
+          "使役を表す。"
+        ],
+        [
+          "たい",
+          "希望を表す。"
+        ],
+        [
+          "ます",
+          "丁寧を表す。"
+        ],
+        [
+          "そうだ",
+          "様態または伝聞を表す。"
+        ],
+        [
+          "だ",
+          "断定を表す。"
+        ]
+      ],
+      "exam": [
+        "「読まない」のないは打消の助動詞。「本がない」のないは形容詞。",
+        "「先生にほめられる」は受身。「先生が来られる」は文脈により尊敬など。",
+        "「昔が思い出される」は自発。",
+        "「弟に本を読ませる」は使役。",
+        "「雨が降りそうだ」は様態、「雨が降るそうだ」は伝聞。",
+        "「読もう」のうは意志、「明日は晴れるだろう」のうは推量。",
+        "「学生だ」のだは断定、「読んだ」のだは助動詞たの濁った形。"
+      ],
+      "examples": [
+        [
+          "打消",
+          "「書かない」のないの意味は？",
+          "打消。"
+        ],
+        [
+          "過去",
+          "「昨日読んだ」のだの意味は？",
+          "過去。"
+        ],
+        [
+          "受身",
+          "「友達に招かれた」のれの意味は？",
+          "受身。"
+        ],
+        [
+          "可能",
+          "「この席から山が見られる」のられるの意味は？",
+          "可能。"
+        ],
+        [
+          "自発",
+          "「故郷が思い出される」のれるの意味は？",
+          "自発。"
+        ],
+        [
+          "使役",
+          "「子どもに歌わせる」のせるの意味は？",
+          "使役。"
+        ],
+        [
+          "様態",
+          "「雨が降りそうだ」のそうだの意味は？",
+          "様態。"
+        ],
+        [
+          "伝聞",
+          "「雨が降るそうだ」のそうだの意味は？",
+          "伝聞。"
+        ]
+      ],
+      "checks": [
+        [
+          "助動詞は活用するか？",
+          "活用する",
+          "付属語で活用する。"
+        ],
+        [
+          "「読みたい」のたいの意味は？",
+          "希望",
+          "読みたい気持ち。"
+        ],
+        [
+          "「読みます」のますの意味は？",
+          "丁寧",
+          "丁寧な表現。"
+        ],
+        [
+          "「学生だ」のだの意味は？",
+          "断定",
+          "名詞に付いて断定する。"
+        ],
+        [
+          "「私は明日、一人で行こうと心に決めた」の「う」の意味は？",
+          "意志",
+          "「心に決めた」から、自分の決意だと分かる。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-JPN-017",
+      "subject": "国語",
+      "path": [
+        "文法",
+        "敬語と言葉遣い"
+      ],
+      "title": "相手との関係に応じた敬語を使い分ける。",
+      "overview": "敬語は、相手や話題の人物との関係に応じて言葉を使い分ける表現です。中学国文法では尊敬語・謙譲語・丁寧語の基本を学びます。尊敬語は相手側の動作などを高め、謙譲語は自分側の動作を通して相手などを立て、丁寧語は聞き手への丁寧さを表します。誰の動作かを確認するのが大切です。 まず動作をする人を確認し、次に誰を立てる必要があるかを考えます。先生の動作を高める場合は尊敬語、自分が先生に何かをする場合は謙譲語が基本です。「です・ます」を付ける丁寧語とは役割が違い、組み合わせて使うこともあります。",
+      "points": [
+        "尊敬語",
+        "謙譲語",
+        "丁寧語",
+        "動作主の確認",
+        "敬語の適切な使い分け"
+      ],
+      "terms": [
+        [
+          "尊敬語",
+          "動作や状態の主体を高める表現。例：いらっしゃる。"
+        ],
+        [
+          "謙譲語",
+          "自分側の行為などを通して相手などを立てる表現。例：伺う。"
+        ],
+        [
+          "丁寧語",
+          "聞き手に対する丁寧さを示す表現。例：です・ます。"
+        ],
+        [
+          "動作主",
+          "その行動をする人。敬語の種類を判断する手がかりになる。"
+        ],
+        [
+          "敬意の向かう相手",
+          "行為や表現によって立てられる人。話し手・聞き手・話題の人物の関係を確かめる。"
+        ]
+      ],
+      "exam": [
+        "「おっしゃる」は尊敬語、「申し上げる」は謙譲語。",
+        "「召し上がる」は尊敬語、「いただく」は謙譲語として使う。",
+        "「です・ます」は丁寧語。",
+        "敬語の種類は誰の行動について述べているかと合わせて判断する。",
+        "同じ「見る」でも先生が見るなら「ご覧になる」、私が先生の作品を見るなら「拝見する」と使い分ける。",
+        "「おっしゃいます」は尊敬語「おっしゃる」に丁寧語「ます」が付いた表現。敬語の役割を分けて考える。"
+      ],
+      "examples": [
+        [
+          "尊敬語",
+          "先生が言う、を尊敬語に。",
+          "先生がおっしゃる。先生の動作を高める。"
+        ],
+        [
+          "謙譲語",
+          "私が先生のところへ行く、を謙譲語で。",
+          "私が先生のところへ伺う。"
+        ],
+        [
+          "丁寧語",
+          "これは本だ、を丁寧語で。",
+          "これは本です。"
+        ],
+        [
+          "使い分け",
+          "先生が食べる／私が先生からお菓子をもらう。適切な敬語は？",
+          "先生が召し上がる／私が先生からお菓子をいただく。"
+        ],
+        [
+          "誤用を直す",
+          "生徒が先生に「先生はこの資料を拝見しましたか。」と尋ねた。先生の動作を高める敬語に直そう。",
+          "「先生はこの資料をご覧になりましたか。」が適切。拝見するは謙譲語なので、先生の動作を高めるこの場面ではご覧になるを使う。"
+        ],
+        [
+          "尊敬語と謙譲語を比較",
+          "先生が私の作文を見る場合と、私が先生の作文を見る場合を、それぞれ丁寧な敬語で表そう。",
+          "先生が私の作文をご覧になります。私が先生の作文を拝見します。見る人と敬意の向かう相手を区別する。"
+        ],
+        [
+          "主体",
+          "「先生が学校に来る」を「いらっしゃる」を使って丁寧に言おう。",
+          "先生が学校にいらっしゃいます。先生の動作を高め、聞き手には「ます」で丁寧に伝える。"
+        ],
+        [
+          "場面",
+          "先生に、自分が明日資料を届けると伝えよう。",
+          "明日、私が資料をお届けします。相手に向かう自分の行為をへりくだって表す。"
+        ]
+      ],
+      "checks": [
+        [
+          "「おっしゃる」は何語？",
+          "尊敬語",
+          "相手側などの発言を高める。"
+        ],
+        [
+          "「伺う」は何語？",
+          "謙譲語",
+          "訪問先などの相手を立てる。"
+        ],
+        [
+          "「です」は何語？",
+          "丁寧語",
+          "聞き手に丁寧さを示す。"
+        ],
+        [
+          "先生が来る、を尊敬語に。",
+          "先生がいらっしゃる",
+          "先生の動作を高める。"
+        ],
+        [
+          "自分が先生に伝える際の「言う」の謙譲表現は？",
+          "申し上げる",
+          "伝える相手を立てる表現。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-JPN-024",
+      "subject": "国語",
+      "path": [
+        "現代文読解",
+        "随筆"
+      ],
+      "title": "出来事の奥にある、筆者の気づきを読み取る。",
+      "overview": "随筆は、日常の体験や見聞から筆者が感じたこと、考えたことを表した文章。何が起きたかという出来事と、その経験を通して何に気づいたかを分けて読む。小説との違いは形式の傾向として理解し、実話かどうかだけで判断しない。",
+      "points": [
+        "随筆（ずいひつ）",
+        "体験（たいけん）",
+        "心情（しんじょう）",
+        "回想（かいそう）",
+        "対比（たいひ）"
+      ],
+      "terms": [
+        [
+          "随筆（ずいひつ）",
+          "体験や見聞などをもとに考えや感想を述べた文章。"
+        ],
+        [
+          "体験（たいけん）",
+          "自分が実際に経験したこと。"
+        ],
+        [
+          "心情（しんじょう）",
+          "その時の気持ち。"
+        ],
+        [
+          "回想（かいそう）",
+          "過去の出来事を振り返ること。"
+        ],
+        [
+          "対比（たいひ）",
+          "異なる事柄を並べ、違いを目立たせること。"
+        ],
+        [
+          "主題（しゅだい）",
+          "文章全体を通して中心となる考えや内容。"
+        ],
+        [
+          "具体例（ぐたいれい）",
+          "考えを分かりやすくするための具体的な事例。"
+        ]
+      ],
+      "exam": [
+        "出来事・感想・気づきを区別する。",
+        "「そのとき」「今思えば」などを目印に、経験した当時と振り返る現在を分ける。",
+        "筆者の心情の変化は、そのきっかけと対応させる。",
+        "具体的な体験が、文章全体の考えにどうつながるかを確かめる。",
+        "理由や主題を答える際は本文の根拠を示し、自分の感想を混ぜない。"
+      ],
+      "passage": "「雨の日、私はいつも急いで駅へ向かった。ある日、傘を忘れた私に近所の人が足を止め、傘を貸してくれた。その人と話したのは、それが初めてだった。足を止めることは、時間を失うことだと思っていた。でも、今はそう思わない。立ち止まったときに初めて見えるものがある。」",
+      "examples": [
+        [
+          "随筆を読む",
+          "以前の筆者は雨の日にどうしていた？",
+          "急いで駅へ向かっていた。"
+        ],
+        [
+          "随筆を読む",
+          "筆者の考えが変わるきっかけは？",
+          "近所の人に傘を貸してもらったこと。"
+        ],
+        [
+          "随筆を読む",
+          "「足を止めること」に対する以前の考えは？",
+          "時間を失うことだという考え。"
+        ],
+        [
+          "随筆を読む",
+          "「でも」が示す関係は？",
+          "逆接。"
+        ],
+        [
+          "随筆を読む",
+          "「今はそう思わない」の「そう」は何を指す？",
+          "足を止めることは時間を失うことだという考え。"
+        ],
+        [
+          "随筆を読む",
+          "体験部分と気づき部分のうち、傘を借りた場面はどちら？",
+          "体験部分。"
+        ],
+        [
+          "随筆を読む",
+          "現在の筆者の気づきは？",
+          "立ち止まることで初めて気づけるものがある。"
+        ],
+        [
+          "随筆を読む",
+          "主題として本文に最も即した考えは？",
+          "急ぐだけでなく、人との関わりや立ち止まる時間にも価値がある。"
+        ]
+      ],
+      "checks": [
+        [
+          "過去を振り返る表現を何という？",
+          "回想。",
+          "「今思えば」などが過去を振り返る合図。"
+        ],
+        [
+          "随筆で出来事と分けて読むべきものは？",
+          "筆者の感想・考え・気づき。",
+          "同じ出来事でも受け止め方は人によって違う。"
+        ],
+        [
+          "心情変化を説明する際に必要な情報は？",
+          "変化のきっかけと変化前後の気持ち。",
+          "前後だけでなく、変化の理由も示す。"
+        ],
+        [
+          "具体例を読むときに確かめることは？",
+          "筆者の中心的な考えとの関係。",
+          "体験が主題をどう支えるか考える。"
+        ],
+        [
+          "主題の判断に必要なものは？",
+          "本文の根拠。",
+          "自分の感想と筆者の考えを区別する。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-JPN-027",
+      "subject": "国語",
+      "path": [
+        "情報の扱い方",
+        "情報の関係と整理"
+      ],
+      "title": "理由、具体例、結論をつないで読む。",
+      "overview": "「昼休みに本を借りたい人が多い。だから貸出窓口を増やそう。」最初の文は提案の理由で、後の文は提案です。情報を整理するときは、それぞれの文が何を支えているかを確かめます。接続語がない場合も、文の役割から関係を考えましょう。",
+      "points": [
+        "原因と結果",
+        "意見と根拠",
+        "具体と抽象",
+        "対比と分類",
+        "接続語"
+      ],
+      "terms": [
+        [
+          "順接",
+          "前の内容を原因や理由として後の内容につなぐ関係。"
+        ],
+        [
+          "逆接",
+          "前の内容からの予想に反する内容などをつなぐ関係。"
+        ],
+        [
+          "添加",
+          "前の内容に別の内容を加える関係。"
+        ],
+        [
+          "例示",
+          "前の説明の具体的な例を示す関係。"
+        ],
+        [
+          "言い換え",
+          "前の内容を別の言葉で説明する関係。例：つまり。"
+        ],
+        [
+          "転換",
+          "それまでの話題から別の話題に移る関係。例：ところで。"
+        ],
+        [
+          "根拠",
+          "判断の支えになる事実や資料。"
+        ],
+        [
+          "分類",
+          "共通する基準に従い、情報をグループに分けること。"
+        ]
+      ],
+      "exam": [
+        "説明する対象を中心に、理由・具体例・対比を線や矢印で結ぶ。",
+        "「だから」は順接、「しかし」は逆接の代表例。",
+        "「さらに」は添加、「例えば」は例示。",
+        "同じ接続語でも文脈による意味の違いに注意する。",
+        "「例えば」は具体例、「つまり」は前の内容のまとめや言い換え。後の文の役割から区別する。",
+        "空欄問題では接続語を入れる前に、前後の文が同じ方向か、反対方向かを考える。"
+      ],
+      "examples": [
+        [
+          "順接",
+          "雨が降った。（　）、試合は中止になった。　選択肢：A だから　B しかし",
+          "だから。原因と結果のつながり。"
+        ],
+        [
+          "逆接",
+          "練習を重ね、勝てると思った。（　）、試合には負けた。　選択肢：A しかし　B 例えば",
+          "しかし。予想と異なる結果。"
+        ],
+        [
+          "添加",
+          "この本は読みやすい。（　）、内容も深い。　選択肢：A さらに　B だから",
+          "さらに。別の長所を加える。"
+        ],
+        [
+          "例示",
+          "身近な自然を観察しよう。（　）、庭の草花を調べる。　選択肢：A 例えば　B しかし",
+          "例えば。具体例を示す。"
+        ],
+        [
+          "選択肢を比較する",
+          "「気温は高かった。（　）、風が強く、涼しく感じた。」に適切なのは Aだから Bしかし Cさらに D例えば のどれ？",
+          "Bしかし。高い気温から予想される暑さと、実際に涼しく感じたことが対照的。Aは原因と結果、Cは追加、Dは具体例なので合わない。"
+        ],
+        [
+          "具体例と言い換え",
+          "「すべての人が使いやすい図書館にしたい。（　）、段差を減らすなどの工夫が必要だ。」に「例えば」「つまり」のどちらが適切？",
+          "例えば。段差を減らすことは使いやすくするための具体的な工夫の一つで、前文全体の言い換えではない。"
+        ],
+        [
+          "分類",
+          "「徒歩、自転車、朝、夕方」を二つの観点でまとめると？",
+          "移動手段は徒歩・自転車。時間帯は朝・夕方。一つの組では同じ基準を使う。"
+        ],
+        [
+          "意見と根拠",
+          "「昨年度より来館者が倍になった。席を増やそう。」根拠と提案に分けよう。",
+          "根拠は来館者が倍になったこと。提案は席を増やすこと。席の不足を確かめるには満席の時間なども調べたい。"
+        ]
+      ],
+      "checks": [
+        [
+          "「しかし」が表す代表的な関係は？",
+          "逆接",
+          "前の内容からの予想に反する内容をつなぐ。"
+        ],
+        [
+          "「だから」が表す代表的な関係は？",
+          "順接",
+          "前の内容を理由として後の内容につなぐ。"
+        ],
+        [
+          "「楽器」と「ギター」のうち、より広い範囲を表すのは？",
+          "楽器",
+          "ギターは楽器の具体例。"
+        ],
+        [
+          "「例えば」が表す関係は？",
+          "例示",
+          "具体的な事例を示す。"
+        ],
+        [
+          "「雨で試合が延期された」の原因と結果は？",
+          "原因は雨、結果は試合の延期。",
+          "「で」が原因を示している。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-JPN-028",
+      "subject": "国語",
+      "path": [
+        "情報の扱い方",
+        "引用・根拠と情報の信頼性"
+      ],
+      "title": "その一文は、どこまで根拠にできる？",
+      "overview": "引用では元の言葉を正確に写し、自分の文と区別して出典を示します。要約では意味を変えずに短く言い換えます。どちらの場合も、元の調査が誰を対象に、いつ、何を調べたかを確認しましょう。",
+      "points": [
+        "引用と要約",
+        "情報源",
+        "調査対象",
+        "事実と意見",
+        "推測の限界"
+      ],
+      "terms": [
+        [
+          "引用",
+          "他者の文章などを自分の文章と区別して取り入れること。"
+        ],
+        [
+          "出典",
+          "情報の由来となる資料。"
+        ],
+        [
+          "要約",
+          "内容の要点を短くまとめること。"
+        ],
+        [
+          "一次資料",
+          "調べる事柄について直接の記録やデータとなる資料。"
+        ],
+        [
+          "調査対象",
+          "調べた人や事柄の範囲。"
+        ],
+        [
+          "裏付け",
+          "説明や判断の確かさを支える資料や事実。"
+        ]
+      ],
+      "exam": [
+        "引用部分を自分の文章から区別し、原文を正確に示す。",
+        "要約でも情報の出典を示す。",
+        "情報の新しさだけで信頼性を判断しない。",
+        "複数のサイトが同じ情報源を転載している場合は独立した裏付けとは限らない。",
+        "調査に答えた人と、結論の対象にする人が同じ範囲かを比べる。"
+      ],
+      "passage": "【架空の資料】図書委員会『六月の読書アンケート』2ページ\n「回答した一年生60人のうち、36人が昼休みの開館を希望した。」\n学校新聞と校内放送は、どちらもこの調査を紹介した。",
+      "examples": [
+        [
+          "判断",
+          "二つの数値が同時に増えた。片方がもう片方の原因だと断定できるか？",
+          "できない。追加の根拠が必要。"
+        ],
+        [
+          "事実と意見",
+          "「参加者は20人だった。とても楽しかった。」の後半は事実か感想か？",
+          "感想。"
+        ],
+        [
+          "出典",
+          "本から文章を引用した際、著者・書名に加えて該当箇所を特定する情報の例は？",
+          "ページ番号。"
+        ],
+        [
+          "引用",
+          "引用した文を自分の意見と区別する記号の例は？",
+          "かぎ括弧。"
+        ],
+        [
+          "信頼性",
+          "同じ記事を転載した二つのサイトは独立した裏付けになるか？",
+          "それだけではならない。元の情報源を確認する。"
+        ],
+        [
+          "引用",
+          "何を希望したか、資料から「を希望した」の直前の六文字を抜き出そう。",
+          "「昼休みの開館」。原文の語を変えずに取り出す。"
+        ],
+        [
+          "母集団",
+          "「全校生徒の6割が希望した」と言えるか。",
+          "言えない。36÷60＝0.6だが、分母は回答した一年生に限られる。"
+        ],
+        [
+          "要約",
+          "結果を人数を使わずにまとめよう。",
+          "図書委員会の六月の調査では、回答した一年生の過半数が昼休みの開館を望んだ。集計対象を残す。"
+        ]
+      ],
+      "checks": [
+        [
+          "この資料の作成者は？",
+          "図書委員会",
+          "紹介した学校新聞と、調査した委員会を区別する。"
+        ],
+        [
+          "この調査を二つの媒体が伝えた。独立した調査はいくつか。",
+          "一つ",
+          "同じ調査報告を使っている。"
+        ],
+        [
+          "「利用した」と書き換えてよいか。",
+          "いいえ",
+          "希望と利用実績は異なる。"
+        ],
+        [
+          "自分の言葉で要約したら、出典は省いてよいか。",
+          "いいえ",
+          "情報の出どころを読者がたどれるようにする。"
+        ],
+        [
+          "別の年の調査と比較する前に確認することを二つ挙げよう。",
+          "対象の学年と質問文など。",
+          "条件が異なると単純に比べられない。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-001",
+      "subject": "数学",
+      "path": [
+        "数と式",
+        "整数の性質"
+      ],
+      "title": "赤い玉24個、白い玉36個。1袋に最大何個ずつ入る？",
+      "overview": "整数には、ある数で割り切れるかどうかという性質があります。2以上の整数を素数の積で表す素因数分解を使うと、最大公約数や最小公倍数を求めやすくなります。文章題では同じ大きさに分ける場面と、異なる周期が再び重なる場面を区別します。1は素数でも合成数でもありません。",
+      "points": [
+        "約数・倍数",
+        "偶数・奇数",
+        "素数と合成数",
+        "素因数分解",
+        "公約数・最大公約数",
+        "公倍数・最小公倍数",
+        "平方数の素因数",
+        "余りのある除法"
+      ],
+      "terms": [
+        [
+          "素数",
+          "1より大きい正の整数のうち、正の約数が1と自分自身だけの数。"
+        ],
+        [
+          "素因数分解",
+          "2以上の整数を素数の積として表すこと。"
+        ],
+        [
+          "約数",
+          "ある整数を割り切る整数。中学の約数の列挙では通常正の約数を扱う。"
+        ],
+        [
+          "倍数",
+          "ある整数に整数をかけて得られる数。"
+        ],
+        [
+          "最大公約数",
+          "二つ以上の正の整数の共通する正の約数のうち最大の数。"
+        ],
+        [
+          "最小公倍数",
+          "二つ以上の正の整数に共通する正の倍数のうち最小の数。"
+        ],
+        [
+          "平方数",
+          "整数を2乗して得られる数。"
+        ]
+      ],
+      "exam": [
+        "1を素数に含めない。2は唯一の偶数の素数。",
+        "素因数分解は全ての因数が素数になるまで行う。",
+        "最大公約数は共通する素因数の指数の小さい方を使う。",
+        "最小公倍数は現れる素因数全てについて指数の大きい方を使う。",
+        "同じ長さで余りなく切り分ける問題では最大公約数が使えることが多い。",
+        "複数の周期がそろう問題では最小公倍数に着目する。",
+        "正の平方数の素因数の指数はすべて偶数。",
+        "除数が正の場合、余りは0以上、除数未満。"
+      ],
+      "worked": "赤い玉24個と白い玉36個を、色を混ぜず、余りなく、すべての袋が同じ個数になるように分けます。24と36を素因数分解すると、2が二つ、3が一つ共通します。最大公約数は 2×2×3＝12。1袋に12個ずつ入れれば、赤は2袋、白は3袋になります。",
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-001.png",
+        "width": 908,
+        "height": 399,
+        "caption": "24と36の素因数を並べると、共通するのは2が二つと3が一つ。"
+      },
+      "examples": [
+        [
+          "素因数分解",
+          "84を素因数分解しよう。",
+          "84＝2²×3×7。"
+        ],
+        [
+          "最大公約数",
+          "36と60の最大公約数は？",
+          "12。36＝2²×3²、60＝2²×3×5なので2²×3。"
+        ],
+        [
+          "最小公倍数",
+          "18と24の最小公倍数は？",
+          "72。18＝2×3²、24＝2³×3より2³×3²。"
+        ],
+        [
+          "約数",
+          "18の正の約数をすべて挙げよう。",
+          "1、2、3、6、9、18。"
+        ],
+        [
+          "切り分け",
+          "長さ48cmと60cmのひもを余りなく同じ長さの最長のひもに切る。1本の長さは？",
+          "12cm。48と60の最大公約数。"
+        ],
+        [
+          "周期",
+          "同時に鳴ったベルがそれぞれ8分ごとと12分ごとに鳴る。次に同時に鳴るのは？",
+          "24分後。8と12の最小公倍数。"
+        ],
+        [
+          "平方数",
+          "72にかけて平方数となる最小の正の整数は？",
+          "2。72＝2³×3²なので2を補うと144＝12²。"
+        ],
+        [
+          "余り",
+          "53を7で割った商と余りは？",
+          "商7、余り4。53＝7×7＋4。"
+        ]
+      ],
+      "checks": [
+        [
+          "1は素数か？",
+          "いいえ",
+          "正の約数が1つしかない。"
+        ],
+        [
+          "45を素因数分解せよ。",
+          "3²×5",
+          "45＝9×5。"
+        ],
+        [
+          "24と40の最大公約数は？",
+          "8",
+          "24＝2³×3、40＝2³×5。"
+        ],
+        [
+          "15と20の最小公倍数は？",
+          "60",
+          "2²×3×5。"
+        ],
+        [
+          "50にかけると平方数になる最小の正の整数は？",
+          "2",
+          "50＝2×5²、2をかけると100。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-002",
+      "subject": "数学",
+      "path": [
+        "数と式",
+        "正負の数"
+      ],
+      "title": "負の数を引くと、なぜ大きくなる？",
+      "overview": "正の数と負の数を数直線で考えると、大小や計算の意味が分かります。数直線では右にある数ほど大きく、絶対値は0からの距離です。加減では符号と絶対値、乗除では負の数の個数に注意します。引き算は引く数の符号を変えて足す計算に直せます。かっこ、累乗、乗除、加減の順で計算します。",
+      "points": [
+        "正の数・負の数・0",
+        "数直線と大小",
+        "絶対値",
+        "加法・減法",
+        "乗法・除法",
+        "累乗と計算順序",
+        "正負の数の利用"
+      ],
+      "terms": [
+        [
+          "正の数",
+          "0より大きい数。"
+        ],
+        [
+          "負の数",
+          "0より小さい数。"
+        ],
+        [
+          "絶対値",
+          "数直線上で0からその数までの距離。"
+        ],
+        [
+          "数直線",
+          "数を順に並べた直線。右ほど大きい。"
+        ],
+        [
+          "累乗",
+          "同じ数を何回かかけた積。"
+        ]
+      ],
+      "exam": [
+        "異符号の加法では絶対値の差に絶対値の大きい方の符号を付ける。絶対値が等しければ0。",
+        "負の数の引き算は、引く数の符号を変えて足す。",
+        "0でない数だけの乗除では負の数が奇数個なら負、偶数個なら正。0で割ることはできない。",
+        "(-3)²と-3²はそれぞれ9と-9。",
+        "基準との差を符号付きで表し、平均との差や増減を整理する。"
+      ],
+      "worked": "−4から3を引くと、数直線を左へ3進みます。逆に−3を引くと右へ3進むので、−4−(−3)＝−4＋3＝−1です。",
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-002.png",
+        "width": 1005,
+        "height": 249,
+        "caption": "数直線で、−4から右へ3進むと−1になる。"
+      },
+      "examples": [
+        [
+          "加減",
+          "−7−(−3)を計算。",
+          "−7＋3＝−4。"
+        ],
+        [
+          "乗除",
+          "(−4)×(−3)÷6を計算。",
+          "12÷6＝2。"
+        ],
+        [
+          "大小",
+          "−8と−3のどちらが大きい？",
+          "−3。数直線で右側にある。"
+        ],
+        [
+          "異符号の加法",
+          "−12＋5を計算。",
+          "絶対値の差は7。−12の絶対値が大きいので−7。"
+        ],
+        [
+          "累乗と符号",
+          "−3² と (−3)² の値をそれぞれ求めよう。",
+          "−3² は −(3²) なので−9。(−3)² は (−3)×(−3) なので9。二乗する部分を確認する。"
+        ],
+        [
+          "計算順序",
+          "−2＋3×(−4)を計算。",
+          "−2−12＝−14。"
+        ],
+        [
+          "分数",
+          "−1/2＋3/4を計算。",
+          "−2/4＋3/4＝1/4。"
+        ],
+        [
+          "利用",
+          "気温が−2℃から7℃上がった。何℃？",
+          "−2＋7＝5℃。"
+        ]
+      ],
+      "checks": [
+        [
+          "−9の絶対値は？",
+          "9",
+          "0からの距離なので負にはならない。"
+        ],
+        [
+          "−6＋10は？",
+          "4",
+          "絶対値の差は4で、大きい方の符号は正。"
+        ],
+        [
+          "(−5)×(−2)は？",
+          "10",
+          "負の数同士の積は正。"
+        ],
+        [
+          "−3²は？",
+          "−9",
+          "累乗を先に計算する。"
+        ],
+        [
+          "(−18)÷6＋2は？",
+          "−1",
+          "−3＋2＝−1。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-003",
+      "subject": "数学",
+      "path": [
+        "数と式",
+        "文字式"
+      ],
+      "title": "一つ増えるごとに、いくら変わる？",
+      "overview": "文字式では数の代わりに文字を使って数量の関係を表します。掛け算の記号は省略し、数を文字の前に書きます。加法の形で見た各部分を項と呼び、文字の部分が同じ項は係数をまとめられます。文字に具体的な数を入れることを代入といい、負の数を入れるときはかっこで囲むと間違いを防げます。",
+      "points": [
+        "文字式の表し方",
+        "項と係数",
+        "同類項",
+        "一次式の加減",
+        "分配法則",
+        "代入と式の値",
+        "数量関係の表現"
+      ],
+      "terms": [
+        [
+          "項",
+          "式を加法の形で見たときの各部分。"
+        ],
+        [
+          "係数",
+          "項の文字の部分に掛かっている数。"
+        ],
+        [
+          "同類項",
+          "文字の部分が同じ項。"
+        ],
+        [
+          "代入",
+          "文字に具体的な数を入れること。"
+        ],
+        [
+          "一次式",
+          "文字についての次数が1の式。"
+        ]
+      ],
+      "exam": [
+        "a×3は3a、a÷5はa/5と書く。",
+        "文字の部分が同じ項だけをまとめる。",
+        "括弧の前の数は中のすべての項に掛ける。",
+        "負の数を代入するときは括弧で囲む。",
+        "数量を式に表すときは、何を文字で表したかと単位を明確にする。"
+      ],
+      "worked": "1冊90円のノートを x 冊買い、袋代20円を一度だけ払います。代金は (90x＋20) 円。x が1増えたときに増えるのは、ノート1冊分の90円です。",
+      "examples": [
+        [
+          "同類項",
+          "3x−5＋2x＋8を整理。",
+          "5x＋3。"
+        ],
+        [
+          "代入",
+          "x＝−2のとき、2x²−3xの値は？",
+          "2×4−3×(−2)＝14。"
+        ],
+        [
+          "表記",
+          "a×4÷3を文字式で表す。",
+          "4a/3。"
+        ],
+        [
+          "係数",
+          "−7xの係数は？",
+          "−7。"
+        ],
+        [
+          "かっこと同類項",
+          "2(3a−4)−(a＋1) を整理しよう。",
+          "6a−8−a−1＝5a−9。後ろのかっこの前の負号は、両方の項にかかる。"
+        ],
+        [
+          "一次式の加減",
+          "(4x＋3)−(x−2)を整理。",
+          "4x＋3−x＋2＝3x＋5。"
+        ],
+        [
+          "数量の式",
+          "1冊120円のノートをn冊買う代金は？",
+          "120n円。"
+        ],
+        [
+          "割合",
+          "定価a円の商品を20％引きで買う代金は？",
+          "a×0.8＝0.8a円。"
+        ]
+      ],
+      "checks": [
+        [
+          "7a−3aは？",
+          "4a",
+          "同類項の係数を計算する。"
+        ],
+        [
+          "x＝−3のとき、x²＋2xの値は？",
+          "3",
+          "9−6＝3。"
+        ],
+        [
+          "2(a＋4)は？",
+          "2a＋8",
+          "両方の項に2を掛ける。"
+        ],
+        [
+          "−5bの係数は？",
+          "−5",
+          "符号も係数に含める。"
+        ],
+        [
+          "1個80円の品物をx個と100円の品物1個の合計は？",
+          "80x＋100円",
+          "個数と単価を掛けて合計する。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-005",
+      "subject": "数学",
+      "path": [
+        "関数",
+        "比例・反比例"
+      ],
+      "title": "同じ点を通っても、グラフは違う。",
+      "overview": "同じ値段のノートなら、冊数を2倍にすると代金も2倍になります。一方、一定の道のりを進むとき、速さを2倍にすると、かかる時間は半分です。前者は比例、後者は反比例。対応する値を二組以上調べ、どちらの規則が当てはまるか確かめましょう。",
+      "points": [
+        "比例 y＝ax",
+        "反比例 y＝a/x",
+        "商と積の違い",
+        "原点を通る直線と双曲線"
+      ],
+      "terms": [
+        [
+          "比例",
+          "y＝ax と表せる関係。x≠0 のとき、商 y/x が一定。"
+        ],
+        [
+          "反比例",
+          "y＝a/x（a≠0）で表される関係。"
+        ],
+        [
+          "比例定数",
+          "比例では y＝ax、反比例では y＝a/x の a。ここでは a≠0 とする。"
+        ],
+        [
+          "双曲線",
+          "反比例のグラフの形。"
+        ],
+        [
+          "変数",
+          "取り得る値が変化する文字。"
+        ]
+      ],
+      "exam": [
+        "比例では x≠0 のとき y/x を、反比例では xy を計算する。",
+        "比例のグラフは原点を通る直線。a が負なら右下がりになる。",
+        "反比例のグラフは座標軸と交わらない双曲線。x＝0 は式に代入できない。",
+        "反比例では a が正なら第1・第3象限、負なら第2・第4象限を通る。"
+      ],
+      "worked": "点 (2, 4) を通る比例の式は y＝2x、反比例の式は y＝8/x です。x＝4 にすると、前者は8、後者は2になります。点が一つ分かっただけでは、どちらの関係か決められません。",
+      "table": [
+        [
+          "x",
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "比例 y＝2x",
+          "2",
+          "4",
+          "8"
+        ],
+        [
+          "反比例 y＝8/x",
+          "8",
+          "4",
+          "2"
+        ]
+      ],
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-005.png",
+        "width": 1034,
+        "height": 644,
+        "caption": "正の範囲で、実線は比例、破線は反比例。x＝2では重なり、x＝4では離れる。"
+      },
+      "examples": [
+        [
+          "比例の式",
+          "y が x に比例し、x＝3 のとき y＝12。式は？",
+          "y＝ax に代入して 12＝3a。よって y＝4x。"
+        ],
+        [
+          "負の傾き",
+          "原点と (−2, 6) を通る直線の式は？",
+          "原点を通るため y＝ax。a＝6÷(−2)＝−3。したがって y＝−3x。"
+        ],
+        [
+          "見分け",
+          "x＝1、2、4 に対して y＝8、4、2。比例と反比例のどちらの規則に合う？",
+          "積 xy はすべて8で、商は一定ではない。反比例 y＝8/x に合う。"
+        ],
+        [
+          "式",
+          "y が x に反比例し、x＝3 のとき y＝4。式を求めよう。",
+          "a＝3×4＝12。y＝12/x。"
+        ],
+        [
+          "変化",
+          "反比例で x が3倍になると y は何倍？",
+          "1/3倍。積が一定だから。"
+        ],
+        [
+          "象限",
+          "y＝−6/xのグラフはどの象限にある？",
+          "第2・第4象限。"
+        ],
+        [
+          "負の比例定数",
+          "yがxに反比例し、x = −2のときy = 3。式を求める。",
+          "a = xy = −2 × 3 = −6。したがってy = −6/x。グラフは第2・第4象限。"
+        ],
+        [
+          "一定距離と速さ",
+          "120 kmの道のりを一定の速さx km/hで進むとき、所要時間をy時間とする。式と時速40 km、60 kmの場合の時間は？",
+          "xy = 120よりy = 120/x（x > 0）。時速40 kmでは3時間、60 kmでは2時間。距離が一定なら時間は速さに反比例する。"
+        ]
+      ],
+      "checks": [
+        [
+          "反比例の基本式は？",
+          "y＝a/x（a≠0）",
+          "xは0以外。"
+        ],
+        [
+          "反比例で一定になるのはxyとy/xのどちら？",
+          "xy",
+          "積が比例定数aになる。"
+        ],
+        [
+          "y＝−2x に x＝−3 を代入すると？",
+          "6",
+          "負の数どうしの積は正になる。"
+        ],
+        [
+          "x＝2、y＝−3の反比例の比例定数は？",
+          "−6",
+          "2×(−3)。"
+        ],
+        [
+          "比例と反比例のうち、グラフが原点を通るのは？",
+          "比例",
+          "比例では x＝0 のとき y＝0。反比例では x＝0 をとれない。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-007",
+      "subject": "数学",
+      "path": [
+        "図形",
+        "空間図形"
+      ],
+      "title": "円柱の側面を開くと、横の長さは？",
+      "overview": "空間図形は頂点・辺・面や、直線と平面の位置関係から捉えます。立体を平面に開いた展開図や、正面・真上などから見た投影図を使って形を考えます。柱体の体積は底面積×高さ、錐体はその3分の1です。円柱・円錐・球の面積や体積では半径、高さ、母線を区別しましょう。",
+      "points": [
+        "直線と平面の位置関係",
+        "ねじれの位置",
+        "柱体・錐体",
+        "展開図・投影図",
+        "角柱・円柱の体積",
+        "角錐・円錐の体積",
+        "円柱・円錐の表面積",
+        "球の表面積と体積"
+      ],
+      "terms": [
+        [
+          "ねじれの位置",
+          "空間内の2直線が交わらず、平行でもなく、同一平面上にない位置関係。"
+        ],
+        [
+          "柱体",
+          "角柱・円柱など、平行で合同な二つの底面をもつ立体。"
+        ],
+        [
+          "錐体",
+          "角錐・円錐など、一つの底面とその平面外の頂点をもつ立体。"
+        ],
+        [
+          "展開図",
+          "立体の表面を切り開いて平面に表した図。"
+        ],
+        [
+          "投影図",
+          "立体をある方向から見た形を平面に表した図。"
+        ],
+        [
+          "母線",
+          "円錐の頂点と底面の円周上の点を結ぶ線分など、回転面をつくる線。"
+        ],
+        [
+          "表面積",
+          "立体の表面全体の面積。"
+        ],
+        [
+          "高さ",
+          "底面に垂直な方向に測った長さ。"
+        ]
+      ],
+      "exam": [
+        "ねじれの位置と平行を区別する。",
+        "柱体の体積は底面積×高さ。",
+        "錐体の体積は底面積×高さ÷3。",
+        "直円柱の側面積は底面の円周×高さ。表面積には底面2枚を足す。",
+        "直円錐の側面積はπrl（rは底面半径、lは母線）。底面積も足す。",
+        "円錐の体積に母線を高さとして使わない。",
+        "球の表面積は4πr²、体積は4πr³/3。",
+        "面積の単位は平方、体積の単位は立方。"
+      ],
+      "worked": "半径2cm、高さ5cmの直円柱を縦に切り開きます。側面の長方形の横は底面の円周と同じ4πcm。側面積は4π×5＝20πcm²です。表面積なら底面2枚の8πcm²も足します。",
+      "examples": [
+        [
+          "位置関係",
+          "空間内で交わらず、平行でもない2直線の位置関係は？",
+          "ねじれの位置。"
+        ],
+        [
+          "角柱",
+          "底面積12cm²、高さ5cmの角柱の体積は？",
+          "60cm³。12×5。"
+        ],
+        [
+          "円柱",
+          "底面半径3cm、高さ4cmの円柱の体積は？",
+          "36πcm³。π×3²×4。"
+        ],
+        [
+          "円柱の表面積",
+          "底面半径3cm、高さ4cmの直円柱の表面積は？",
+          "42πcm²。底面2枚18π＋側面24π。"
+        ],
+        [
+          "円錐の体積",
+          "底面半径3cm、高さ4cmの円錐の体積は？",
+          "12πcm³。π×3²×4÷3。"
+        ],
+        [
+          "円錐の表面積",
+          "底面半径3cm、母線5cmの直円錐の表面積は？",
+          "24πcm²。底面9π＋側面15π。"
+        ],
+        [
+          "球の表面積",
+          "半径3cmの球の表面積は？",
+          "36πcm²。4π×3²。"
+        ],
+        [
+          "球の体積",
+          "半径3cmの球の体積は？",
+          "36πcm³。4π×3³÷3。"
+        ]
+      ],
+      "checks": [
+        [
+          "底面積18cm²、高さ7cmの柱体の体積は？",
+          "126cm³",
+          "18×7。"
+        ],
+        [
+          "底面積18cm²、高さ7cmの錐体の体積は？",
+          "42cm³",
+          "126÷3。"
+        ],
+        [
+          "直円柱の展開図の側面の形は？",
+          "長方形",
+          "一辺は底面の円周、もう一辺は高さ。"
+        ],
+        [
+          "直円錐の展開図の側面の形は？",
+          "おうぎ形",
+          "半径は母線の長さ。"
+        ],
+        [
+          "半径2cmの球の体積は？",
+          "32π/3 cm³",
+          "4π×2³÷3。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-009",
+      "subject": "数学",
+      "path": [
+        "データの活用",
+        "多数回の試行による確率"
+      ],
+      "title": "割合を平均するときは、回数を見る。",
+      "overview": "同じ条件で試行を繰り返したとき、ある事象が起こった回数を全試行回数で割った値を相対度数といいます。試行回数を増やすと、偶然の変動が相対的に小さくなり、一定の確率に近づく傾向が見られます。ただし、毎回必ず近づくわけではなく、次の1回の結果も確定しません。比較するときは条件をそろえ、成功・失敗をすべて記録します。",
+      "points": [
+        "相対度数＝事象が起きた回数÷試行回数",
+        "相対度数は0以上1以下",
+        "異なる試行回数の結果は回数を合算",
+        "起こらない割合は1−起こる割合",
+        "同条件・無作為・全結果の記録",
+        "重複する事象は二重に数えない",
+        "推定と確定を区別する"
+      ],
+      "terms": [
+        [
+          "試行",
+          "同じ条件で繰り返せる観察や実験の1回。"
+        ],
+        [
+          "事象",
+          "ある条件を満たす結果。"
+        ],
+        [
+          "相対度数",
+          "ある事象の回数を全試行回数で割った値。"
+        ],
+        [
+          "確率",
+          "事象の起こりやすさを0から1で表した値。"
+        ],
+        [
+          "パーセントポイント",
+          "百分率で表した二つの割合の差の単位。"
+        ]
+      ],
+      "exam": [
+        "相対度数から成功回数や全試行回数を逆算できる。",
+        "試行数が異なる場合は相対度数を単純平均せず、全成功回数を全試行回数で割る。",
+        "累積記録から区間の割合を出すには、回数と成功回数をそれぞれ引く。",
+        "AまたはBの回数はA＋B−両方。Aなら必ずBであるとき、Bの回数はA以上。",
+        "失敗の記録漏れは成功の割合を高く見せる。確認済みの記録だけを対象とする設問ではその試行数で割る。",
+        "試行条件が変わったら前後を分けて比較する。無作為性のない多数回の試行は適切な推定にならない場合がある。",
+        "成功割合×今後の試行回数は目安。必ずその回数になるとは限らない。",
+        "四捨五入は指定された位で最後に行う。割合0.38と0.44の差は6パーセントポイント。"
+      ],
+      "worked": "10回中6回、90回中36回の成功を合わせると、成功は42回、試行は100回。全体の相対度数は0.42です。0.6と0.4をそのまま平均すると、回数の少ない前半を重く数えてしまいます。",
+      "examples": [
+        [
+          "相対度数",
+          "60回中21回成功した。相対度数は？",
+          "21÷60＝0.35。"
+        ],
+        [
+          "合算",
+          "40回中12回、60回中24回成功した。全体の相対度数は？",
+          "(12＋24)÷(40＋60)＝0.36。"
+        ],
+        [
+          "区間の割合",
+          "80回までに20回、200回までに62回成功。追加分の相対度数は？",
+          "(62−20)÷(200−80)＝42÷120＝0.35。"
+        ],
+        [
+          "重複",
+          "200回中Aが70回、Bが50回、両方が20回。少なくとも一方の割合は？",
+          "(70＋50−20)÷200＝0.5。"
+        ],
+        [
+          "補事象",
+          "160回中44回成功した。成功しなかった割合は？",
+          "(160−44)÷160＝0.725。"
+        ],
+        [
+          "逆算",
+          "相対度数が正確に0.32、成功が48回。試行回数は？",
+          "48÷0.32＝150回。"
+        ],
+        [
+          "推定",
+          "多数回の試行で成功割合が約0.24。今後300回の成功回数の目安は？",
+          "300×0.24＝約72回。確定値ではない。"
+        ],
+        [
+          "記録の偏り",
+          "成功した30回は全部記録したが、失敗70回のうち10回を記録しなかった。記録上の割合と本来の割合は？",
+          "記録上30÷90＝1/3、本来30÷100＝0.3。失敗の記録漏れで高く見える。"
+        ]
+      ],
+      "checks": [
+        [
+          "50回中18回の相対度数は？",
+          "0.36",
+          "18÷50。"
+        ],
+        [
+          "相対度数0.65の事象が起こらない割合は？",
+          "0.35",
+          "1−0.65。"
+        ],
+        [
+          "20回中8回と80回中16回の合算割合は？",
+          "0.24",
+          "(8＋16)÷100。"
+        ],
+        [
+          "試行を増やすと相対度数は毎回確率に近づく？",
+          "必ずしも近づかない",
+          "有限回では偶然の変動がある。"
+        ],
+        [
+          "条件変更前後の結果をどう比較する？",
+          "分けて相対度数を求める",
+          "条件が異なる試行を混ぜない。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-010",
+      "subject": "数学",
+      "path": [
+        "数と式",
+        "式の計算"
+      ],
+      "title": "なぜ x と x² はまとめられない？",
+      "overview": "文字式の計算では、まず項と係数、文字の種類と指数に注目します。同類項は係数だけを加減し、乗除では係数と文字を分けて計算します。かっこの前の負号、分数の通分、代入する負の数に注意しましょう。等式は両辺に同じ操作をして目的の文字について解きます。さらに、整数を文字で表して偶数や倍数の性質を説明できるようにします。",
+      "points": [
+        "項・係数・次数",
+        "同類項の整理",
+        "分配法則と負号",
+        "単項式の乗除・指数",
+        "分数の通分",
+        "代入と式の値",
+        "等式の変形と文字式による説明"
+      ],
+      "terms": [
+        [
+          "単項式",
+          "数や文字の積で表される式。"
+        ],
+        [
+          "多項式",
+          "単項式の和で表される式。"
+        ],
+        [
+          "係数",
+          "項の文字部分に掛かる数。"
+        ],
+        [
+          "次数",
+          "単項式では文字の指数の和、多項式では通常0でない項の次数の最大値。"
+        ],
+        [
+          "同類項",
+          "文字の種類と指数が同じ項。"
+        ],
+        [
+          "分配法則",
+          "a(b＋c)＝ab＋acなどの法則。"
+        ]
+      ],
+      "exam": [
+        "同類項だけをまとめる。a²bとab²は別の項。文字の指数は変えず係数を加減。",
+        "引き算のかっこを外すと中の各項の符号が逆になる。分配法則はすべての項に適用。",
+        "単項式の積は同じ文字の指数を足し、商は引く。割る式が0でない条件を確認。乗除が並ぶときは左から。",
+        "分数の式は通分して分子全体を加減する。",
+        "負の数を代入するときはかっこを付ける。−a²は−(a²)、(−a)²とは異なる。",
+        "等式の両辺に同じ数を加減・乗除し目的の文字を孤立させる。0で割ってはいけない。",
+        "偶数は2×整数、奇数は2n＋1、9の倍数は9×整数の形で説明できる。",
+        "式の値は先に整理できる場合は整理してから代入すると簡単。"
+      ],
+      "worked": "3x＋2x は x が合計5個で5x。3x＋2x² では、同じ文字でも次数が違います。例えば x＝2 のとき、3x＋2x² は14ですが、5x なら10です。",
+      "examples": [
+        [
+          "同類項",
+          "(5a²−ab)＋(−2a²＋4ab)を簡単に。",
+          "3a²＋3ab。"
+        ],
+        [
+          "負号",
+          "(4x−2y)−(x＋3y)を簡単に。",
+          "4x−2y−x−3y＝3x−5y。"
+        ],
+        [
+          "乗除",
+          "(−4a²b)×3ab²を簡単に。",
+          "−12a³b³。"
+        ],
+        [
+          "分数",
+          "(x＋2y)/3−(x−y)/2を簡単に。",
+          "(2x＋4y−3x＋3y)/6＝(−x＋7y)/6。"
+        ],
+        [
+          "代入",
+          "a＝−3、b＝2のときa²＋2abは？",
+          "9＋2×(−3)×2＝−3。"
+        ],
+        [
+          "等式変形",
+          "A＝bh/2（b≠0）をhについて解く。",
+          "2A＝bh、h＝2A/b。"
+        ],
+        [
+          "倍数",
+          "整数m,nについて6m＋9nが3の倍数であることを説明。",
+          "6m＋9n＝3(2m＋3n)。括弧内は整数。"
+        ],
+        [
+          "数字の入れ替え",
+          "十の位a、一の位b（a,bは1〜9の整数）の数と逆順の数の和は11の倍数か？",
+          "(10a＋b)＋(10b＋a)＝11(a＋b)。11×整数なので成り立つ。"
+        ]
+      ],
+      "checks": [
+        [
+          "−7a²bの次数は？",
+          "3",
+          "2＋1＝3。"
+        ],
+        [
+          "3x²と同類項なのは5x²と5xのどちら？",
+          "5x²",
+          "指数が同じ。"
+        ],
+        [
+          "−3(a−2)を展開すると？",
+          "−3a＋6",
+          "各項に−3を掛ける。"
+        ],
+        [
+          "12x³÷3x（x≠0）は？",
+          "4x²",
+          "係数を割り指数を引く。"
+        ],
+        [
+          "ax＝bをx＝b/aと変形する条件は？",
+          "a≠0",
+          "0で割れない。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-014",
+      "subject": "数学",
+      "path": [
+        "図形",
+        "合同と証明"
+      ],
+      "title": "合同を言う前に、三つの根拠をそろえる。",
+      "overview": "合同な図形は重ね合わせると一致し、対応する辺と角が等しくなります。三角形では三つの合同条件を使い、すべての辺や角を調べなくても合同を示せます。証明は仮定を整理し、共通な辺・対頂角・平行線などの既知の性質を使って必要な条件をそろえ、合同から結論を導く流れです。直角三角形では専用の合同条件も使えます。対応する頂点の順番と、仮定・結論の違いを意識しましょう。",
+      "points": [
+        "合同な図形の対応する辺・角",
+        "三角形の三つの合同条件",
+        "直角三角形の二つの合同条件",
+        "共通な辺・対頂角・錯角を根拠にする",
+        "仮定から合同、合同から結論へ",
+        "二等辺三角形・垂直二等分線の性質",
+        "逆の命題と反例",
+        "面積や測定値だけでは合同・証明を保証しない"
+      ],
+      "terms": [
+        [
+          "合同",
+          "ごうどう｜重ね合わせるとぴったり一致する図形の関係。"
+        ],
+        [
+          "対応",
+          "たいおう｜合同な図形で互いに重なる頂点・辺・角の関係。"
+        ],
+        [
+          "合同条件",
+          "ごうどうじょうけん｜三角形が合同だと判断するための条件。"
+        ],
+        [
+          "仮定",
+          "かてい｜証明で与えられた条件。"
+        ],
+        [
+          "結論",
+          "けつろん｜仮定から示したい事柄。"
+        ],
+        [
+          "証明",
+          "しょうめい｜既知の性質や仮定から結論を論理的に導くこと。"
+        ],
+        [
+          "共通な辺",
+          "きょうつうなへん｜二つの図形が共有する同じ線分。"
+        ],
+        [
+          "斜辺",
+          "しゃへん｜直角三角形の直角の向かい側の辺。"
+        ],
+        [
+          "二等辺三角形",
+          "にとうへんさんかくけい｜二つの辺の長さが等しい三角形。"
+        ],
+        [
+          "逆",
+          "ぎゃく｜仮定と結論を入れ替えた命題。"
+        ],
+        [
+          "反例",
+          "はんれい｜仮定を満たすが結論を満たさない例。"
+        ],
+        [
+          "垂直二等分線",
+          "すいちょくにとうぶんせん｜線分の中点を通り、その線分に垂直な直線。"
+        ]
+      ],
+      "exam": [
+        "合同記号では対応する頂点を同じ順序で書く。",
+        "三角形の合同条件：3組の辺、2組の辺とその間の角、1組の辺とその両端の角がそれぞれ等しい。",
+        "2組の辺とその間でない角が等しいだけでは一般に合同を保証できない。",
+        "直角三角形の合同条件：斜辺と他の1辺、または斜辺と1つの鋭角がそれぞれ等しい。",
+        "証明の順番は仮定・既知の性質→合同条件→合同→対応する辺や角→結論。",
+        "共通な辺は同じ線分なので等しい。対頂角・平行線の性質も根拠になる。",
+        "結論を先に根拠にしてはいけない。図の測定値は一般的な証明にならない。",
+        "逆が成り立たないことは反例一つで示せる。"
+      ],
+      "worked": "線分ABの中点をMとし、Mを通る垂線上にMと異なる点Pをとります。△PMAと△PMBでは、AM＝BM、PMは共通、挟まれた角はいずれも90°。合同が示せるので PA＝PB と言えます。",
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-014.png",
+        "width": 826,
+        "height": 535,
+        "caption": "MはABの中点。PMがABに垂直なので左右の三角形は合同。"
+      },
+      "examples": [
+        [
+          "対応",
+          "△ABC≡△RPQのとき、辺ACと∠ABCに対応するものは？",
+          "辺RQ、∠RPQ。A↔R、B↔P、C↔Q。"
+        ],
+        [
+          "合同条件",
+          "△ABCと△DEFでAB＝DE、AC＝DF、∠A＝∠Dなら、使う合同条件は？",
+          "2組の辺とその間の角がそれぞれ等しい。"
+        ],
+        [
+          "対頂角",
+          "線分PQとRSがOで交わり、PO＝QO、RO＝SOである。△PORと△QOSの合同を示す根拠は？",
+          "仮定の2組の辺と、対頂角∠POR＝∠QOS。2組の辺とその間の角で合同。"
+        ],
+        [
+          "垂直二等分線",
+          "線分XYの中点Mを通る垂線上の点Z（Mとは異なる）についてZX＝ZYを示す。",
+          "△ZMXと△ZMYでMX＝MY、ZM共通、∠ZMX＝∠ZMY＝90°。2組の辺とその間の角で合同。対応する辺ZX＝ZY。"
+        ],
+        [
+          "直角三角形",
+          "∠C＝∠F＝90°の△ABCと△DEFでAB＝DE、∠B＝∠Eのとき合同条件は？",
+          "斜辺と1つの鋭角がそれぞれ等しい。"
+        ],
+        [
+          "対応辺の計算",
+          "△ABC≡△DEFでAB＝(3x−2)cm、DE＝(x＋8)cm。ABの長さは？",
+          "3x−2＝x＋8、x＝5、AB＝13cm。"
+        ],
+        [
+          "反例",
+          "『四角形ならば長方形である』が成り立たない反例を一つ示す。",
+          "直角をもたないひし形。四角形だが長方形ではない。"
+        ],
+        [
+          "面積",
+          "平行四辺形の面積が68cm²で、対角線によって合同な二つの三角形に分かれる。一方の面積は？",
+          "34cm²。合同な二つの三角形の面積は等しい。"
+        ]
+      ],
+      "checks": [
+        [
+          "合同な三角形で対応する辺の長さは？",
+          "等しい。",
+          "頂点の対応順を確かめる。"
+        ],
+        [
+          "3組の角が等しいだけで三角形の合同を保証できる？",
+          "できない。",
+          "形が同じでも大きさが異なる場合がある。"
+        ],
+        [
+          "共通な辺が等しい根拠は？",
+          "同じ線分だから。",
+          "端点の表記順が逆でも同じ線分。"
+        ],
+        [
+          "仮定と結論を入れ替えた命題を何という？",
+          "逆。",
+          "元の命題が正しくても逆が正しいとは限らない。"
+        ],
+        [
+          "証明したい結論を最初から根拠に使ってよい？",
+          "いけない。",
+          "仮定と既知の性質から結論を導く。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-015",
+      "subject": "数学",
+      "path": [
+        "図形",
+        "三角形・四角形の性質"
+      ],
+      "title": "対角線の長さだけで長方形といえる？",
+      "overview": "二等辺三角形には二つの等しい底角があり、逆に二つの角が等しい三角形は二等辺三角形です。平行四辺形では対辺・対角・対角線に一定の関係が成り立ちます。長方形、ひし形、正方形は平行四辺形の特別な形です。証明では仮定と結論を区別し、定義、既知の性質、合同条件などを順に使います。",
+      "points": [
+        "二等辺三角形の性質と逆",
+        "正三角形",
+        "直角三角形の合同条件",
+        "平行四辺形の定義と性質",
+        "平行四辺形になる条件",
+        "長方形・ひし形・正方形",
+        "平行線と面積",
+        "証明の組み立て"
+      ],
+      "terms": [
+        [
+          "仮定",
+          "命題で与えられた条件。"
+        ],
+        [
+          "結論",
+          "仮定から導こうとする内容。"
+        ],
+        [
+          "二等辺三角形",
+          "二つの辺が等しい三角形。"
+        ],
+        [
+          "底角",
+          "二等辺三角形の等しい二辺の間にない、底辺の両端の角。"
+        ],
+        [
+          "平行四辺形",
+          "二組の対辺がそれぞれ平行な四角形。"
+        ],
+        [
+          "長方形",
+          "四つの角がすべて直角の四角形。"
+        ],
+        [
+          "ひし形",
+          "四つの辺の長さがすべて等しい四角形。"
+        ],
+        [
+          "正方形",
+          "四つの辺が等しく、四つの角が直角の四角形。"
+        ]
+      ],
+      "exam": [
+        "二等辺三角形の底角は等しい。二角が等しければ、それらの角に対する二辺が等しい。",
+        "直角三角形では斜辺と一つの鋭角、または斜辺と他の一辺がそれぞれ等しければ合同。",
+        "平行四辺形の対辺・対角はそれぞれ等しく、対角線は互いの中点で交わる。",
+        "二組の対辺がそれぞれ平行、二組の対辺がそれぞれ等しい、二組の対角がそれぞれ等しい、対角線が互いの中点で交わる、一組の対辺が平行で等しい、のいずれかで平行四辺形になる（通常の単純な四角形）。",
+        "長方形の対角線は等しく、ひし形の対角線は垂直。いずれも互いを二等分する。",
+        "対角線が等しいだけでは長方形といえない。平行四辺形などの追加条件を確かめる。",
+        "同じ底辺を持ち、頂点が底辺と平行な同一直線上にある二つの三角形の面積は等しい。",
+        "証明では図の見た目を根拠にせず、仮定や定理を明記する。"
+      ],
+      "worked": "四角形の対角線が等しいだけでは、長方形と決まりません。例えば、上下の底辺の長さが異なる等脚台形でも対角線は等しくなります。先に平行四辺形だと分かっていれば、対角線が等しいことから長方形といえます。",
+      "examples": [
+        [
+          "底角",
+          "AB＝ACの△ABCで∠A＝40°。∠Bは？",
+          "70°。(180−40)÷2。"
+        ],
+        [
+          "性質の逆",
+          "△ABCで∠B＝∠Cなら、等しい辺は？",
+          "AC＝AB。等しい角に対する辺が等しい。"
+        ],
+        [
+          "直角三角形",
+          "二つの直角三角形の斜辺と他の一辺がそれぞれ等しい。合同か？",
+          "合同。直角三角形の合同条件を満たす。"
+        ],
+        [
+          "対角",
+          "平行四辺形ABCDで∠A＝65°。∠B、∠Cは？",
+          "∠B＝115°、∠C＝65°。隣角は和180°、対角は等しい。"
+        ],
+        [
+          "対角線",
+          "四角形ABCDの対角線AC、BDがOで交わり、AO＝CO、BO＝DO。どんな四角形か？",
+          "平行四辺形。対角線が互いの中点で交わる。"
+        ],
+        [
+          "判定",
+          "平行四辺形ABCDでAC＝BDなら？",
+          "長方形。平行四辺形で対角線が等しいことが条件。"
+        ],
+        [
+          "性質",
+          "ひし形の対角線の交点をOとする。交わる角は？",
+          "90°。ひし形の対角線は垂直に交わる。"
+        ],
+        [
+          "面積",
+          "線分ABと平行な直線上にP、Qがある。△ABPと△ABQの面積は？",
+          "等しい。同じ底辺ABに対する高さが等しい。"
+        ]
+      ],
+      "checks": [
+        [
+          "正三角形の一つの内角は？",
+          "60°",
+          "三つの内角が等しく和は180°。"
+        ],
+        [
+          "平行四辺形の対角線はどこで交わる？",
+          "互いの中点",
+          "それぞれを二等分する。"
+        ],
+        [
+          "一組の対辺が平行かつ等しい単純な四角形は？",
+          "平行四辺形",
+          "平行四辺形になる条件の一つ。"
+        ],
+        [
+          "四辺が等しく四角が直角の四角形は？",
+          "正方形",
+          "長方形とひし形の性質を併せ持つ。"
+        ],
+        [
+          "命題の条件と結論を入れ替えたものは？",
+          "逆",
+          "元の命題が真でも逆が真とは限らない。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-018",
+      "subject": "数学",
+      "path": [
+        "数と式",
+        "式の展開と因数分解"
+      ],
+      "title": "二乗した式の真ん中に、なぜ2が付く？",
+      "overview": "展開は積の形を和の形にする操作、因数分解は和の形を積の形にする操作です。分配法則を使い、乗法公式を覚えると速く計算できます。因数分解ではまず共通因数をくくり出し、残った式に公式が使えるか確認します。展開して元の式に戻るかを確かめれば、因数分解の検算になります。",
+      "points": [
+        "分配法則",
+        "共通因数",
+        "乗法公式",
+        "平方の公式",
+        "和と差の積",
+        "因数分解"
+      ],
+      "terms": [
+        [
+          "展開",
+          "積で表された式を単項式の和にすること。"
+        ],
+        [
+          "因数分解",
+          "多項式を因数の積にすること。"
+        ],
+        [
+          "共通因数",
+          "各項に共通して含まれる因数。"
+        ],
+        [
+          "乗法公式",
+          "(x + a)(x + b) = x² + (a + b)x + ab、(a ± b)² = a² ± 2ab + b²、(a + b)(a − b) = a² − b²。"
+        ]
+      ],
+      "exam": [
+        "平方の公式では中央の項2abを忘れない。",
+        "x² + px + q では和がp、積がqになる二数を探す。",
+        "共通因数がある場合は先にくくり出す。",
+        "因数分解後に展開して元の式と一致するか確かめる。"
+      ],
+      "worked": "(x＋3)² は (x＋3)(x＋3) のこと。x×3 と 3×x の二つが出てくるので、中央の項は 3x＋3x＝6x。全体は x²＋6x＋9 です。",
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-018.png",
+        "width": 578,
+        "height": 568,
+        "caption": "一辺 x＋3 の正方形を四つに分けると、面積3xの長方形が2枚できる。ここでは x＞0。"
+      },
+      "examples": [
+        [
+          "展開",
+          "(x + 3)(x − 2) を展開しよう。",
+          "x² + (3 − 2)x + 3 × (−2) = x² + x − 6。"
+        ],
+        [
+          "平方公式",
+          "(2x − 3)² を展開しよう。",
+          "4x² − 12x + 9。"
+        ],
+        [
+          "因数分解",
+          "x² − 7x + 12 を因数分解しよう。",
+          "和−7、積12は−3と−4。 (x − 3)(x − 4)。"
+        ],
+        [
+          "共通因数",
+          "3x² − 12 を因数分解しよう。",
+          "3(x² − 4) = 3(x + 2)(x − 2)。"
+        ],
+        [
+          "展開して整理",
+          "(x + 2)(x − 2) − (x − 1)²",
+          "x² − 4 − (x² − 2x + 1) = 2x − 5。後ろの括弧を外すときは全項の符号を変える。"
+        ],
+        [
+          "共通因数に文字を含む式",
+          "6x² − 15xを因数分解。",
+          "共通因数3xをくくり出すと3x(2x − 5)。展開すると元の式に戻る。"
+        ],
+        [
+          "置き換え",
+          "(x＋1)²−9 を因数分解しよう。",
+          "A＝x＋1 とすると A²−3²＝(A＋3)(A−3)。元に戻すと (x＋4)(x−2)。"
+        ],
+        [
+          "暗算",
+          "98×102 を乗法公式で計算しよう。",
+          "100を中心に差が2ずつなので (100−2)(100＋2)＝100²−2²＝9996。"
+        ]
+      ],
+      "checks": [
+        [
+          "(x + 4)(x + 2) を展開。",
+          "x² + 6x + 8",
+          "和4 + 2 = 6、積4 × 2 = 8。"
+        ],
+        [
+          "(x − 5)² を展開。",
+          "x² − 10x + 25",
+          "中央の項は−2 × 5x。"
+        ],
+        [
+          "(3x + 1)(3x − 1) を展開。",
+          "9x² − 1",
+          "和と差の積は平方の差。"
+        ],
+        [
+          "x² + x − 12 を因数分解。",
+          "(x + 4)(x − 3)",
+          "和1、積−12。"
+        ],
+        [
+          "2x² + 8x + 8 を因数分解。",
+          "2(x + 2)²",
+          "2をくくり、平方の公式を使う。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-023",
+      "subject": "数学",
+      "path": [
+        "図形",
+        "円周角の定理"
+      ],
+      "title": "中心と円周から同じ弧を見る。",
+      "overview": "円周角は頂点が円周上にあり、二辺が円周上の別の二点を通る角です。円周角の大きさは、その頂点を含まない弧に対応する中心角の半分になります。同じ弧に対する円周角は等しく、直径に対する円周角は90°です。弦の反対側に頂点がある場合は別の弧に対応するので、角が等しいとは限りません。定理の逆も条件を確認して使います。",
+      "points": [
+        "弧と弦",
+        "中心角と円周角",
+        "同じ弧に対する円周角",
+        "直径に対する円周角",
+        "二等辺三角形による証明",
+        "円周角の定理の逆",
+        "弧の長さの比",
+        "内接四角形への応用／関連知識：接線と半径"
+      ],
+      "terms": [
+        [
+          "弧",
+          "円周の一部分。"
+        ],
+        [
+          "弦",
+          "円周上の異なる二点を結ぶ線分。"
+        ],
+        [
+          "中心角",
+          "円の中心を頂点とし、対応する弧の両端への半径がつくる角。対応する弧によって180°を超える角も扱う。"
+        ],
+        [
+          "円周角",
+          "円周上の点を頂点とし、二辺が円周上の別の二点を通る角。"
+        ],
+        [
+          "直径",
+          "中心を通る弦。"
+        ],
+        [
+          "内接四角形",
+          "四つの頂点が同一円周上にある四角形。"
+        ],
+        [
+          "接線",
+          "円とただ1点で接する直線。接点を通る半径と垂直。"
+        ]
+      ],
+      "exam": [
+        "対応する弧は円周角の頂点を含まない方。",
+        "円周角＝対応する中心角÷2。中心角が180°超のときも対応する弧を使う。",
+        "同じ弧に対する円周角は等しい。",
+        "同じ弦の反対側の円周上に頂点がある二角の和は180°。",
+        "直径に対する円周角は90°。",
+        "円に内接する通常の四角形では対角の和は180°。",
+        "同じ円で弧の長さの比は対応する中心角の比。弦の長さの比とは限らない。",
+        "円周角の定理の逆では四点が異なり、同じ弦を見込む頂点が直線の同じ側にある条件を確認。",
+        "半径や直径を補助線として引き、二等辺三角形の底角や内角の和を利用する。"
+      ],
+      "worked": "円の中心をOとします。小さい方の弧ABに対する中心角が100°なら、反対側の弧にある点Pから見た円周角は50°。Pを含まない弧を選ぶのがポイントです。",
+      "figure": {
+        "src": "/assets/editorial/unit-figures/SHR-JHS-U-MAT-023.png",
+        "width": 595,
+        "height": 625,
+        "caption": "弧ABに対して、中心角AOBは100°、円周角APBは50°。"
+      },
+      "examples": [
+        [
+          "中心角",
+          "対応する中心角が96°の円周角は？",
+          "48°。96÷2。"
+        ],
+        [
+          "長い弧",
+          "円周角の頂点を含まない長い弧に対応する中心角が260°です。この円周角は何度ですか。",
+          "130°。対応するのは中心で大きく回る側の260°なので、260÷2。反対側の小さい100°は使いません。"
+        ],
+        [
+          "同じ弧",
+          "円周上の異なる点A、B、C、DでCとDは直線ABの同じ側。∠ACB＝44°なら∠ADBは？",
+          "44°。同じ弧ABに対する円周角。"
+        ],
+        [
+          "反対側",
+          "円周上の異なる4点A、B、C、Dがあり、CとDは直線ABの反対側にある。∠ACB＝44°なら∠ADBは？",
+          "136°。180−44。"
+        ],
+        [
+          "直径",
+          "ABが直径、CがA、Bとは異なる円周上の点。∠BAC＝28°なら∠ABCは？",
+          "62°。∠ACB＝90°なので180−90−28。"
+        ],
+        [
+          "証明の基本形",
+          "中心Oの円の直径をPBとし、AをP、Bとは異なる円周上の点とする。∠APO＝x° のとき、AとBを結ぶ弧のうちPを含まない弧に対する中心角は？",
+          "2x°。OA＝OPなので∠OAP＝x°、∠AOP＝180−2x°。OPとOBは反対向き。"
+        ],
+        [
+          "弧の比",
+          "円周上にA、B、Cが順に並び、他の点を含まない弧AB、BC、CAの長さの比が3：4：5。∠ACBは？",
+          "45°。弧ABの中心角は360×3/12＝90°、その半分。"
+        ],
+        [
+          "定理の逆",
+          "互いに異なるA、B、P、RでP、Rは直線ABの同じ側。∠APB＝∠ARB＝53°。4点は同一円周上にあるか？",
+          "ある。円周角の定理の逆。"
+        ]
+      ],
+      "checks": [
+        [
+          "同じ弧に対する円周角は中心角の何倍？",
+          "1/2倍",
+          "円周角の定理。"
+        ],
+        [
+          "円周角が37°なら対応する中心角は？",
+          "74°",
+          "37×2。"
+        ],
+        [
+          "直径に対する円周角は？",
+          "90°",
+          "半円の中心角は180°。"
+        ],
+        [
+          "円に内接する四角形ABCD（円周上でこの順）で∠A＝115°なら∠Cは？",
+          "65°",
+          "対角の和は180°。"
+        ],
+        [
+          "関連知識：円の接線と、接点を通る半径のなす角は？",
+          "90°",
+          "接線と半径は垂直。"
+        ]
+      ]
+    },
+    {
+      "id": "SHR-JHS-U-MAT-025",
+      "subject": "数学",
+      "path": [
+        "データ",
+        "標本調査"
+      ],
+      "title": "標本を選ぶ場所で、答えが偏る。",
+      "overview": "調査したい全体を母集団、その中から選び出した一部を標本といいます。母集団のすべてを調べる全数調査に対し、標本調査は一部を調べて全体の傾向を推定します。標本が特定の人や場所に偏ると、全体を適切に推定できないことがあります。無作為に選ぶことが重要です。標本の割合を求め、母集団の個数を掛けると、母集団における該当数のおおよその見積もりが得られます。推定値は実際の人数や個数と必ず一致するわけではありません。",
+      "points": [
+        "母集団と標本を区別する。",
+        "全数調査と標本調査を使い分ける。",
+        "偏りが生じにくい無作為抽出を考える。",
+        "割合＝該当数÷標本数。",
+        "推定数＝母集団の個数×標本の割合。",
+        "推定値を確定値と混同しない。"
+      ],
+      "terms": [
+        [
+          "母集団",
+          "調査対象となる全体。"
+        ],
+        [
+          "標本",
+          "母集団から抽出した一部。"
+        ],
+        [
+          "全数調査",
+          "母集団のすべてを調べる方法。"
+        ],
+        [
+          "標本調査",
+          "一部を調べ、母集団の傾向を推定する方法。"
+        ],
+        [
+          "無作為抽出",
+          "意図的な選り好みをせず、偶然に基づいて標本を選ぶこと。"
+        ],
+        [
+          "推定値",
+          "標本の結果から見積もった母集団の値。"
+        ]
+      ],
+      "exam": [
+        "何を全体として調べたいのか最初に確認する。",
+        "調査した標本数と該当数を取り違えない。",
+        "割合を小数や分数にしてから母集団に掛ける。",
+        "人数を答える場合は必要に応じて丸め方を確認する。",
+        "偏りのある調査では対象と抽出方法を見直す。",
+        "無作為抽出でも未回答・誘導的な質問などによる偏りや偶然のばらつきがあり得る。",
+        "標本平均から合計を推定するときは、標本平均×母集団の個数。",
+        "途中で丸めず、指定された位で最後に丸める。"
+      ],
+      "worked": "全校の図書室利用率を知りたいとき、図書室の入口でだけ聞くと、普段来ない生徒の声が入りにくくなります。全校の名簿から無作為に選び、同じ期間について尋ねる方が、全体の様子を推定しやすくなります。",
+      "examples": [
+        [
+          "母集団と標本",
+          "全校720人のうち無作為に選んだ60人に通学方法を聞いた。母集団と標本は？",
+          "母集団は全校720人、標本は選んだ60人。"
+        ],
+        [
+          "割合から推定",
+          "無作為に選んだ100人中40人が図書室を利用した。全校1000人での利用者数を推定しよう。",
+          "割合は40÷100＝0.4。1000×0.4＝400人程度。"
+        ],
+        [
+          "分数を利用",
+          "500個の製品から無作為に50個を調べ、3個が基準外だった。全体の基準外個数を推定しよう。",
+          "500×3/50＝30個程度。確定した個数ではない。"
+        ],
+        [
+          "偏りのある抽出",
+          "全校の運動習慣を調べるため、運動部の生徒だけに聞く方法は適切？",
+          "適切とはいえない。全校を調べたいのに、運動習慣がある生徒に偏る可能性がある。"
+        ],
+        [
+          "調査の使い分け",
+          "開封して調べると販売できなくなる食品の品質検査では、全数調査と標本調査のどちらが適している？",
+          "通常は標本調査。全商品を開封すると販売できなくなるため。目的に応じた抽出が必要。"
+        ],
+        [
+          "推定の限界",
+          "標本調査で全体の該当者が約120人と推定された。必ず120人いるといえる？",
+          "いえない。標本から推定した値なので、実際の人数と異なる場合がある。"
+        ],
+        [
+          "地区別の推定",
+          "A地区400人から無作為に50人、B地区600人から無作為に100人を選び、同じ質問をした。賛成はA地区の標本で15人、B地区の標本で40人だった。各地区の割合を使うと、賛成者は合計で約何人と推定できますか。",
+          "A地区400×15/50＝120人、B地区600×40/100＝240人。合計約360人。標本の割合を単純平均せず、地区ごとの人数を掛ける。"
+        ],
+        [
+          "印を使った個数の推定",
+          "池で30匹の魚に印を付けて戻した。調査中に魚の総数は変わらず、印は消えず、印の有無で捕まりやすさは変わらないとする。魚が十分に混ざった後、無作為に40匹を捕まえると4匹に印があった。池の魚の総数を推定しましょう。",
+          "印付きの割合は4/40＝0.1。池全体でも30匹が約10%とみなすと30÷0.1＝約300匹。印が残り、十分に混ざるなどの条件が必要。"
+        ]
+      ],
+      "checks": [
+        [
+          "調査したい全体を何という？",
+          "母集団",
+          "一部は標本という。"
+        ],
+        [
+          "標本調査で重要な抽出方法は？",
+          "無作為抽出",
+          "特定の集団への偏りを避ける。"
+        ],
+        [
+          "標本50人中15人が賛成。割合は？",
+          "30%",
+          "15÷50＝0.3。"
+        ],
+        [
+          "母集団600人、標本の該当割合25%。推定人数は？",
+          "約150人",
+          "600×0.25＝150。"
+        ],
+        [
+          "推定した人数は必ず実際の人数と一致する？",
+          "一致するとは限らない",
+          "標本から全体を見積もっているため。"
+        ]
+      ]
     }
   ]
 }

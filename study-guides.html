@@ -317,6 +317,9 @@ header a.small,.trail a{color:var(--sumi)}
 .footer a{color:var(--kami)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F3F73;outline-offset:3px}
 :root{--serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP","BIZ UDPMincho",serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+#unit-worked{margin-top:20px}#unit-passage{margin:0 0 16px}#unit-passage p{white-space:pre-line}
+.unit-figure{margin:14px 0}.unit-figure img{display:block;width:100%;max-width:460px;height:auto;margin:auto;background:#fff;border:1px solid var(--kei);padding:12px}.unit-figure figcaption{text-align:center;margin-top:8px}
+.unit-table{width:100%;border-collapse:collapse;margin:14px 0}.unit-table th,.unit-table td{border:1px solid var(--kei);padding:8px 6px;text-align:center;overflow-wrap:anywhere}.unit-table th{background:var(--kami);font-weight:650}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="/high-school" aria-label="SHIRUNOERA 高校受験ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="210" height="22"></a><a class="small" href="/high-school">高校入試</a></div></header>
@@ -336,9 +339,16 @@ const key=g=>JSON.stringify([g.subject,...g.path]);
 const guideUrl=g=>"/study-guides.html?"+new URLSearchParams({id:g.id});
 // 単元ページ（説明・記事・動画・問題への入口）。記事と動画は公開済みのものを登録したときだけ出る。出題と採点は問題ページに任せる。
 const media=(m,re)=>m===undefined||(m&&valid(m.title,180)&&typeof m.url==="string"&&re.test(m.url));
+// 単元ページだけの任意項目：考え方・図・表・例題で使う文章。
+function validExtras(g){
+ const f=g.figure,t=g.table;
+ return (g.passage===undefined||valid(g.passage))&&(g.worked===undefined||valid(g.worked))&&
+  (f===undefined||(f&&/^\/assets\/editorial\/unit-figures\/SHR-JHS-U-[A-Z]{3}-\d{3}\.png$/.test(f.src)&&[f.width,f.height].every(n=>Number.isSafeInteger(n)&&n>0)&&valid(f.caption,300)))&&
+  (t===undefined||(Array.isArray(t)&&t.length>1&&t.length<=12&&Array.isArray(t[0])&&t[0].length>1&&t[0].length<=8&&t.every(row=>tuple(row,t[0].length,100))));
+}
 function validUnit(g){
  const h=g.hint;
- return (g.unit_set===undefined||valid(g.unit_set,60))&&(g.practice_note===undefined||valid(g.practice_note,300))&&media(g.article,/^https:\/\/note\.com\/shirunoera\/n\/[a-z0-9]+$/)&&media(g.video,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)&&
+ return validExtras(g)&&(g.unit_set===undefined||valid(g.unit_set,60))&&(g.practice_note===undefined||valid(g.practice_note,300))&&media(g.article,/^https:\/\/note\.com\/shirunoera\/n\/[a-z0-9]+$/)&&media(g.video,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)&&
   (h===undefined||(h&&valid(h.title,180)&&Array.isArray(h.items)&&h.items.length>0&&h.items.length<=5&&h.items.every(x=>tuple(x,2))&&Array.isArray(h.sources)&&h.sources.length<=8&&h.sources.every(x=>tuple(x,2)&&x[1].startsWith("https://"))));
 }
 function validate(data){
@@ -451,13 +461,20 @@ async function drill(g,root,quick){
  }
  await refresh();
 }
+function unitExtras(g,basics){
+ if(!g.worked&&!g.figure&&!g.table)return;
+ const box=el("div");box.id="unit-worked";box.append(el("h3","考え方"));if(g.worked)box.append(el("p",g.worked));
+ if(g.figure){const f=el("figure",undefined,"unit-figure"),img=el("img");img.src=g.figure.src;img.width=g.figure.width;img.height=g.figure.height;img.alt=g.figure.caption;f.append(img,el("figcaption",g.figure.caption,"small"));box.append(f)}
+ if(g.table){const t=el("table",undefined,"unit-table");g.table.forEach((row,i)=>{const tr=el("tr");row.forEach((v,j)=>{const cell=el(i===0||j===0?"th":"td",v);if(i===0||j===0)cell.setAttribute("scope",i===0?"col":"row");tr.append(cell)});t.append(tr)});box.append(t)}
+ basics.append(box);
+}
 function detail(g){
  $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path.slice(0,-1),guideLabel(g)].join(" / ");document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
  const quick=g.subject==="国語"||g.id==="MAT-001"||isUnit(g)?el("div"):null;
  if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
  const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"?"/study-guides.html#guide-subject-0":"/study-guides.html","back-link"));const nav=el("nav",undefined,g.subject==="国語"||(isUnit(g)&&!g.article===!g.video)?"section-nav jpn-guide-nav":"section-nav");nav.setAttribute("aria-label","ページ内の目次");const sections=[["基礎知識","basics"],["例題","examples"],["確認問題","drill"]];if(g.article)sections.push(["解説記事","article"]);if(g.video)sections.push(["解説動画","video"]);if(g.subject==="国語"||isUnit(g))sections.push(["問題演習","practice"]);for(const [label,id] of sections)nav.append(link(label,"#"+id,""));root.append(nav);
- const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
- const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+"｜"+label);if(g.subject==="国語"){const item=el("div",undefined,"worked-example");const question=el("p","問題："+q);const answer=el("p","解答・解説："+a,"example-answer");item.append(heading,question,answer);examples.append(item)}else examples.append(heading,el("p",q),el("p",a))});root.append(examples);
+ const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);unitExtras(g,basics);root.append(basics);
+ const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");if(g.passage){const box=el("div",undefined,"exam");box.id="unit-passage";box.append(el("h3","例題で使う文章"),el("p",g.passage));examples.append(box)}g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+"｜"+label);if(g.subject==="国語"){const item=el("div",undefined,"worked-example");const question=el("p","問題："+q);const answer=el("p","解答・解説："+a,"example-answer");item.append(heading,question,answer);examples.append(item)}else examples.append(heading,el("p",q),el("p",a))});root.append(examples);
  const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);if(g.article)mediaPanel(root,"article","EDITORIAL","記事で深く理解する",g.article,"noteで記事を読む");if(g.video)mediaPanel(root,"video","WEB LESSON","動画で理解する",g.video,"YouTubeで動画を見る");drill(g,root,quick);
 }
 async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("既存の歴史解説へ","/lessons.html"),link("高校入試へ","/high-school"))}}
