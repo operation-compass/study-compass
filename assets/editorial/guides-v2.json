@@ -7175,6 +7175,708 @@
           ]
         ]
       }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-019",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "現在完了"
+      ],
+      "title": "過去の出来事を「今」とつなげて読む。",
+      "overview": "現在完了はhave/has＋過去分詞で、過去から現在までの経験・継続や、現在に関係する完了・結果を表します。日本語訳だけで判断せず、いつから、何回、まだ続いているか、今どんな状態かを読み取ります。yesterdayやlast yearのように、すでに終わった過去の時を指定して出来事を述べるときは、過去形を使うのが基本です。現在完了進行形はhave/has been＋動詞のing形で、継続中の動作や直前までの活動を強調する場合があります。",
+      "points": [
+        "haveとhasの選択",
+        "過去分詞の形",
+        "経験・継続・完了・結果",
+        "sinceとfor",
+        "ever・never・just・already・yet",
+        "過去形との区別",
+        "been toとgone to",
+        "現在完了進行形との区別"
+      ],
+      "terms": [
+        [
+          "現在完了",
+          "過去の行為・状態を現在と結びつける形。have/has＋過去分詞。"
+        ],
+        [
+          "過去分詞",
+          "完了形や受動態に使う動詞の形。go→gone、see→seen、write→written。"
+        ],
+        [
+          "経験",
+          "今までに何をしたことがあるか。"
+        ],
+        [
+          "継続",
+          "過去から今まで続く状態・動作。"
+        ],
+        [
+          "完了・結果",
+          "今までに終わった出来事や現在に残る結果。"
+        ],
+        [
+          "since",
+          "開始時点を示す。since April、since I moved hereなど。"
+        ],
+        [
+          "for",
+          "続いた期間を示す。for two yearsなど。"
+        ],
+        [
+          "現在完了進行形",
+          "have/has been＋動詞のing形。活動の継続や直前の活動を強調。"
+        ]
+      ],
+      "exam": [
+        "三人称単数にはhas、それ以外にはhave。否定はhave/has not、疑問はHave/Has＋主語＋過去分詞。",
+        "everは経験を中立的に尋ねるときに使える。neverは一度もないことを表す。",
+        "just・alreadyは通常have/hasと過去分詞の間。yetは疑問・否定で文末に置くのが基本。",
+        "sinceは開始時点、forは期間。sinceの後に過去形の節を置ける。",
+        "yesterdayやlast yearなど終了した過去の時点を述べるときは通常、過去形。まだ終わっていない期間の実績は現在完了で表せる。",
+        "have/has been to ～ は『～へ行ったことがある（行って戻ってきた）』、have/has gone to ～ は『～へ行ってしまい、まだ戻っていない』ことを表す。",
+        "knowなどの状態動詞には通常、単純形を使う。活動の継続・痕跡を強調するときは現在完了進行形も使える。",
+        "How long ～? は期間、How many times ～? は回数、How many books ～? などは数を尋ねる。Have/Hasで始まるYes/No疑問文の短い答えには Yes, I have. / No, she hasn't. などを使う。"
+      ],
+      "examples": [
+        [
+          "経験",
+          "「私はこれまでにその水族館を2回訪れたことがあります」を英語に。",
+          "I have visited the aquarium twice. have＋過去分詞。twiceは回数。"
+        ],
+        [
+          "継続",
+          "「私たちは4月からこの町に住んでいます」を英語に。",
+          "We have lived in this town since April. sinceは起点。"
+        ],
+        [
+          "完了・結果",
+          "「弟はちょうど昼食を作り終えたところです」を英語に。",
+          "My brother has just finished making lunch. has＋just＋過去分詞。"
+        ],
+        [
+          "否定",
+          "「私はまだそのメールを送っていません」を英語に。",
+          "I have not sent the email yet. sendの過去分詞はsent。"
+        ],
+        [
+          "短い答え",
+          "Has your sister cleaned her desk? に短く肯定で答える。",
+          "Yes, she has. 主語をsheで受け、hasを残す。"
+        ],
+        [
+          "過去形との区別",
+          "「私は先週その試合を見ました」と「私はその試合を見たことがあります」を区別。",
+          "I watched the game last week. / I have watched the game. 前者は終了した時点、後者は現在までの経験。"
+        ],
+        [
+          "beenとgone",
+          "A: Ken is here now. He has (been / gone) to the library. B: Mei is away now. She has (been / gone) to the library.",
+          "Aはbeen、Bはgone。今いる場所の手がかりを確認する。"
+        ],
+        [
+          "単純形と進行形",
+          "「私たちは彼を3年間知っています」と「彼らは朝から公園で走り続けています」を英語に。",
+          "We have known him for three years. / They have been running in the park since this morning. 状態と活動を区別する。"
+        ]
+      ],
+      "checks": [
+        [
+          "My father (have / has) already left.",
+          "has",
+          "My fatherは三人称単数。"
+        ],
+        [
+          "I have had this camera (since / for) three months.",
+          "for",
+          "three monthsは期間。"
+        ],
+        [
+          "Have you ever (see) a shooting star?",
+          "seen",
+          "seeの過去分詞はseen。"
+        ],
+        [
+          "She (went / has gone) to the museum yesterday.",
+          "went",
+          "yesterdayは終了した過去の時点。"
+        ],
+        [
+          "A: Where is Yuta? B: He has (been / gone) to the gym and is still there.",
+          "gone",
+          "まだ戻っていない状況。"
+        ]
+      ],
+      "hint": {
+        "title": "過去の出来事を、今につなげている？",
+        "items": [
+          [
+            "I lost my key yesterday. I’ve lost my key.",
+            "前者は昨日鍵をなくした出来事を伝え、今見つかっているかどうかは分かりません。後者は鍵をなくした結果が今に関係する場面、たとえば今も鍵がなくて困っているときに使えます。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-021",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "不定詞"
+      ],
+      "title": "to＋動詞の原形が、文の中で何を説明するかを見抜く。",
+      "overview": "to不定詞はto＋動詞の原形。動作を一つのまとまりとして文に組み込みます。希望や目標の内容、名詞の説明、行動の目的や感情の理由を表すことができます。日本語訳だけで分類せず、文中のどの部分と関係するかを確認しましょう。疑問詞＋不定詞やIt is ... for ... to ... は関連単元で詳しく扱います。",
+      "points": [
+        "to＋動詞の原形",
+        "名詞的用法",
+        "形容詞的用法",
+        "副詞的用法（目的・感情の理由）",
+        "前置詞toとの区別",
+        "want・hope・decideなどの語法",
+        "動名詞との違い"
+      ],
+      "terms": [
+        [
+          "to不定詞",
+          "to＋動詞の原形で作るまとまり。"
+        ],
+        [
+          "名詞的用法",
+          "『～すること』という意味を表し、主語・目的語・補語などの働きをする。例：I want to swim.（私は泳ぎたい。）"
+        ],
+        [
+          "形容詞的用法",
+          "名詞を説明する働き。"
+        ],
+        [
+          "副詞的用法",
+          "行動の目的や感情の理由などを説明する働き。"
+        ],
+        [
+          "原形",
+          "動詞の基本の形。"
+        ],
+        [
+          "前置詞",
+          "名詞などの前に置き、場所・時・関係などを表す語。"
+        ]
+      ],
+      "exam": [
+        "主語や時制に合わせて変化する中心の動詞と、不定詞の原形を区別する。",
+        "want・hope・decideの後ろではto不定詞が基本。",
+        "something to readなど、名詞の後ろから説明する形を確認する。",
+        "someone to talk toの最後のtoは前置詞。",
+        "目的を表す不定詞は目的の達成までは保証しない。",
+        "I was happy to hear ... の不定詞は感情の理由。",
+        "動名詞は動詞のing形で『～すること』を表す。enjoy swimmingのようにenjoyの後ろは動名詞、want to swimのようにwantの後ろはto不定詞が基本。一方、to不定詞がいつも未来のことを表すわけではない。"
+      ],
+      "examples": [
+        [
+          "基本形",
+          "I want (play) tennis. を完成させる。",
+          "I want to play tennis. wantの後ろはto＋原形。"
+        ],
+        [
+          "時制",
+          "My sister wanted to (takes / take) pictures.",
+          "take。過去を示すのはwanted。"
+        ],
+        [
+          "名詞的用法",
+          "My goal is to finish this book. を訳す。",
+          "私の目標はこの本を読み終えることだ。"
+        ],
+        [
+          "形容詞的用法",
+          "I need something to read. のto readは何を説明する？",
+          "somethingを説明する。何か読むものが必要だ。"
+        ],
+        [
+          "前置詞との区別",
+          "I went to the library to study. の二つのtoの違いは？",
+          "最初は移動先を示す前置詞、二つ目は目的を表す不定詞のto。"
+        ],
+        [
+          "目的",
+          "He saved money to buy a camera. で実際にカメラを買えたか分かる？",
+          "分からない。買うために貯金したことを表す。"
+        ],
+        [
+          "感情の理由",
+          "I was happy to hear your news. のto hear your newsは何を示す？",
+          "うれしかった理由。"
+        ],
+        [
+          "語法",
+          "I need someone to talk ( ).",
+          "to。talk to someoneの前置詞が必要。"
+        ]
+      ],
+      "checks": [
+        [
+          "She wants to (visits / visit) Kyoto.",
+          "visit",
+          "不定詞のtoの直後は動詞の原形visit。主語に合わせて変化するのはwants。"
+        ],
+        [
+          "We decided (make / to make) a short film.",
+          "to make",
+          "decideの後ろはto不定詞が基本。"
+        ],
+        [
+          "I have a letter to write. のto writeは何を説明する？",
+          "a letter",
+          "名詞を後ろから説明する。"
+        ],
+        [
+          "She opened the window to let in fresh air. の不定詞の働きは？",
+          "目的",
+          "窓を開けた目的を示す。"
+        ],
+        [
+          "I was glad to see you. の不定詞の働きは？",
+          "感情の理由",
+          "会えたことがうれしかった理由。"
+        ]
+      ],
+      "hint": {
+        "title": "二つの to を見分ける",
+        "items": [
+          [
+            "I went to the park to play soccer.",
+            "最初のtoは前置詞で、the parkという行き先を表します。二つ目のto playは不定詞で、何のために行ったかを表します。toの後ろに名詞のまとまりが続くか、動詞の原形が続くかを確かめましょう。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-023",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "比較"
+      ],
+      "title": "原級・比較級・最上級を使い、差と範囲を正確に表す。",
+      "overview": "比較は、形容詞や副詞を用いて程度や数量を比べる表現です。同程度はas＋原級＋as、二つを比べるときは比較級＋than、ある範囲で最も程度が高いと表すときは最上級が基本です。比較級・最上級の綴りや不規則変化、比較対象の省略、数と量を表す語の違いを確認しましょう。",
+      "points": [
+        "原級比較",
+        "比較級と最上級",
+        "綴りと不規則変化",
+        "副詞の比較",
+        "差の大きさと数量",
+        "比較範囲・言い換え",
+        "比較級を使った発展表現"
+      ],
+      "terms": [
+        [
+          "原級",
+          "比較変化をしていない形容詞・副詞の形。"
+        ],
+        [
+          "比較級",
+          "より〜という程度を表す形。"
+        ],
+        [
+          "最上級",
+          "ある範囲で最も〜という程度を表す形。"
+        ],
+        [
+          "as ... as",
+          "同程度を示す原級比較。"
+        ],
+        [
+          "than",
+          "比較対象を導く語。"
+        ],
+        [
+          "less / fewer",
+          "程度や量が少ない／数が少ないことを表す。"
+        ],
+        [
+          "much / a little",
+          "比較級の差を大きく／小さく表す。"
+        ],
+        [
+          "any other",
+          "同じ集団で自分以外の各対象を示す。"
+        ]
+      ],
+      "exam": [
+        "short→shorter→shortest、large→larger→largest、big→bigger→biggest、happy→happier→happiest。",
+        "多くの長い形容詞・副詞はmore/mostを使う。good/well→better→best、bad/badly→worse→worst。",
+        "not as ... asは「〜ほど…ではない」。主語を入れ替えた比較級で言い換えられる場合がある。",
+        "muchやa littleは比較級を修飾できる。差の数値はthree centimeters tallerなど。",
+        "形容詞の最上級はthe＋最上級＋名詞が基本。例：the tallest building。副詞の最上級ではtheを省くこともある。例：She runs fastest in her team. one of the＋最上級＋複数名詞。比較範囲はin＋場所・集団、of＋複数対象など。",
+        "as many books as、as much water as、fewer books、less waterのように可算・不可算を区別する。",
+        "同じ集団でA ... than any other＋単数名詞は最上級に相当する。",
+        "比較級＋and＋比較級（例：colder and colder／more and more difficult）は『ますます～』。the＋比較級 ..., the＋比較級 ... は『～すればするほど…』と連動する変化を表す。"
+      ],
+      "examples": [
+        [
+          "綴り",
+          "hotの比較級と最上級は？",
+          "hotter / hottest。末尾のtを重ねる。"
+        ],
+        [
+          "長い語",
+          "「この道はあの道より安全ではない」をlessを使って英語に。",
+          "This road is less safe than that one. lessは程度が低いことを示す。"
+        ],
+        [
+          "原級の否定",
+          "This box is not as heavy as that one. 比較級で同じ関係を表す。",
+          "That box is heavier than this one. 主語を逆にする。"
+        ],
+        [
+          "不規則・副詞",
+          "「姉は私より上手に泳ぐ」を英語に。",
+          "My sister swims better than I do. wellの比較級better。"
+        ],
+        [
+          "数量",
+          "「この瓶はあの瓶より水が少ない」を英語に。",
+          "This bottle has less water than that one. waterは不可算。"
+        ],
+        [
+          "差",
+          "Yuiは160cm、Rinaは155cm。Yuiを主語に英文を作る。",
+          "Yui is five centimeters taller than Rina. 差は5cm。"
+        ],
+        [
+          "最上級",
+          "「駅の近くで最も古い建物の一つ」を英語に。",
+          "one of the oldest buildings near the station。buildingsは複数形。"
+        ],
+        [
+          "連動",
+          "The longer we wait, the colder it gets. 意味は？",
+          "待てば待つほど寒くなる。the＋比較級を二つ並べる。"
+        ]
+      ],
+      "checks": [
+        [
+          "earlyの最上級は？",
+          "earliest",
+          "yをiに変え-est。"
+        ],
+        [
+          "I have as (many / much) pencils as Ken.",
+          "many",
+          "pencilsは可算複数。"
+        ],
+        [
+          "This book is much (interesting / more interesting) than that one.",
+          "more interesting",
+          "muchは比較級を強調。"
+        ],
+        [
+          "one of the (largest city / largest cities)",
+          "largest cities",
+          "複数名詞。"
+        ],
+        [
+          "Nana runs faster than any other runner in her team. チーム内の順位は？",
+          "最も速い",
+          "他の全員より速い。"
+        ]
+      ],
+      "hint": {
+        "title": "比べる相手を確かめる",
+        "items": [
+          [
+            "This bag is lighter than that one.",
+            "軽い方は this bag。that one は比較する相手です。重い方を主語に直すと That bag is heavier than this one. になります。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-024",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "受動態"
+      ],
+      "title": "「する側」と「される側」を入れ替え、時制を保つ。",
+      "overview": "受動態は動作を受ける人や物を主語にした表現で、基本はbe動詞＋過去分詞です。能動態の目的語を主語にし、be動詞で時制と主語の数を表します。I amのように主語に合わせ、過去ならwas/wereにします。動作主を示す必要があるときはbyを使い、不要・不明なら省略できます。助動詞、否定文、疑問文、現在完了でも基本構造を維持し、過去形と過去分詞を区別しましょう。",
+      "points": [
+        "能動態から受動態への変換",
+        "be動詞と過去分詞",
+        "現在・過去",
+        "否定文・疑問文",
+        "助動詞と未来表現",
+        "現在完了の受動態",
+        "句動詞・二つの目的語"
+      ],
+      "terms": [
+        [
+          "能動態",
+          "動作を行う人や物を主語にした文。"
+        ],
+        [
+          "受動態",
+          "動作を受ける人や物を主語にした文。"
+        ],
+        [
+          "過去分詞",
+          "受動態や完了形を作る動詞の形。"
+        ],
+        [
+          "動作主",
+          "動作を行う主体。受動態でbyを用いて示せる。"
+        ],
+        [
+          "他動詞",
+          "目的語を取る動詞。"
+        ],
+        [
+          "自動詞",
+          "通常、直接目的語を取らない動詞。"
+        ],
+        [
+          "句動詞",
+          "動詞と副詞・前置詞などがまとまって意味を表す表現。look after（世話をする）などは、受動態でも語のまとまりを保つ。"
+        ],
+        [
+          "完了受動態",
+          "have/has been＋過去分詞。"
+        ]
+      ],
+      "exam": [
+        "現在はam/is/are、過去はwas/wereを主語に合わせる。過去分詞は時制で変えない。",
+        "能動態の目的格him/her/themを主格he/she/theyにする。byの後は目的格。",
+        "am/is/are/was/wereを使う受動態では、否定はbe動詞の後にnot、疑問はbe動詞を主語の前へ。can・must・willなどがあるときは助動詞の後にnotを置くか、助動詞を主語の前へ出す。現在完了ではhave/hasを同様に動かす。例：The door has not been locked. / Has the door been locked?",
+        "will/can/should/must＋be＋過去分詞。be going to be＋過去分詞も使える。",
+        "現在完了の受動態はhave/has (not) been＋過去分詞。例：The news has been reported.（newsは単数扱い。）",
+        "be＋-ingは進行形の基本。受動態の進行形はbe being＋過去分詞。",
+        "giveなどは間接目的語を主語にした受動態も可能。call A Bの補語Bは残す。",
+        "sleepなど直接目的語のない用法は通常受動態にできない。bring upなどのまとまりは保つ。"
+      ],
+      "examples": [
+        [
+          "現在",
+          "People grow rice here. を受動態に。",
+          "Rice is grown here. 動作主が一般的なので省略できる。"
+        ],
+        [
+          "過去",
+          "A storm damaged the roofs. を受動態に。",
+          "The roofs were damaged by a storm. roofsが複数、過去。"
+        ],
+        [
+          "否定",
+          "「昨日、その窓を開けた人はいなかった」という内容を The window で始めて、過去の受動態で表そう。",
+          "The window was not opened yesterday. wasの後にnot。"
+        ],
+        [
+          "疑問",
+          "「これらの箱は毎朝運ばれますか」を英語に。",
+          "Are these boxes carried every morning? Areを先頭に置く。"
+        ],
+        [
+          "助動詞",
+          "「その資料は明日提出されなければならない」を英語に。",
+          "The document must be submitted tomorrow. must＋be＋過去分詞。"
+        ],
+        [
+          "完了受動態",
+          "「その道路はすでに修理された」を現在完了の受動態で。",
+          "The road has already been repaired. has＋been＋過去分詞。"
+        ],
+        [
+          "二つの目的語",
+          "My uncle sent me a postcard. meを主語にして受動態に。",
+          "I was sent a postcard by my uncle. meをIに変える。"
+        ],
+        [
+          "句動詞",
+          "They looked after the dog. を受動態に。",
+          "The dog was looked after by them. afterを残し、themは目的格。"
+        ]
+      ],
+      "checks": [
+        [
+          "The photos (was / were) taken yesterday.",
+          "were",
+          "photosは複数で過去。"
+        ],
+        [
+          "The sign must (be / is) removed.",
+          "be",
+          "助動詞の後は原形。"
+        ],
+        [
+          "The letter was (write / written) by Hana.",
+          "written",
+          "writeの過去分詞。"
+        ],
+        [
+          "The door has (be) locked.",
+          "been",
+          "現在完了の受動態。"
+        ],
+        [
+          "The bird slept. を通常の受動態にできる？",
+          "できない",
+          "このsleepは直接目的語を取らない。"
+        ]
+      ],
+      "hint": {
+        "title": "主語が変わっても、した人は同じ",
+        "items": [
+          [
+            "My aunt took this photo. This photo was taken by my aunt.",
+            "写真を主語にしても、撮ったのはおばです。過去の出来事なので was を使い、take を過去分詞 taken にします。"
+          ]
+        ],
+        "sources": []
+      }
+    },
+    {
+      "id": "SHR-JHS-U-ENG-026",
+      "subject": "英語",
+      "path": [
+        "文法",
+        "関係代名詞"
+      ],
+      "title": "名詞を説明する節と、文の中心を見分ける。",
+      "overview": "関係代名詞は、前の名詞（先行詞）を後ろから説明する節を導きます。人にはwho、物にはwhich、限定用法では人・物にthatを使えます。主格なら関係代名詞自身が節の主語となり、目的格なら後ろに主語と動詞が続きます。目的格の関係代名詞は、その節の動詞や前置詞の目的語の代わりをします。限定用法の目的格は省略できる場合があります。主節と関係節の動詞を分け、誰が何をしたのかを整理しましょう。",
+      "points": [
+        "先行詞と関係節",
+        "who・which・that",
+        "主格と目的格",
+        "目的格の省略",
+        "主節と関係節の主語・動詞",
+        "前置詞の目的語",
+        "疑問詞との区別"
+      ],
+      "terms": [
+        [
+          "先行詞",
+          "関係節が説明する名詞。"
+        ],
+        [
+          "関係節",
+          "先行詞を説明する主語・述語を含むまとまり。"
+        ],
+        [
+          "主格",
+          "関係節で主語の働きをする形。"
+        ],
+        [
+          "目的格",
+          "関係節で動詞や前置詞の目的語の働きをする形。"
+        ],
+        [
+          "who",
+          "人を説明する。目的格にも使われる。"
+        ],
+        [
+          "which",
+          "物や動物を説明する。"
+        ],
+        [
+          "that",
+          "限定用法で人や物を説明する。"
+        ],
+        [
+          "限定用法",
+          "先行詞がどれ・誰なのかを絞る用法。"
+        ]
+      ],
+      "exam": [
+        "人の主格はwho/that、物の主格はwhich/thatが基本。選択肢に両方あれば文脈と設問条件を確認。",
+        "主格の関係代名詞の後ろには動詞が続くことが多い。目的格の後ろには主語と動詞が続く。",
+        "The girls who play tennis のように主格の節の動詞は先行詞の数に合わせる。",
+        "The bike (that) I repaired のような限定用法の目的格は省略可。主格は通常省略しない。",
+        "関係代名詞が代わりをしているhe/she/itなどを節内に重ねない。",
+        "前置詞を節の最後に残す形がある。the house that we live in では、live in ～（～に住む）のinが必要。thatを省略してthe house we live inとしてもinは残す。",
+        "The book that I bought was cheap. では、that I bought がthe bookを説明する関係節。boughtは関係節の動詞、wasは文全体（主節）の動詞。",
+        "Who made it? のwhoは疑問詞。a person who made it のwhoは関係代名詞。"
+      ],
+      "examples": [
+        [
+          "人・主格",
+          "The girl ( ) sings well is my cousin. whoを使って補う。",
+          "who。singsの主語となる。thatも限定用法では可能。"
+        ],
+        [
+          "物・主格",
+          "I need a lamp. It works without batteries. whichで一文に。",
+          "I need a lamp which works without batteries. Itを重ねない。"
+        ],
+        [
+          "目的格",
+          "This is the cake (that) Rina made. thatは何の役割？",
+          "madeの目的語。限定用法なので省略できる。"
+        ],
+        [
+          "数の一致",
+          "The dogs that (run / runs) in the yard are friendly.",
+          "run。先行詞dogsが複数なのでrun。"
+        ],
+        [
+          "主節の動詞",
+          "The letter that arrived this morning was important. 主節の動詞は？",
+          "was。that arrived this morningがletterを説明する。"
+        ],
+        [
+          "前置詞",
+          "the village that we walked through のthroughの目的語は？",
+          "that（the village）。throughを省かない。"
+        ],
+        [
+          "重複修正",
+          "This is the bag which I chose it. 誤りを直す。",
+          "This is the bag which I chose. whichがchoseの目的語。"
+        ],
+        [
+          "意味の違い",
+          "the people who called me / the people I called の意味は？",
+          "私に電話した人々／私が電話した人々。主格と目的格で行為の向きが変わる。"
+        ]
+      ],
+      "checks": [
+        [
+          "The boy that plays soccer ... のthatは主格か目的格か。",
+          "主格",
+          "playsの主語。"
+        ],
+        [
+          "The picture I drew ... に省略されている語は？",
+          "which または that",
+          "限定用法の目的格。"
+        ],
+        [
+          "The books that (is / are) here ...",
+          "are",
+          "booksは複数。"
+        ],
+        [
+          "The teacher who helped me is kind. 主節の動詞は？",
+          "is",
+          "who helped meは関係節。"
+        ],
+        [
+          "the movie that we talked about のaboutを省ける？",
+          "省けない",
+          "talk aboutのaboutは残す。"
+        ]
+      ],
+      "hint": {
+        "title": "名詞の説明をいったん外してみる",
+        "items": [
+          [
+            "The boy who lives next door plays the guitar.",
+            "who lives next door は、どの少年かを説明します。その部分をいったん外すと The boy plays the guitar. が残ります。"
+          ]
+        ],
+        "sources": []
+      }
     }
   ]
 }
