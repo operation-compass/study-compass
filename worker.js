@@ -3375,6 +3375,23 @@ function englishDataSet(params,approved){
   const rows=Object.keys(REVIEWED_ENG_DATA_PRIORITY).map(id=>byId.get(id));
   return rows.every(q=>q&&[1,2,3].includes(englishDataMeta(q).english_data_priority))?rows:[];
 }
+// 単元ページの出題セット（2026-12-22）：正式単元ごとに、オウルが内容を確認した公開済みIDだけを固定する。
+// 新DB「11｜正式単元対応（確認用）」は候補探し用で、ここから自動で出題元にはしない。表に行が増えても、このリストを変えない限り出題は変わらない。
+// オウル監査版（12/21 17:14版＋12/22の2問差し替え）の30問。5問×6組の順。
+const UNIT_PRACTICE_SETS=Object.freeze({"SHR-JHS-U-ENG-001":Object.freeze({subject:"英語",name:"英単語の意味と用法",ids:Object.freeze(["SC-ENG-GAP23-000001", "SC-ENG-GAP23-000007", "SC-ENG-GAP27-000001", "SC-ENG-GAP30-000170", "SC-ENG-GAP30-000217", "SC-ENG-GAP23-000002", "SC-ENG-GAP23-000010", "SC-ENG-GAP27-000002", "SC-ENG-GAP30-000181", "SHR-ENG-EXVOC-20261208-001", "SC-ENG-GAP23-000003", "SC-ENG-GAP23-000011", "SC-ENG-GAP27-000005", "SC-ENG-GAP30-000187", "SHR-ENG-EXVOC-20261208-015", "SC-ENG-GAP23-000005", "SC-ENG-GAP23-000016", "SC-ENG-GAP27-000007", "SC-ENG-GAP30-000199", "SHR-ENG-EXVOC-20261208-005", "SC-ENG-GAP23-000013", "SC-ENG-GAP23-000017", "SC-ENG-GAP27-000012", "SC-ENG-GAP30-000201", "SC-ENG-GAP30-000225", "SC-ENG-VOCPLUS-20261205-003", "SC-ENG-VOCPLUS-20261205-006", "SC-ENG-GAP27-000015", "SC-ENG-GAP30-000215", "SC-ENG-GAP30-000070"])})});
+function unitPracticeRows(set,approved){const byId=new Map(approved.map(q=>[q.id,q]));return set.ids.map(id=>byId.get(id)).filter(q=>q&&q.subject===set.subject)}
+function unitPracticeSet(params,approved){
+  if(!params.has("unit_set"))return null;
+  const one=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
+  const id=params.getAll("unit_set").length===1?params.get("unit_set"):"";
+  const set=Object.hasOwn(UNIT_PRACTICE_SETS,id)?UNIT_PRACTICE_SETS[id]:null;
+  const valid=set&&one("subject",set.subject)&&one("from","configure")&&one("major","all")&&one("unit","all")&&
+    params.getAll("mode").length===1&&["normal","unseen","wrong","marked"].includes(params.get("mode"))&&
+    params.getAll("count").length===1&&["5","10"].includes(params.get("count"))&&
+    !["range","chapter","section","classification","practice_set","scope_preview","guide_id"].some(k=>params.has(k));
+  if(!valid)throw Error("Invalid unit practice set");
+  return unitPracticeRows(set,approved);
+}
 // Reviewed C(4) display/priority metadata only. Questions must still come from the approved CSV.
 const REVIEWED_SOC_REG_PRIORITY=Object.freeze({"SHR-HS-GEO-20261214-REG-001":3,"SHR-HS-GEO-20261214-REG-002":2,"SHR-HS-GEO-20261214-REG-003":3,"SHR-HS-GEO-20261214-REG-004":2,"SHR-HS-GEO-20261214-REG-005":3,"SHR-HS-GEO-20261214-REG-006":2,"SHR-HS-GEO-20261214-REG-007":3,"SHR-HS-GEO-20261214-REG-008":2,"SHR-HS-GEO-20261214-REG-009":2,"SHR-HS-GEO-20261214-REG-010":3,"SHR-HS-GEO-20261214-REG-011":2,"SHR-HS-GEO-20261214-REG-012":3,"SHR-HS-GEO-20261214-REG-013":2,"SHR-HS-GEO-20261214-REG-014":2,"SHR-HS-GEO-20261214-REG-015":3,"SHR-HS-GEO-20261214-REG-016":2,"SHR-HS-GEO-20261214-REG-017":3,"SHR-HS-GEO-20261214-REG-018":2,"SHR-HS-GEO-20261214-REG-019":3,"SHR-HS-GEO-20261214-REG-020":2,"SHR-HS-GEO-20261214-REG-021":3,"SHR-HS-GEO-20261214-REG-022":2,"SHR-HS-GEO-20261214-REG-023":2,"SHR-HS-GEO-20261214-REG-024":3,"SHR-HS-GEO-20261214-REG-025":2,"SHR-HS-GEO-20261214-REG-026":3,"SHR-HS-GEO-20261214-REG-027":3,"SHR-HS-GEO-20261214-REG-028":2,"SHR-HS-GEO-20261214-REG-029":3,"SHR-HS-GEO-20261214-REG-030":2});
 function socialRegPriority(q){return q.subject==="社会"&&q.field_name==="地理"&&q.topic_name==="地域の在り方"&&q.grade==="中1〜中3"&&Object.hasOwn(REVIEWED_SOC_REG_PRIORITY,q.id)?REVIEWED_SOC_REG_PRIORITY[q.id]:null;}
@@ -3670,7 +3687,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1F3F
   <section id="selector" class="card"><h2>教科を選ぶ</h2><p id="mode-empty" class="muted" role="status" hidden></p><div id="subjects"></div><div id="units" hidden><h3 id="unit-title">単元を選ぶ</h3><div id="unit-buttons"></div></div><p id="empty" class="muted" hidden>現在、公開できる問題はありません。監査完了後に追加されます。</p></section>
   <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small>学習モード</small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-unit" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a id="return-guide" hidden>この単元の解説に戻る</a><a id="return-home" class="primary" href="/high-school#history">学習記録へ戻る ↗</a></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
   </main><footer>© SHIRUNOERA</footer>
-  <script>const questions=${json};const socialOrder=${JSON.stringify(SOCIAL_CHAPTER_ORDER)};const explanationById=Object.create(null);let explanationsReady=false,pendingAnswer=null;window.__shirunoeraExplanations=list=>{if(explanationsReady||!Array.isArray(list))return;list.forEach((t,i)=>{if(typeof t==="string"&&t&&questions[i])explanationById[questions[i].id]=t});explanationsReady=true;const wait=pendingAnswer;pendingAnswer=null;if(wait&&el("answer").dataset.qid===wait[0].id)renderAnswer(wait[0],wait[1])};let selected=[],current=0,score=0,sessionAnswers=[],sessionBase=[],sessionSkipped=[],sessionPreserveOrder=false,sessionBasicBlocks=false;
+  <script>const questions=${json};const socialOrder=${JSON.stringify(SOCIAL_CHAPTER_ORDER)};const unitSets=${JSON.stringify(Object.fromEntries(Object.entries(UNIT_PRACTICE_SETS).map(([k,v])=>[k,{subject:v.subject,name:v.name,ids:v.ids}])))};const explanationById=Object.create(null);let explanationsReady=false,pendingAnswer=null;window.__shirunoeraExplanations=list=>{if(explanationsReady||!Array.isArray(list))return;list.forEach((t,i)=>{if(typeof t==="string"&&t&&questions[i])explanationById[questions[i].id]=t});explanationsReady=true;const wait=pendingAnswer;pendingAnswer=null;if(wait&&el("answer").dataset.qid===wait[0].id)renderAnswer(wait[0],wait[1])};let selected=[],current=0,score=0,sessionAnswers=[],sessionBase=[],sessionSkipped=[],sessionPreserveOrder=false,sessionBasicBlocks=false;
   const el=id=>document.getElementById(id);
 
 function readModeData(key,field){
@@ -3823,6 +3840,8 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   function hideGuideReturn(){const link=el("return-guide");link.hidden=true;link.removeAttribute("href")}
   async function refreshGuideReturn(){
     hideGuideReturn();
+    const unitId=params.getAll("unit_set").length===1?params.get("unit_set"):"",unitPage=Object.hasOwn(unitSets,unitId)?unitSets[unitId]:null;
+    if(unitPage){if(params.getAll("subject").length===1&&params.get("subject")===unitPage.subject&&selected.length&&selected.every(q=>unitPage.ids.includes(q.id))){const link=el("return-guide");link.textContent="単元ページに戻る";link.href="/study-guides.html?"+new URLSearchParams({id:unitId});link.hidden=false}return}
     const single=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
     if(!single("from","configure")||!single("subject","国語")||!single("classification","jp-v2")||!single("mode","normal")||params.getAll("guide_id").length!==1||params.getAll("range").length!==1)return;
     const id=params.get("guide_id");
@@ -3850,7 +3869,8 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     if(japanese){el("result-score").textContent=total?"全"+selected.length+"問中 "+score+"問正解":"全"+selected.length+"問・未回答";el("result-detail").replaceChildren(...["正解 "+score+"問","間違い "+wrong.length+"問","スキップ "+skipped+"問"].flatMap((t,i)=>{const part=document.createElement("span");part.style.whiteSpace="nowrap";part.textContent=t;return i?["　・　",part]:[part]}));accuracy.textContent=total?"回答した"+total+"問の正答率："+pct+"%":"回答した問題がないため正答率なし"}
     else{el("result-score").textContent=total?"全"+selected.length+"問中 "+score+"問正解":"全"+selected.length+"問・未回答";el("result-detail").replaceChildren(...["正解 "+score+"問","間違い "+wrong.length+"問","スキップ "+skipped+"問"].flatMap((t,i)=>{const part=document.createElement("span");part.style.whiteSpace="nowrap";part.textContent=t;return i?["　・　",part]:[part]}));accuracy.textContent=total?"回答した"+total+"問の正答率："+pct+"%":"回答した問題がないため正答率なし"}
     // 単元名（2026-12-20）：1単元なら名前を、複数なら数を出す。
-    const units=[...new Set(selected.map(q=>q.display_section||q.topic_name).filter(Boolean))];const unitLine=el("result-unit");unitLine.textContent=units.length===1?"単元："+units[0]:units.length>1?"単元："+units.length+"単元から出題":"";unitLine.hidden=!units.length;
+    const unitSetId=params.getAll("unit_set").length===1?params.get("unit_set"):"",unitSet=Object.hasOwn(unitSets,unitSetId)&&params.getAll("subject").length===1&&params.get("subject")===unitSets[unitSetId].subject&&selected.length&&selected.every(q=>unitSets[unitSetId].ids.includes(q.id))?unitSets[unitSetId]:null;
+    const units=unitSet?[unitSet.name]:[...new Set(selected.map(q=>q.display_section||q.topic_name).filter(Boolean))];const unitLine=el("result-unit");unitLine.textContent=units.length===1?"単元："+units[0]:units.length>1?"単元："+units.length+"単元から出題":"";unitLine.hidden=!units.length;
     // いちばん目立つボタンは、次にやるべきこと（間違い→飛ばし→学習記録）にする（2026-12-20）。
     el("review-wrong").classList.toggle("primary",wrong.length>0);el("review-skipped").classList.toggle("primary",!wrong.length&&skipped>0);el("return-home").classList.toggle("primary",!wrong.length&&!skipped);el("result-mistakes").textContent=skipped?"飛ばした問題は未回答のままです。復習できます。":wrong.length?"間違えた問題から復習できます。":"全問正解！次は別の単元にも挑戦しましょう。";el("review-wrong").hidden=wrong.length===0;el("review-skipped").hidden=skipped===0;window.scrollTo(0,0);void refreshGuideReturn()}
   el("review-wrong").onclick=()=>{const wrongIds=new Set(sessionAnswers.filter(x=>!x.correct).map(x=>x.id));begin(selected.filter(q=>wrongIds.has(q.id)),false,false,"間違えた問題")};
@@ -4056,6 +4076,12 @@ export default {
         const params=url.searchParams;
         const configuredSubject=params.getAll("from").length===1&&params.get("from")==="configure"&&params.getAll("subject").length===1?params.get("subject"):null;
         const deliveryScope=previewScope||(["国語","数学","英語","理科","社会"].includes(configuredSubject)&&approved.some(q=>q.subject===configuredSubject)?{kind:"subject",subject:configuredSubject}:null);
+        let unitSet;
+        try{unitSet=unitPracticeSet(params,approved)}catch(_){return new Response("単元の問題セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
+        if(unitSet!==null){
+          if(unitSet.length<Number(params.get("count")))return new Response("現在、この単元の問題を確認できません。単元ページから選び直してください。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          return new Response(approvedOnlyHtml(unitSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+        }
         let engDataSet;
         try{engDataSet=englishDataSet(params,approved)}catch(_){return new Response("演習セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
         if(engDataSet!==null){
@@ -4087,6 +4113,17 @@ export default {
         studyValidatedSnapshot=null;
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
+    }
+    // 単元ページの問題数：固定リストのうち、いま公開中の数だけを返す。
+    if (request.method === "GET" && url.pathname === "/api/unit-count.json") {
+      const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+      const ids=url.searchParams.getAll("id"),id=ids.length===1?ids[0]:"";
+      if(!Object.hasOwn(UNIT_PRACTICE_SETS,id))return json({error:"Unknown unit"},404);
+      try{
+        const upstream=await fetchPublicFeed(env,5000);
+        if(!upstream.ok)throw Error("Public data unavailable");
+        return json({schema:1,id,count:unitPracticeRows(UNIT_PRACTICE_SETS[id],currentStudyQuestions(await upstream.text())).length});
+      }catch(_){return json({error:"Published unit count unavailable"},503)}
     }
     if (request.method === "GET" && url.pathname === "/tf.html") {
       const text=(body,status)=>new Response(body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});

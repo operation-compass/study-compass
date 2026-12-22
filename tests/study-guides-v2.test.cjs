@@ -40,7 +40,25 @@ ctx.document={createElement:tag=>new Element(tag)};
 const descendants=n=>[n,...n.children.flatMap(descendants)];
 const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
 async function check(){
- for(const guide of rows){
+ for(const guide of rows.filter(g=>g.unit_set)){
+  // 単元ページ：問題数は固定セットのAPIだけから取り、5問・10問の入口を上と下に出す。
+  for(const [count,expected] of [[0,[]],[4,[]],[5,['5']],[9,['5']],[10,['5','10']],[30,['5','10']]]){
+   let asked=[];ctx.fetch=async u=>{asked.push(u);return {ok:true,json:async()=>({schema:1,id:guide.unit_set,count})}};
+   const root=new Element('div'),quick=new Element('div');await ctx.drill(guide,root,quick);
+   assert.deepEqual(asked,['/api/unit-count.json?'+new URLSearchParams({id:guide.unit_set})]);
+   for(const box of [root,quick])assert.deepEqual(links(box).map(a=>new URL(a.href,'https://test.invalid').searchParams.get('count')),expected,guide.id+' '+count);
+   for(const a of links(root)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('unit_set'),guide.unit_set);assert.equal(p.has('range'),false)}
+  }
+  for(const fetcher of [async()=>{throw Error('offline')},async()=>({ok:false}),async()=>({ok:true,json:async()=>({schema:1,id:'other',count:30})})]){
+   ctx.fetch=fetcher;const root=new Element('div'),quick=new Element('div');await ctx.drill(guide,root,quick);
+   assert.equal(links(root).length+links(quick).length,0);assert(descendants(root).some(n=>n.textContent.includes('公開問題数を取得できません')));
+  }
+  const one=extra=>ctx.validate({...data,guides:[{...guide,...extra}]});
+  const note={title:'記事',url:'https://note.com/shirunoera/n/n0123abc'},video={title:'動画',url:'https://www.youtube.com/watch?v=abcdefghijk'};
+  one({article:note,video});
+  for(const bad of [{article:{...note,url:'https://example.com/n/n1'}},{article:{...note,title:''}},{video:{...video,url:'https://youtu.be/abcdefghijk'}},{hint:{...guide.hint,sources:[['x','javascript:alert(1)']]}},{unit_set:''}])assert.throws(()=>one(bad),JSON.stringify(bad));
+ }
+ for(const guide of rows.filter(g=>!g.unit_set)){
   const [major,minor]=guide.path;
   const fixture=(id)=>guide.subject==="社会"?{...q(id,guide.subject,major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:guide.subject==="国語"?{...q(id,guide.subject,"原分類","原単元"),display_major:major,display_minor:minor}:q(id,guide.subject,major,minor);
   for(const count of [0,1,4,5,10,20,35,60]){

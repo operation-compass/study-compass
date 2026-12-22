@@ -6989,6 +6989,192 @@
           "複数主語の過去形。"
         ]
       ]
+    },
+    {
+      "id": "SHR-JHS-U-ENG-001",
+      "subject": "英語",
+      "path": [
+        "語彙・音声",
+        "英単語の意味と用法"
+      ],
+      "title": "一語の意味を、文の流れと働きからつかむ。",
+      "overview": "英単語は、日本語の意味・品詞・文中での使われ方をセットで覚えます。名詞は人・物・事柄、動詞は動作や状態、形容詞は名詞などの性質を表します。接続詞は節などをつなぎ、副詞は動作・程度・時間・文の関係などを表し、前置詞は名詞などと組み合わせて位置や時間を示します。同じつづりでも意味や品詞が変わることがあるので、文脈と語の働きを確かめましょう。熟語・連語は次の単元で学びます。",
+      "points": [
+        "単語の意味・品詞・文脈",
+        "名詞・動詞・形容詞",
+        "逆接と結果",
+        "条件と時",
+        "時間の前置詞",
+        "移動・位置の前置詞",
+        "程度・確からしさ",
+        "時期・頻度・動作の様子"
+      ],
+      "terms": [
+        [
+          "decision / evidence / achieve / improve",
+          "decision：決定。evidence：証拠・根拠。名詞として事柄を表す。achieve：達成する。improve：向上させる、向上する。動詞は文中の動作・状態を見る。"
+        ],
+        [
+          "available / necessary / light",
+          "available：利用できる、入手できる。necessary：必要な。形容詞の意味を文脈で判断する。light：光・明かり（名詞）、軽い（形容詞）など。同じつづりでも、文の中での働きによって意味が変わる。"
+        ],
+        [
+          "although / however / therefore / otherwise",
+          "although：〜だけれども（後ろに節）。however：しかしながら（前後の文の関係）。therefore：したがって。otherwise：そうしないと、さもなければ（文脈による）。"
+        ],
+        [
+          "unless / while",
+          "unless：〜でない限り。while：〜している間に、または対比。"
+        ],
+        [
+          "instead / actually",
+          "instead：その代わりに。actually：実際には。"
+        ],
+        [
+          "during / within",
+          "during：〜の間に（名詞などが続く）。within：〜の範囲内・期限以内に。"
+        ],
+        [
+          "through / across / toward",
+          "through：内部を通り抜けて。across：横切って。toward：〜の方へ。"
+        ],
+        [
+          "between / among",
+          "between：区別されたものの間に。among：集団の中で。"
+        ],
+        [
+          "without / against",
+          "without：〜なしで。against：反対して、または接触・対抗など。"
+        ],
+        [
+          "especially / almost / probably / perhaps",
+          "especially：特に。almost：ほとんど、もう少しで。probably：おそらく。perhaps：たぶん、もしかすると。"
+        ],
+        [
+          "already / recently / finally / immediately / suddenly",
+          "すでに／最近／ついに・最後に／すぐに／突然。"
+        ],
+        [
+          "quietly / carefully / clearly / usually",
+          "静かに／注意深く／明確に／たいてい。"
+        ]
+      ],
+      "exam": [
+        "同じつづりでも、文中で名詞か形容詞かを見分けると意味を選びやすい。achieve a goal（目標を達成する）、make a decision（決定する）のように、語の組み合わせも確認する。",
+        "although は後ろに主語と動詞のある節を置く。however は独立した文同士の対比を示すことができる。",
+        "therefore は理由から結果へ、otherwise は「そうしなければ」という別の結果へつなぐ。",
+        "unless は「〜でない限り」。条件が何かを確かめ、否定を重ねて意味を逆にしない。",
+        "during＋名詞など、while＋節が基本。within は決められた範囲・期限に収まることを表す。",
+        "through は中を通る、across は横切る、toward は方向。toward だけで到着したとは断定できない。",
+        "between は個々を区別した間、among はまとまりの中。between が常に二つだけとは限らない。",
+        "probably と perhaps は確かさ、especially と almost は程度・範囲の読み取りに関係する。already・recently・finally・immediately は時の手がかり、usually は頻度。suddenly は出来事が突然起こったこと、quietly・carefully・clearly は動作や話し方などの様子を表す。"
+      ],
+      "examples": [
+        [
+          "逆接",
+          "Although the shop was small, it was popular. / The shop was small. However, it was popular. どちらもどんな関係？",
+          "店は小さいが人気があった、という逆接。Although は節をつなぎ、However は前の文との関係を示す。"
+        ],
+        [
+          "結果",
+          "The train was late. Therefore, we missed the meeting. の Therefore は？",
+          "「したがって」。電車が遅れたことから、会議に間に合わなかったという結果を示す。"
+        ],
+        [
+          "条件",
+          "You can play outside unless it rains. はどんな条件？",
+          "雨が降らない限り、外で遊べる。unless は if ... not に近い条件を表す。"
+        ],
+        [
+          "時間",
+          "I read a book during the break. / I read a book while I waited. during と while の後ろは？",
+          "during の後ろは名詞句 the break、while の後ろは節 I waited。"
+        ],
+        [
+          "方向と距離",
+          "We walked through the park and across the street toward the library. 3語を順に訳すと？",
+          "公園の中を通り、通りを横切り、図書館の方へ歩いた。toward は方向。"
+        ],
+        [
+          "範囲と位置",
+          "The pen is between two books. The coin is among many stones. の違いは？",
+          "ペンは区別できる2冊の本の間。コインは多くの石の集まりの中。"
+        ],
+        [
+          "期限",
+          "Please return this camera within two days. はいつまで？",
+          "2日以内。within は示された期間を超えない期限を表す。"
+        ],
+        [
+          "品詞と多義語",
+          "The bag is light. / Turn on the light. の light はそれぞれ何を表す？",
+          "前者は形容詞で「軽い」、後者は名詞で「明かり」。文中の働きから意味を判断する。"
+        ]
+      ],
+      "checks": [
+        [
+          "He did not buy juice. He bought water instead. の instead は？",
+          "その代わりに",
+          "買わなかった物の代わりに水を選んだ。"
+        ],
+        [
+          "We need to leave now. Otherwise, we will be late. の Otherwise は？",
+          "そうしないと",
+          "今出なかった場合の結果を表す。"
+        ],
+        [
+          "The bottle is almost empty. の almost は？",
+          "ほとんど",
+          "「ほとんど空だ」という意味。完全に空ではなく、わずかに中身が残っている。"
+        ],
+        [
+          "I have already sent the email. の already は？",
+          "すでに",
+          "送信が現在までに済んだことを表す。"
+        ],
+        [
+          "She will probably come tomorrow. の probably は？",
+          "おそらく",
+          "確実とは断定しない、可能性の表現。"
+        ]
+      ],
+      "unit_set": "SHR-JHS-U-ENG-001",
+      "practice_note": "動詞・名詞・形容詞に加え、副詞・接続詞・前置詞の意味や使い分けも練習します。",
+      "hint": {
+        "title": "訳を一つ覚える前に、前後を見る",
+        "items": [
+          [
+            "同じ定規でも、借りる人と貸す人では動詞が変わる。",
+            "“I borrowed a ruler from Aya.” は「私はアヤから定規を借りた」。同じ出来事をアヤから見れば “Aya lent me a ruler.”。「借りる／貸す」で迷ったら、主語が受け取る側か、渡す側かを確かめよう。"
+          ],
+          [
+            "前置詞は、頭の中で道を描く。",
+            "“through the gate” は門をくぐって向こう側へ。“across the street” は道の片側から反対側へ。単語の訳をそのまま並べず、文が表す動きをつかむ。"
+          ],
+          [
+            "語がまとまると、文の読み方が決まる。",
+            "include A in B は「BにAを含める」。たとえば “Please include a map in the guide.” は「案内に地図を入れてください」。まず誰が何をする文かをつかみ、次に A（入れるもの）と B（入れる先）を確かめよう。"
+          ]
+        ],
+        "sources": [
+          [
+            "Cambridge・lend or borrow",
+            "https://dictionary.cambridge.org/grammar/british-grammar/lend-or-borrow"
+          ],
+          [
+            "across",
+            "https://dictionary.cambridge.org/dictionary/english/across"
+          ],
+          [
+            "through",
+            "https://dictionary.cambridge.org/dictionary/english/through"
+          ],
+          [
+            "include A in B",
+            "https://dictionary.cambridge.org/ja/dictionary/english/include-in"
+          ]
+        ]
+      }
     }
   ]
 }
