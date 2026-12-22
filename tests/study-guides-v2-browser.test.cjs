@@ -7,6 +7,7 @@ const source=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'
 const origin='https://test.invalid';
 const rows=source.guides;
 const quickEligible=g=>g.subject==='国語'||g.id==='MAT-001';
+const isUnit=g=>g.id.startsWith('SHR-JHS-U-');
 const quickGuide=rows.find(g=>g.id==='JPN-001');
 assert(quickGuide);
 const url=g=>origin+'/study-guides.html?'+new URLSearchParams({id:g.id});
@@ -85,7 +86,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
-    assert.equal(await toc.locator('a').count(),g.subject==='国語'||g.unit_set?4:3);
+    assert.equal(await toc.locator('a').count(),g.subject==='国語'||isUnit(g)?4:3);
     if(g.subject==='国語'){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);
@@ -96,9 +97,9 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
      assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
      await page.evaluate(()=>window.scrollTo(0,0));
     }
-    // 単元ページ（unit_set）は、5問・10問を上と下に出す
-    if(g.unit_set){
-     assert.deepEqual(await quiz().evaluateAll(a=>a.map(x=>{const p=new URL(x.href).searchParams;return [p.get('count'),p.get('unit_set')].join()})),['5','10','5','10'].map(c=>c+','+g.unit_set));
+    // 単元ページは、5問・10問を上と下に出す
+    if(isUnit(g)){
+     assert.deepEqual(await quiz().evaluateAll(a=>a.map(x=>{const p=new URL(x.href).searchParams;return [p.get('count'),p.get('unit_set')||p.get('range')].join()})),['5','10','5','10'].map(c=>c+','+(g.unit_set||JSON.stringify(g.path))));
      for(const a of await quiz().all()){const b=await a.boundingBox();assert(b.height>=44&&b.x>=0&&b.x+b.width<=width+1)}
      const b=await page.locator('#quick-practice a').last().boundingBox();assert(b.y+b.height<=850,'unit quick entry fit '+width);
      assert(await fit(),'unit page overflow '+width);continue;

@@ -384,7 +384,9 @@ async function getGuideCount(g,force=false){
  try{sessionStorage.setItem(COUNT_CACHE,JSON.stringify({schema:1,at,counts:[...counts]}))}catch{}
  return {count:counts.get(key(g))||0,cached:false,at};
 }
-function quizUrl(g,count){const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語"){p.set("classification","jp-v2");p.set("guide_id",g.id)}p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
+// 正式単元のページ。問題は問題ページの同じ単元（path）へ飛ばす。合う単元がないときだけ unit_set で問題を固定する。
+const isUnit=g=>g.id.startsWith("SHR-JHS-U-");
+function quizUrl(g,count){if(g.unit_set)return unitQuizUrl(g,count);const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語"){p.set("classification","jp-v2");p.set("guide_id",g.id)}if(isUnit(g))p.set("guide_id",g.id);p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
 function guideLabel(g){return g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1)}
 function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
 function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
@@ -412,22 +414,26 @@ async function unitDrill(g,root,quick){
  if(g.hint){const h=el("div",undefined,"exam");h.id="practice-hint";h.append(el("h3","演習前のヒント｜"+g.hint.title));for(const [lead,body] of g.hint.items){const n=el("p");n.append(el("strong",lead),el("span"," "+body));h.append(n)}
   if(g.hint.sources.length){const n=el("p","出典：","small");g.hint.sources.forEach(([label,href],i)=>{if(i)n.append(el("span","、"));n.append(external(label,href,""))});n.append(el("span","。例文は独自作成。"));h.append(n)}p.append(h)}
  p.append(link("高校入試の出題条件を選ぶ","/high-school"));root.append(p);
- async function refresh(){
+ async function unitCount(force){
+  if(!g.unit_set)return (await getGuideCount(g,force)).count;
+  const d=await get("/api/unit-count.json?"+new URLSearchParams({id:g.unit_set}));
+  if(d?.schema!==1||d.id!==g.unit_set||!Number.isSafeInteger(d.count)||d.count<0)throw Error("invalid count");
+  return d.count;
+ }
+ async function refresh(force=false){
   status.textContent="公開問題数を確認中です。";actions.replaceChildren();if(quick)quick.replaceChildren();
   try{
-   const d=await get("/api/unit-count.json?"+new URLSearchParams({id:g.unit_set}));
-   if(d?.schema!==1||d.id!==g.unit_set||!Number.isSafeInteger(d.count)||d.count<0)throw Error("invalid count");
-   const counts=[5,10].filter(c=>d.count>=c);status.textContent=counts.length?"公開問題 "+d.count+"問":"この単元の問題は準備中です。";
-   for(const box of [quick,actions])if(box&&counts.length){const links=el("div",undefined,"guide-links");for(const c of counts)links.append(link(c+"問解く",unitQuizUrl(g,c),"button"));box.append(links)}
+   const n=await unitCount(force),counts=[5,10].filter(c=>n>=c);status.textContent=counts.length?"公開問題 "+n+"問":"この単元の問題は準備中です。";
+   for(const box of [quick,actions])if(box&&counts.length){const links=el("div",undefined,"guide-links");for(const c of counts)links.append(link(c+"問解く",quizUrl(g,c),"button"));box.append(links)}
   }catch{
    status.textContent="公開問題数を取得できません。再取得するか、出題条件を選び直してください。";
-   const retry=el("button","問題数を再取得","button secondary");retry.type="button";retry.onclick=()=>{retry.disabled=true;refresh()};actions.append(retry);
+   const retry=el("button","問題数を再取得","button secondary");retry.type="button";retry.onclick=()=>{retry.disabled=true;refresh(true)};actions.append(retry);
   }
  }
  await refresh();
 }
 async function drill(g,root,quick){
- if(g.unit_set)return unitDrill(g,root,quick);
+ if(isUnit(g))return unitDrill(g,root,quick);
  const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
  async function refresh(force=false){
   status.textContent="公開問題数を確認中です。";actions.replaceChildren();if(quick)quick.replaceChildren();
@@ -446,9 +452,9 @@ async function drill(g,root,quick){
 }
 function detail(g){
  $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").textContent=["高校受験",g.subject,...g.path.slice(0,-1),guideLabel(g)].join(" / ");document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
- const quick=g.subject==="国語"||g.id==="MAT-001"||g.unit_set?el("div"):null;
+ const quick=g.subject==="国語"||g.id==="MAT-001"||isUnit(g)?el("div"):null;
  if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
- const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"?"/study-guides.html#guide-subject-0":"/study-guides.html","back-link"));const nav=el("nav",undefined,g.subject==="国語"||(g.unit_set&&!g.article===!g.video)?"section-nav jpn-guide-nav":"section-nav");nav.setAttribute("aria-label","ページ内の目次");const sections=[["基礎知識","basics"],["例題","examples"],["確認問題","drill"]];if(g.article)sections.push(["解説記事","article"]);if(g.video)sections.push(["解説動画","video"]);if(g.subject==="国語"||g.unit_set)sections.push(["問題演習","practice"]);for(const [label,id] of sections)nav.append(link(label,"#"+id,""));root.append(nav);
+ const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"?"/study-guides.html#guide-subject-0":"/study-guides.html","back-link"));const nav=el("nav",undefined,g.subject==="国語"||(isUnit(g)&&!g.article===!g.video)?"section-nav jpn-guide-nav":"section-nav");nav.setAttribute("aria-label","ページ内の目次");const sections=[["基礎知識","basics"],["例題","examples"],["確認問題","drill"]];if(g.article)sections.push(["解説記事","article"]);if(g.video)sections.push(["解説動画","video"]);if(g.subject==="国語"||isUnit(g))sections.push(["問題演習","practice"]);for(const [label,id] of sections)nav.append(link(label,"#"+id,""));root.append(nav);
  const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);root.append(basics);
  const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+"｜"+label);if(g.subject==="国語"){const item=el("div",undefined,"worked-example");const question=el("p","問題："+q);const answer=el("p","解答・解説："+a,"example-answer");item.append(heading,question,answer);examples.append(item)}else examples.append(heading,el("p",q),el("p",a))});root.append(examples);
  const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);if(g.article)mediaPanel(root,"article","EDITORIAL","記事で深く理解する",g.article,"noteで記事を読む");if(g.video)mediaPanel(root,"video","WEB LESSON","動画で理解する",g.video,"YouTubeで動画を見る");drill(g,root,quick);
