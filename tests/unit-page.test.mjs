@@ -1,4 +1,4 @@
-// 単元トップ（2026-12-21・ドラフト）：英語「英単語の意味と用法」SHR-JHS-U-ENG-001。
+// 単元ページ（2026-12-22）：英語「英単語の意味と用法」SHR-JHS-U-ENG-001。
 // オウル確認済みの公開30問IDだけを固定して出す。正式単元対応表は出題元にしない。既存URLは今までどおり。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,22 +18,11 @@ const study = extra => '/study.html?' + new URLSearchParams({subject: '英語', 
 // 公開CSVから指定IDの行を除く（未公開・取り下げのまね）。
 const without = drop => { const lines = csv.split('\n'); return lines.filter((l, i) => i === 0 || !drop.some(id => l.includes('"' + id + '"') || l.startsWith(id + ','))).join('\n'); };
 
-test('単元トップ：公開30問と5問・10問ボタン、解説への戻り', async () => {
-  const r = await call('/unit.html?id=SHR-JHS-U-ENG-001');
-  assert.equal(r.status, 200);
-  assert.match(r.body, /<h1>英単語の意味と用法<\/h1>/);
-  assert.match(r.body, /公開問題 30問/);
-  assert.match(r.body, /訳を一つ覚える前に、前後を見る/);
-  assert.match(r.body, /Aya lent me a ruler/);
-  assert.ok(r.body.indexOf('id="counts"') < r.body.indexOf('演習前のヒント'), '問題数ボタンが先、ヒントが後');
-  assert.match(r.body, /同じ定規でも/);
-  assert.equal(r.body.includes('across the bridge'), false, '固定30問の設問と同じ表現は使わない');
-  assert.equal(/副詞・接続詞・前置詞の意味を問う/.test(r.body), false, 'old note removed');
-  const hrefs = [...r.body.matchAll(/class="count" href="([^"]+)"/g)].map(m => new URLSearchParams(m[1].replaceAll('&amp;', '&').split('?')[1]));
-  assert.deepEqual(hrefs.map(p => p.get('count')), ['5', '10']);
-  for (const p of hrefs) { assert.equal(p.get('unit_set'), 'SHR-JHS-U-ENG-001'); assert.equal(p.get('subject'), '英語'); assert.equal(p.has('range'), false); }
-  assert.match(r.body, /href="\/study-guides\.html\?id=SHR-JHS-U-ENG-001"/);
-  for (const bad of ['', '?id=unknown', '?id=SHR-JHS-U-ENG-001&id=SHR-JHS-U-ENG-001', '?id=__proto__']) assert.equal((await call('/unit.html' + bad)).status, 404, bad);
+const countOf = async (query, body) => { const r = await call('/api/unit-count.json' + query, body); return r.status === 200 ? JSON.parse(r.body) : r.status; };
+test('単元ページの問題数：固定30問のうち公開中の数。知らない単元は404', async () => {
+  assert.deepEqual(await countOf('?id=SHR-JHS-U-ENG-001'), {schema: 1, id: 'SHR-JHS-U-ENG-001', count: 30});
+  for (const bad of ['', '?id=unknown', '?id=SHR-JHS-U-ENG-001&id=SHR-JHS-U-ENG-001', '?id=__proto__']) assert.equal(await countOf(bad), 404, bad);
+  assert.equal(await countOf('?id=SHR-JHS-U-ENG-001', 'broken'), 503);
 });
 
 test('出題：固定30問だけ。候補表や同じ単元名の別の問題は混ざらない', async () => {
@@ -51,18 +40,13 @@ test('指定がおかしいときは出さない（範囲・分類・20問・別
   for (const path of bad) assert.equal((await call(path)).status, 400, path);
 });
 
-test('公開から外れたIDは自動で減り、足りない問題数のボタンは出ない', async () => {
+test('公開から外れたIDは自動で減り、足りない問題数では始まらない', async () => {
   const less = without(IDS.slice(0, 21));
-  const top = await call('/unit.html?id=SHR-JHS-U-ENG-001', less);
-  assert.match(top.body, /公開問題 9問/);
-  assert.deepEqual([...top.body.matchAll(/class="count" href="[^"]*count=(\d+)/g)].map(m => m[1]), ['5']);
+  assert.equal((await countOf('?id=SHR-JHS-U-ENG-001', less)).count, 9);
   assert.equal((await call(study({count: '10'}), less)).status, 409);
   const five = await call(study({count: '5'}), less);
   assert.equal(five.status, 200);
   assert.deepEqual(questionsOf(five.body).map(q => q.id).sort(), IDS.slice(21).sort());
-  const none = await call('/unit.html?id=SHR-JHS-U-ENG-001', without(IDS.slice(0, 26)));
-  assert.match(none.body, /準備中/);
-  assert.equal(/class="count"/.test(none.body), false);
 });
 
 test('既存URLは今までどおり（英語の全問・旧範囲・解説の範囲リンク）', async () => {

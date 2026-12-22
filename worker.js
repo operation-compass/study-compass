@@ -3375,10 +3375,10 @@ function englishDataSet(params,approved){
   const rows=Object.keys(REVIEWED_ENG_DATA_PRIORITY).map(id=>byId.get(id));
   return rows.every(q=>q&&[1,2,3].includes(englishDataMeta(q).english_data_priority))?rows:[];
 }
-// 単元トップ（2026-12-21・ドラフト）：正式単元ごとに、オウルが内容を確認した公開済みIDだけを固定する。
+// 単元ページの出題セット（2026-12-22）：正式単元ごとに、オウルが内容を確認した公開済みIDだけを固定する。
 // 新DB「11｜正式単元対応（確認用）」は候補探し用で、ここから自動で出題元にはしない。表に行が増えても、このリストを変えない限り出題は変わらない。
 // オウル監査版（12/21 17:14版＋12/22の2問差し替え）の30問。5問×6組の順。
-const UNIT_PRACTICE_SETS=Object.freeze({"SHR-JHS-U-ENG-001":Object.freeze({subject:"英語",name:"英単語の意味と用法",guide_id:"SHR-JHS-U-ENG-001",scope:"動詞・名詞・形容詞に加え、副詞・接続詞・前置詞の意味や使い分けも練習します。",intro:Object.freeze([["同じ定規でも、借りる人と貸す人では動詞が変わる。", "“I borrowed a ruler from Aya.” は「私はアヤから定規を借りた」。同じ出来事をアヤから見れば “Aya lent me a ruler.”。「借りる／貸す」で迷ったら、主語が受け取る側か、渡す側かを確かめよう。"], ["前置詞は、頭の中で道を描く。", "“through the gate” は門をくぐって向こう側へ。“across the street” は道の片側から反対側へ。単語の訳をそのまま並べず、文が表す動きをつかむ。"], ["語がまとまると、文の読み方が決まる。", "include A in B は「BにAを含める」。たとえば “Please include a map in the guide.” は「案内に地図を入れてください」。まず誰が何をする文かをつかみ、次に A（入れるもの）と B（入れる先）を確かめよう。"]]),sources:Object.freeze([["Cambridge・lend or borrow", "https://dictionary.cambridge.org/grammar/british-grammar/lend-or-borrow"], ["across", "https://dictionary.cambridge.org/dictionary/english/across"], ["through", "https://dictionary.cambridge.org/dictionary/english/through"], ["include A in B", "https://dictionary.cambridge.org/ja/dictionary/english/include-in"]]),ids:Object.freeze(["SC-ENG-GAP23-000001", "SC-ENG-GAP23-000007", "SC-ENG-GAP27-000001", "SC-ENG-GAP30-000170", "SC-ENG-GAP30-000217", "SC-ENG-GAP23-000002", "SC-ENG-GAP23-000010", "SC-ENG-GAP27-000002", "SC-ENG-GAP30-000181", "SHR-ENG-EXVOC-20261208-001", "SC-ENG-GAP23-000003", "SC-ENG-GAP23-000011", "SC-ENG-GAP27-000005", "SC-ENG-GAP30-000187", "SHR-ENG-EXVOC-20261208-015", "SC-ENG-GAP23-000005", "SC-ENG-GAP23-000016", "SC-ENG-GAP27-000007", "SC-ENG-GAP30-000199", "SHR-ENG-EXVOC-20261208-005", "SC-ENG-GAP23-000013", "SC-ENG-GAP23-000017", "SC-ENG-GAP27-000012", "SC-ENG-GAP30-000201", "SC-ENG-GAP30-000225", "SC-ENG-VOCPLUS-20261205-003", "SC-ENG-VOCPLUS-20261205-006", "SC-ENG-GAP27-000015", "SC-ENG-GAP30-000215", "SC-ENG-GAP30-000070"])})});
+const UNIT_PRACTICE_SETS=Object.freeze({"SHR-JHS-U-ENG-001":Object.freeze({subject:"英語",name:"英単語の意味と用法",ids:Object.freeze(["SC-ENG-GAP23-000001", "SC-ENG-GAP23-000007", "SC-ENG-GAP27-000001", "SC-ENG-GAP30-000170", "SC-ENG-GAP30-000217", "SC-ENG-GAP23-000002", "SC-ENG-GAP23-000010", "SC-ENG-GAP27-000002", "SC-ENG-GAP30-000181", "SHR-ENG-EXVOC-20261208-001", "SC-ENG-GAP23-000003", "SC-ENG-GAP23-000011", "SC-ENG-GAP27-000005", "SC-ENG-GAP30-000187", "SHR-ENG-EXVOC-20261208-015", "SC-ENG-GAP23-000005", "SC-ENG-GAP23-000016", "SC-ENG-GAP27-000007", "SC-ENG-GAP30-000199", "SHR-ENG-EXVOC-20261208-005", "SC-ENG-GAP23-000013", "SC-ENG-GAP23-000017", "SC-ENG-GAP27-000012", "SC-ENG-GAP30-000201", "SC-ENG-GAP30-000225", "SC-ENG-VOCPLUS-20261205-003", "SC-ENG-VOCPLUS-20261205-006", "SC-ENG-GAP27-000015", "SC-ENG-GAP30-000215", "SC-ENG-GAP30-000070"])})});
 function unitPracticeRows(set,approved){const byId=new Map(approved.map(q=>[q.id,q]));return set.ids.map(id=>byId.get(id)).filter(q=>q&&q.subject===set.subject)}
 function unitPracticeSet(params,approved){
   if(!params.has("unit_set"))return null;
@@ -3391,24 +3391,6 @@ function unitPracticeSet(params,approved){
     !["range","chapter","section","classification","practice_set","scope_preview","guide_id"].some(k=>params.has(k));
   if(!valid)throw Error("Invalid unit practice set");
   return unitPracticeRows(set,approved);
-}
-function unitTopHtml(id,set,n){
-  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const quiz=count=>"/study.html?"+new URLSearchParams({subject:set.subject,major:"all",unit:"all",count:String(count),mode:"normal",from:"configure",unit_set:id});
-  const buttons=[5,10].filter(c=>n>=c).map(c=>`<a class="count" href="${esc(quiz(c))}">${c}問</a>`).join("");
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(set.name)}｜単元トップ｜SHIRUNOERA</title>
-<style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb}
-*{box-sizing:border-box}body{margin:0}main{max-width:640px;margin:0 auto;padding:16px 16px 48px}header a,.sub{color:var(--wine)}#trail{color:var(--muted);font-size:.85rem;margin:14px 0 4px}h1{font-size:1.3rem;margin:0 0 8px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}h2{font-size:1rem;margin:0 0 6px}#count{font-size:1.15rem;font-weight:700;margin:0 0 4px}.note{color:var(--muted);font-size:.9rem;line-height:1.7;margin:6px 0 0}
-.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.count{display:block;text-align:center;padding:16px 0;font-size:1.2rem;font-weight:700;border-radius:12px;background:var(--wine);color:#fff;text-decoration:none;min-height:56px}
-.intro p{line-height:1.8;margin:8px 0}.note a{color:var(--wine)}.count:focus-visible,.sub:focus-visible{outline:3px solid #294454;outline-offset:2px}.sub{display:block;margin-top:14px}</style></head><body><main>
-<header><a href="/high-school">← 高校入試ホーム</a></header>
-<p id="trail">高校受験 / ${esc(set.subject)} / 単元トップ</p><h1>${esc(set.name)}</h1>
-<section class="card" aria-labelledby="practice-title"><h2 id="practice-title">問題数を選んで解く</h2><p id="count" role="status">${n>=5?"公開問題 "+n+"問":"この単元の問題は準備中です。"}</p>
-${buttons?`<div class="counts" id="counts">${buttons}</div>`:""}<p class="note" id="scope">${esc(set.scope)}</p></section>
-<section class="card intro" aria-labelledby="intro-title"><h2 id="intro-title">演習前のヒント：訳を一つ覚える前に、前後を見る</h2>${set.intro.map(([lead,body])=>`<p><b>${esc(lead)}</b> ${esc(body)}</p>`).join("")}<p class="note">出典：${set.sources.map(([label,href])=>`<a href="${esc(href)}" rel="noopener">${esc(label)}</a>`).join("、")}。例文は独自作成。</p></section>
-<a class="sub" id="guide-link" href="/study-guides.html?${esc(new URLSearchParams({id:set.guide_id}))}">この単元の解説を読む</a>
-</main></body></html>`;
 }
 // Reviewed C(4) display/priority metadata only. Questions must still come from the approved CSV.
 const REVIEWED_SOC_REG_PRIORITY=Object.freeze({"SHR-HS-GEO-20261214-REG-001":3,"SHR-HS-GEO-20261214-REG-002":2,"SHR-HS-GEO-20261214-REG-003":3,"SHR-HS-GEO-20261214-REG-004":2,"SHR-HS-GEO-20261214-REG-005":3,"SHR-HS-GEO-20261214-REG-006":2,"SHR-HS-GEO-20261214-REG-007":3,"SHR-HS-GEO-20261214-REG-008":2,"SHR-HS-GEO-20261214-REG-009":2,"SHR-HS-GEO-20261214-REG-010":3,"SHR-HS-GEO-20261214-REG-011":2,"SHR-HS-GEO-20261214-REG-012":3,"SHR-HS-GEO-20261214-REG-013":2,"SHR-HS-GEO-20261214-REG-014":2,"SHR-HS-GEO-20261214-REG-015":3,"SHR-HS-GEO-20261214-REG-016":2,"SHR-HS-GEO-20261214-REG-017":3,"SHR-HS-GEO-20261214-REG-018":2,"SHR-HS-GEO-20261214-REG-019":3,"SHR-HS-GEO-20261214-REG-020":2,"SHR-HS-GEO-20261214-REG-021":3,"SHR-HS-GEO-20261214-REG-022":2,"SHR-HS-GEO-20261214-REG-023":2,"SHR-HS-GEO-20261214-REG-024":3,"SHR-HS-GEO-20261214-REG-025":2,"SHR-HS-GEO-20261214-REG-026":3,"SHR-HS-GEO-20261214-REG-027":3,"SHR-HS-GEO-20261214-REG-028":2,"SHR-HS-GEO-20261214-REG-029":3,"SHR-HS-GEO-20261214-REG-030":2});
@@ -3858,8 +3840,8 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   function hideGuideReturn(){const link=el("return-guide");link.hidden=true;link.removeAttribute("href")}
   async function refreshGuideReturn(){
     hideGuideReturn();
-    const unitId=params.getAll("unit_set").length===1?params.get("unit_set"):"",unitTop=Object.hasOwn(unitSets,unitId)?unitSets[unitId]:null;
-    if(unitTop){if(params.getAll("subject").length===1&&params.get("subject")===unitTop.subject&&selected.length&&selected.every(q=>unitTop.ids.includes(q.id))){const link=el("return-guide");link.textContent="単元トップに戻る";link.href="/unit.html?"+new URLSearchParams({id:unitId});link.hidden=false}return}
+    const unitId=params.getAll("unit_set").length===1?params.get("unit_set"):"",unitPage=Object.hasOwn(unitSets,unitId)?unitSets[unitId]:null;
+    if(unitPage){if(params.getAll("subject").length===1&&params.get("subject")===unitPage.subject&&selected.length&&selected.every(q=>unitPage.ids.includes(q.id))){const link=el("return-guide");link.textContent="単元ページに戻る";link.href="/study-guides.html?"+new URLSearchParams({id:unitId});link.hidden=false}return}
     const single=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
     if(!single("from","configure")||!single("subject","国語")||!single("classification","jp-v2")||!single("mode","normal")||params.getAll("guide_id").length!==1||params.getAll("range").length!==1)return;
     const id=params.get("guide_id");
@@ -4097,7 +4079,7 @@ export default {
         let unitSet;
         try{unitSet=unitPracticeSet(params,approved)}catch(_){return new Response("単元の問題セットの指定が正しくありません。",{status:400,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}})}
         if(unitSet!==null){
-          if(unitSet.length<Number(params.get("count")))return new Response("現在、この単元の問題を確認できません。単元トップから選び直してください。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+          if(unitSet.length<Number(params.get("count")))return new Response("現在、この単元の問題を確認できません。単元ページから選び直してください。",{status:409,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
           return new Response(approvedOnlyHtml(unitSet),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
         }
         let engDataSet;
@@ -4132,16 +4114,16 @@ export default {
         return new Response("監査済み教材を読み込めません。公開を一時停止しています。",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
       }
     }
-    if (request.method === "GET" && url.pathname === "/unit.html") {
-      const text=(body,status)=>new Response(body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+    // 単元ページの問題数：固定リストのうち、いま公開中の数だけを返す。
+    if (request.method === "GET" && url.pathname === "/api/unit-count.json") {
+      const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
       const ids=url.searchParams.getAll("id"),id=ids.length===1?ids[0]:"";
-      if(!Object.hasOwn(UNIT_PRACTICE_SETS,id))return text("この単元トップは見つかりません。",404);
+      if(!Object.hasOwn(UNIT_PRACTICE_SETS,id))return json({error:"Unknown unit"},404);
       try{
         const upstream=await fetchPublicFeed(env,5000);
         if(!upstream.ok)throw Error("Public data unavailable");
-        const set=UNIT_PRACTICE_SETS[id],n=unitPracticeRows(set,currentStudyQuestions(await upstream.text())).length;
-        return new Response(unitTopHtml(id,set,n),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
-      }catch(_){return text("監査済み教材を読み込めません。公開を一時停止しています。",503)}
+        return json({schema:1,id,count:unitPracticeRows(UNIT_PRACTICE_SETS[id],currentStudyQuestions(await upstream.text())).length});
+      }catch(_){return json({error:"Published unit count unavailable"},503)}
     }
     if (request.method === "GET" && url.pathname === "/tf.html") {
       const text=(body,status)=>new Response(body,{status,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});

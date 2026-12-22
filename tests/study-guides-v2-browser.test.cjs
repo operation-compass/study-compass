@@ -28,6 +28,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(u.pathname==='/study.html')return route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:'<!doctype html><title>Mock study route</title>'});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
     if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({status:dataStatus,json:source});
+    if(u.pathname==='/api/unit-count.json')return route.fulfill({json:{schema:1,id:u.searchParams.get('id'),count:30}});
     if(u.pathname==='/api/question-catalog.json'){catalogRequests++;if(hold)await hold;return route.fulfill({status:feedStatus,json:feed})}
     return route.fulfill({status:404,body:''});
    });
@@ -84,7 +85,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
-    assert.equal(await toc.locator('a').count(),g.subject==='国語'||g.unit_top?4:3);
+    assert.equal(await toc.locator('a').count(),g.subject==='国語'||g.unit_set?4:3);
     if(g.subject==='国語'){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);
@@ -95,9 +96,14 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
      assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
      await page.evaluate(()=>window.scrollTo(0,0));
     }
-    // 単元トップ型の解説は、問題数ボタンを持たず単元トップへ案内する
-    if(g.unit_top)assert.equal(await page.locator('#practice a[href^="/unit.html?"]').getAttribute('href'),'/unit.html?id='+g.unit_top);
-    assert.equal(await quiz().count(),g.unit_top?0:(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
+    // 単元ページ（unit_set）は、5問・10問を上と下に出す
+    if(g.unit_set){
+     assert.deepEqual(await quiz().evaluateAll(a=>a.map(x=>{const p=new URL(x.href).searchParams;return [p.get('count'),p.get('unit_set')].join()})),['5','10','5','10'].map(c=>c+','+g.unit_set));
+     for(const a of await quiz().all()){const b=await a.boundingBox();assert(b.height>=44&&b.x>=0&&b.x+b.width<=width+1)}
+     const b=await page.locator('#quick-practice a').last().boundingBox();assert(b.y+b.height<=850,'unit quick entry fit '+width);
+     assert(await fit(),'unit page overflow '+width);continue;
+    }
+    assert.equal(await quiz().count(),(g.id==='JPN-033'?5:4)+(quickEligible(g)?1:0));
     const top=page.locator('#quick-practice a');
     assert.equal(await top.count(),quickEligible(g)?1:0);
     if(quickEligible(g)){
