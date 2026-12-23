@@ -212,7 +212,8 @@ function parsePublicCsv(csv) {
     if (q.question_type === TF_TYPE) { tf.push(parseTfRow(q)); return null; }
     const options = [q.choice_a,q.choice_b,q.choice_c,q.choice_d];
     const key = q.correct_answer.trim().toUpperCase();
-    const at = ["A","B","C","D"].indexOf(key);
+    // 選択肢の文そのものが「A」「B」のときがある（例：B／同じ／比較できない／A で正答 A）。文が一致すればそれを正解にし、なければ A〜D を選択肢の位置と読む。
+    const at = options.some(o=>o.trim()===q.correct_answer.trim()) ? -1 : ["A","B","C","D"].indexOf(key);
     const answer = at >= 0 ? options[at] : q.correct_answer;
     // Trim each choice once; retain the original strict uniqueness and answer checks.
     const a=options[0].trim(),b=options[1].trim(),c=options[2].trim(),d=options[3].trim(),correct=answer.trim();
