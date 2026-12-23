@@ -15,7 +15,8 @@ const src=fs.readFileSync('worker.js','utf8');
  const cat=JSON.parse((await call('/api/question-catalog.json?display=2')).body);
  const shown=q=>[q.display_major||q.major,q.display_minor||q.minor].join(' / ');
  const count=(s,label)=>cat.questions.filter(q=>q.subject===s&&shown(q)===label).length;
- assert.equal(count('英語','文法 / 間接疑問'),34,'文法・会話／間接疑問文 と、振り分けた3問が 文法／間接疑問 に入る');
+ // 問題が増えても落ちないよう、件数は目録から数える。34問（2026-12-23）より減ったら気づけるようにする。
+ const indirect=count('英語','文法 / 間接疑問');assert.ok(indirect>=34,'文法・会話／間接疑問文 と、振り分けた問題が 文法／間接疑問 に入る');
  assert.equal(count('英語','文法・会話 / 間接疑問文'),0);
  const units=new Map();for(const q of cat.questions.filter(q=>q.subject==='英語'))units.set(shown(q),(units.get(shown(q))||0)+1);
  // 英作文系（英作文・条件英作文・書くこと）は技能別の絞り込みを残すため保留（オウル確認 2026-12-20）。
@@ -25,7 +26,7 @@ const src=fs.readFileSync('worker.js','utf8');
  const byId=id=>{const q=cat.questions.find(q=>q.id===id);return [q.display_major||q.major,q.display_minor||q.minor].join(' / ')};
  assert.equal(byId('SC-MAT-DAT-000208'),'データの活用 / 平均値');
  assert.equal(byId('SC-MAT-DAT-000209'),'データの活用 / 中央値');
- assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 四分位数');
+ assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 箱ひげ図');// 2026-12-24 オウル確認で MAT-017 へ振り分け
  assert.equal(byId('SC-ENG-PRI77-000003'),'長文読解 / 時刻・資料読み取り');
  assert.equal(byId('SC-ENG-PRI68-000004'),'会話表現 / 提案・応答');
  assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','条件英作文','英単語','英熟語','語彙・音声','長文読解'].sort());
@@ -48,7 +49,7 @@ const src=fs.readFileSync('worker.js','utf8');
     if(u.pathname==='/api/question-catalog.json')return route.fulfill({contentType:'application/json',body:JSON.stringify(cat)});
     return route.fulfill({status:404,body:''})});
    const total=async()=>{await page.waitForFunction(()=>/\/ [0-9]+ 問/.test(document.querySelector('#progress')?.textContent||''));return Number(/\/ ([0-9]+) 問/.exec(await page.textContent('#progress'))[1])};
-   body=pages.new;await page.goto(body.url);assert.equal(await total(),34,'new range');
+   body=pages.new;await page.goto(body.url);assert.equal(await total(),indirect,'new range');
    body=pages.old;await page.goto(body.url);assert.equal(await total(),1,'old raw range still works');
    const reading=cat.questions.filter(q=>q.subject==='英語'&&(q.display_major||q.major)==='長文読解').length;
    body=pages.major;await page.goto(body.url);assert.equal(await total(),reading,'whole 長文読解 includes 読むこと and 読解');
@@ -66,7 +67,7 @@ const src=fs.readFileSync('worker.js','utf8');
    assert.ok(mathText.includes('データの活用（総合）'),'math unit with the same name as its field is renamed');
    assert.deepEqual(errors,[]);
    await context.close();
-   console.log('PASS English/math display units at '+width+'px (34 間接疑問, old range 1, 長文読解 '+reading+')');
+   console.log('PASS English/math display units at '+width+'px ('+indirect+' 間接疑問, old range 1, 長文読解 '+reading+')');
   }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
