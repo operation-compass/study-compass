@@ -363,17 +363,21 @@ function validate(data){
  }return data.guides;
 }
 async function get(path){const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("unavailable");return r.json()}
-const COUNT_CACHE="shirunoera.guide-counts.v2",COUNT_TTL=60000;
+const COUNT_CACHE="shirunoera.guide-counts.v3",COUNT_TTL=60000;
 function countMap(data){
  if(data?.schema!==1||!Array.isArray(data.questions))throw Error("invalid catalog");
- const seen=new Set(),counts=new Map();
+ const seen=new Set(),counts=new Map(),old=new Map();
+ const add=(map,s,paths)=>{for(const k of new Set(paths.filter(p=>tuple(p,s==="社会"?3:2,128)).map(p=>JSON.stringify([s,...p]))))map.set(k,(map.get(k)||0)+1)};
  for(const q of data.questions){
   if(!q||!valid(q.id,200)||!subjects.includes(q.subject)||!valid(q.major,128)||!valid(q.minor,128)||seen.has(q.id))throw Error("invalid question");
   seen.add(q.id);
-  const path=q.subject==="社会"?[q.major,q.display_chapter,q.display_section]:q.subject==="国語"?[q.display_major||q.major,q.display_minor||q.minor]:[q.major,q.minor];
-  if(!tuple(path,q.subject==="社会"?3:2,128))continue;
-  const k=JSON.stringify([q.subject,...path]);counts.set(k,(counts.get(k)||0)+1);
- }return counts;
+  // 問題ページの出題範囲と同じ数え方。正式単元へ振り分けた問題は、いまの行き先だけで数える。
+  const shown=q.subject==="社会"?[q.major,q.display_chapter,q.display_section]:q.subject==="理科"?[q.science_display_major||q.major,q.science_display_minor||q.minor]:[q.display_major||q.major,q.display_minor||q.minor],raw=[q.major,q.minor];
+  if(q.unit_path){add(counts,q.subject,[q.unit_path,shown]);add(old,q.subject,[q.old_path,...(["社会","国語"].includes(q.subject)?[]:[raw])])}
+  else add(counts,q.subject,q.subject==="理科"?[raw]:["社会","国語"].includes(q.subject)?[shown]:[raw,shown]);
+ }
+ for(const [k,n] of old)if(!counts.has(k))counts.set(k,n);// 移動で空になった古い範囲は、問題ページでも元の分類で出題される
+ return counts;
 }
 function countFor(data,g){return countMap(data).get(key(g))||0}
 function readCountCache(now){

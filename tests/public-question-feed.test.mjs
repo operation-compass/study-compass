@@ -434,7 +434,6 @@ test('reviewed geography consolidation removes sparse display sections while ret
  ['SC-SOC-GAP49-000007','中国',['日本の諸地域','中国地方'],['日本の諸地域','中国・四国地方']],
  ['SC-SOC-GEO-GAP16-000009','沖縄地方',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
  ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
- ['SC-SOC-GEO-000244','世界',['世界と日本の姿','地理の基礎'],['世界の諸地域','人口と社会']],
  ['SC-SOC-GEO-000064','世界',['世界と日本の姿','地理の基礎'],['世界と日本の姿','世界の姿']]
  ];
  for(const [id,topic_name,oldSection,newSection] of cases){
@@ -447,6 +446,8 @@ test('reviewed geography consolidation removes sparse display sections while ret
    assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(oldSection)],[],"all")',ctx),true);
    assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(newSection)],[],"all")',ctx),true);
  }
+ // 2026-12-23 オウル確認：日本の人口の問題なので、正式単元「人口」へ振り分けた。
+ assert.deepEqual(api.socialDisplay({id:'SC-SOC-GEO-000244',subject:'社会',field_name:'地理',topic_name:'世界'}),{display_chapter:'日本の地域的特色',display_section:'人口・都市'});
  for(const [topic_name,section] of [['中国地方','中国・四国地方'],['四国地方','中国・四国地方'],['沖縄地方','九州地方']]){
    assert.deepEqual(api.socialDisplay({id:'new-regional-question',subject:'社会',field_name:'地理',topic_name}),{display_chapter:'日本の諸地域',display_section:section});
  }

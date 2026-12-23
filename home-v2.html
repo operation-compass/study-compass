@@ -436,7 +436,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   refresh();
 }
 
-function mathGradePath(q){return q.subject==="数学"&&q.major==="数と式"&&q.minor==="規則性"?[q.major,q.minor,q.math_display_grade||q.grade||"学年確認中"]:null}
+function mathGradePath(q){return !q.unit_path&&q.subject==="数学"&&q.major==="数と式"&&q.minor==="規則性"?[q.major,q.minor,q.math_display_grade||q.grade||"学年確認中"]:null}
 function selectionTree(pool,s){
   const groups=new Map();
   for(const q of pool){

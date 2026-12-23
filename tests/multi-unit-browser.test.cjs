@@ -4,10 +4,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const home=fs.readFileSync('home-v2.html','utf8');
 const lessons=fs.readFileSync('lessons.html','utf8');
 const worker=fs.readFileSync('worker.js','utf8');
+// ここでは分類・優先度・範囲選択の仕組みを作り物の問題で確かめる。正式単元への振り分け（実データ）は unit-assign.test.mjs で確かめる。
+const plain=worker.replace(/const UNIT_ASSIGN_BY_ID=.*\n/,'const UNIT_ASSIGN_BY_ID=new Map();\n');
+if(plain===worker)throw Error('UNIT_ASSIGN_BY_ID not found');
 const q=(id,subject,major,minor)=>({id,subject,field_name:major,topic_name:minor,q:id,options:['正解','不正解','選択肢3','選択肢4'],answer:'正解',ex:'解説'});
 const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','弥生時代'),q('h3','社会','歴史','江戸時代'),q('g1','社会','地理','九州地方'),q('c1','社会','公民','国会'),q('e1','英語','文法','過去形'),q('e2','英語','文法','未来形'),q('e3','英語','語彙','動詞'),q('j1','国語','漢字','読み'),q('m1','数学','関数','一次関数'),q('s1','理科','物理','力')];
 (async()=>{
- const api=await import('data:text/javascript;base64,'+Buffer.from(worker+'\nexport {approvedOnlyHtml,socialDisplay,japaneseDisplay};').toString('base64'));
+ const api=await import('data:text/javascript;base64,'+Buffer.from(plain+'\nexport {approvedOnlyHtml,socialDisplay,japaneseDisplay};').toString('base64'));
  const catalog={schema:1,questions:data.map(x=>({id:x.id,subject:x.subject,major:x.field_name,minor:x.topic_name,...api.socialDisplay(x)}))};
  const quiz=api.approvedOnlyHtml(data);
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
