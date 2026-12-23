@@ -20,7 +20,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    let feedStatus=200,dataStatus=200,feed=catalog,hold=null,catalogRequests=0;
-   const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v2'));
+   const clearCache=()=>page.evaluate(()=>sessionStorage.removeItem('shirunoera.guide-counts.v3'));
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());
     if(u.hostname==='fonts.googleapis.com')return route.fulfill({contentType:'text/css',body:'/* fallback font */'});
@@ -136,7 +136,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    releaseRefresh();hold=null;await drillReady();
    assert.equal(await quiz().count(),0,'forced refresh cannot use stale count');
    feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),5);
-   await page.evaluate(()=>{const k='shirunoera.guide-counts.v2',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
+   await page.evaluate(()=>{const k='shirunoera.guide-counts.v3',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
    const expiredBefore=catalogRequests;await page.goto(url(quickGuide));await ready();await drillReady();assert.equal(catalogRequests,expiredBefore+1);
    await clearCache();
    let release;hold=new Promise(resolve=>{release=resolve});

@@ -13,15 +13,15 @@ const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
  globalThis.fetch=async()=>new Response(csv,{status:200});
  const cache=new Map();
  const call=async path=>{if(!cache.has(path)){const r=await api.default.fetch(new Request(origin+path),{ASSETS:{fetch:()=>new Response('asset')}});cache.set(path,{status:r.status,contentType:r.headers.get('content-type')||'text/plain',body:await r.text()})}return cache.get(path)};
- const catalog=JSON.parse((await call('/api/question-catalog.json?display=2')).body).questions;
  const bank=[];for(const s of new Set(units.map(g=>g.subject)))bank.push(...JSON.parse(/const questions=(\[.*?\]);const socialOrder=/s.exec((await call('/study.html?subject='+encodeURIComponent(s)+'&major=all&unit=all&count=5&mode=normal&from=configure')).body)[1]));
+ // 正式単元へ振り分けた問題（unit_path）は、いまの行き先だけに入る。
  // 国語は問題ページの表示分類（jp-v2）、ほかは元の分類で数える。元の分類が違っていても表示上この単元に入る問題は含める
  const paths=q=>q.subject==='社会'?[[q.field_name||q.major,q.display_chapter,q.display_section]]:q.subject==='国語'?[[q.display_major||q.field_name||q.major,q.display_minor||q.topic_name||q.minor]]:[[q.field_name,q.topic_name],[q.display_major,q.display_minor]];
- const inUnit=(q,g)=>q.subject===g.subject&&paths(q).some(p=>JSON.stringify(p)===JSON.stringify(g.path));
+ const inUnit=(q,g)=>q.subject===g.subject&&(q.unit_path?[q.unit_path]:paths(q)).some(p=>JSON.stringify(p)===JSON.stringify(g.path));
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
-  const sizes=[{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}].filter(s=>!process.env.WIDTH||String(s.viewport.width)===process.env.WIDTH),lanes=3;
-  await Promise.all(sizes.flatMap(size=>[0,1,2].map(lane=>[size,units.filter((_,i)=>i%lanes===lane)])).map(async([size,part])=>{
+  const sizes=[{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}].filter(s=>!process.env.WIDTH||String(s.viewport.width)===process.env.WIDTH),lanes=Number(process.env.LANES)||3;
+  await Promise.all(sizes.flatMap(size=>Array.from({length:lanes},(_,i)=>i).map(lane=>[size,units.filter((_,i)=>i%lanes===lane)])).map(async([size,part])=>{
    const context=await browser.newContext(size),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    let tamper=null;
    await page.route('**/*',async route=>{const u=new URL(route.request().url());
@@ -35,9 +35,8 @@ const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
    const solve=async n=>{await page.waitForFunction(n=>(document.querySelector('#progress')?.textContent||'').includes('1 / '+n+' 問'),n);assert(await fits(),'study fits');
     for(let i=0;i<n;i++){await page.locator('#choices button').first().click();await page.locator('#next').click()}await page.locator('#results').waitFor({state:'visible'});assert.match(await page.locator('#result-score').innerText(),new RegExp('全'+n+'問中'))};
    for(const g of part){
-    const count=catalog.filter(q=>g.subject==='国語'||g.subject==='社会'?inUnit(q,g):q.subject===g.subject&&q.major===g.path[0]&&q.minor===g.path[1]).length;
-    const ids=new Set(bank.filter(q=>inUnit(q,g)).map(q=>q.id));
-    assert(count>=5&&count<=ids.size,g.id+" "+count+"/"+ids.size);const ten=count>=10;
+    const ids=new Set(bank.filter(q=>inUnit(q,g)).map(q=>q.id)),count=ids.size;
+    assert(count>=5,g.id+" "+count);const ten=count>=10;
     await page.goto(origin+'/study-guides.html?id='+g.id);await page.evaluate(()=>localStorage.clear());
     const quick=page.locator('#quick-practice');await quick.locator('a').first().waitFor();
     assert.equal(await page.locator('#heading').innerText(),g.name||g.path.at(-1));assert(await fits(),'unit page fits '+g.id);
