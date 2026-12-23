@@ -1,5 +1,6 @@
 'use strict';
 // 問題ページの同じ単元へ飛ばす単元ページ：「単元ページ→5問→採点→単元ページ→10問→採点」を、公開CSVの問題で通す。
+// 片方の幅だけ：WIDTH=390 を付ける。
 // Run: PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright node tests/unit-pages-link-browser.test.cjs
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
@@ -19,7 +20,7 @@ const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
  const inUnit=(q,g)=>q.subject===g.subject&&paths(q).some(p=>JSON.stringify(p)===JSON.stringify(g.path));
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
-  const sizes=[{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}],lanes=3;
+  const sizes=[{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}].filter(s=>!process.env.WIDTH||String(s.viewport.width)===process.env.WIDTH),lanes=3;
   await Promise.all(sizes.flatMap(size=>[0,1,2].map(lane=>[size,units.filter((_,i)=>i%lanes===lane)])).map(async([size,part])=>{
    const context=await browser.newContext(size),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    let tamper=null;
