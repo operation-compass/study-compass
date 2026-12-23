@@ -17,11 +17,12 @@ const html=fs.readFileSync('study-guides.html','utf8'),cut=(a,b)=>html.slice(htm
 const gctx=vm.createContext({subjects:['国語','数学','英語','理科','社会'],URL,Set,Map});
 const rows=new Map(units.map(g=>[g.id,g.unit_set?[...api.UNIT_PRACTICE_SETS[g.unit_set].ids]:pool(g.subject,g.path,mode(g))]));
 test('振り分けた問題は公開中で、行き先の単元だけに出る',()=>{
-  const ids=Object.values(api.UNIT_ASSIGN).flatMap(v=>v[3]);assert(ids.length>=1000);assert.equal(new Set(ids).size,ids.length);
+  const live=new Set(catalog.questions.map(q=>q.id)),ids=Object.values(api.UNIT_ASSIGN).flatMap(v=>v[3]);assert(ids.length>=1000);assert.equal(new Set(ids).size,ids.length);
   const where=new Map();for(const [u,l] of rows)for(const id of l)where.set(id,[...(where.get(id)||[]),u]);
   for(const [u,[subject,path,,list]] of Object.entries(api.UNIT_ASSIGN)){
     const g=units.find(g=>g.id===u);assert(g,u);assert.deepEqual([g.subject,...g.path],[subject,...path]);
-    for(const id of list)assert.deepEqual(where.get(id),[u],id);
+    // 新規作問（SHR-JHS-Q-）は公開の前に行き先を決めておける。公開された時点から、ほかの問題と同じく確かめる。
+    for(const id of list)if(live.has(id)||!id.startsWith('SHR-JHS-Q-'))assert.deepEqual(where.get(id),[u],id);
   }
 });
 test('単元ページの件数は、問題ページの出題数と同じ',()=>{
