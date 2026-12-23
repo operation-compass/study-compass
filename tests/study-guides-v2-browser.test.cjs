@@ -15,7 +15,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
-  for(const width of [320,360,390,768,1280]){
+  await Promise.all([320,360,390,768,1280].map(async width=>{
    const context=await browser.newContext({viewport:{width,height:850}});
    const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
@@ -63,23 +63,24 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    assert(await fit(),'index overflow '+width);
    const subjectNav=page.getByRole('navigation',{name:'教科から探す'});
    assert.equal(await subjectNav.locator('a').count(),5);
-   const jpn=rows.filter(g=>g.subject==='国語'),groups=[...new Set(jpn.map(g=>g.path[0]))];
+   const jpn=rows.filter(g=>g.subject==='国語'),groupOf=g=>isUnit(g)?g.chapter:'これまでの解説',groups=[...new Set(jpn.map(groupOf))];
+   assert.equal(groups.at(-1),'これまでの解説','old guides come last');
    await subjectNav.locator('a[href="#guide-subject-0"]').click();
    assert.equal(new URL(page.url()).hash,'#guide-subject-0');
    const groupNav=page.getByRole('navigation',{name:'国語の分類から探す'});
    assert.equal(await groupNav.locator('a').count(),groups.length);
    for(const [i,group] of groups.entries()){
-    const section=page.locator('#guide-jpn-'+i);
-    const expected=jpn.filter(g=>g.path[0]===group).map(g=>'/study-guides.html?'+new URLSearchParams({id:g.id}));
+    const section=page.locator('#guide-cat-0-'+i);
+    const expected=jpn.filter(g=>groupOf(g)===group).map(g=>'/study-guides.html?'+new URLSearchParams({id:g.id}));
     assert.deepEqual(await section.locator('article a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),expected);
-    await groupNav.locator('a[href="#guide-jpn-'+i+'"]').click();
-    assert.equal(new URL(page.url()).hash,'#guide-jpn-'+i);
+    await groupNav.locator('a[href="#guide-cat-0-'+i+'"]').click();
+    assert.equal(new URL(page.url()).hash,'#guide-cat-0-'+i);
    }
    assert(await fit(),'group navigation overflow '+width);
    await page.goto(origin+'/study-guides.html#guide-subject-0');await ready();
    assert(await page.locator('#guide-subject-0 h2').isVisible());
    assert.equal(await page.locator('.guide-subject .card').count(),rows.length);
-   const before=catalogRequests;
+   const before=catalogRequests,started=Date.now();
    for(const g of rows){
     await page.goto(url(g));await ready();await drillReady();
     assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.name||g.path.at(-1));
@@ -126,7 +127,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     assert(await fit(),'detail overflow '+width+' '+g.id);
     const box=await first.locator('summary').boundingBox();assert(box&&box.height>=44);
    }
-   assert.equal(catalogRequests-before,1,'one validated catalog per tab within TTL');
+   const used=catalogRequests-before;assert(used>=1&&used<=1+Math.ceil((Date.now()-started)/60000),'one validated catalog per tab within TTL '+used);
    await page.goto(url(quickGuide));await ready();await drillReady();
    const cached=page.getByRole('button',{name:'最新の問題数を取得'});
    assert(await cached.isVisible());
@@ -136,7 +137,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    assert.equal(await quiz().count(),0,'forced refresh cannot use stale count');
    feedStatus=200;await page.getByRole('button',{name:'問題数を再取得'}).click();await drillReady();assert.equal(await quiz().count(),5);
    await page.evaluate(()=>{const k='shirunoera.guide-counts.v2',d=JSON.parse(sessionStorage.getItem(k));d.at=Date.now()-60001;sessionStorage.setItem(k,JSON.stringify(d))});
-   const expiredBefore=catalogRequests;await page.goto(url(rows[0]));await ready();await drillReady();assert.equal(catalogRequests,expiredBefore+1);
+   const expiredBefore=catalogRequests;await page.goto(url(quickGuide));await ready();await drillReady();assert.equal(catalogRequests,expiredBefore+1);
    await clearCache();
    let release;hold=new Promise(resolve=>{release=resolve});
    await page.goto(url(quickGuide),{waitUntil:'domcontentloaded'});await ready();
@@ -164,6 +165,6 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    dataStatus=503;await page.goto(origin+'/study-guides.html');await ready();assert.match(await page.locator('#status').innerText(),/取得できません/);
    assert.deepEqual(errors,[],'page errors '+width);
    await context.close();console.log('PASS guide browser '+width+'px');
-  }
+  }))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

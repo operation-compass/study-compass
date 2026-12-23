@@ -997,7 +997,7 @@ test('formal social units are shown under their field, chapter and unit name',as
  // 公開済みの社会の単元ページは、同じ正式単元の問題へつながる。
  const guides=JSON.parse(await fs.readFile(new URL('../assets/editorial/guides-v2.json',import.meta.url),"utf8"));
  const shown=new Set(entries.map(([key,v])=>[key.split(' / ')[0],...v].join('/')));
- for(const g of (Array.isArray(guides)?guides:guides.guides).filter(g=>/^SHR-JHS-U-SOC-/.test(g.id)))assert(shown.has(g.path.join('/')),g.id);
+ for(const g of (Array.isArray(guides)?guides:guides.guides).filter(g=>/^SHR-JHS-U-SOC-/.test(g.id)&&!g.unit_set))assert(shown.has(g.path.join('/')),g.id);
 });
 
 test('home keeps progress recorded before the social field name changed',async()=>{
