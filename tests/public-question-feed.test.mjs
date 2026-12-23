@@ -307,7 +307,7 @@ test('explicit new social unit aliases preserve existing links and unknown broad
  ];
  for(const [f,u,c,s] of cases)assert.deepEqual(api.socialDisplay(q(f,u)),{display_chapter:c,display_section:s});
  for(let i=19;i<=24;i++)assert.deepEqual(api.socialDisplay(q('歴史','近世','SC-SOC-HIS-EXT-'+String(i).padStart(6,'0'))),{display_chapter:'近世',display_section:'ヨーロッパの変化と大航海時代'});
- assert.deepEqual(api.socialDisplay(q('地理','世界','SC-SOC-GEO-000038')),{display_chapter:'世界と日本の姿',display_section:'地球儀と地図'});
+ assert.deepEqual(api.socialDisplay(q('地理','世界','SC-SOC-GEO-000038')),{display_chapter:'世界と日本の姿',display_section:'緯度・経度と時差'});// 2026-12-23 オウル確認で振り分け
  assert.deepEqual(api.socialDisplay(q('歴史','近世')),{display_chapter:'その他（分類確認中）',display_section:''});
  assert.deepEqual(api.socialDisplay(q('地理','中国・四国地方')),{display_chapter:'日本の諸地域',display_section:'中国・四国地方'});
  assert.deepEqual(api.socialDisplay(q('公民','国際・社会')),{display_chapter:'その他（分類確認中）',display_section:''});
@@ -319,26 +319,27 @@ test('combined Chugoku Shikoku section counts each ID once and preserves old lin
  const vm=await import('node:vm'),ctx=vm.createContext({});
  vm.runInContext(src.split('// BEGIN SOCIAL SECTION MODEL')[1].split('// END SOCIAL SECTION MODEL')[0],ctx);
  vm.runInContext(src.slice(src.indexOf('  function selectedRangeMatch('),src.indexOf('  const params=new URLSearchParams(location.search);')),ctx);
- const legacy={"SC-SOC-GEO-GAP13-000014":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000012":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000014":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP18-000044":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000015":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000009":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000010":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP18-000034":["日本の地域的特色","自然環境"],"SC-SOC-GAP49-000011":["日本の諸地域","四国地方"],"SC-SOC-GEO-000310":["日本の地域的特色","自然環境"],"SC-SOC-GEO-GAP18-000059":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP16-000007":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP16-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000008":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000013":["日本の諸地域","四国地方"]};
+ // SC-SOC-GEO-GAP18-000034（瀬戸内海）は、2026-12-23 のオウル確認で「日本の位置と領域」へ振り分けた。
+ const legacy={"SC-SOC-GEO-GAP13-000014":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000012":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000014":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP18-000044":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000015":["日本の諸地域","四国地方"],"SC-SOC-GAP49-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000009":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000010":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000011":["日本の諸地域","四国地方"],"SC-SOC-GEO-000310":["日本の地域的特色","自然環境"],"SC-SOC-GEO-GAP18-000059":["日本の諸地域","中国地方"],"SC-SOC-GEO-GAP16-000007":["日本の諸地域","四国地方"],"SC-SOC-GEO-GAP16-000006":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000008":["日本の諸地域","中国地方"],"SC-SOC-GAP49-000013":["日本の諸地域","四国地方"]};
  const ids=[...Object.keys(legacy),...Array.from({length:14},(_,i)=>'SHR-HS-GEO-20261205-CSK-'+String(i+1).padStart(3,'0'))];
  ctx.pool=ids.map(id=>({id,subject:'社会',field_name:'地理',topic_name:'中国・四国地方',...api.socialDisplay({id,subject:'社会',field_name:'地理',topic_name:'中国・四国地方'})}));
- assert.equal(new Set(ids).size,30);
- assert.equal(vm.runInContext('sectionGroups(pool,["日本の諸地域"])[0][1][0][1]',ctx),30);
+ assert.equal(new Set(ids).size,29);
+ assert.equal(vm.runInContext('sectionGroups(pool,["日本の諸地域"])[0][1][0][1]',ctx),29);
  for(const [id,section] of Object.entries(legacy)){
    ctx.item=ctx.pool.find(q=>q.id===id);ctx.oldSection=section;
    assert.equal(vm.runInContext('socialRangeMatch(item,[JSON.stringify(oldSection)],[],"all")',ctx),true);
    assert.equal(vm.runInContext('selectedRangeMatch(item,[["地理",...oldSection]])',ctx),true);
  }
- assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国・四国地方"]])).length',ctx),30);
+ assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国・四国地方"]])).length',ctx),29);
  assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国地方"]])).length',ctx),7);
  assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","四国地方"]])).length',ctx),7);
- assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の地域的特色","自然環境"]])).length',ctx),2);
- assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国地方"],["地理","日本の諸地域","中国・四国地方"]])).length',ctx),30);
+ assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の地域的特色","自然環境"]])).length',ctx),1);
+ assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国地方"],["地理","日本の諸地域","中国・四国地方"]])).length',ctx),29);
 });
 
-test('reviewed civic disaster preparedness IDs belong to local self-government',async()=>{
+test('reviewed civic disaster preparedness IDs belong to natural disaster preparedness',async()=>{
  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
- for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'民主政治',display_section:'地方自治'});
+ for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'日本の地域的特色',display_section:'自然災害・防災'});// 2026-12-23 オウル確認で SOC-011 へ振り分け
  assert.deepEqual(api.socialDisplay({id:'other-civic-id',subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'その他（分類確認中）',display_section:''});
 });
 
@@ -433,9 +434,10 @@ test('reviewed geography consolidation removes sparse display sections while ret
  const cases=[
  ['SC-SOC-GAP49-000007','中国',['日本の諸地域','中国地方'],['日本の諸地域','中国・四国地方']],
  ['SC-SOC-GEO-GAP16-000009','沖縄地方',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
- ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
- ['SC-SOC-GEO-000064','世界',['世界と日本の姿','地理の基礎'],['世界と日本の姿','世界の姿']]
+ ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']]
  ];
+ // 2026-12-23 オウル確認：SOC-004（世界の生活・気候・宗教）へ振り分けた。
+ assert.deepEqual(api.socialDisplay({id:'SC-SOC-GEO-000064',subject:'社会',field_name:'地理',topic_name:'世界'}),{display_chapter:'世界の気候と生活',display_section:'世界の気候'});
  for(const [id,topic_name,oldSection,newSection] of cases){
    const q={id,subject:'社会',field_name:'地理',topic_name};
    const display=api.socialDisplay(q);
