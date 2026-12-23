@@ -3811,9 +3811,11 @@ function filterPreviewStudy(approved,scope){
 function tfHtml(items,subject,choices=null){
   // 結果画面の「四択5問」は、その〇✖と同じ単元の四択の範囲（ホームの範囲と同じ道すじ）へつなぐ。
   const range=q=>{if(q.subject==="社会"){const d=socialDisplay(q);return d.display_chapter&&d.display_section&&d.display_chapter!=="その他（分類確認中）"?[q.field_name,d.display_chapter,d.display_section]:[q.field_name]}return [q.field_name,q.topic_name]};
-  // 行き先の四択が5問に足りない範囲は渡さない（結果画面の「四択5問」ボタンを出さない）。2026-12-21、2026-12-24
+  // 四択が5問に足りない範囲は渡さない（結果画面の「四択5問」ボタンを出さない）。2026-12-21、2026-12-24
   const choicePaths=choices?choices.map(c=>{const ps=[];if(c.subject==="社会"){const d=socialDisplay(c);ps.push([c.field_name,d.display_chapter||"その他（分類確認中）",d.display_section||"分類確認中"])}else{ps.push([c.field_name,c.topic_name]);const m=englishMathDisplay(c);if(m.display_major)ps.push([m.display_major,m.display_minor]);const sc=scienceSmrDisplay(c);if(sc.science_display_major)ps.push([sc.science_display_major,sc.science_display_minor]);const ua=unitAssign(c);if(ua)ps.push(ua.path)}return {subject:c.subject,ps}}):null;
-  const reachable=q=>{const r=range(q);if(!choicePaths)return r;return choicePaths.filter(c=>c.subject===q.subject&&c.ps.some(p=>r.length<=p.length&&r.every((v,i)=>v===p[i]))).length>=5?r:null};
+  const under=(q,r)=>choicePaths.filter(c=>c.subject===q.subject&&c.ps.some(p=>r.length<=p.length&&r.every((v,i)=>v===p[i])));
+  // 同じ名前の四択が5問に足りないときは、その四択が入っている単元の範囲（5問以上あるところ）へつなぐ。
+  const memo=new Map(),reachable=q=>{const r=range(q);if(!choicePaths)return r;const k=JSON.stringify([q.subject,r]);if(!memo.has(k)){const hit=under(q,r);memo.set(k,hit.length>=5?r:hit.flatMap(c=>c.ps).find(p=>under(q,p).length>=5)||null)}return memo.get(k)};
   const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r:reachable(q)}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>

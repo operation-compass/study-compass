@@ -1,5 +1,5 @@
 // 〇✖の結果画面「四択5問」ボタン：行き先の四択が5問に足りない範囲は渡さない（2026-12-21 本番点検、2026-12-24）。
-// 本番と同じ公開CSVで、数学（データの活用／場合の数と確率）はボタンなし、理科・社会はボタンありを確かめる。
+// 本番と同じ公開CSVで、行き先に5問以上あること、英語・理科・社会はボタンありを確かめる。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,10 +15,22 @@ async function tfItems(subject) {
     return JSON.parse(/const all=(\[.*?\]),count=/.exec(await r.text())[1]);
   } finally { globalThis.fetch = prior; }
 }
-test('数学：同じ単元名の四択が5問に足りない〇✖は、四択への範囲を渡さない', async () => {
-  const all = await tfItems('数学');
-  assert.ok(all.length >= 5);
-  assert.ok(all.every(q => q.r === null), JSON.stringify(all.map(q => q.r)));
+const catalog = JSON.parse(await (async () => {
+  const prior = globalThis.fetch;
+  globalThis.fetch = async () => new Response(csv, {status: 200});
+  try { return await (await api.default.fetch(new Request('https://study.example/api/question-catalog.json?display=2'), env)).text(); } finally { globalThis.fetch = prior; }
+})()).questions;
+test('どの教科の〇✖も、四択が5問以上ある範囲だけを渡す', async () => {
+  const paths = q => q.subject === '社会' ? [[q.major, q.display_chapter, q.display_section]] : [[q.major, q.minor], [q.display_major, q.display_minor], [q.science_display_major, q.science_display_minor], q.unit_path || []];
+  for (const subject of ['数学', '英語', '理科', '社会']) for (const {r} of await tfItems(subject)) {
+    if (r === null) continue;
+    const n = catalog.filter(q => q.subject === subject && paths(q).some(p => r.every((v, i) => v === p[i]))).length;
+    assert.ok(n >= 5, subject + JSON.stringify(r) + n);
+  }
+});
+test('英語：同じ名前の四択が少なくても、同じ単元の四択へつなぐ', async () => {
+  const all = await tfItems('英語');
+  assert.ok(all.length >= 5 && all.every(q => q.r?.at(-1) === '現在完了'), JSON.stringify(all.map(q => q.r)));
 });
 test('理科・社会：四択がある範囲はそのまま渡す', async () => {
   const sci = await tfItems('理科');
