@@ -86,7 +86,7 @@ const REASON_JA = {
 };
 const reasonJa = r => REASON_JA[r] || r;
 
-export async function buildPublished({sheetCsv, previousCsv = null, ledger = {schema: 1, questions: {}}, allowDecrease = false, carryover = [], today = new Date().toISOString().slice(0, 10)}) {
+export async function buildPublished({sheetCsv, previousCsv = null, ledger = {schema: 1, questions: {}}, allowDecrease = false, carryover = [], onlyNewFourChoice = false, expectedAdditions = null, today = new Date().toISOString().slice(0, 10)}) {
   const api = await loadWorkerValidator();
   const rows = parseCsv(sheetCsv);
   if (!rows.length) throw Error('シートが空です');
@@ -102,15 +102,22 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
 
   const prevRows = previousCsv ? parseCsv(previousCsv) : [];
   const prevHead = prevRows[0] || [];
+  if (onlyNewFourChoice && (!perRow || !('source_tab' in col) || !prevRows.length || !prevRows.slice(1).length)) throw Error('四択の新規追加のみは新DBと既存公開ファイルが必要です');
+  if (expectedAdditions !== null && (!Number.isSafeInteger(expectedAdditions) || expectedAdditions < 0)) throw Error('想定追加件数は0以上の整数にしてください');
   const prevHasPriority = prevHead.length === BASE_COLUMNS.length + 1;
-  const outHasPriority = hasPriority || prevHasPriority;
+  const outHasPriority = onlyNewFourChoice ? prevHasPriority : (hasPriority || prevHasPriority);
   const outHeader = outHasPriority ? [...BASE_COLUMNS, 'priority'] : [...BASE_COLUMNS];
   const fit = cells => outHasPriority ? [...cells.slice(0, BASE_COLUMNS.length), cells[BASE_COLUMNS.length] ?? ''] : cells.slice(0, BASE_COLUMNS.length);
   const previous = new Map(prevRows.slice(1).map(c => [c[0], fit(c)]));
 
   const nextLedger = {schema: 1, questions: {}};
   const out = [], seen = new Set();
-  const report = {added: [], updated: [], unchanged: 0, held: [], keptOld: [], skipped: [], waiting: 0, continued: 0, removed: [], carried: []};
+  // 新規四択追加専用モードでは、既公開の行と監査台帳を一切置換・取り下げしない。
+  if (onlyNewFourChoice) {
+    out.push(...previous.values());
+    nextLedger.questions = {...ledger.questions};
+  }
+  const report = {added: [], updated: [], unchanged: 0, held: [], keptOld: [], skipped: [], waiting: 0, continued: 0, removed: [], carried: [], excluded: [], preserved: onlyNewFourChoice ? previous.size : 0};
   const get = (cells, name) => (cells[col[name]] ?? '').trim();
 
   for (const [n, cells] of rows.slice(1).entries()) {
@@ -121,6 +128,12 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
     if (seen.has(id)) { report.skipped.push({line, id, reason: '同じ問題IDがシートに2回以上あります'}); continue; }
     seen.add(id);
     const prev = previous.get(id);
+    if (onlyNewFourChoice && prev) { report.unchanged++; continue; }
+    if (onlyNewFourChoice && (rec.question_type !== '4択' || get(cells, 'source_tab') !== '10｜新規作問下書き' || get(cells, 'row_mode') !== 'check')) {
+      // 専用〇✖タブ・他形式・移行候補は今回の追加対象外。形式と出所の両方で絞る。
+      report.excluded.push({line, id, reason: '新規四択追加のみの対象外'});
+      continue;
+    }
     const keep = reason => {
       if (prev) { out.push(prev); report.keptOld.push({line, id, reason}); if (ledger.questions[id]) nextLedger.questions[id] = ledger.questions[id]; }
       else report.skipped.push({line, id, reason});
@@ -171,7 +184,7 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
     else report.unchanged++;
   }
   for (const [id, prev] of previous) {
-    if (seen.has(id)) continue;
+    if (onlyNewFourChoice || seen.has(id)) continue;
     if (carry.has(id)) {
       out.push(prev); report.carried.push({id, reason: '継続リストにあるため前回の内容のまま公開を継続'});
       if (ledger.questions[id]) nextLedger.questions[id] = ledger.questions[id];
@@ -196,8 +209,15 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
   const size = {chars: csv.length, limit: api.__MAX_PUBLIC_CSV_CHARS};
   size.percent = Math.round(size.chars / size.limit * 100);
   size.blocked = size.chars > size.limit;
+  const countBlocked = expectedAdditions !== null && report.added.length !== expectedAdditions;
+  if (onlyNewFourChoice) {
+    report.unchanged = previous.size;
+    // 最終不変条件。公開中の行は値も順序も完全一致、新規は四択だけ。
+    const old = prevRows.slice(1);
+    if (out.length < old.length || old.some((r, i) => JSON.stringify(r) !== JSON.stringify(out[i])) || out.slice(old.length).some(r => r[6] !== '4択')) throw Error('四択のみ追加の不変条件違反：既公開行・順序または形式が変わりました');
+  }
   const changed = csv !== (previousCsv ?? '');
-  return {csv, ledger: nextLedger, report: {...report, total: out.length, previousTotal: previous.size, checkMode, perRow, blocked: blocked || size.blocked, decreaseBlocked: blocked, size, decreaseLimit: limit, changed, today}};
+  return {csv, ledger: nextLedger, report: {...report, total: out.length, previousTotal: previous.size, checkMode, perRow, blocked: blocked || size.blocked || countBlocked, decreaseBlocked: blocked, countBlocked, expectedAdditions, onlyNewFourChoice, size, decreaseLimit: limit, changed, today}};
 }
 
 export function renderReport(r, {dryRun}) {
@@ -205,6 +225,8 @@ export function renderReport(r, {dryRun}) {
   lines.push(`# 問題公開の結果（${dryRun ? '確認だけ・サイトは変わりません' : '公開'}）`, '');
   if (r.size?.blocked) lines.push(`**止めました：** 公開データが ${r.size.chars.toLocaleString('en-US')} 字になり、サイトの上限 ${r.size.limit.toLocaleString('en-US')} 字を超えます。このまま公開するとサイトの問題がすべて表示されなくなります。フォックスに上限の見直しを依頼してください。`, '');
   if (r.decreaseBlocked ?? (r.blocked && !r.size?.blocked)) lines.push(`**止めました：** 公開中の問題が ${r.held.length + r.removed.length} 問減ります（上限 ${r.decreaseLimit} 問）。シートの誤削除がないか確認してください。意図した変更なら「大きく減っても公開する」をオンにして実行し直してください。`, '');
+  if (r.countBlocked) lines.push(`**止めました：** 想定追加 ${r.expectedAdditions} 問に対し、公開条件を満たす追加が ${r.added.length} 問です。件数を確認してください。`, '');
+  if (r.onlyNewFourChoice) lines.push(`- 対象：新DBの新規四択だけ／既公開 ${r.preserved} 行の内容・順序を保持／対象外 ${r.excluded.length} 行（追加なし）`);
   lines.push(`- チェックの扱い：${r.perRow ? '新DB：移行済みの問題は公開中と同じ内容なら継続、下書きタブは status「①②OK」と①②・checked_at で判定' : r.checkMode ? 'シートの①②の列を見て判定' : 'チェック列がまだ無いため、公開中と同じ内容の問題だけを継続しました（新規・変更はチェック待ち）'}`);
   lines.push(`- 公開中の問題：${r.previousTotal} 問 → ${r.total} 問`);
   if (r.size) lines.push(`- 公開データの大きさ：${r.size.chars.toLocaleString('en-US')} 字／上限 ${r.size.limit.toLocaleString('en-US')} 字（${r.size.percent}%）${r.size.percent >= 80 && !r.size.blocked ? '　⚠ 上限の80%を超えました。早めにフォックスへ相談してください' : ''}`);
@@ -225,6 +247,7 @@ export function renderReport(r, {dryRun}) {
   table('非公開にした', r.held);
   table('シートから消えた', r.removed);
   table('継続リストで公開を継続', r.carried);
+  if (r.onlyNewFourChoice) table('追加対象外（今回は追加しない）', r.excluded);
   table('追加', r.added, false);
   table('更新', r.updated, false);
   return lines.join('\n') + '\n';
@@ -242,7 +265,9 @@ async function main() {
   const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : {schema: 1, questions: {}};
   const carryoverPath = opt('--carryover');
   const carryover = carryoverPath ? JSON.parse(fs.readFileSync(carryoverPath, 'utf8')).ids : [];
-  const result = await buildPublished({sheetCsv: fs.readFileSync(sheet, 'utf8'), previousCsv, ledger, allowDecrease: args.includes('--allow-decrease'), carryover, today: opt('--today')});
+  const expectedRaw = opt('--expected-additions');
+  if (args.includes('--expected-additions') && (expectedRaw === undefined || !/^\d+$/.test(expectedRaw))) throw Error('想定追加件数は0以上の整数にしてください');
+  const result = await buildPublished({onlyNewFourChoice: args.includes('--only-new-four-choice'), expectedAdditions: expectedRaw === undefined ? null : Number(expectedRaw), sheetCsv: fs.readFileSync(sheet, 'utf8'), previousCsv, ledger, allowDecrease: args.includes('--allow-decrease'), carryover, today: opt('--today')});
   const md = renderReport(result.report, {dryRun});
   if (opt('--report')) fs.writeFileSync(opt('--report'), md);
   console.log(md);

@@ -21,6 +21,17 @@ on:
           - 新DB
           - 旧配信シート（元に戻すときだけ）
         default: 新DB
+      scope:
+        description: '公開範囲（新規四択だけ追加は既公開を変えず〇✖を追加しない）'
+        type: choice
+        options:
+          - 全形式（従来どおり）
+          - 新規四択だけ追加
+        default: 全形式（従来どおり）
+      expected_additions:
+        description: '想定する追加件数（任意。例 115。不一致なら公開を停止）'
+        type: string
+        default: ''
       allow_decrease:
         description: '公開中の問題が大きく減っても公開する（シートの誤削除でないことを確認したときだけ）'
         type: boolean
@@ -73,15 +84,26 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           ALLOW_DECREASE: ${{ inputs.allow_decrease }}
+          SCOPE: ${{ inputs.scope }}
+          EXPECTED_ADDITIONS: ${{ inputs.expected_additions }}
+          SOURCE: ${{ inputs.source }}
         run: |
           set -euo pipefail
           args=(--sheet "$RUNNER_TEMP/sheet.csv" --report "$RUNNER_TEMP/report.md" --carryover data/published/carryover.json)
           [[ "$MODE" == 公開する ]] || args+=(--dry-run)
           [[ "$ALLOW_DECREASE" == true ]] && args+=(--allow-decrease)
+          if [[ "$SCOPE" == 新規四択だけ追加 ]]; then
+            if [[ "$SOURCE" != 新DB ]]; then
+              echo '::error::「新規四択だけ追加」は新DB専用です'
+              exit 1
+            fi
+            args+=(--only-new-four-choice)
+          fi
+          [[ -z "$EXPECTED_ADDITIONS" ]] || args+=(--expected-additions "$EXPECTED_ADDITIONS")
           status=0
           # 結果はログにも出す（実行画面の Summary と同じ内容）。
           node scripts/build-published-questions.mjs "${args[@]}" || status=$?
-          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          [[ ! -f "$RUNNER_TEMP/report.md" ]] || cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
       - name: 結果を保存する

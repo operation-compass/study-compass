@@ -244,3 +244,47 @@ test('新DB：〇✖の専用タブ「11｜〇✖下書き」も下書きと同�
   const without = await buildPublished({sheetCsv: combineTabs([draftTab([okDraft('D1')])])});
   assert.deepEqual(ids(without.csv), ['D1']);
 });
+
+test('新規四択だけ追加：公開済の四択・〇✖を順序・内容・監査台帳ごと保持し、専用タブ・他形式・未監査を追加しない', async () => {
+  const tf = (id, over = {}) => q(id, {question_type: '〇✖', choice_a: '〇', choice_b: '✖', choice_c: '', choice_d: '', correct_answer: 'A', ...over});
+  const prev = live([q('OLD4'), tf('OLDTF1'), q('GONE'), tf('OLDTF2')]);
+  const ledger = {schema: 1, questions: {OLD4: {fingerprint:'old', checked_at:'old'}, OLDTF1: {fingerprint:'tf', checked_at:'old'}}};
+  const csv = combineTabs([
+    subjectTab(SUBJECT_TABS[4], [q('OLD4', {status:'HOLD', explanation:'changed'})]),
+    draftTab([okDraft('NEW2'), okDraft('OLDTF1', {explanation:'changed'}), okDraft('NEW1'), okDraft('BAD', {choice_c:''}), okDraft('WAIT', {checked_at:''}), okDraft('TF_IN_DRAFT', tf('TF_IN_DRAFT')), okDraft('OLDTF2', {status:'保留'})]),
+    {name: TF_TAB, values: [DRAFT_COLS, ...[okDraft('NEWTF', tf('NEWTF')), okDraft('WRONG_TAB')].map(r => DRAFT_COLS.map(c => r[c] ?? ''))]},
+  ]);
+  const res = await buildPublished({previousCsv:prev, sheetCsv:csv, ledger, onlyNewFourChoice:true, expectedAdditions:2});
+  assert.equal(res.report.blocked, false);
+  assert.deepEqual(ids(res.csv), ['OLD4','OLDTF1','GONE','OLDTF2','NEW2','NEW1']);
+  assert.deepEqual(parseCsv(res.csv).slice(0,5), parseCsv(prev));
+  assert.deepEqual(res.report.added.map(x => x.id), ['NEW2','NEW1']);
+  assert.deepEqual(res.report.excluded.map(x => x.id), ['TF_IN_DRAFT','NEWTF','WRONG_TAB']);
+  assert.equal(res.report.held.length + res.report.removed.length + res.report.updated.length, 0);
+  assert.deepEqual(res.ledger.questions.OLD4, ledger.questions.OLD4);
+  assert.deepEqual(res.ledger.questions.OLDTF1, ledger.questions.OLDTF1);
+  assert.equal(res.report.preserved, 4);
+  assert.equal((await buildPublished({previousCsv:prev,sheetCsv:csv,ledger,onlyNewFourChoice:true,expectedAdditions:3})).report.countBlocked,true);
+  await assert.rejects(buildPublished({sheetCsv:csv,onlyNewFourChoice:true}),/既存公開ファイルが必要/);
+  await assert.rejects(buildPublished({previousCsv:prev,sheetCsv:sheet([ok(q('NEW'))],CHK),onlyNewFourChoice:true}),/新DB/);
+});
+
+test('CLI：想定件数不一致の公開も確認も停止し、既公開ファイルも台帳も変更しない', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'publish-only-'));
+  const sheetPath = path.join(dir,'sheet.csv'), csvPath = path.join(dir,'questions.csv'), ledgerPath = path.join(dir,'check-ledger.json');
+  try {
+    const prev = live([q('OLD4')]), oldLedger = JSON.stringify({schema:1,questions:{OLD4:{fingerprint:'old',checked_at:'old'}}});
+    fs.writeFileSync(csvPath,prev); fs.writeFileSync(ledgerPath,oldLedger);
+    fs.writeFileSync(sheetPath,combineTabs([draftTab([okDraft('NEW')])]));
+    const script = new URL('../scripts/build-published-questions.mjs', import.meta.url).pathname;
+    const args=[script,'--sheet',sheetPath,'--out',dir,'--only-new-four-choice','--expected-additions'];
+    assert.throws(()=>execFileSync('node',[...args,'2'],{stdio:'pipe'}),e=>e.status===3);
+    assert.equal(fs.readFileSync(csvPath,'utf8'),prev);
+    assert.equal(fs.readFileSync(ledgerPath,'utf8'),oldLedger);
+    execFileSync('node',[...args,'1','--dry-run']);
+    assert.equal(fs.readFileSync(csvPath,'utf8'),prev);
+    assert.equal(fs.readFileSync(ledgerPath,'utf8'),oldLedger);
+    execFileSync('node',[...args,'1']);
+    assert.deepEqual(ids(fs.readFileSync(csvPath,'utf8')),['OLD4','NEW']);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+});
