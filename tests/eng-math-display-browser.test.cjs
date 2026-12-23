@@ -26,7 +26,7 @@ const src=fs.readFileSync('worker.js','utf8');
  const byId=id=>{const q=cat.questions.find(q=>q.id===id);return [q.display_major||q.major,q.display_minor||q.minor].join(' / ')};
  assert.equal(byId('SC-MAT-DAT-000208'),'データの活用 / 平均値');
  assert.equal(byId('SC-MAT-DAT-000209'),'データの活用 / 中央値');
- assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 四分位数');
+ assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 箱ひげ図');// 2026-12-24 オウル確認で MAT-017 へ振り分け
  assert.equal(byId('SC-ENG-PRI77-000003'),'長文読解 / 時刻・資料読み取り');
  assert.equal(byId('SC-ENG-PRI68-000004'),'会話表現 / 提案・応答');
  assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','条件英作文','英単語','英熟語','語彙・音声','長文読解'].sort());
