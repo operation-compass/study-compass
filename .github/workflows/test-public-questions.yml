@@ -5,6 +5,8 @@ on:
     paths:
       - 'worker.js'
       - 'scripts/build-published-questions.mjs'
+      - 'scripts/build-delivery.mjs'
+      - 'tests/delivery.test.mjs'
       - 'tests/build-published-questions.test.mjs'
       - 'data/published/**'
       - '.github/workflows/publish-questions.yml'
@@ -52,6 +54,7 @@ jobs:
           node --test tests/true-false-feed.test.mjs
           node --test tests/true-false-choice-link.test.mjs
           node --test tests/unit-page.test.mjs
+          node --test tests/delivery.test.mjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs
