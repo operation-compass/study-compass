@@ -1,4 +1,4 @@
-// 〇✖の結果画面「四択5問」ボタン：行き先に四択が1問もない範囲は渡さない（2026-12-21 本番点検）。
+// 〇✖の結果画面「四択5問」ボタン：行き先の四択が5問に足りない範囲は渡さない（2026-12-21 本番点検、2026-12-24）。
 // 本番と同じ公開CSVで、数学（データの活用／場合の数と確率）はボタンなし、理科・社会はボタンありを確かめる。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +15,7 @@ async function tfItems(subject) {
     return JSON.parse(/const all=(\[.*?\]),count=/.exec(await r.text())[1]);
   } finally { globalThis.fetch = prior; }
 }
-test('数学：同じ単元名の四択がない〇✖は、四択への範囲を渡さない', async () => {
+test('数学：同じ単元名の四択が5問に足りない〇✖は、四択への範囲を渡さない', async () => {
   const all = await tfItems('数学');
   assert.ok(all.length >= 5);
   assert.ok(all.every(q => q.r === null), JSON.stringify(all.map(q => q.r)));
