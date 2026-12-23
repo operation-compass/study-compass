@@ -15,30 +15,31 @@ const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
  const catalog=JSON.parse((await call('/api/question-catalog.json?display=2')).body).questions;
  const bank=[];for(const s of new Set(units.map(g=>g.subject)))bank.push(...JSON.parse(/const questions=(\[.*?\]);const socialOrder=/s.exec((await call('/study.html?subject='+encodeURIComponent(s)+'&major=all&unit=all&count=5&mode=normal&from=configure')).body)[1]));
  // 国語は問題ページの表示分類（jp-v2）、ほかは元の分類で数える。元の分類が違っていても表示上この単元に入る問題は含める
- const paths=q=>q.subject==='国語'?[[q.display_major||q.field_name||q.major,q.display_minor||q.topic_name||q.minor]]:[[q.field_name,q.topic_name],[q.display_major,q.display_minor]];
- const inUnit=(q,g)=>q.subject===g.subject&&paths(q).some(p=>p[0]===g.path[0]&&p[1]===g.path[1]);
+ const paths=q=>q.subject==='社会'?[[q.field_name||q.major,q.display_chapter,q.display_section]]:q.subject==='国語'?[[q.display_major||q.field_name||q.major,q.display_minor||q.topic_name||q.minor]]:[[q.field_name,q.topic_name],[q.display_major,q.display_minor]];
+ const inUnit=(q,g)=>q.subject===g.subject&&paths(q).some(p=>JSON.stringify(p)===JSON.stringify(g.path));
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
  try{
-  await Promise.all([{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}].map(async size=>{
+  const sizes=[{viewport:{width:390,height:844},isMobile:true,hasTouch:true},{viewport:{width:1280,height:900}}],lanes=3;
+  await Promise.all(sizes.flatMap(size=>[0,1,2].map(lane=>[size,units.filter((_,i)=>i%lanes===lane)])).map(async([size,part])=>{
    const context=await browser.newContext(size),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    let tamper=null;
    await page.route('**/*',async route=>{const u=new URL(route.request().url());
     if(u.origin!==origin)return route.fulfill({status:404,body:''});
     if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:guidesHtml});
     if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({json:tamper||guides});
-    if(u.pathname.startsWith('/assets/editorial/unit-figures/'))return route.fulfill({contentType:'image/png',body:fs.readFileSync(u.pathname.slice(1))});
+    if(u.pathname.startsWith('/assets/editorial/unit-figures/'))return route.fulfill({contentType:u.pathname.endsWith('.svg')?'image/svg+xml':'image/png',body:fs.readFileSync(u.pathname.slice(1))});
     if(['/study.html','/api/question-catalog.json'].includes(u.pathname))return route.fulfill(await call(u.pathname+u.search));
     return route.fulfill({status:404,body:''})});
    const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
    const solve=async n=>{await page.waitForFunction(n=>(document.querySelector('#progress')?.textContent||'').includes('1 / '+n+' 問'),n);assert(await fits(),'study fits');
     for(let i=0;i<n;i++){await page.locator('#choices button').first().click();await page.locator('#next').click()}await page.locator('#results').waitFor({state:'visible'});assert.match(await page.locator('#result-score').innerText(),new RegExp('全'+n+'問中'))};
-   for(const g of units){
-    const count=catalog.filter(q=>g.subject==='国語'?inUnit(q,g):q.subject===g.subject&&q.major===g.path[0]&&q.minor===g.path[1]).length;
+   for(const g of part){
+    const count=catalog.filter(q=>g.subject==='国語'||g.subject==='社会'?inUnit(q,g):q.subject===g.subject&&q.major===g.path[0]&&q.minor===g.path[1]).length;
     const ids=new Set(bank.filter(q=>inUnit(q,g)).map(q=>q.id));
     assert(count>=5&&count<=ids.size,g.id+" "+count+"/"+ids.size);const ten=count>=10;
     await page.goto(origin+'/study-guides.html?id='+g.id);await page.evaluate(()=>localStorage.clear());
     const quick=page.locator('#quick-practice');await quick.locator('a').first().waitFor();
-    assert.equal(await page.locator('#heading').innerText(),g.path[1]);assert(await fits(),'unit page fits '+g.id);
+    assert.equal(await page.locator('#heading').innerText(),g.name||g.path.at(-1));assert(await fits(),'unit page fits '+g.id);
     const b=await quick.locator('a').last().boundingBox();assert(b.height>=44&&b.y+b.height<=size.viewport.height,'buttons visible '+g.id);
     assert.match(await page.locator('#practice').innerText(),new RegExp('公開問題 '+count+'問'));
     assert.equal(await quick.getByRole('link',{name:'10問解く',exact:true}).count(),ten?1:0,'10問は10問以上のときだけ '+g.id);
@@ -57,7 +58,7 @@ const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
    const p=new URLSearchParams({subject:units[0].subject,major:'all',unit:'all',mode:'normal',count:'5',from:'configure',guide_id:units[0].id});p.append('range',JSON.stringify(units[1].path));
    await page.goto(origin+'/study.html?'+p);await solve(5);await page.waitForTimeout(300);assert(await page.locator('#return-guide').isHidden());
    assert.deepEqual(errors,[]);await context.close();
-   console.log('unit pages (linked): '+units.length+' units OK at '+size.viewport.width+'px');
+   console.log('unit pages (linked): '+part.length+' units OK at '+size.viewport.width+'px');
   }));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

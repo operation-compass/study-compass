@@ -3844,10 +3844,10 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     if(unitPage){if(params.getAll("subject").length===1&&params.get("subject")===unitPage.subject&&selected.length&&selected.every(q=>unitPage.ids.includes(q.id))){const link=el("return-guide");link.textContent="単元ページに戻る";link.href="/study-guides.html?"+new URLSearchParams({id:unitId});link.hidden=false}return}
     const single=(key,value)=>params.getAll(key).length===1&&params.get(key)===value;
     if(!single("from","configure")||!single("mode","normal")||params.getAll("subject").length!==1||params.getAll("guide_id").length!==1||params.getAll("range").length!==1)return;
-    const id=params.get("guide_id"),guideSubject=params.get("subject"),japaneseGuide=guideSubject==="国語"&&single("classification","jp-v2"),formalUnit=/^SHR-JHS-U-[A-Z]+-[0-9]{3}$/.test(id)&&(japaneseGuide||(guideSubject!=="国語"&&guideSubject!=="社会"&&!params.has("classification")));
+    const id=params.get("guide_id"),guideSubject=params.get("subject"),japaneseGuide=guideSubject==="国語"&&single("classification","jp-v2"),formalUnit=/^SHR-JHS-U-[A-Z]+-[0-9]{3}$/.test(id)&&(japaneseGuide||(guideSubject!=="国語"&&!params.has("classification")));
     if(!formalUnit&&!(japaneseGuide&&/^JPN-[0-9]{3}$/.test(id)))return;
     let range;try{range=JSON.parse(params.get("range"))}catch{return}
-    if(!Array.isArray(range)||range.length!==2||range.some(v=>typeof v!=="string"||!v))return;
+    if(!Array.isArray(range)||range.length!==(guideSubject==="社会"?3:2)||range.some(v=>typeof v!=="string"||!v))return;
     const snapshot=selected;
     if(!snapshot.length||!snapshot.every(q=>q.subject===guideSubject&&selectedRangeMatch(q,[range],japaneseGuide?"jp-v2":"")))return;
     const key=JSON.stringify([id,range]);
