@@ -142,6 +142,8 @@ header a.small{font-size:12px;font-weight:600}
 .hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:48em}
 .list-heading{align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-color:var(--line)}
 .list-heading h2{font-size:23px;letter-spacing:.035em}
+.guide-old summary{cursor:pointer;min-height:48px;padding:12px 0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--wine)}
+.guide-old summary:focus-visible{outline:3px solid var(--wine);outline-offset:3px}.guide-old>.small{margin:0 0 16px}
 .chapter-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:0 0 17px;border-bottom:1px solid var(--line)}
 .chapter-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:none;font-weight:650;border-bottom:1px solid transparent}
 .chapter-nav a:hover{border-color:var(--wine)}
@@ -413,19 +415,22 @@ const chapterOf=g=>g.chapter||g.path.slice(0,-1).join(" / ");
 function index(rows){
  const root=$("content");
  const subjectNav=el("nav",undefined,"chapter-nav");subjectNav.setAttribute("aria-label","教科から探す");
- subjects.forEach((subject,i)=>{const n=rows.filter(g=>g.subject===subject).length;subjectNav.append(link(subject+"（"+n+"）","#guide-subject-"+i,""))});root.append(subjectNav);
+ subjects.forEach((subject,i)=>{const n=rows.filter(g=>g.subject===subject&&isUnit(g)).length;subjectNav.append(link(subject+"（"+n+"）","#guide-subject-"+i,""))});root.append(subjectNav);
  root.append(link("社会・歴史の既存解説一覧","/lessons.html"));
  // 歴史の解説一覧（lessons.html）と同じ見た目：番号・単元名・ひとこと・「単元解説を開く」。
  function gridFor(subset,from=0){const grid=el("div",undefined,"grid");subset.forEach((g,i)=>{const c=el("article",undefined,"card"),no=el("div",String(from+i+1).padStart(2,"0"),"card-index"),body=el("div",undefined,"card-body");no.setAttribute("aria-hidden","true");body.append(el("h4",guideLabel(g),"unit-title"),el("p",g.title,"unit-deck"),el("p",chapterOf(g),"unit-summary"),link("単元解説を開く",guideUrl(g),"button"));c.append(no,body);grid.append(c)});return grid}
- for(const [i,s] of subjects.entries()){const subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"chapter guide-subject");block.id="guide-subject-"+i;const head=el("div",undefined,"chapter-head");head.append(el("span",String(i+1).padStart(2,"0"),"chapter-no"),el("h2",s),el("span",subset.length+"単元","small"));block.append(head);
+ for(const [i,s] of subjects.entries()){const subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"chapter guide-subject");block.id="guide-subject-"+i;const head=el("div",undefined,"chapter-head");head.append(el("span",String(i+1).padStart(2,"0"),"chapter-no"),el("h2",s),el("span",subset.filter(isUnit).length+"単元","small"));block.append(head);
  if(!subset.length){block.append(el("p",s==="社会"?"歴史の既存解説をご利用ください。":"この教科の解説は準備中です。","small"));root.append(block);continue}
- // 正式単元を大単元ごとに先に並べ、これまでの解説は最後にまとめる。
+ // 正式単元を大単元ごとに先に並べ、これまでの解説は件数を分けて最後に折りたたむ（消さない。元のURLもそのまま）。
  const groupOf=g=>isUnit(g)?chapterOf(g):OLD_GROUP,groups=[...new Set(subset.map(groupOf))].sort((a,b)=>(a===OLD_GROUP)-(b===OLD_GROUP));
  const nav=el("nav",undefined,"chapter-nav");nav.setAttribute("aria-label",s+"の分類から探す");let from=0;
  groups.forEach((group,j)=>nav.append(link(group+"（"+subset.filter(g=>groupOf(g)===group).length+"）","#guide-cat-"+i+"-"+j,"")));block.append(nav);
- groups.forEach((group,j)=>{const items=subset.filter(g=>groupOf(g)===group),category=el("section",undefined,"guide-category");category.id="guide-cat-"+i+"-"+j;category.append(el("h3",group),gridFor(items,from));from+=items.length;block.append(category)});
+ groups.forEach((group,j)=>{const items=subset.filter(g=>groupOf(g)===group),category=el("section",undefined,"guide-category");category.id="guide-cat-"+i+"-"+j;if(group===OLD_GROUP){const more=el("details",undefined,"guide-old");more.append(el("summary",group+"（"+items.length+"）"),el("p","単元ページができる前の解説です。補助教材として使えます。","small"),gridFor(items));category.append(more)}else{category.append(el("h3",group),gridFor(items,from));from+=items.length}block.append(category)});
  root.append(block)}
- const target=$(location.hash.slice(1));if(target&&/^#guide-(?:subject-\d+|cat-\d+-\d+)$/.test(location.hash))target.scrollIntoView();
+ // 折りたたんだ「これまでの解説」へのリンクは、開いてから移動する。
+ const reveal=()=>{if(!/^#guide-(?:subject-\d+|cat-\d+-\d+)$/.test(location.hash))return;const target=$(location.hash.slice(1));if(!target)return;const more=target.querySelector(":scope > details");if(more)more.open=true;target.scrollIntoView()};
+ root.addEventListener("click",e=>{const a=e.target.closest?.('.chapter-nav a[href^="#guide-cat-"]');const more=a&&$(a.getAttribute("href").slice(1))?.querySelector(":scope > details");if(more)more.open=true});
+ addEventListener("hashchange",reveal);reveal();
 }
 const external=(label,href,cls)=>{const a=link(label,href,cls);a.target="_blank";a.rel="noopener noreferrer";return a};
 const unitQuizUrl=(g,count)=>"/study.html?"+new URLSearchParams({subject:g.subject,major:"all",unit:"all",count:String(count),mode:"normal",from:"configure",unit_set:g.unit_set});
