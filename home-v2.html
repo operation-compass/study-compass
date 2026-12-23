@@ -390,9 +390,11 @@ function totalFor(units,s,m="all",n="all"){
   }
   return count;
 }
+// 正式単元の社会は大単元の持ち方が「公民 / 政治」→「公民」に変わった。以前の学習記録も同じ問題として数える。
+function sameMajor(r,q){return r.major===q.major||q.subject==="社会"&&typeof r.major==="string"&&r.major.startsWith(q.major+" / ")}
 function currentQuestion(id,r,index){
   const q=index.get(id);
-  return !!q&&q.subject===r.subject&&q.major===r.major&&q.minor===r.minor;
+  return !!q&&q.subject===r.subject&&sameMajor(r,q)&&q.minor===r.minor;
 }
 
 // BEGIN SOCIAL SECTION MODEL
@@ -412,7 +414,7 @@ function sectionGroups(pool,order){
   const map=new Map();
   for(const q of pool){const [chapter,section]=JSON.parse(socialSectionKey(q));if(!map.has(chapter))map.set(chapter,new Map());const m=map.get(chapter);m.set(section,(m.get(section)||0)+1)}
   const rank=(a,list)=>list.includes(a)?list.indexOf(a):999;
-  const secOrder=["旧石器時代","縄文時代","弥生時代","古墳時代","飛鳥時代","飛鳥〜奈良時代","奈良時代","平安時代","原始・古代のまとめ","鎌倉時代","室町時代","戦国時代","安土桃山時代","江戸時代","幕末・開国","明治時代","大正時代","昭和戦前","昭和戦前・戦中","戦後の日本","高度経済成長","分類確認中"];
+  const secOrder=["旧石器時代","縄文時代","弥生時代","古墳時代","飛鳥時代","飛鳥〜奈良時代","奈良時代","平安時代","原始・古代のまとめ","鎌倉時代","室町時代","戦国時代","安土桃山時代","江戸幕府の成立と対外関係","江戸の産業・社会・文化","江戸幕府の改革と社会の変化","江戸時代","欧米の近代化","欧米の進出とアジア","幕末・開国","明治維新","立憲国家の成立と近代化","日清・日露戦争と帝国主義","明治時代","第一次世界大戦と国際秩序","大正時代","昭和戦前","昭和戦前・戦中","戦後の日本","高度経済成長","分類確認中"];
   return [...map].sort((a,b)=>rank(a[0],order)-rank(b[0],order)||a[0].localeCompare(b[0],"ja")).map(([chapter,m])=>[chapter,[...m].sort((a,b)=>rank(a[0],secOrder)-rank(b[0],secOrder)||a[0].localeCompare(b[0],"ja"))]);
 }
 // END SOCIAL SECTION MODEL
@@ -494,7 +496,7 @@ function unitProgress(questions,history){
   const out=new Map();
   for(const q of questions){
     const p=questionPath(q),r=history&&Object.hasOwn(history,q.id)?history[q.id]:null;
-    const answered=!!r&&typeof r.correct==="boolean"&&r.subject===q.subject&&r.major===q.major&&r.minor===q.minor;
+    const answered=!!r&&typeof r.correct==="boolean"&&r.subject===q.subject&&sameMajor(r,q)&&r.minor===q.minor;
     for(let i=1;i<=p.length;i++){
       const k=selectionKey(p.slice(0,i)),v=out.get(k)||{total:0,answered:0,correct:0};
       v.total++;if(answered){v.answered++;if(r.correct)v.correct++}out.set(k,v);

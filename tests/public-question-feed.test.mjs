@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import vm from 'node:vm';
 
 const src = await fs.readFile(new URL('../worker.js', import.meta.url),'utf8');
 const {default:worker} = await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
@@ -975,4 +976,36 @@ test('English reading priority follows the reviewed question and version',async(
   assert.equal(priority([id,'v1.0','数学',...row.slice(3)]),null);
   assert.equal(priority(['unreviewed',...row.slice(1)]),null);
   assert.equal(priority([...row,'1'],HEADER+',priority'),1);
+});
+
+test('formal social units are shown under their field, chapter and unit name',async()=>{
+ const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay, parsePublicCsv, SOCIAL_FORMAL_UNIT };').toString('base64'));
+ const header=HEADER+",priority";
+ const make=(id,major,minor,priority='')=>[id,'1','社会','中1〜中3',major,minor,'4択','問題','正解','誤答1','誤答2','誤答3','A','解説','https://example.org',priority].join(',');
+ const entries=Object.entries(api.SOCIAL_FORMAL_UNIT);
+ assert.equal(entries.length,75);
+ assert.equal(new Set(entries.map(([,v])=>v.join('/'))).size,75);
+ const rows=entries.map(([key],i)=>{const [field,major,...minor]=key.split(' / ');return make('formal-'+i,field+' / '+major,minor.join(' / '))});
+ const out=api.parsePublicCsv([header,...rows,make('bas','歴史 / 歴史との対話','年代と史料の活用','3'),make('unknown','公民 / 政治','未登録の単元')].join('\n'));
+ entries.forEach(([key,[chapter,section]],i)=>{
+  assert.equal(out[i].field_name,key.split(' / ')[0]);
+  assert.deepEqual(api.socialDisplay(out[i]),{display_chapter:chapter,display_section:section});
+ });
+ assert.equal(api.socialDisplay(out[75]).social_bas_scope,true);
+ assert.equal(out[76].field_name,'公民');
+ assert.deepEqual(api.socialDisplay(out[76]),{display_chapter:'その他（分類確認中）',display_section:''});
+ // 公開済みの社会の単元ページは、同じ正式単元の問題へつながる。
+ const guides=JSON.parse(await fs.readFile(new URL('../assets/editorial/guides-v2.json',import.meta.url),"utf8"));
+ const shown=new Set(entries.map(([key,v])=>[key.split(' / ')[0],...v].join('/')));
+ for(const g of (Array.isArray(guides)?guides:guides.guides).filter(g=>/^SHR-JHS-U-SOC-/.test(g.id)))assert(shown.has(g.path.join('/')),g.id);
+});
+
+test('home keeps progress recorded before the social field name changed',async()=>{
+ const home=await fs.readFile(new URL('../home-v2.html',import.meta.url),'utf8');
+ const fn=home.match(/function sameMajor[^\n]+/)[0];const ctx=vm.createContext({});vm.runInContext(fn,ctx);
+ const same=(r,q)=>{ctx.r=r;ctx.q=q;return vm.runInContext('sameMajor(r,q)',ctx)};
+ assert.equal(same({major:'公民 / 政治'},{subject:'社会',major:'公民'}),true);
+ assert.equal(same({major:'公民'},{subject:'社会',major:'公民'}),true);
+ assert.equal(same({major:'歴史 / 近代'},{subject:'社会',major:'公民'}),false);
+ assert.equal(same({major:'文法 / 助動詞'},{subject:'英語',major:'文法'}),false);
 });
