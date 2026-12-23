@@ -59,7 +59,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    assert.equal(params.get('count'),'5');
    await page.goto(origin+'/high-school');
    await entry.click();await ready();
-   assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
+   assert.equal(await page.locator('.guide-subject .card').count(),rows.length);
    assert(await fit(),'index overflow '+width);
    const subjectNav=page.getByRole('navigation',{name:'教科から探す'});
    assert.equal(await subjectNav.locator('a').count(),5);
@@ -78,7 +78,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    assert(await fit(),'group navigation overflow '+width);
    await page.goto(origin+'/study-guides.html#guide-subject-0');await ready();
    assert(await page.locator('#guide-subject-0 h2').isVisible());
-   assert.equal(await page.locator('.guide-unit-list article').count(),rows.length);
+   assert.equal(await page.locator('.guide-subject .card').count(),rows.length);
    const before=catalogRequests;
    for(const g of rows){
     await page.goto(url(g));await ready();await drillReady();
@@ -86,12 +86,13 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
-    assert.equal(await toc.locator('a').count(),g.subject==='国語'||isUnit(g)?4:3);
+    assert.equal(await toc.locator('a').count(),4+(g.article?1:0)+(g.video?1:0));
+    assert.deepEqual(await toc.locator('.nav-number').allInnerTexts(),[...(g.video?['WATCH']:[]),...(g.article?['READ']:[]),'LEARN','SOLVE','CHECK','DRILL']);
     if(g.subject==='国語'){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);
      assert.match(await page.locator('.example-answer').first().innerText(),/^解答・解説：/);
-     const jump=toc.getByRole('link',{name:'問題演習',exact:true});
+     const jump=toc.locator('a[href="#practice"]');
      const box=await jump.boundingBox();assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
      await jump.click();assert.equal(new URL(page.url()).hash,'#practice');
      assert.equal(await page.locator('.back-link').getAttribute('href'),'/study-guides.html#guide-subject-0');
