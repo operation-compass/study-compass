@@ -14,10 +14,12 @@ const rows=ctx.validate(JSON.parse(fs.readFileSync('assets/editorial/guides-v2.j
  const unitIds=id=>{const m=fs.readFileSync('worker.js','utf8').match(new RegExp('"'+id+'":Object\\.freeze\\(\\{[^}]*ids:Object\\.freeze\\((\\[[^\\]]*\\])\\)'));assert(m,'missing unit set '+id);return new Set(JSON.parse(m[1]))};
  const countOf=g=>{if(!g.unit_set)return ctx.countFor(data,g);const ids=unitIds(g.unit_set);return data.questions.filter(q=>ids.has(q.id)&&q.subject===g.subject).length};
  const results=rows.map(g=>({id:g.id,subject:g.subject,unit:g.path.join(' / '),count:countOf(g)}));
- const eligible=results.filter(g=>g.count>=30);
- const incomplete=results.filter(g=>g.count<30);
- const summary=['### Live approved question catalog (read only)','', '| ID | Subject | Unit | Published count | 30 minimum |','|---|---|---|---:|---|',...results.map(r=>'| '+r.id+' | '+r.subject+' | '+r.unit+' | '+r.count+' | '+(r.count>=30?'PASS':'HOLD')+' |'),'','Eligible: '+eligible.length+'/'+results.length,'','Counts are not MASTER completion or final browser/deployment verification.'].join('\n');
+ // 正式単元のページは公開問題5問以上で公開できる（編集長確認済み 2026-12-22、ルールブック10）。それ以外の解説は30問以上。
+ const minimum=g=>g.id.startsWith('SHR-JHS-U-')?5:30;
+ const eligible=results.filter(g=>g.count>=minimum(g));
+ const incomplete=results.filter(g=>g.count<minimum(g));
+ const summary=['### Live approved question catalog (read only)','', '| ID | Subject | Unit | Published count | Minimum | Result |','|---|---|---|---:|---:|---|',...results.map(r=>'| '+r.id+' | '+r.subject+' | '+r.unit+' | '+r.count+' | '+minimum(r)+' | '+(r.count>=minimum(r)?'PASS':'HOLD')+' |'),'','Eligible: '+eligible.length+'/'+results.length,'','Counts are not MASTER completion or final browser/deployment verification.'].join('\n');
  console.log(summary);
  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
- assert.equal(incomplete.length,0,'Units below 30 approved questions: '+incomplete.map(x=>x.id).join(', '));
+ assert.equal(incomplete.length,0,'Units below the minimum of approved questions: '+incomplete.map(x=>x.id).join(', '));
 })().catch(e=>{console.error(e.message);process.exitCode=1});
