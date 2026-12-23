@@ -4357,11 +4357,42 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
   </script><script>window.__shirunoeraExplanations(${explanations})</script></body></html>`;
 }
 
+// 公開時に作った完成品（data/delivery/、scripts/build-delivery.mjs）をそのまま渡す（2026-12-24）。
+// 1回の表示ごとに約1万問を読み直すと計算時間の上限を超え、エラー1102になることがあるため。
+// 完成品がない・条件が少しでも違うときは null を返し、これまでどおりその場で組み立てる。
+const DELIVERY_DIR="/data/delivery/";
+const DELIVERY_SUBJECTS=Object.freeze({"国語":"jpn","数学":"mat","英語":"eng","理科":"sci","社会":"soc"});
+const DELIVERY_TYPES=Object.freeze({html:"text/html",json:"application/json",csv:"text/csv"});
+function deliveryFile(url){
+  const params=url.searchParams,path=url.pathname;
+  if(path==="/api/question-catalog.json")return url.search==="?display=2"?"catalog-2.json":url.search===""?"catalog.json":null;
+  if(path==="/api/lesson-counts.json")return "lesson-counts.json";
+  if(path==="/api/questions.csv")return "questions.csv";
+  if(path==="/api/unit-count.json"){const ids=params.getAll("id");return ids.length===1&&Object.hasOwn(UNIT_PRACTICE_SETS,ids[0])?"count-"+ids[0]+".json":null}
+  if(path==="/tf.html"){const subject=params.get("subject")||"";return !subject?"tf-all.html":Object.hasOwn(DELIVERY_SUBJECTS,subject)?"tf-"+DELIVERY_SUBJECTS[subject]+".html":null}
+  if(path!=="/study.html"||["scope_preview","practice_set"].some(k=>params.has(k))||params.getAll("classification").some(v=>["eng-data-v1","mat-angle-v1","eng-ppg-v1"].includes(v)))return null;
+  if(params.has("unit_set")){try{unitPracticeSet(params,[])}catch(_){return null}return "study-"+params.get("unit_set")+".html"}
+  const from=params.getAll("from"),subject=params.getAll("subject");
+  return from.length===1&&from[0]==="configure"&&subject.length===1&&Object.hasOwn(DELIVERY_SUBJECTS,subject[0])?"study-"+DELIVERY_SUBJECTS[subject[0]]+".html":"study-all.html";
+}
+async function prebuiltDelivery(url,env){
+  const file=deliveryFile(url);
+  if(!file)return null;
+  try{
+    const type=DELIVERY_TYPES[file.split(".").pop()],asset=await env?.ASSETS?.fetch(new Request("https://assets.local"+DELIVERY_DIR+file));
+    if(!asset||asset.status!==200||!(asset.headers.get("Content-Type")||"").startsWith(type))return null;
+    return new Response(asset.body,{headers:{"Content-Type":type+"; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Delivery":"prebuilt"}});
+  }catch(_){return null}
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if(request.method==="GET"&&url.pathname===ANSWER_IMAGE_PATH)return new Response(ICE_AGE_DIAGRAM,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=86400","Content-Security-Policy":"default-src 'none'; style-src 'none'; sandbox"}});
     if(request.method==="GET"&&url.pathname===CHIPPED_STONE_IMAGE_PATH)return new Response(CHIPPED_STONE_DIAGRAM,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=86400","Content-Security-Policy":"default-src 'none'; style-src 'none'; sandbox"}});
+
+    if(url.pathname.startsWith(DELIVERY_DIR))return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
+    if(request.method==="GET"){const prebuilt=await prebuiltDelivery(url,env);if(prebuilt)return prebuilt}
 
     // Review candidates are private to the release process, never public assets.
     // Block direct access to the old unreviewed embedded question bank.

@@ -99,6 +99,10 @@ jobs:
           PY
           echo "Traffic analytics disabled; core learning service deploys independently."
 
+      # 学習ページと一覧を先に作っておき、表示のたびの計算をなくす（エラー1102対策）。作れなければ公開を止め、いまのサイトを残す。
+      - name: Build delivery files
+        run: node scripts/build-delivery.mjs
+
       - name: Deploy with Wrangler
         shell: bash
         env:
