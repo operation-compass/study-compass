@@ -82,7 +82,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const before=catalogRequests;
    for(const g of rows){
     await page.goto(url(g));await ready();await drillReady();
-    assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.path.at(-1));
+    assert.equal(await page.locator('#heading').innerText(),g.id==='JPN-032'?'入試漢字・過去問参考演習':g.name||g.path.at(-1));
     if(g.id==='JPN-032'){assert.match(await page.locator('#basics').innerText(),/公式過去問そのものではありません/);assert.match(await page.locator('#basics').innerText(),/全件照合は完了していません/)}
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});

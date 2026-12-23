@@ -60,9 +60,9 @@ async function check(){
  }
  for(const guide of rows.filter(g=>ctx.isUnitPage(g)&&!g.unit_set)){
   // 問題ページの同じ単元へ飛ばす単元ページ：公開数に合う5問・10問だけを上と下に出す。
-  const [major,minor]=guide.path;
+  const [major,minor]=guide.path,unitQ=id=>guide.subject==='社会'?{...q(id,'社会',major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:q(id,guide.subject,major,minor);
   for(const [count,expected] of [[0,[]],[4,[]],[5,['5']],[9,['5']],[10,['5','10']],[40,['5','10']]]){
-   ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>q('q'+i,guide.subject,major,minor)),q('other','英語','無関係','無関係')]})});
+   ctx.fetch=async()=>({ok:true,json:async()=>({schema:1,questions:[...Array.from({length:count},(_,i)=>unitQ('q'+i)),q('other','英語','無関係','無関係')]})});
    const root=new Element('div'),quick=new Element('div');await ctx.drill(guide,root,quick);
    for(const box of [root,quick]){assert.deepEqual(links(box).map(a=>new URL(a.href,'https://test.invalid').searchParams.get('count')),expected,guide.id+' '+count);
     for(const a of links(box)){const p=new URL(a.href,'https://test.invalid').searchParams;assert.equal(p.get('range'),JSON.stringify(guide.path));assert.equal(p.get('guide_id'),guide.id);assert.equal(p.has('unit_set'),false)}}
