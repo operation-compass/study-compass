@@ -28,7 +28,7 @@ const src=fs.readFileSync('worker.js','utf8');
  assert.equal(byId('SC-MAT-GAP24-000034'),'データの活用 / 四分位数');
  assert.equal(byId('SC-ENG-PRI77-000003'),'長文読解 / 時刻・資料読み取り');
  assert.equal(byId('SC-ENG-PRI68-000004'),'会話表現 / 提案・応答');
- assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','条件英作文','書くこと','英単語','英熟語','語彙・音声','長文読解'].sort());
+ assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='英語').map(q=>q.display_major||q.major))].sort(),['会話表現','文法','英作文','条件英作文','英単語','英熟語','語彙・音声','長文読解'].sort());
  assert.deepEqual([...new Set(cat.questions.filter(q=>q.subject==='数学'&&/データ|資料/.test(q.display_major||q.major)).map(q=>q.display_major||q.major))],['データの活用']);
  // raw identity is unchanged
  const one=cat.questions.find(q=>q.id==='SC-ENG-PRI57-000001');

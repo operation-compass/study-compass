@@ -337,9 +337,9 @@ test('combined Chugoku Shikoku section counts each ID once and preserves old lin
  assert.equal(vm.runInContext('pool.filter(q=>selectedRangeMatch(q,[["地理","日本の諸地域","中国地方"],["地理","日本の諸地域","中国・四国地方"]])).length',ctx),29);
 });
 
-test('reviewed civic disaster preparedness IDs belong to local self-government',async()=>{
+test('reviewed civic disaster preparedness IDs belong to natural disaster preparedness',async()=>{
  const api=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport { socialDisplay };').toString('base64'));
- for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'民主政治',display_section:'地方自治'});
+ for(const id of ["SC-SOC-CIV-GAP15-000054","SC-SOC-CIV-GAP15-000055","SC-SOC-CIV-GAP15-000056"])assert.deepEqual(api.socialDisplay({id,subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'日本の地域的特色',display_section:'自然災害・防災'});// 2026-12-23 オウル確認で SOC-011 へ振り分け
  assert.deepEqual(api.socialDisplay({id:'other-civic-id',subject:'社会',field_name:'公民',topic_name:'国際・社会'}),{display_chapter:'その他（分類確認中）',display_section:''});
 });
 
@@ -434,9 +434,10 @@ test('reviewed geography consolidation removes sparse display sections while ret
  const cases=[
  ['SC-SOC-GAP49-000007','中国',['日本の諸地域','中国地方'],['日本の諸地域','中国・四国地方']],
  ['SC-SOC-GEO-GAP16-000009','沖縄地方',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
- ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']],
- ['SC-SOC-GEO-000064','世界',['世界と日本の姿','地理の基礎'],['世界と日本の姿','世界の姿']]
+ ['SC-SOC-GAP49-000017','九州・沖縄',['日本の諸地域','沖縄地方'],['日本の諸地域','九州地方']]
  ];
+ // 2026-12-23 オウル確認：SOC-004（世界の生活・気候・宗教）へ振り分けた。
+ assert.deepEqual(api.socialDisplay({id:'SC-SOC-GEO-000064',subject:'社会',field_name:'地理',topic_name:'世界'}),{display_chapter:'世界の気候と生活',display_section:'世界の気候'});
  for(const [id,topic_name,oldSection,newSection] of cases){
    const q={id,subject:'社会',field_name:'地理',topic_name};
    const display=api.socialDisplay(q);
