@@ -364,7 +364,7 @@ const subjects=["国語","数学","英語","理科","社会"];
 let taxonomy=Object.create(null),catalogById=new Map(),catalogState="loading",subject="",amount="10",preferredAmount="10";
 // BEGIN CATALOG MODEL
 const socialChapterOrder={"地理":["世界と日本の姿","世界の気候と生活","世界の諸地域","日本の地域的特色","日本の諸地域","地域調査"],"歴史":["歴史の学び方","原始・古代","中世","近世","近代","二つの世界大戦","戦後・現代"],"公民":["現代社会","日本国憲法と人権","民主政治","経済と生活","国際社会","持続可能な社会"]};
-function displayMajor(q){return ["国語","英語","数学"].includes(q.subject)?(q.display_major||q.major):q.subject==="理科"?(q.science_display_major||q.major):q.major}
+function displayMajor(q){return ["国語","英語","数学"].includes(q.subject)?(q.display_major||q.major):q.subject==="理科"?(q.science_display_major||q.major):q.subject==="社会"&&q.unit_path?q.unit_path[0]:q.major}
 function publicUnitLabel(subject,unit){return subject==="国語"&&unit==="過去問実出題漢字"?"入試漢字・過去問参考演習":unit}
 function displayMinor(q){return q.subject==="社会"?(q.display_chapter||"その他（分類確認中）"):["国語","英語","数学"].includes(q.subject)?(q.display_minor||q.minor):q.subject==="理科"?(q.science_display_minor||q.minor):q.minor}
 function chapterEntries(minors,major){const order=socialChapterOrder[major]||[];return Object.entries(minors||{}).sort((a,b)=>(order.includes(a[0])?order.indexOf(a[0]):999)-(order.includes(b[0])?order.indexOf(b[0]):999)||a[0].localeCompare(b[0],"ja"))}
@@ -490,7 +490,7 @@ function modeMatch(q,mode,data){
 let tree=[],chosen=new Set(),rangeControls=[],mode="normal";
 const modeLabels={normal:"通常",wrong:"間違い",unseen:"未回答",marked:"チェック"};
 const modeNotes={normal:"未回答や間違えた問題を優先して出題します。",wrong:"最後の回答が不正解だった問題だけ。",unseen:"まだ回答したことのない問題だけ。",marked:"問題画面でチェックした問題だけ。"};
-function questionPath(q){return mathGradePath(q)||(q.subject==="社会"?[q.major,q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[displayMajor(q),displayMinor(q)])}
+function questionPath(q){return mathGradePath(q)||(q.subject==="社会"?[displayMajor(q),q.display_chapter||"その他（分類確認中）",q.display_section||"分類確認中"]:[displayMajor(q),displayMinor(q)])}
 function eligibleQuestions(){const data=modeData(mode);return [...catalogById.values()].filter(q=>q.subject===subject&&modeMatch(q,mode,data)&&!(subject==="数学"&&["normal","unseen"].includes(mode)&&q.math_legacy_duplicate))}
 function unitProgress(questions,history){
   const out=new Map();
