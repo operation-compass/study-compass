@@ -29,7 +29,7 @@ const src=fs.readFileSync('worker.js','utf8');
    if(u.pathname==='/study.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:studyBody});
    return route.fulfill({status:404,body:''})});
   await page.goto('https://study.example/tf.html?subject=%E7%A4%BE%E4%BC%9A&count=5');
-  let prev=null,doguBoth=0;
+  let prev=null,doguBoth=0,target=null;
   for(let run=0;run<40;run++){
    const seen=[];
    for(let i=0;i<5;i++){
@@ -49,14 +49,14 @@ const src=fs.readFileSync('worker.js','utf8');
    assert.equal(await page.locator('#missed').isVisible(),true);
    assert.deepEqual(await page.locator('#missed-list li').allInnerTexts(),['答え「'+seen[0].a+'」　'+seen[0].q]);
    const link=page.locator('#choice-link');
-   assert.equal(await link.isVisible(),true);assert.equal(await link.innerText(),'縄文時代の四択5問 →');
+   assert.equal(await link.isVisible(),true);assert.equal(await link.innerText(),seen[0].r.at(-1)+'の四択5問 →','間違えた問題の単元へつなぐ');target=seen[0].r;
    if(run<39)await page.locator('#again').click();
   }
   assert.equal(doguBoth,0);
-  // 四択5問へのボタンから、縄文時代の四択が5問で始まる
+  // 四択5問へのボタンから、間違えた問題の単元の四択が5問で始まる
   const href=await page.locator('#choice-link').getAttribute('href');
   const u=new URL(href,'https://study.example');
-  assert.deepEqual(JSON.parse(u.searchParams.get('range')),['歴史','原始・古代','縄文時代']);
+  assert.deepEqual(JSON.parse(u.searchParams.get('range')),target);
   studyBody=(await call(u.pathname+u.search)).body;
   await page.locator('#choice-link').click();await page.waitForURL(/study\.html/);
   await page.waitForFunction(()=>/\/ [0-9]+ 問/.test(document.querySelector('#progress')?.textContent||''));
@@ -64,6 +64,6 @@ const src=fs.readFileSync('worker.js','utf8');
   const jomon=JSON.parse(/const questions=(\[.*?\]);/s.exec(studyBody)[1]);
   assert(jomon.length>=5&&jomon.every(q=>q.subject==='社会'),'study page carries social questions');
   assert.deepEqual(errors,[]);await context.close();
-  console.log('PASS 〇✖ polish: 40 sets with no 土偶 pair, 〇 2–3 per set, no repeats from the last set, missed list, 縄文時代の四択5問 link');
+  console.log('PASS 〇✖ polish: 40 sets with no 土偶 pair, 〇 2–3 per set, no repeats from the last set, missed list, 間違えた単元の四択5問 link');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
