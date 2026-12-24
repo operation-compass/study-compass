@@ -783,10 +783,11 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
     const priority=map[id];
     assert([1,2,3].includes(priority));
     assert.equal(api.questionPriority({id,subject:'国語'}),priority);
-    assert.equal(api.questionPriority({id,subject:'国語',priority:priority===3?1:3}),priority===3?1:3);
+    assert.equal(api.questionPriority({id,subject:'国語',priority:priority===3?1:3}),priority);
     assert.equal(api.questionPriority({id,subject:'数学'}),null);
   }
   assert.equal(api.questionPriority({id:'JPN-not-in-approved-snapshot',subject:'国語'}),null);
+  assert.equal(api.questionPriority({id:'JPN-not-in-approved-snapshot',subject:'国語',priority:3}),3);
   assert.equal(api.questionPriority({id:'SC-SOC-GEO-000015',subject:'社会'}),2);
   const fields=(id,subject)=>[id,'1',subject,'中1','漢字','熟語の読み','4択','問題','正答','誤答1','誤答2','誤答3','A','解説','https://example.org'].join(',');
   const csv=HEADER+'\n'+fields('SC-JPN-KAN-000001','国語')+'\n'+fields('SC-JPN-GRA-000004','国語')+'\n'+fields('JPN-not-in-approved-snapshot','国語')+'\n';
@@ -978,7 +979,10 @@ test('English reading priority follows the reviewed question and version',async(
   assert.equal(priority([id,'v2.0',...row.slice(2)]),null);
   assert.equal(priority([id,'v1.0','数学',...row.slice(3)]),null);
   assert.equal(priority(['unreviewed',...row.slice(1)]),null);
-  assert.equal(priority([...row,'1'],HEADER+',priority'),1);
+  // 監査済みの★を優先し、無い問題だけ公開データの★を使う。
+  assert.equal(priority([...row,'1'],HEADER+',priority'),3);
+  assert.equal(priority(['unreviewed',...row.slice(1),'1'],HEADER+',priority'),1);
+  assert.equal(priority(['unreviewed',...row.slice(1),''],HEADER+',priority'),null);
 });
 
 test('formal social units are shown under their field, chapter and unit name',async()=>{

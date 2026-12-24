@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {buildPublished, renderReport, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
-import {combineTabs, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB, TF_TAB} from '../scripts/fetch-new-db.mjs';
+import {buildPublished, buildPriorityOnly, renderPriorityReport, renderReport, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
+import {combineTabs, normalizePriority, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB, TF_TAB} from '../scripts/fetch-new-db.mjs';
 
 const H = BASE_COLUMNS;
 const q = (id, over = {}) => ({question_id: id, version: 'v1', subject: '社会', grade: '中3', unit_major: '公民', unit_minor: '政治', question_type: '4択', question_text: id + 'の問題文', choice_a: 'ア', choice_b: 'イ', choice_c: 'ウ', choice_d: 'エ', correct_answer: 'ア', explanation: '解説', source_url: 'https://example.org', ...over});
@@ -240,7 +240,7 @@ test('新DB：〇✖の専用タブ「11｜〇✖下書き」も下書きと同�
   const csv = combineTabs([draftTab([okDraft('D1')]), tfTab([t('TF1'), t('TF2', {status: '保留'}), t('TF3', {checked_at: ''})])]);
   const r = await buildPublished({sheetCsv: csv});
   assert.deepEqual(ids(r.csv), ['D1', 'TF1']);
-  assert.equal(parseCsv(csv).filter(x => x.at(-1) === TF_TAB).length, 3);
+  assert.equal(parseCsv(csv).filter(x => x[OUT_HEADER.indexOf('source_tab')] === TF_TAB).length, 3);
   const without = await buildPublished({sheetCsv: combineTabs([draftTab([okDraft('D1')])])});
   assert.deepEqual(ids(without.csv), ['D1']);
 });
@@ -310,4 +310,57 @@ test('新規〇✖だけ追加：公開中の問題は順序・内容・監査�
   assert.match(renderReport(res.report, {dryRun: true}), /対象：新DBの新規〇✖だけ/);
   assert.equal((await buildPublished({...opts, expectedAdditions: 3})).report.countBlocked, true);
   await assert.rejects(buildPublished({...opts, onlyNewFourChoice: true}), /同時に使えません/);
+});
+
+// ---- 重要度（★） ----
+
+const STAR = '入試優先度★（暫定）';
+const starTab = recs => ({name: SUBJECT_TABS[4], values: [[...H, 'status', 'publish_flag', STAR], ...recs.map(r => [...H.map(c => r[c] ?? ''), r.status ?? 'PUBLIC', 'TRUE', r.star ?? ''])]});
+
+test('重要度：★の文字と1〜3の数字を3段階にそろえ、それ以外は空にする', () => {
+  assert.deepEqual(['★', '★★', '★★★', '★★★★', '★★★★★', ' ★★ ', '1', '2.0', '3'].map(normalizePriority), ['1', '2', '3', '2', '3', '2', '1', '2', '3']);
+  assert.deepEqual(['', null, undefined, 'mcq', '4', '0', '★★★★★★', '★高', '2.5', '12'].map(normalizePriority), Array(10).fill(''));
+});
+
+test('重要度だけ更新：公開中の問題の★だけを入れ、内容・順序・台帳は変えず、追加も取り下げもしない', async () => {
+  const csv = combineTabs([
+    starTab([q('A2', {star: '★★★★★', explanation: '新DBで書き換え'}), q('A1', {star: '★'}), q('A3', {star: 'mcq'}), q('A4', {star: '★★', status: 'HOLD'}), q('NOTLIVE', {star: '★★★'}), q('DUP', {star: '★★★'}), q('DUP', {star: '★'})]),
+    draftTab([okDraft('D1', {priority: '3.0'}), okDraft('NEWD', {priority: '3'})]),
+  ]);
+  const prev = live(['A1', 'A2', 'A3', 'A4', 'D1', 'GONE', 'DUP'].map(id => q(id))), ledger = {schema: 1, questions: {A1: {fingerprint: 'x', checked_at: 'y'}}};
+  const r = await buildPriorityOnly({previousCsv: prev, sheetCsv: csv, ledger});
+  const rows = parseCsv(r.csv);
+  assert.deepEqual(rows[0], [...H, 'priority']);
+  assert.deepEqual(rows.map(x => x.slice(0, 15)), parseCsv(prev));
+  assert.deepEqual(rows.slice(1).map(x => x[15]), ['1', '3', '', '2', '3', '', '']);
+  assert.deepEqual(r.ledger, ledger);
+  assert.deepEqual([r.report.updated, r.report.blank, r.report.notFound, r.report.duplicate], [4, 2, 1, 1]);
+  assert.match(renderPriorityReport(r.report, {dryRun: true}), /★を入れる・変える：4 問/);
+  // 2回目は変更なし。新DBの★が空になっても、公開中の値は消さない。
+  assert.equal((await buildPriorityOnly({previousCsv: r.csv, sheetCsv: csv, ledger})).report.changed, false);
+  const kept = await buildPriorityOnly({previousCsv: r.csv, sheetCsv: combineTabs([starTab([q('A1')])]), ledger});
+  assert.equal(parseCsv(kept.csv)[1][15], '1');
+});
+
+test('重要度だけ更新：旧配信シートや、公開中のファイルが無いときは止める', async () => {
+  await assert.rejects(buildPriorityOnly({previousCsv: live([q('A1')]), sheetCsv: sheet([q('A1')])}), /新DB専用/);
+  await assert.rejects(buildPriorityOnly({previousCsv: null, sheetCsv: combineTabs([starTab([q('A1', {star: '★'})])])}), /公開中の問題ファイルが必要/);
+});
+
+test('新DBからの公開：★の列は「重要度だけ更新」のあとから付き、そのあと追加した問題にも★が付く', async () => {
+  const csv = combineTabs([starTab([q('A1', {star: '★★★'})]), draftTab([okDraft('NEW', {priority: '2'})])]);
+  const before = await buildPublished({previousCsv: live([q('A1')]), sheetCsv: csv});
+  assert.deepEqual(parseCsv(before.csv)[0], H);
+  assert.equal(before.report.updated.length, 0);
+  const starred = (await buildPriorityOnly({previousCsv: live([q('A1')]), sheetCsv: csv})).csv;
+  for (const opt of [{}, {onlyNewFourChoice: true}]) {
+    const after = await buildPublished({previousCsv: starred, sheetCsv: csv, ...opt});
+    assert.deepEqual(parseCsv(after.csv).slice(1).map(x => [x[0], x[15]]), [['A1', '3'], ['NEW', '2']]);
+  }
+});
+
+test('コマンド：重要度だけ更新は、ほかの公開範囲や件数指定と同時に使えない', () => {
+  const script = new URL('../scripts/build-published-questions.mjs', import.meta.url).pathname;
+  for (const extra of [['--only-new-four-choice'], ['--allow-decrease'], ['--expected-additions', '1']])
+    assert.throws(() => execFileSync('node', [script, '--sheet', '/dev/null', '--only-priority', '--dry-run', ...extra], {stdio: 'pipe'}), /同時に使えません/);
 });
