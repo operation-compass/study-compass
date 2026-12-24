@@ -28,6 +28,7 @@ on:
           - 全形式（従来どおり）
           - 新規四択だけ追加
           - 新規〇✖だけ追加
+          - 重要度（★）だけ更新
         default: 全形式（従来どおり）
       expected_additions:
         description: '想定する追加件数（任意。例 115。不一致なら公開を停止）'
@@ -99,6 +100,13 @@ jobs:
               exit 1
             fi
             if [[ "$SCOPE" == 新規〇✖だけ追加 ]]; then args+=(--only-new-true-false); else args+=(--only-new-four-choice); fi
+          fi
+          if [[ "$SCOPE" == '重要度（★）だけ更新' ]]; then
+            if [[ "$SOURCE" != 新DB ]]; then
+              echo '::error::「重要度（★）だけ更新」は新DB専用です'
+              exit 1
+            fi
+            args+=(--only-priority)
           fi
           [[ -z "$EXPECTED_ADDITIONS" ]] || args+=(--expected-additions "$EXPECTED_ADDITIONS")
           status=0

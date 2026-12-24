@@ -19,6 +19,8 @@
 //   legacy＝移行済みの問題（公開中と同じ内容なら継続）、hold＝新DBで取り下げた問題（非公開）、
 //   check＝下書きタブの問題（①②とstatusで判定）。
 //   check の行は status が「①②OK」で、①②が両方OK、checked_at が入っているときだけ公開する。
+// - --only-priority（重要度だけ更新）は、公開中の問題の★だけを新DBの値にする。
+//   問題の追加・取り下げ・内容の変更はせず、新DBの★が空の問題は公開中の値を残す。
 // - 継続リスト（carryover.json）に載っている問題は、シートに無くても前回の内容のまま公開を続ける。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,6 +79,52 @@ function checkRow(api, header, cells) {
   catch (e) { return String(e && e.message || e); }
 }
 
+// 重要度だけ更新：公開中の行の15列と順序・監査台帳は一切変えず、16列目の★だけを入れる。
+export async function buildPriorityOnly({sheetCsv, previousCsv, ledger = {schema: 1, questions: {}}}) {
+  const api = await loadWorkerValidator();
+  const [head = [], ...rows] = parseCsv(sheetCsv);
+  const col = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  if (!('question_id' in col) || !('priority' in col) || !('source_tab' in col)) throw Error('重要度だけの更新は新DB専用です（重要度の列がありません）');
+  const old = previousCsv ? parseCsv(previousCsv).slice(1) : [];
+  if (!old.length) throw Error('重要度だけの更新には公開中の問題ファイルが必要です');
+  const star = new Map(), duplicate = new Set();
+  for (const r of rows) {
+    const id = (r[col.question_id] ?? '').trim(), v = (r[col.priority] ?? '').trim();
+    if (!id) continue;
+    if (star.has(id)) duplicate.add(id);
+    star.set(id, /^[123]$/.test(v) ? v : '');
+  }
+  const N = BASE_COLUMNS.length, count = {};
+  let updated = 0, blank = 0, notFound = 0;
+  const out = old.map(r => {
+    const id = r[0], before = r[N] ?? '', next = duplicate.has(id) ? '' : star.get(id) ?? '';
+    if (!star.has(id)) notFound++; else if (!next) blank++;
+    const value = next || before;
+    if (value !== before) updated++;
+    const s = count[r[2]] ??= {'1': 0, '2': 0, '3': 0, '': 0};
+    s[value]++;
+    return [...r.slice(0, N), value];
+  });
+  const csv = toCsv([...BASE_COLUMNS, 'priority'], out);
+  api.__parsePublicCsv(csv);
+  if (out.length !== old.length || out.some((r, i) => BASE_COLUMNS.some((_, c) => r[c] !== old[i][c]))) throw Error('重要度だけの更新の不変条件違反：問題の内容または順序が変わりました');
+  const size = {chars: csv.length, limit: api.__MAX_PUBLIC_CSV_CHARS};
+  size.percent = Math.round(size.chars / size.limit * 100);
+  size.blocked = size.chars > size.limit;
+  return {csv, ledger, report: {priorityOnly: true, total: out.length, updated, blank, notFound, duplicate: [...duplicate].filter(id => old.some(r => r[0] === id)).length, count, size, blocked: size.blocked, changed: csv !== previousCsv}};
+}
+
+export function renderPriorityReport(r, {dryRun}) {
+  return [`# 重要度（★）だけ更新の結果（${dryRun ? '確認だけ・サイトは変わりません' : '公開'}）`, '',
+    ...(r.size.blocked ? ['**止めました：** 公開データの大きさがサイトの上限を超えます。', ''] : []),
+    `- 公開中の問題：${r.total} 問（追加・取り下げ・内容の変更なし）`,
+    `- ★を入れる・変える：${r.updated} 問`,
+    `- 新DBの★が空か読めない：${r.blank} 問 ／ 新DBに見つからない：${r.notFound} 問 ／ 新DBでIDが重複：${r.duplicate} 問（公開中の値のまま）`,
+    `- 公開データの大きさ：${r.size.chars.toLocaleString('en-US')} 字（上限の${r.size.percent}%）`, '',
+    '| 教科 | ★★★ | ★★ | ★ | なし |', '| --- | --- | --- | --- | --- |',
+    ...Object.entries(r.count).map(([s, c]) => `| ${s} | ${c['3']} | ${c['2']} | ${c['1']} | ${c['']} |`)].join('\n') + '\n';
+}
+
 const REASON_JA = {
   'Bad public question': '必須項目（ID・問題文・教科・学年・単元）が空か、IDが重複しています',
   'Bad public answer or missing audit fields': '選択肢が4つそろっていない・重複している、正答が選択肢にない、解説か出典が空、または4択ではありません',
@@ -108,7 +156,8 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
   if (only && (!perRow || !('source_tab' in col) || !prevRows.length || !prevRows.slice(1).length)) throw Error(only.name + 'の新規追加のみは新DBと既存公開ファイルが必要です');
   if (expectedAdditions !== null && (!Number.isSafeInteger(expectedAdditions) || expectedAdditions < 0)) throw Error('想定追加件数は0以上の整数にしてください');
   const prevHasPriority = prevHead.length === BASE_COLUMNS.length + 1;
-  const outHasPriority = only ? prevHasPriority : (hasPriority || prevHasPriority);
+  // 新DBからの公開では、★の列は「重要度だけ更新」で一度入れてから同期する（ほかの公開範囲で全問が更新扱いにならないように）。
+  const outHasPriority = only || (perRow && prevRows.length) ? prevHasPriority : (hasPriority || prevHasPriority);
   const outHeader = outHasPriority ? [...BASE_COLUMNS, 'priority'] : [...BASE_COLUMNS];
   const fit = cells => outHasPriority ? [...cells.slice(0, BASE_COLUMNS.length), cells[BASE_COLUMNS.length] ?? ''] : cells.slice(0, BASE_COLUMNS.length);
   const previous = new Map(prevRows.slice(1).map(c => [c[0], fit(c)]));
@@ -141,7 +190,7 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
       if (prev) { out.push(prev); report.keptOld.push({line, id, reason}); if (ledger.questions[id]) nextLedger.questions[id] = ledger.questions[id]; }
       else report.skipped.push({line, id, reason});
     };
-    const candidate = [...BASE_COLUMNS.map(c => rec[c]), ...(outHasPriority ? [hasPriority ? get(cells, 'priority') : (prev?.[BASE_COLUMNS.length] ?? '')] : [])];
+    const candidate = [...BASE_COLUMNS.map(c => rec[c]), ...(outHasPriority ? [(hasPriority && get(cells, 'priority')) || (perRow || !hasPriority ? prev?.[BASE_COLUMNS.length] ?? '' : '')] : [])];
     const fp = fingerprint(rec);
 
     const mode = perRow ? get(cells, 'row_mode') : (checkMode ? 'check' : 'legacy');
@@ -270,8 +319,10 @@ async function main() {
   const carryover = carryoverPath ? JSON.parse(fs.readFileSync(carryoverPath, 'utf8')).ids : [];
   const expectedRaw = opt('--expected-additions');
   if (args.includes('--expected-additions') && (expectedRaw === undefined || !/^\d+$/.test(expectedRaw))) throw Error('想定追加件数は0以上の整数にしてください');
-  const result = await buildPublished({onlyNewFourChoice: args.includes('--only-new-four-choice'), onlyNewTrueFalse: args.includes('--only-new-true-false'), expectedAdditions: expectedRaw === undefined ? null : Number(expectedRaw), sheetCsv: fs.readFileSync(sheet, 'utf8'), previousCsv, ledger, allowDecrease: args.includes('--allow-decrease'), carryover, today: opt('--today')});
-  const md = renderReport(result.report, {dryRun});
+  const onlyPriority = args.includes('--only-priority');
+  if (onlyPriority && (expectedRaw !== undefined || args.some(a => ['--only-new-four-choice', '--only-new-true-false', '--allow-decrease'].includes(a)))) throw Error('重要度だけの更新は、ほかの公開範囲・想定追加件数・「大きく減っても公開する」と同時に使えません');
+  const result = onlyPriority ? await buildPriorityOnly({sheetCsv: fs.readFileSync(sheet, 'utf8'), previousCsv, ledger}) : await buildPublished({onlyNewFourChoice: args.includes('--only-new-four-choice'), onlyNewTrueFalse: args.includes('--only-new-true-false'), expectedAdditions: expectedRaw === undefined ? null : Number(expectedRaw), sheetCsv: fs.readFileSync(sheet, 'utf8'), previousCsv, ledger, allowDecrease: args.includes('--allow-decrease'), carryover, today: opt('--today')});
+  const md = (onlyPriority ? renderPriorityReport : renderReport)(result.report, {dryRun});
   if (opt('--report')) fs.writeFileSync(opt('--report'), md);
   console.log(md);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${result.report.changed && !result.report.blocked}\ntotal=${result.report.total}\n`);

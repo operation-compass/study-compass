@@ -24,7 +24,15 @@ export const DRAFT_TAB = '10｜新規作問下書き';
 // タブがまだ無いときは読み飛ばす（公開は止めない）。
 export const TF_TAB = '11｜〇✖下書き';
 const CHECK_COLUMNS = ['check1_answer', 'check2_content', 'checked_by', 'checked_at', 'status'];
-export const OUT_HEADER = [...BASE_COLUMNS, ...CHECK_COLUMNS, 'row_mode', 'source_tab'];
+export const OUT_HEADER = [...BASE_COLUMNS, ...CHECK_COLUMNS, 'row_mode', 'source_tab', 'priority'];
+// 重要度の列。教科タブは「★★★」などの文字、下書きタブと〇✖タブは 1〜3 の数字で入っている。
+const PRIORITY_COLUMN = '入試優先度★（暫定）';
+// サイトの★は3段階。以前の5段階で付けた★5は★★★、★4は★★として読む。それ以外の文字は空にする。
+export function normalizePriority(value) {
+  const v = String(value ?? '').trim();
+  if (/^★{1,5}$/.test(v)) return String({4: 2, 5: 3}[v.length] ?? v.length);
+  return /^[123](\.0+)?$/.test(v) ? v[0] : '';
+}
 
 // Sheets API の values:batchGet の結果（タブ名と行の配列）を、1つのCSVにまとめる。
 export function combineTabs(tabs) {
@@ -37,14 +45,15 @@ export function combineTabs(tabs) {
     const missing = need.filter(c => !(c in col));
     if (missing.length) throw Error(`「${name}」に必要な列がありません: ${missing.join(', ')}`);
     const get = (r, c) => String(r[col[c]] ?? '');
+    const star = r => normalizePriority(get(r, isDraft ? 'priority' : PRIORITY_COLUMN));
     for (const r of rows) {
       if (!get(r, 'question_id').trim()) continue;
       const base = BASE_COLUMNS.map(c => get(r, c));
       if (isDraft) {
-        out.push([...base, ...CHECK_COLUMNS.map(c => get(r, c)), 'check', name]);
+        out.push([...base, ...CHECK_COLUMNS.map(c => get(r, c)), 'check', name, star(r)]);
       } else {
         const live = get(r, 'status').trim() === 'PUBLIC' && get(r, 'publish_flag').trim().toUpperCase() === 'TRUE';
-        out.push([...base, '', '', '', '', '', live ? 'legacy' : 'hold', name]);
+        out.push([...base, '', '', '', '', '', live ? 'legacy' : 'hold', name, star(r)]);
       }
     }
   }

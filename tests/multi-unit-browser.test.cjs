@@ -479,6 +479,8 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   ];
   await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(basicFiveRows)}));
   const fiveUrl=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',range:JSON.stringify(['文法','品詞']),count:'5',mode:'normal'});
+  // 国語の「5問に★1を1問以上」は、範囲を複数選んだときの決まり。1つの単元では★★★の決まりを使う。
+  fiveUrl.append('range',JSON.stringify(['文法','該当なし']));
   await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:{'high-five-0':{correct:false},'high-five-1':{correct:false},'high-five-2':{correct:false},'high-five-3':{correct:false}}})));
   await page.goto('https://test.invalid/study.html?'+fiveUrl);
   const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,priority:q.priority})));
@@ -512,6 +514,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   for(const count of [10,20]){
     for(const [unit,prefix,basicCount] of [['品詞','long-rich-',4],['敬語・語法','long-short-',1]]){
       const url=new URLSearchParams({subject:'国語',classification:'jp-v2',from:'configure',range:JSON.stringify(['文法',unit]),count:String(count),mode:'normal'});
+      url.append('range',JSON.stringify(['文法','該当なし']));
       await page.goto('https://test.invalid/study.html?'+url);
       const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority})));
       assert.equal(picked.length,count);assert.equal(new Set(picked.map(q=>q.id)).size,count);assert(picked.every(q=>q.id.startsWith(prefix)));
@@ -549,6 +552,29 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     }
   }
   console.log('PASS Japanese ten/twenty full and limited blocks, retry and review at '+width+'px');
+
+  // 全教科共通：1つの単元を選んだら、5問ごとに★★★を1問以上。足りない単元はある分だけ入れて知らせ、復習では使わない。
+  const starUnits=[['国語','文法','品詞'],['数学','関数','一次関数'],['英語','文法','不定詞'],['理科','物質','化学変化と原子・分子'],['社会','地理','世界の諸地域']];
+  for(const [subject,major,minor] of starUnits)for(const stars of [6,2]){
+    const starRows=Array.from({length:30},(_,i)=>({...q('star-'+i,subject,major,minor),priority:i<stars?3:i%2?2:1}));
+    await page.route(/\/study\.html(?:\?|$)/,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:api.approvedOnlyHtml(starRows)}));
+    await page.evaluate(()=>localStorage.setItem('shirunoera.learning.v1',JSON.stringify({schema:1,answers:Object.fromEntries(Array.from({length:6},(_,i)=>['star-'+i,{correct:true}]))})));
+    // 社会は「分野／章／単元」の3段。画面が持つ単元名から範囲を作る。
+    let starPath=[major,minor];
+    if(subject==='社会'){await page.goto('https://test.invalid/study.html?'+new URLSearchParams({subject,from:'configure',count:'all',mode:'normal'}));starPath=await page.evaluate(()=>{const x=questions[0];return x.unit_path||[x.field_name,x.display_chapter||'その他（分類確認中）',x.display_section||'分類確認中']});assert.equal(starPath.length,3)}
+    for(const count of ['5','10','20','all']){
+      const url=new URLSearchParams({subject,from:'configure',range:JSON.stringify(starPath),count,mode:'normal'});
+      if(subject==='国語')url.set('classification','jp-v2');
+      await page.goto('https://test.invalid/study.html?'+url);
+      const picked=await page.evaluate(()=>selected.map(q=>({id:q.id,p:q.priority}))),size=count==='all'?30:Number(count),blocks=size/5;
+      assert.equal(picked.length,size,subject+' '+count);assert.equal(new Set(picked.map(q=>q.id)).size,size);
+      let covered=0;for(let i=0;i<size;i+=5)if(picked.slice(i,i+5).some(q=>q.p===3))covered++;
+      assert.equal(covered,Math.min(blocks,stars),subject+' '+count+' ★★★ '+stars);
+      assert.equal(await page.locator('#basic-block-note').isVisible(),covered<blocks);
+    }
+  }
+  await page.evaluate(()=>localStorage.removeItem('shirunoera.learning.v1'));
+  console.log('PASS every subject keeps one three-star question per five in a single unit at '+width+'px');
 
   // Science display migration: actual Worker routes with an isolated synthetic CSV.
   const smrLegacy=[
