@@ -13,7 +13,8 @@ const rows=ctx.validate(JSON.parse(fs.readFileSync('assets/editorial/guides-v2.j
  // Unit pages use the fixed reviewed ID list in worker.js, not the guide path.
  const unitIds=id=>{const m=fs.readFileSync('worker.js','utf8').match(new RegExp('"'+id+'":Object\\.freeze\\(\\{[^}]*ids:Object\\.freeze\\((\\[[^\\]]*\\])\\)'));assert(m,'missing unit set '+id);return new Set(JSON.parse(m[1]))};
  const countOf=g=>{if(!g.unit_set)return ctx.countFor(data,g);const ids=unitIds(g.unit_set);return data.questions.filter(q=>ids.has(q.id)&&q.subject===g.subject).length};
- const results=rows.map(g=>({id:g.id,subject:g.subject,unit:g.path.join(' / '),count:countOf(g)}));
+ // 書いて練習する単元は四択を使わないので、問題数の基準の対象外。
+ const results=rows.filter(g=>!g.writing).map(g=>({id:g.id,subject:g.subject,unit:g.path.join(' / '),count:countOf(g)}));
  // 単元ページも古い解説も、公開問題5問以上で公開できる（編集長確認済み 2026-12-22・2026-12-24、ルールブック10）。
  const minimum=()=>5;
  const eligible=results.filter(g=>g.count>=minimum(g));

@@ -6,7 +6,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const guidesHtml=fs.readFileSync('study-guides.html','utf8'),guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8'));
 const csv=fs.readFileSync('data/published/questions.csv','utf8'),origin='https://study.example';
-const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set);
+const units=guides.guides.filter(g=>g.id.startsWith('SHR-JHS-U-')&&!g.unit_set&&!g.writing);
 (async()=>{
  assert(units.length>=5);
  const api=await import('data:text/javascript;base64,'+fs.readFileSync('worker.js').toString('base64'));

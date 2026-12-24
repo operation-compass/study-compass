@@ -142,6 +142,10 @@ header a.small{font-size:12px;font-weight:600}
 .hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:48em}
 .list-heading{align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-color:var(--line)}
 .list-heading h2{font-size:23px;letter-spacing:.035em}
+.writing{margin:0 0 34px;padding:0 0 28px;border-bottom:1px solid var(--line)}.writing h4{margin:18px 0 6px;font-size:15px}.writing-text{white-space:pre-line}
+.writing>label{display:block;margin:18px 0 6px;font-weight:650}.writing textarea{display:block;box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:inherit;font-family:inherit;font-size:16px;line-height:1.9;resize:vertical}
+.writing textarea:focus-visible,.writing-check input:focus-visible{outline:3px solid var(--wine);outline-offset:2px}.writing-count{margin:6px 0 14px;font-size:14px}.writing-count[data-ok=true]{font-weight:700}
+.writing fieldset{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line)}.writing legend{padding:0 6px;font-weight:650}.writing-check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer}.writing-check input{flex:none;width:20px;height:20px;margin:3px 0 0}
 .guide-old summary{cursor:pointer;min-height:48px;padding:12px 0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--wine)}
 .guide-old summary:focus-visible{outline:3px solid var(--wine);outline-offset:3px}.guide-old>.small{margin:0 0 16px}
 .chapter-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:0 0 17px;border-bottom:1px solid var(--line)}
@@ -351,9 +355,12 @@ function validExtras(g){
   (f===undefined||(f&&/^\/assets\/editorial\/unit-figures\/SHR-JHS-U-[A-Z]{3}-\d{3}\.(?:png|svg)$/.test(f.src)&&[f.width,f.height].every(n=>Number.isSafeInteger(n)&&n>0)&&valid(f.caption,300)))&&
   (t===undefined||(Array.isArray(t)&&t.length>1&&t.length<=12&&Array.isArray(t[0])&&t[0].length>1&&t[0].length<=8&&t.every(row=>tuple(row,t[0].length,100))));
 }
+// 書いて練習する単元（四択の代わり）：お題・条件・字数・解答例・自分で確かめる項目。
+const count=n=>Number.isSafeInteger(n)&&n>0;
+const validWriting=w=>w===undefined||(Array.isArray(w)&&w.length>0&&w.length<=6&&w.every(t=>t&&valid(t.title,80)&&valid(t.prompt)&&valid(t.model,900)&&valid(t.note)&&count(t.min)&&count(t.max)&&t.min<=t.max&&[t.conditions,t.checks].every(a=>Array.isArray(a)&&a.length>0&&a.length<=8&&a.every(x=>valid(x,120)))));
 function validUnit(g){
  const h=g.hint;
- return validExtras(g)&&(g.unit_set===undefined||valid(g.unit_set,60))&&(g.practice_note===undefined||valid(g.practice_note,300))&&media(g.article,/^https:\/\/note\.com\/shirunoera\/n\/[a-z0-9]+$/)&&media(g.video,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)&&
+ return validExtras(g)&&validWriting(g.writing)&&(g.unit_set===undefined||valid(g.unit_set,60))&&(g.practice_note===undefined||valid(g.practice_note,300))&&media(g.article,/^https:\/\/note\.com\/shirunoera\/n\/[a-z0-9]+$/)&&media(g.video,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/)&&
   (h===undefined||(h&&valid(h.title,180)&&Array.isArray(h.items)&&h.items.length>0&&h.items.length<=5&&h.items.every(x=>tuple(x,2))&&Array.isArray(h.sources)&&h.sources.length<=8&&h.sources.every(x=>tuple(x,2)&&x[1].startsWith("https://"))));
 }
 function validate(data){
@@ -459,7 +466,24 @@ async function unitDrill(g,root,quick){
  }
  await refresh();
 }
+// 書いて練習する：採点はしない。書いたものは送信せず、このタブを閉じるまでだけ残す。
+function writingDrill(g,root,quick){
+ const p=panel("practice","04 / WRITING","書いて練習する");p.append(el("p","自分で書いてから、解答例を見て、できたところにチェックを付けよう。答えは一つではありません。"));
+ const load=k=>{try{return sessionStorage.getItem(k)||""}catch{return ""}},save=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
+ g.writing.forEach((t,i)=>{
+  const k="shirunoera.writing.v1:"+g.id+":"+(i+1),box=el("section",undefined,"writing"),text=el("textarea"),counter=el("p",undefined,"writing-count");
+  text.id="writing-"+(i+1);text.rows=Math.min(12,Math.ceil(t.max/18)+2);text.maxLength=2000;text.value=load(k);counter.id=text.id+"-count";text.setAttribute("aria-describedby",counter.id);
+  const label=el("label","あなたの文章");label.htmlFor=text.id;
+  const update=()=>{const n=[...text.value.replace(/\s/g,"")].length;counter.textContent=n+"字（"+t.min+"〜"+t.max+"字）"+(!n?"":n<t.min?"　あと"+(t.min-n)+"字":n>t.max?"　"+(n-t.max)+"字多い":"　字数OK");counter.dataset.ok=String(n>=t.min&&n<=t.max)};
+  text.addEventListener("input",()=>{update();save(k,text.value)});update();
+  const answer=el("details");answer.append(el("summary","解答例とチェックを見る"),el("h4","解答例（"+[...t.model.replace(/\s/g,"")].length+"字）"),el("p",t.model,"writing-text"),el("p",t.note));
+  const checks=el("fieldset");checks.append(el("legend","自分の文章を確かめよう"));for(const c of t.checks){const row=el("label",undefined,"writing-check"),input=el("input");input.type="checkbox";row.append(input,el("span",c));checks.append(row)}answer.append(checks);
+  box.append(el("h3","お題"+(i+1)+"｜"+t.title),el("p",t.prompt,"writing-text"),el("h4","条件"),list(t.conditions),label,text,counter,answer);p.append(box)});
+ p.append(el("p","句読点は1字に数え、改行と空白は数えません。原稿用紙の試験では、その試験の数え方に従ってください。書いた文章はどこにも送信されず、このタブを閉じると消えます。","small"),link("高校入試の出題条件を選ぶ","/high-school"));root.append(p);
+ if(quick){const links=el("div",undefined,"guide-links");links.append(link("書いて練習する","#practice","button"));quick.append(links)}
+}
 async function drill(g,root,quick){
+ if(g.writing)return writingDrill(g,root,quick);
  if(isUnit(g))return unitDrill(g,root,quick);
  const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
  async function refresh(force=false){
@@ -490,7 +514,7 @@ function detail(g,rows){
  if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
  const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"||isUnit(g)?"/study-guides.html#guide-subject-"+subjects.indexOf(g.subject):"/study-guides.html","back-link"));root.classList.add("detail-layout","guide-detail");const nav=el("nav",undefined,g.article||g.video?"section-nav has-media":"section-nav");nav.setAttribute("aria-label","ページ内の目次");
  // 歴史の解説と同じ目次：英語の見出し＋日本語。記事と動画は登録があるときだけ、いちばん上に出す。
- const sections=[...(g.video?[["WATCH","解説動画","video"]]:[]),...(g.article?[["READ","解説記事","article"]]:[]),["LEARN","基礎知識","basics"],["SOLVE","例題","examples"],["CHECK","確認問題","drill"],["DRILL","問題演習","practice"]];
+ const sections=[...(g.video?[["WATCH","解説動画","video"]]:[]),...(g.article?[["READ","解説記事","article"]]:[]),["LEARN","基礎知識","basics"],["SOLVE","例題","examples"],["CHECK","確認問題","drill"],["DRILL",g.writing?"書く練習":"問題演習","practice"]];
  for(const [en,label,id] of sections){const a=link("","#"+id,id==="practice"?"nav-drill":"");a.append(el("span",en,"nav-number"),el("span",label));nav.append(a)}root.append(nav);
  if(g.video)mediaPanel(root,"video","WATCH / WEB LESSON","動画で理解する",g.video,"YouTubeで動画を見る");if(g.article)mediaPanel(root,"article","READ / EDITORIAL","記事で深く理解する",g.article,"noteで記事を読む");
  const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),el("h3","学習の要点"),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);unitExtras(g,basics);root.append(basics);
