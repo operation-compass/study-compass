@@ -50225,6 +50225,431 @@
    "fingerprint": "6112d9d0d7b46183",
    "checked_at": "2026-12-23T22:52:48.674Z",
    "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-015-20261223-S01": {
+   "fingerprint": "7bcf1a41b96401da",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-015-20261223-S02": {
+   "fingerprint": "d7ff85d14741c6ce",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-015-20261223-S03": {
+   "fingerprint": "2af96facc921e0fb",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-015-20261223-S04": {
+   "fingerprint": "b971d770cf455822",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-015-20261223-S05": {
+   "fingerprint": "eab3fc1b9c0183d0",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-017-20261223-S01": {
+   "fingerprint": "2da9477934a3e12e",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-017-20261223-S02": {
+   "fingerprint": "0ec7187e1542cb2b",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-017-20261223-S03": {
+   "fingerprint": "3351ab850657e51b",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-017-20261223-S04": {
+   "fingerprint": "87cebf61af28e815",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-017-20261223-S05": {
+   "fingerprint": "67580f489b47de11",
+   "checked_at": "2026-12-23T07:08:01.290Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-013-20261223-S01": {
+   "fingerprint": "a1dcb7016ea9ce9a",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-013-20261223-S02": {
+   "fingerprint": "8921f03615a0e2fa",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-013-20261223-S03": {
+   "fingerprint": "e1d7ac92ccec46c4",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-013-20261223-S04": {
+   "fingerprint": "642da21dc9336664",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-013-20261223-S05": {
+   "fingerprint": "2502e6bca7658283",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-018-20261223-S01": {
+   "fingerprint": "c84e42ea89f1b3f1",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-018-20261223-S02": {
+   "fingerprint": "e3bae312588b425b",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-018-20261223-S03": {
+   "fingerprint": "cf806655ee412530",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-018-20261223-S04": {
+   "fingerprint": "988b0da31b2e9773",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-018-20261223-S05": {
+   "fingerprint": "a7dc56d6eceb7377",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-023-20261223-S01": {
+   "fingerprint": "a9a713e226873e43",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-023-20261223-S02": {
+   "fingerprint": "29ea6026f2ab7be9",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-023-20261223-S03": {
+   "fingerprint": "1cd77d5835f6bc24",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-023-20261223-S04": {
+   "fingerprint": "e9360233f0e80275",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-023-20261223-S05": {
+   "fingerprint": "ade050bfe87f5f8e",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-008-20261223-S01": {
+   "fingerprint": "40f9a9c18985d713",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-008-20261223-S02": {
+   "fingerprint": "6d7be6c67540a15f",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-008-20261223-S03": {
+   "fingerprint": "cac069eb7edd7de7",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-008-20261223-S04": {
+   "fingerprint": "9eef95d2465d9dc2",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-008-20261223-S05": {
+   "fingerprint": "1c6f00ca072aace3",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SOC-029-20261223-S01": {
+   "fingerprint": "36bc765af6ccd82c",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SOC-029-20261223-S02": {
+   "fingerprint": "4d7a6dbfe83dfdf9",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SOC-029-20261223-S03": {
+   "fingerprint": "84c1a49c5fd1f334",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SOC-029-20261223-S04": {
+   "fingerprint": "430f506887073ab3",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SOC-029-20261223-S05": {
+   "fingerprint": "def1a7c3f51324cc",
+   "checked_at": "2026-12-23T08:43:59.223Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-002-20261223-S01": {
+   "fingerprint": "c56a02fca27cac2a",
+   "checked_at": "2026-12-23T10:50:23.597Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-002-20261223-S02": {
+   "fingerprint": "880249d95318f6d0",
+   "checked_at": "2026-12-23T10:50:23.597Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-002-20261223-S03": {
+   "fingerprint": "cae4d44ba67d87f7",
+   "checked_at": "2026-12-23T10:50:23.597Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-002-20261223-S04": {
+   "fingerprint": "698808eacb6f7fcb",
+   "checked_at": "2026-12-23T10:50:23.597Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-002-20261223-S05": {
+   "fingerprint": "88fa063df989fdef",
+   "checked_at": "2026-12-23T10:50:23.597Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-016-20261224-S01": {
+   "fingerprint": "00357230a68d42c9",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-016-20261224-S02": {
+   "fingerprint": "44a68c54eabfb4e8",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-016-20261224-S03": {
+   "fingerprint": "3a1897f7ce8322c8",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-016-20261224-S04": {
+   "fingerprint": "56b28f4665f6137c",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-016-20261224-S05": {
+   "fingerprint": "2b4bae315a7aaeee",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-004-20261224-S01": {
+   "fingerprint": "5c1f2cdd4ebea803",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-004-20261224-S02": {
+   "fingerprint": "a22e8e63e3dc951d",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-004-20261224-S03": {
+   "fingerprint": "10e374fe9ef26bb1",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-004-20261224-S04": {
+   "fingerprint": "889da9148205c0ac",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-004-20261224-S05": {
+   "fingerprint": "d24157a89f063c1f",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-024-20261224-S01": {
+   "fingerprint": "0912e1a83377aec8",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-024-20261224-S02": {
+   "fingerprint": "76b12163c4777671",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-024-20261224-S03": {
+   "fingerprint": "702fb623f3bc2612",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-024-20261224-S04": {
+   "fingerprint": "2b8712112b4070d7",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-024-20261224-S05": {
+   "fingerprint": "c89b1c31e20dbefa",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-023-20261224-S01": {
+   "fingerprint": "7898d31434315559",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-023-20261224-S02": {
+   "fingerprint": "f037f24c80de1b2e",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-023-20261224-S03": {
+   "fingerprint": "70e55190ae7032bf",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-023-20261224-S04": {
+   "fingerprint": "337cc089492d5b0e",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-023-20261224-S05": {
+   "fingerprint": "6048b84f82210a7f",
+   "checked_at": "2026-12-23T22:49:48.376Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-014-20261224-S01": {
+   "fingerprint": "dbd465cb7693ce2c",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-014-20261224-S02": {
+   "fingerprint": "a5998e902505608f",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-014-20261224-S03": {
+   "fingerprint": "3151ab51a4b6826f",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-014-20261224-S04": {
+   "fingerprint": "e258faed1cc5e26c",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-JPN-014-20261224-S05": {
+   "fingerprint": "1db6127e2de3d197",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-010-20261224-S01": {
+   "fingerprint": "485523e05c34df1f",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-010-20261224-S02": {
+   "fingerprint": "78ed2929c3c7caab",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-010-20261224-S03": {
+   "fingerprint": "a5a92a50025701a8",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-010-20261224-S04": {
+   "fingerprint": "2e617fcc4e243be8",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-MAT-010-20261224-S05": {
+   "fingerprint": "c8acf18b0f45eb37",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-021-20261224-S01": {
+   "fingerprint": "3d49006fd96047ce",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-021-20261224-S02": {
+   "fingerprint": "c2be68e07815953d",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-021-20261224-S03": {
+   "fingerprint": "6cc1d0fdeeb2ec45",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-021-20261224-S04": {
+   "fingerprint": "c18ebc1e26d0b938",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-ENG-021-20261224-S05": {
+   "fingerprint": "c5211c2c3c633cce",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-018-20261224-S01": {
+   "fingerprint": "0e066063a638679a",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-018-20261224-S02": {
+   "fingerprint": "c4398184e02d2170",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-018-20261224-S03": {
+   "fingerprint": "178ed3a05481dfd1",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-018-20261224-S04": {
+   "fingerprint": "97f5edd6f367485a",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-018-20261224-S05": {
+   "fingerprint": "269f96d49ce917fb",
+   "checked_at": "2026-12-23T23:24:22.418Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-035-20261224-S01": {
+   "fingerprint": "2eea567942274385",
+   "checked_at": "2026-12-23T23:32:52.633Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-035-20261224-S02": {
+   "fingerprint": "45327ef01ccf55ac",
+   "checked_at": "2026-12-23T23:32:52.633Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-035-20261224-S03": {
+   "fingerprint": "ed651cbba5dd08a2",
+   "checked_at": "2026-12-23T23:32:52.633Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-035-20261224-S04": {
+   "fingerprint": "31f961b88ee7b9ba",
+   "checked_at": "2026-12-23T23:32:52.633Z",
+   "checked_by": "オウル"
+  },
+  "SHR-JHS-TF-SCI-035-20261224-S05": {
+   "fingerprint": "2e747a5dec5890c6",
+   "checked_at": "2026-12-23T23:32:52.633Z",
+   "checked_by": "オウル"
   }
  }
 }
