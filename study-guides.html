@@ -323,6 +323,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F
 .guide-detail>.section-nav a.nav-drill,.guide-detail>.section-nav a.nav-drill .nav-number{color:var(--sumi);font-weight:700}
 @media(max-width:540px){.guide-detail>.section-nav a{padding:8px 4px}.guide-detail>.section-nav .nav-number{font-size:14px;letter-spacing:.05em}}
 #quick-practice:not(:empty){margin-top:16px}
+/* 動画と記事は、PCでは横に並べる。片方だけのときは横いっぱい。 */
+.guide-detail>#video,.guide-detail>#article{grid-column:1/-1;align-self:stretch}.guide-detail>#video:has(+#article),.guide-detail>#video+#article{grid-column:auto}.guide-detail>#article>p{font-size:14px;line-height:1.85}
+.media-cover{display:block;max-width:560px;margin:14px 0}.media-cover img{display:block;width:100%;height:auto;border:1px solid var(--kei)}
 .unit-figure{margin:14px 0}.unit-figure img{display:block;width:100%;max-width:460px;height:auto;margin:auto;background:#fff;border:1px solid var(--kei);padding:12px}.unit-figure figcaption{text-align:center;margin-top:8px}
 .unit-table{width:100%;border-collapse:collapse;margin:14px 0}.unit-table th,.unit-table td{border:1px solid var(--kei);padding:8px 6px;text-align:center;overflow-wrap:anywhere}.unit-table caption{padding-bottom:6px}.unit-table th{background:var(--kami);font-weight:650}
 </style></head>
@@ -343,7 +346,8 @@ const tuple=(a,len,max=600)=>Array.isArray(a)&&a.length===len&&a.every(x=>valid(
 const key=g=>JSON.stringify([g.subject,...g.path]);
 const guideUrl=g=>"/study-guides.html?"+new URLSearchParams({id:g.id});
 // 単元ページ（説明・記事・動画・問題への入口）。記事と動画は公開済みのものを登録したときだけ出る。出題と採点は問題ページに任せる。
-const media=(m,re)=>m===undefined||(m&&valid(m.title,180)&&typeof m.url==="string"&&re.test(m.url));
+const mediaImage=i=>i===undefined||(i&&/^\/assets\/editorial\/unit-media\/SHR-JHS-U-[A-Z]{3}-\d{3}-(?:article|video)\.webp$/.test(i.src)&&[i.width,i.height].every(n=>Number.isSafeInteger(n)&&n>0));
+const media=(m,re)=>m===undefined||(m&&valid(m.title,180)&&typeof m.url==="string"&&re.test(m.url)&&mediaImage(m.image));
 // 単元ページだけの任意項目：考え方・図・表・例題で使う文章。
 function validExtras(g){
  const f=g.figure,t=g.table;
@@ -433,7 +437,10 @@ function index(rows){
 }
 const external=(label,href,cls)=>{const a=link(label,href,cls);a.target="_blank";a.rel="noopener noreferrer";return a};
 const unitQuizUrl=(g,count)=>"/study.html?"+new URLSearchParams({subject:g.subject,major:"all",unit:"all",count:String(count),mode:"normal",from:"configure",unit_set:g.unit_set});
-function mediaPanel(root,id,label,heading,item,action){const p=panel(id,label,heading);p.append(el("p",item.title),external(action,item.url,"button secondary"));root.append(p)}
+function mediaPanel(root,id,label,heading,item,action){const p=panel(id,label,heading);
+ // 画像も同じリンク先へ。読み上げとキーボード操作では下のボタンだけを使う（二重にしない）。
+ if(item.image){const a=external("",item.url,"media-cover"),img=el("img");img.src=item.image.src;img.width=item.image.width;img.height=item.image.height;img.alt="";img.loading="lazy";a.setAttribute("aria-hidden","true");a.tabIndex=-1;a.append(img);p.append(a)}
+ p.append(el("p",item.title),external(action,item.url,"button secondary"));root.append(p)}
 async function unitDrill(g,root,quick){
  const p=panel("practice","04 / QUESTION BANK","単元別の問題演習"),status=el("p",undefined,"small"),actions=el("div");status.setAttribute("role","status");p.append(status,actions);
  if(g.practice_note)p.append(el("p",g.practice_note,"small"));
