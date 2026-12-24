@@ -55,6 +55,10 @@ async function check(){
   }
   const one=extra=>ctx.validate({...data,guides:[{...guide,...extra}]});
   const note={title:'記事',url:'https://note.com/shirunoera/n/n0123abc'},video={title:'動画',url:'https://www.youtube.com/watch?v=abcdefghijk'};
+  const image={src:'/assets/editorial/unit-media/SHR-JHS-U-ENG-001-article.webp',width:960,height:502};
+  one({article:{...note,image}});
+  for(const bad of [{...image,src:'https://example.com/a.webp'},{...image,src:'/assets/editorial/unit-media/../x.webp'},{...image,width:0},{src:image.src}])assert.throws(()=>one({article:{...note,image:bad}}),undefined,'image '+JSON.stringify(bad));
+  for(const g of data.guides)for(const k of ['article','video'])if(g[k]?.image)assert(g[k].image.src.endsWith(g.id+'-'+k+'.webp')&&fs.existsSync('.'+g[k].image.src),g.id+' '+k);
   one({article:note,video});
   for(const bad of [{article:{...note,url:'https://example.com/n/n1'}},{article:{...note,title:''}},{video:{...video,url:'https://youtu.be/abcdefghijk'}},{hint:{...guide.hint,sources:[['x','javascript:alert(1)']]}},{unit_set:''}])assert.throws(()=>one(bad),JSON.stringify(bad));
  }
