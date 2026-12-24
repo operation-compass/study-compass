@@ -2,7 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright-core');
 const home=fs.readFileSync('home-v2.html','utf8');
-const lessons=fs.readFileSync('lessons.html','utf8');
+const guides=fs.readFileSync('study-guides.html','utf8');
 const worker=fs.readFileSync('worker.js','utf8');
 // ここでは分類・優先度・範囲選択の仕組みを作り物の問題で確かめる。正式単元への振り分け（実データ）は unit-assign.test.mjs で確かめる。
 const plain=worker.replace(/const UNIT_ASSIGN_BY_ID=.*\n/,'const UNIT_ASSIGN_BY_ID=new Map();\n');
@@ -23,8 +23,8 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.pathname==='/high-school')return route.fulfill({contentType:'text/html; charset=utf-8',body:home});
-   if(u.pathname==='/lessons.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:lessons});
-   if(u.pathname==='/assets/editorial/lessons.json')return route.fulfill({contentType:'application/json',body:fs.readFileSync('assets/editorial/lessons.json','utf8')});
+   if(u.pathname==='/study-guides.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:guides});
+   if(u.pathname==='/assets/editorial/guides-v2.json')return route.fulfill({contentType:'application/json',body:fs.readFileSync('assets/editorial/guides-v2.json','utf8')});
    if(u.pathname==='/api/question-catalog.json'){if(holdCatalog)await holdCatalog;return route.fulfill({status:catalogStatus,json:catalog})}
    if(u.pathname==='/study.html')return route.fulfill({contentType:'text/html; charset=utf-8',body:quiz});
    return route.fulfill({status:404,body:''});
@@ -59,9 +59,9 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   console.log('PASS early subject navigation, delayed counts, switch/back and safe retry at '+width+'px');
   await page.goto('https://test.invalid/high-school');await catalogReady();
   const guide=page.locator('.study-guide-link');
-  assert.equal(await guide.getAttribute('href'),'/lessons.html');
+  assert.equal(await guide.getAttribute('href'),'/study-guides.html');
   assert.equal(await guide.getAttribute('aria-labelledby'),'study-guide-title study-guide-action');
-  assert.match(await guide.innerText(),/掲載中：社会・歴史/);
+  assert.match(await guide.innerText(),/国語・数学・理科・社会・英語/);
   assert.equal(await guide.locator('img').count(),0);
   const box=await guide.boundingBox();
   assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1,'guide touch area '+width);
@@ -72,7 +72,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   await guide.focus();
   assert(await guide.evaluate(e=>document.activeElement===e));
   await page.keyboard.press('Enter');
-  await page.waitForURL('**/lessons.html');
+  await page.waitForURL('**/study-guides.html');
   await page.goto('https://test.invalid/high-school');await catalogReady();
   await page.locator('[data-subject="社会"]').click();
   assert.match(await page.locator('#available').innerText(),/選択中：5問/);
