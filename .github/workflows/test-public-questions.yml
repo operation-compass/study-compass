@@ -4,6 +4,8 @@ on:
     types: [opened, reopened, synchronize, closed]
     paths:
       - 'worker.js'
+      - '.assetsignore'
+      - 'tests/public-files.test.mjs'
       - 'scripts/build-published-questions.mjs'
       - 'scripts/build-delivery.mjs'
       - 'tests/delivery.test.mjs'
@@ -55,6 +57,7 @@ jobs:
           node --test tests/true-false-choice-link.test.mjs
           node --test tests/unit-page.test.mjs
           node --test tests/delivery.test.mjs
+          node --test tests/public-files.test.mjs
       - name: Test social catalog and learning compatibility
         run: |
           node tests/live-catalog-home.test.cjs

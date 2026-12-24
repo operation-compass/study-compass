@@ -9,3 +9,14 @@ README.md
 /data/staging/
 /data/release/
 /scripts/
+# 開発用・内部向けのファイル（サイトの表示には使わない）。増えたら tests/public-files.test.mjs が知らせる。
+/AGENTS.md
+/study-compass-free-policy.md
+/audits/
+/design-previews/
+/docs/
+/test/
+/tests/
+/data/uni-db/
+/data/published/carryover.json
+/data/published/check-ledger.json
