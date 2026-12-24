@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {buildPublished, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
+import {buildPublished, renderReport, parseCsv, toCsv, BASE_COLUMNS} from '../scripts/build-published-questions.mjs';
 import {combineTabs, OUT_HEADER, SUBJECT_TABS, DRAFT_TAB, TF_TAB} from '../scripts/fetch-new-db.mjs';
 
 const H = BASE_COLUMNS;
@@ -287,4 +287,27 @@ test('CLI：想定件数不一致の公開も確認も停止し、既公開フ�
     execFileSync('node',[...args,'1']);
     assert.deepEqual(ids(fs.readFileSync(csvPath,'utf8')),['OLD4','NEW']);
   } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+});
+
+test('新規〇✖だけ追加：公開中の問題は順序・内容・監査台帳ごと保持し、〇✖タブの確認済みだけを足す', async () => {
+  const tf = (id, over = {}) => okDraft(id, {question_type: '〇✖', choice_a: '〇', choice_b: '✖', choice_c: '', choice_d: '', correct_answer: 'A', ...over});
+  const prev = live([q('OLD4'), tf('OLDTF'), q('GONE')]);
+  const ledger = {schema: 1, questions: {OLDTF: {fingerprint: 'tf', checked_at: 'old'}}};
+  const csv = combineTabs([
+    subjectTab(SUBJECT_TABS[4], [q('OLD4', {status: 'HOLD', explanation: 'changed'})]),
+    draftTab([okDraft('NEW4'), tf('TF_IN_DRAFT')]),
+    {name: TF_TAB, values: [DRAFT_COLS, ...[tf('TF2'), tf('OLDTF', {explanation: 'changed'}), tf('TF1'), tf('BAD', {choice_c: 'x'}), tf('WAIT', {checked_at: ''}), tf('HOLD', {status: '保留'}), okDraft('FOUR_IN_TF')].map(r => DRAFT_COLS.map(c => r[c] ?? ''))]},
+  ]);
+  const opts = {previousCsv: prev, sheetCsv: csv, ledger, onlyNewTrueFalse: true};
+  const res = await buildPublished({...opts, expectedAdditions: 2});
+  assert.equal(res.report.blocked, false);
+  assert.deepEqual(ids(res.csv), ['OLD4', 'OLDTF', 'GONE', 'TF2', 'TF1']);
+  assert.deepEqual(parseCsv(res.csv).slice(0, 4), parseCsv(prev));
+  assert.deepEqual(res.report.excluded.map(x => x.id), ['NEW4', 'TF_IN_DRAFT', 'FOUR_IN_TF']);
+  assert.deepEqual(res.report.skipped.map(x => x.id), ['BAD']);
+  assert.equal(res.report.held.length + res.report.removed.length + res.report.updated.length, 0);
+  assert.deepEqual(res.ledger.questions.OLDTF, ledger.questions.OLDTF);
+  assert.match(renderReport(res.report, {dryRun: true}), /対象：新DBの新規〇✖だけ/);
+  assert.equal((await buildPublished({...opts, expectedAdditions: 3})).report.countBlocked, true);
+  await assert.rejects(buildPublished({...opts, onlyNewFourChoice: true}), /同時に使えません/);
 });

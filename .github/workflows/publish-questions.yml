@@ -22,11 +22,12 @@ on:
           - 旧配信シート（元に戻すときだけ）
         default: 新DB
       scope:
-        description: '公開範囲（新規四択だけ追加は既公開を変えず〇✖を追加しない）'
+        description: '公開範囲（「だけ追加」は公開中の問題を変えず、その形式の新規だけを足す）'
         type: choice
         options:
           - 全形式（従来どおり）
           - 新規四択だけ追加
+          - 新規〇✖だけ追加
         default: 全形式（従来どおり）
       expected_additions:
         description: '想定する追加件数（任意。例 115。不一致なら公開を停止）'
@@ -92,12 +93,12 @@ jobs:
           args=(--sheet "$RUNNER_TEMP/sheet.csv" --report "$RUNNER_TEMP/report.md" --carryover data/published/carryover.json)
           [[ "$MODE" == 公開する ]] || args+=(--dry-run)
           [[ "$ALLOW_DECREASE" == true ]] && args+=(--allow-decrease)
-          if [[ "$SCOPE" == 新規四択だけ追加 ]]; then
+          if [[ "$SCOPE" == 新規四択だけ追加 || "$SCOPE" == 新規〇✖だけ追加 ]]; then
             if [[ "$SOURCE" != 新DB ]]; then
-              echo '::error::「新規四択だけ追加」は新DB専用です'
+              echo '::error::「だけ追加」は新DB専用です'
               exit 1
             fi
-            args+=(--only-new-four-choice)
+            if [[ "$SCOPE" == 新規〇✖だけ追加 ]]; then args+=(--only-new-true-false); else args+=(--only-new-four-choice); fi
           fi
           [[ -z "$EXPECTED_ADDITIONS" ]] || args+=(--expected-additions "$EXPECTED_ADDITIONS")
           status=0

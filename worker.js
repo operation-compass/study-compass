@@ -3816,7 +3816,9 @@ function tfHtml(items,subject,choices=null){
   const under=(q,r)=>choicePaths.filter(c=>c.subject===q.subject&&c.ps.some(p=>r.length<=p.length&&r.every((v,i)=>v===p[i])));
   // 同じ名前の四択が5問に足りないときは、その四択が入っている単元の範囲（5問以上あるところ）へつなぐ。
   const memo=new Map(),reachable=q=>{const r=range(q);if(!choicePaths)return r;const k=JSON.stringify([q.subject,r]);if(!memo.has(k)){const hit=under(q,r);memo.set(k,hit.length>=5?r:hit.flatMap(c=>c.ps).find(p=>under(q,p).length>=5)||null)}return memo.get(k)};
-  const data=JSON.stringify(items.map(q=>({id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r:reachable(q)}))).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  // 範囲でつなげない単元（四択をIDで決めている単元）は、〇✖のIDに入っている正式単元の四択へつなぐ。2026-12-24
+  const choiceIds=new Set((choices||[]).map(c=>c.id)),unitSet=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],set=id&&Object.prototype.hasOwnProperty.call(UNIT_PRACTICE_SETS,id)?UNIT_PRACTICE_SETS[id]:null;return set&&set.subject===q.subject&&set.ids.filter(i=>choiceIds.has(i)).length>=5?[id,set.name]:null};
+  const data=JSON.stringify(items.map(q=>{const r=reachable(q),s=r?null:unitSet(q);return {id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r,...(s?{s}:{})}})).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
 <style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--ok:#1f6b45;--ng:#a3262f}
@@ -3867,9 +3869,9 @@ $("next").addEventListener("click",()=>{if(++i<set.length)show();else{$("quiz").
   $("score").textContent="全"+set.length+"問中"+score+"問正解";$("result-note").textContent=score===set.length?"全問正解！ 四択でも確かめてみよう。":"解説を読んだら、四択でも確かめてみよう。";
   const list=$("missed-list");list.replaceChildren();for(const q of missed){const li=document.createElement("li"),b=document.createElement("b");b.textContent="答え「"+q.a+"」　";li.append(b,document.createTextNode(q.q));list.append(li)}$("missed").hidden=!missed.length;
   // 間違えた問題があればその単元、なければ一番多く出た単元の四択5問へ。
-  const pool=missed.length?missed:set,tally=new Map();for(const q of pool){const k=JSON.stringify(q.r);tally.set(k,(tally.get(k)||0)+1)}
-  const best=[...tally.entries()].sort((x,y)=>y[1]-x[1])[0],r=best?JSON.parse(best[0]):null,link=$("choice-link");
-  if(r&&r.length&&${JSON.stringify(subject||"")}){const qs=new URLSearchParams({subject:${JSON.stringify(subject||"")},major:"all",unit:"all",count:"5",mode:"normal",from:"configure"});qs.append("range",JSON.stringify(r));link.href="/study.html?"+qs.toString();link.textContent=(r.length>1?r[r.length-1]+"の":"")+"四択5問 →";link.hidden=false}else link.hidden=true;
+  const pool=missed.length?missed:set,tally=new Map();for(const q of pool){const k=JSON.stringify([q.r,q.s||null]);tally.set(k,(tally.get(k)||0)+1)}
+  const best=[...tally.entries()].sort((x,y)=>y[1]-x[1])[0],[r,s]=best?JSON.parse(best[0]):[null,null],link=$("choice-link");
+  if((s||r&&r.length)&&${JSON.stringify(subject||"")}){const qs=new URLSearchParams({subject:${JSON.stringify(subject||"")},major:"all",unit:"all",count:"5",mode:"normal",from:"configure"});if(s)qs.set("unit_set",s[0]);else qs.append("range",JSON.stringify(r));link.href="/study.html?"+qs.toString();link.textContent=(s?s[1]+"の":r.length>1?r[r.length-1]+"の":"")+"四択5問 →";link.hidden=false}else link.hidden=true;
   (link.hidden?$("again"):link).focus()}});
 $("again").addEventListener("click",start);start();})();</script></main></body></html>`;
 }
