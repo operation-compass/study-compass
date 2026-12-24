@@ -331,7 +331,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F
 <main class="wrap"><nav class="trail" id="trail" aria-label="パンくず">高校受験 / 単元別解説</nav>
 <div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="heading">単元別解説</h1><p id="subtitle">読む。理解する。問題を解く。</p></div>
 <p class="small" id="guide-lead">基礎から確認問題まで、単元ごとに学習できます。</p><p id="status" role="status">解説を取得しています。</p><div id="content"></div>
-<noscript>解説の表示にはJavaScriptが必要です。<a href="/lessons.html">歴史の解説へ</a></noscript></main><footer class="footer">SHIRUNOERA / STUDY GUIDE</footer>
+<noscript>解説の表示にはJavaScriptが必要です。<a href="/high-school">高校入試へ</a></noscript></main><footer class="footer">SHIRUNOERA / STUDY GUIDE</footer>
 <script>
 "use strict";
 const subjects=["国語","数学","理科","社会","英語"];
@@ -416,11 +416,10 @@ function index(rows){
  const root=$("content");
  const subjectNav=el("nav",undefined,"chapter-nav");subjectNav.setAttribute("aria-label","教科から探す");
  subjects.forEach((subject,i)=>{const n=rows.filter(g=>g.subject===subject&&isUnit(g)).length;subjectNav.append(link(subject+"（"+n+"）","#guide-subject-"+i,""))});root.append(subjectNav);
- root.append(link("社会・歴史の既存解説一覧","/lessons.html"));
- // 歴史の解説一覧（lessons.html）と同じ見た目：番号・単元名・ひとこと・「単元解説を開く」。
+ // カードの見た目：番号・単元名・ひとこと・「単元解説を開く」。
  function gridFor(subset,from=0){const grid=el("div",undefined,"grid");subset.forEach((g,i)=>{const c=el("article",undefined,"card"),no=el("div",String(from+i+1).padStart(2,"0"),"card-index"),body=el("div",undefined,"card-body");no.setAttribute("aria-hidden","true");body.append(el("h4",guideLabel(g),"unit-title"),el("p",g.title,"unit-deck"),el("p",chapterOf(g),"unit-summary"),link("単元解説を開く",guideUrl(g),"button"));c.append(no,body);grid.append(c)});return grid}
  for(const [i,s] of subjects.entries()){const subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"chapter guide-subject");block.id="guide-subject-"+i;const head=el("div",undefined,"chapter-head");head.append(el("span",String(i+1).padStart(2,"0"),"chapter-no"),el("h2",s),el("span",subset.filter(isUnit).length+"単元","small"));block.append(head);
- if(!subset.length){block.append(el("p",s==="社会"?"歴史の既存解説をご利用ください。":"この教科の解説は準備中です。","small"));root.append(block);continue}
+ if(!subset.length){block.append(el("p","この教科の解説は準備中です。","small"));root.append(block);continue}
  // 正式単元を大単元ごとに先に並べ、これまでの解説は件数を分けて最後に折りたたむ（消さない。元のURLもそのまま）。
  const groupOf=g=>isUnit(g)?chapterOf(g):OLD_GROUP,groups=[...new Set(subset.map(groupOf))].sort((a,b)=>(a===OLD_GROUP)-(b===OLD_GROUP));
  const nav=el("nav",undefined,"chapter-nav");nav.setAttribute("aria-label",s+"の分類から探す");let from=0;
@@ -498,6 +497,6 @@ function detail(g,rows){
  const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は解説用の新規例題です。問題MASTERとは別に掲載しています。","small"));root.append(checks);drill(g,root,quick);
  const same=rows.filter(x=>x.subject===g.subject&&isUnit(x)===isUnit(g)),at=same.indexOf(g),move=el("nav",undefined,"unit-nav");move.setAttribute("aria-label","前後の単元");if(at>0)move.append(link("← "+guideLabel(same[at-1]),guideUrl(same[at-1])));if(at+1<same.length)move.append(link(guideLabel(same[at+1])+" →",guideUrl(same[at+1])));root.append(move);
 }
-async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g,rows);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("既存の歴史解説へ","/lessons.html"),link("高校入試へ","/high-school"))}}
+async function init(){try{const rows=validate(await get("/assets/editorial/guides-v2.json"));$("status").textContent="";const ids=new URLSearchParams(location.search).getAll("id");if(ids.length===0){index(rows);return}const g=ids.length===1?rows.find(r=>r.id===ids[0]):null;if(g){detail(g,rows);return}$("heading").textContent="解説準備中";$("content").append(link("解説一覧へ","/study-guides.html"))}catch{$("status").textContent="解説データを取得できません。";$("content").append(link("高校入試へ","/high-school"))}}
 init();
 </script></body></html>

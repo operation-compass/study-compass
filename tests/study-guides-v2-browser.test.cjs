@@ -38,8 +38,8 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
    const ready=()=>page.waitForFunction(()=>document.querySelector('#status').textContent!=='解説を取得しています。');
    const drillReady=()=>page.waitForFunction(()=>{const p=document.querySelector('#practice');return p&&!p.innerText.includes('公開問題数を確認中')});
    await page.goto(origin+'/high-school');
-   const entry=page.locator('#shared-guide-entry');
-   assert(await entry.isVisible());assert(await page.locator('a.study-guide-link[href="/lessons.html"]').isVisible());
+   const entry=page.locator('a.study-guide-link[href="/study-guides.html"]');
+   assert(await entry.isVisible());
    assert(await fit(),'home overflow '+width);
    // JPN-032: public label only; the old range key must still reach the same 30 questions.
    await page.locator('[data-subject="国語"]').click();

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="study-compass-build" content="2026-11-23-shirunoera-learning-v1"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高校受験 一問一答・5教科の無料学習｜SHIRUNOERA</title>
-<meta name="description" content="高校受験の国語・数学・英語・理科・社会を無料の一問一答で学習。分野・単元・問題数を選び、学習記録や苦手分野を確認できます。">
+<meta name="description" content="高校受験の国語・数学・理科・社会・英語を無料の一問一答で学習。分野・単元・問題数を選び、学習記録や苦手分野を確認できます。">
 <meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="canonical" href="https://shirunoera.occompass-info.workers.dev/high-school">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="SHIRUNOERA">
 <meta property="og:title" content="高校受験 一問一答・5教科の無料学習｜SHIRUNOERA"><meta property="og:description" content="5教科を無料で学ぶ。分野・単元別の一問一答、復習、学習記録。">
@@ -158,7 +158,6 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
 @media(hover:hover){.study-guide-link:hover{background:#f4e5db}.study-guide-link:hover .study-guide-action{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:520px){.study-guide-link{gap:12px;padding:17px 16px}.study-guide-kicker{font-size:10px}#study-guide-title{font-size:25px}#study-guide-copy{font-size:13px}#study-guide-scope{font-size:11px}.study-guide-action{font-size:12px;gap:7px;padding-left:12px}}
 @media(max-width:350px){.study-guide-link{gap:8px;padding:15px 12px}.study-guide-action{padding-left:9px;font-size:11px}}
-.shared-guide-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-top:1px solid var(--line);min-height:44px;color:var(--wine);text-decoration:none;overflow-wrap:anywhere}.shared-guide-entry strong,.shared-guide-entry small{display:block}.shared-guide-entry small{font-size:12px;margin-top:3px;color:var(--muted)}.shared-guide-entry:focus-visible{outline:3px solid var(--wine);outline-offset:3px}@media(max-width:520px){.shared-guide-entry{padding:12px 16px}}@media(hover:hover){.shared-guide-entry:hover{background:#f4e5db}}
 /* ===== SHIRUNOERA brand 2026-12 (round 1) — 墨・紙・灰・罫＋教科色。この層が最終値。 ===== */
 :root{--sumi:#141414;--kami:#F5F2EB;--hai:#6B6760;--kei:#D9D4CB;--white:#FFFDF8;--c-ja:#B5412F;--c-ma:#1F3F73;--c-en:#7A5AAE;--c-sc:#2A6A4F;--c-so:#C8902E;--c-so-text:#8A5E14;--mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP","BIZ UDPMincho",serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;--latin:"Inter","Helvetica Neue",Arial,sans-serif;--wine:var(--sumi);--wine-dark:var(--sumi);--ink:var(--sumi);--muted:var(--hai);--rule:var(--kei);--line:var(--kei);--paper:var(--white);--gold:var(--kei);--copper:var(--hai);--serif:var(--mincho)}
 body{background:var(--kami);color:var(--sumi);font-family:var(--sans)}
@@ -182,7 +181,6 @@ header{background:var(--kami);border-top:0;border-bottom:1px solid var(--kei)}
 .study-guide-action{border-left-color:var(--kei)}
 .study-guide-action span{font-family:var(--latin)}
 @media(hover:hover){.study-guide-link:hover{background:var(--kami)}}
-.shared-guide-entry{color:var(--sumi)}
 .subject,.subject:nth-child(n){--tint:var(--white);background:var(--white);border:1px solid var(--kei);border-top:3px solid var(--accent);box-shadow:none}
 .subject[data-subject="国語"]{--accent:var(--c-ja);--label:var(--c-ja)}
 .subject[data-subject="数学"]{--accent:var(--c-ma);--label:var(--c-ma)}
@@ -272,16 +270,15 @@ select,.num button{background:var(--white);border-color:var(--kei)}
     <div id="quick-start-actions" class="quick-start-actions"></div>
   </section>
   <section class="study-guide-banner" aria-labelledby="study-guide-title">
-    <a class="study-guide-link" href="/lessons.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
+    <a class="study-guide-link" href="/study-guides.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
       <div class="study-guide-main">
         <span class="study-guide-kicker" lang="en">STUDY GUIDE</span>
         <h2 id="study-guide-title">単元別解説</h2>
         <p id="study-guide-copy">読む。理解する。問題を解く。</p>
-        <p id="study-guide-scope">掲載中：社会・歴史</p>
+        <p id="study-guide-scope">国語・数学・理科・社会・英語</p>
       </div>
       <span class="study-guide-action" id="study-guide-action">解説一覧へ <span aria-hidden="true">→</span></span>
     </a>
-    <a id="shared-guide-entry" class="shared-guide-entry" href="/study-guides.html"><span><strong>5教科の単元別解説</strong><small>基礎知識・例題・確認問題</small></span><span aria-hidden="true">→</span></a>
   </section>
   <div class="home-head"><h2 class="subject-heading">一問一答</h2><p>学びたい教科を選択</p></div>
   <div class="catalog-line"><p id="catalog-status" role="status" data-state="loading">最新の公開問題を確認しています…</p><button id="catalog-retry" type="button" hidden>再取得</button><a id="catalog-fallback" href="/study.html?mode=qa" hidden>一問一答を直接開く →</a></div>
