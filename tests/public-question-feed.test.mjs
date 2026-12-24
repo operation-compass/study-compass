@@ -766,7 +766,7 @@ test('Japanese learning priority uses reviewed IDs without publishing missing ro
   const ids=Object.keys(map);
   assert.equal(ids.length,1325);
   assert.equal(Object.isFrozen(map),true);
-  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[304,649,372]);
+  assert.deepEqual([1,2,3].map(n=>Object.values(map).filter(x=>x===n).length),[303,632,390]);
   const fictionIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-NOV-00'+(i+1));
   assert.deepEqual(fictionIds.map(id=>map[id]),[3,2,2,3,2]);
   const argumentIds=Array.from({length:5},(_,i)=>'SHR-HS-JPN-20261214-ARG-00'+(i+1));
