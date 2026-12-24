@@ -39,7 +39,12 @@ const origin='https://study.example';
   for(const n of ['5問解く','10問解く']){const b=await quick.getByRole('link',{name:n,exact:true}).boundingBox();assert(b.height>=44,'tap target');assert(b.y+b.height<=size.viewport.height,'visible without scrolling')}
   assert.match(await page.locator('#practice').innerText(),/公開問題 30問/);
   const hint=await page.locator('#practice-hint').innerText();assert.match(hint,/同じ定規でも/);assert.equal(hint.includes('across the bridge'),false);
-  assert.deepEqual([await page.locator('#article').count(),await page.locator('#video').count()],[0,0],'未公開の記事・動画は出さない');
+  // 記事・動画は、データにあるものだけを正しいリンクで出す（ないものは出さない）
+  const unit=JSON.parse(guides).guides.find(g=>g.id==='SHR-JHS-U-ENG-001');
+  for(const k of ['article','video']){
+   assert.equal(await page.locator('#'+k).count(),unit[k]?1:0,'公開済みの記事・動画だけを出す: '+k);
+   if(unit[k])assert((await page.locator('#'+k+' a').evaluateAll(l=>l.map(a=>a.href))).every(h=>h===unit[k].url),k+' link');
+  }
   // 2. 5問を選ぶ→採点
   // 1問目だけわざと間違え、残りは正解する（採点の数字まで確かめる）
   async function answer(right){
