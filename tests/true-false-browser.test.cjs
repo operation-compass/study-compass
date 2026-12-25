@@ -31,7 +31,7 @@ const csv=HEADER+'\n'+rows.map(r=>r.join(',')).join('\n')+'\n';
   await page.goto('https://test.invalid/high-school');
   await page.waitForSelector('#quick-start:not([hidden])');
   const link=page.locator('#quick-start-actions a.tf-start');
-  assert.equal(await link.innerText(),'社会の〇✖5問 →');
+  assert.equal(await link.innerText(),'社会');assert.equal(await link.getAttribute('aria-label'),'社会の〇✖5問');
   await link.click();await page.waitForURL(/tf\.html/);
   assert.match(await page.locator('#progress').innerText(),/^1／5問/);
   const buttons=page.locator('.answers button');

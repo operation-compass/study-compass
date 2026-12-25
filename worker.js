@@ -3989,6 +3989,7 @@ a{color:var(--sumi)}
 .results-actions button,.results-actions a{background:var(--white);color:var(--sumi);border-color:var(--sumi)}
 @media(max-width:620px){.results-actions button,.results-actions a{width:100%;text-align:center}}
 .results-eyebrow{color:var(--hai)}
+#result-review{margin:20px 0 0;text-align:left;border-top:1px solid var(--kei)}#result-review h3{font-size:15px;margin:16px 0 4px}#result-review details{border-bottom:1px solid var(--kei)}#result-review summary{cursor:pointer;padding:12px 2px;min-height:44px;font-size:15px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}#result-review details p{margin:0 0 12px;padding:0 2px;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}#result-review .kind{font-size:12px;color:#57534C;margin-right:8px}
 .result-score{color:var(--sumi);font-family:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;font-style:normal}
 .result-score.jpn-total{font-family:inherit}
 .video-card h3{color:var(--sumi)}.video-placeholder{background:var(--kami);color:var(--hai)}
@@ -3998,9 +3999,8 @@ footer{background:var(--sumi);color:var(--kami);font-family:var(--latin);letter-
 #skip-question{background:var(--white);color:var(--sumi);border-color:var(--edge)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1F3F73;outline-offset:2px}
 </style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="SHIRUNOERA 総合ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="200" height="21"></a><a href="/high-school" class="home-link">高校受験へ戻る ↗</a></div></header><div class="hero-strip"><small>高校受験</small><h1>一問一答で、知識を確かに。</h1></div>
-  <main><div class="tag">監査済み・公開承認済みの問題のみ表示</div>
-  <section id="selector" class="card"><h2>教科を選ぶ</h2><p id="mode-empty" class="muted" role="status" hidden></p><div id="subjects"></div><div id="units" hidden><h3 id="unit-title">単元を選ぶ</h3><div id="unit-buttons"></div></div><p id="empty" class="muted" hidden>現在、公開できる問題はありません。監査完了後に追加されます。</p></section>
-  <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small>学習モード</small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-unit" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a id="return-guide" hidden>この単元の解説に戻る</a><a id="return-home" class="primary" href="/high-school#history">学習記録へ戻る ↗</a></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
+  <main>  <section id="selector" class="card"><h2>教科を選ぶ</h2><p id="mode-empty" class="muted" role="status" hidden></p><div id="subjects"></div><div id="units" hidden><h3 id="unit-title">単元を選ぶ</h3><div id="unit-buttons"></div></div><p id="empty" class="muted" hidden>現在、公開できる問題はありません。監査完了後に追加されます。</p></section>
+  <section id="quiz" class="card" hidden><div class="quiz-head"><strong>一問一答</strong><small id="quiz-subject"></small></div><div class="quiz-inner"><div class="quiz-nav"><button id="back" type="button">← 教科・単元を選び直す</button><p id="progress" class="muted"></p></div><p id="basic-block-note" class="muted" role="status" hidden></p><div class="question-tools"><div class="quiz-question-label">問題 <span id="question-priority" class="priority-label"></span></div><button id="mark-question" type="button" aria-pressed="false">☆ チェック</button></div><p id="mark-status" role="status"></p><h2 id="question"></h2><div id="choices"></div><button id="skip-question" type="button">わからない・スキップ</button><div id="answer" role="status" aria-live="polite"></div><button id="next" hidden>次の問題へ</button></div></section><section id="results" class="results-card" hidden aria-live="polite"><div class="results-eyebrow">学習の振り返り</div><h2>今回の学習結果</h2><div id="result-score" class="result-score"></div><p id="result-detail"></p><p id="result-accuracy" class="muted" hidden></p><p id="result-unit" class="muted" hidden></p><p id="result-mistakes" class="summary-note"></p><div class="results-actions"><button type="button" id="review-wrong">間違えた問題を復習</button><button type="button" id="review-skipped" hidden>飛ばした問題を復習</button><button type="button" id="retry-all">同じ問題をもう一度</button><a id="return-guide" hidden>この単元の解説に戻る</a><a id="return-home" class="primary" href="/high-school#history">学習記録へ戻る ↗</a></div><div id="result-review" hidden></div></section><section id="unit-video" class="video-card" hidden><h3>単元別 解説動画</h3><p id="video-unit"></p><a id="video-link" rel="noopener noreferrer" target="_blank">解説動画を見る ↗</a></section>
   </main><footer>© SHIRUNOERA</footer>
   <script>const questions=${json};const socialOrder=${JSON.stringify(SOCIAL_CHAPTER_ORDER)};const unitSets=${JSON.stringify(Object.hasOwn(UNIT_PRACTICE_SETS,unitSetId)?{[unitSetId]:UNIT_PRACTICE_SETS[unitSetId]}:{})};const explanationById=Object.create(null);let explanationsReady=false,pendingAnswer=null;window.__shirunoeraExplanations=list=>{if(explanationsReady||!Array.isArray(list))return;list.forEach((t,i)=>{if(typeof t==="string"&&t&&questions[i])explanationById[questions[i].id]=t});explanationsReady=true;const wait=pendingAnswer;pendingAnswer=null;if(wait&&el("answer").dataset.qid===wait[0].id)renderAnswer(wait[0],wait[1])};let selected=[],current=0,score=0,sessionAnswers=[],sessionBase=[],sessionSkipped=[],sessionPreserveOrder=false,sessionBasicBlocks=false;
   const el=id=>document.getElementById(id);
@@ -4180,7 +4180,20 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
       const link=el("return-guide");if(formalUnit)link.textContent="単元ページに戻る";link.href="/study-guides.html?"+new URLSearchParams({id});link.hidden=false;
     }catch{/* Optional navigation must not interrupt results or review. */}
   }
-  function showResults(){el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=false;const total=sessionAnswers.length;const wrong=sessionAnswers.filter(x=>!x.correct);const skipped=sessionSkipped.length;const pct=total?Math.round(score/total*100):null;const japanese=selected.length>0&&selected.every(q=>q.subject==="国語");el("result-score").classList.toggle("jpn-total",japanese);const accuracy=el("result-accuracy");accuracy.hidden=false;accuracy.textContent="";
+  // 間違えた問題と飛ばした問題を、結果画面でそのまま見直せるようにする（2026-12-25）。
+  function renderReview(){
+    const box=el("result-review"),wrong=new Set(sessionAnswers.filter(x=>!x.correct).map(x=>x.id)),skip=new Set(sessionSkipped),items=selected.filter(q=>wrong.has(q.id)||skip.has(q.id));
+    box.replaceChildren();box.hidden=!items.length;if(!items.length)return;
+    const title=document.createElement("h3");title.textContent="見直し（押すと正解と解説が出ます）";box.append(title);
+    for(const q of items){
+      const d=document.createElement("details"),s=document.createElement("summary"),kind=document.createElement("span"),text=String(q.q||""),i=text.lastIndexOf("【設問】");
+      kind.className="kind";kind.textContent=wrong.has(q.id)?"間違い":"スキップ";s.append(kind,document.createTextNode(q.subject==="国語"&&i>0&&text.slice(i+4).trim()?text.slice(i+4).trim():text));
+      const a=document.createElement("p"),strong=document.createElement("strong");strong.textContent="正解："+q.answer;a.append(strong);d.append(s,a);
+      const ex=q.ex||explanationById[q.id];if(ex){const p=document.createElement("p");p.textContent=ex;d.append(p)}
+      box.append(d);
+    }
+  }
+  function showResults(){renderReview();el("quiz").hidden=true;el("unit-video").hidden=true;el("results").hidden=false;const total=sessionAnswers.length;const wrong=sessionAnswers.filter(x=>!x.correct);const skipped=sessionSkipped.length;const pct=total?Math.round(score/total*100):null;const japanese=selected.length>0&&selected.every(q=>q.subject==="国語");el("result-score").classList.toggle("jpn-total",japanese);const accuracy=el("result-accuracy");accuracy.hidden=false;accuracy.textContent="";
     if(japanese){el("result-score").textContent=total?"全"+selected.length+"問中 "+score+"問正解":"全"+selected.length+"問・未回答";el("result-detail").replaceChildren(...["正解 "+score+"問","間違い "+wrong.length+"問","スキップ "+skipped+"問"].flatMap((t,i)=>{const part=document.createElement("span");part.style.whiteSpace="nowrap";part.textContent=t;return i?["　・　",part]:[part]}));accuracy.textContent=total?"回答した"+total+"問の正答率："+pct+"%":"回答した問題がないため正答率なし"}
     else{el("result-score").textContent=total?"全"+selected.length+"問中 "+score+"問正解":"全"+selected.length+"問・未回答";el("result-detail").replaceChildren(...["正解 "+score+"問","間違い "+wrong.length+"問","スキップ "+skipped+"問"].flatMap((t,i)=>{const part=document.createElement("span");part.style.whiteSpace="nowrap";part.textContent=t;return i?["　・　",part]:[part]}));accuracy.textContent=total?"回答した"+total+"問の正答率："+pct+"%":"回答した問題がないため正答率なし"}
     // 単元名（2026-12-20）：1単元なら名前を、複数なら数を出す。
@@ -4211,7 +4224,7 @@ function renderSocialRange(container,pool,order,onChange,initial=true){
     ask.append(tag2,document.createTextNode(text.slice(i+4).trim()));
     box.classList.add("has-passage");box.replaceChildren(passage,ask);
   }
-  function show(){const q=selected[current];renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();renderQuestionText(el("question"),q);const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
+  function show(){const q=selected[current];el("quiz-subject").textContent=q.subject;renderBookmark(q);el("mark-status").textContent="";el("unit-video").hidden=!q.video_url;el("video-unit").textContent=q.subject+" / "+(q.science_display_major||q.display_major||q.field_name)+" / "+publicUnitLabel(q.subject,q.science_display_minor||q.display_minor||q.display_section||q.topic_name);if(q.video_url)el("video-link").href=q.video_url;else el("video-link").removeAttribute("href");renderProgress();renderQuestionText(el("question"),q);const priorityLabel=q.subject==="国語"?"学習優先度（暫定）":"重要度";el("question-priority").textContent=q.priority?priorityLabel+" "+"★".repeat(q.priority):priorityLabel+" 未評価";
     clear(el("choices"));el("answer").textContent="";el("next").hidden=true;el("skip-question").hidden=false;
     (reviewKind?shuffled(q.options):q.options).forEach((option,i)=>{const b=makeButton(String.fromCharCode(65+i)+". "+option,()=>{const correct=option===q.answer;if(correct){score++;renderProgress()}sessionAnswers.push({id:q.id,correct});saveLearningAnswer(q,correct);el("skip-question").hidden=true;
       for(const c of el("choices").children){c.disabled=true;if(c.dataset.value===q.answer)c.classList.add("ok")}
@@ -4402,14 +4415,49 @@ async function prebuiltDelivery(url,env){
   }catch(_){return null}
 }
 
+// 単元ページ：その単元のデータをページに入れて渡し、題名・説明・共有用の画像も単元ごとにする（2026-12-25）。
+// 完成品が無いときは、これまでどおりページ側が全単元のデータを読む。
+function guideFile(url){
+  const ids=url.searchParams.getAll("id");
+  return url.pathname==="/study-guides.html"&&ids.length===1&&/^(?:SHR-JHS-U-)?[A-Z]{3}(?:-[A-Z0-9]{1,8}){1,4}$/.test(ids[0])?"guide-"+ids[0]+".json":null;
+}
+async function guidePage(url,request,env){
+  const file=guideFile(url);
+  if(!file)return null;
+  try{
+    const [page,asset]=await Promise.all([env.ASSETS.fetch(new Request(url.origin+"/study-guides.html",{headers:{Accept:"text/html"}})),env.ASSETS.fetch(new Request("https://assets.local"+DELIVERY_DIR+file))]);
+    if(page.status!==200||asset.status!==200||!(asset.headers.get("Content-Type")||"").startsWith("application/json"))return null;
+    const [html,raw]=await Promise.all([page.text(),asset.text()]),id=url.searchParams.get("id"),g=JSON.parse(raw).guides.find(x=>x.id===id);
+    if(!g)return null;
+    const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),name=g.id==="JPN-032"?"入試漢字・過去問参考演習":g.name||g.path.at(-1);
+    const title=esc(name+"｜"+g.subject+"の単元別解説｜SHIRUNOERA"),text=(g.title+" "+g.overview).replace(/\s+/g," "),note=esc(text.length>110?text.slice(0,109)+"…":text),here=esc(url.origin+"/study-guides.html?"+new URLSearchParams({id})),image=((g.video||{}).image||(g.article||{}).image||{src:"/assets/portal/high-school.webp"}).src;
+    const head=`<title>${title}</title><meta name="description" content="${note}"><link rel="canonical" href="${here}"><meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="SHIRUNOERA"><meta property="og:title" content="${title}"><meta property="og:description" content="${note}"><meta property="og:url" content="${here}">`+`<meta property="og:image" content="${esc(url.origin+image)}"><meta name="twitter:card" content="summary_large_image">`;
+    const cleaned=html.replace(/<title>[^<]*<\/title>/,"").replace(/<meta (?:name="description"|name="twitter:[a-z]+"|property="og:[a-z_:]+")[^>]*>/g,"").replace(/<link rel="canonical"[^>]*>/,"");
+    if(!cleaned.includes("</head>")||!cleaned.includes("<script>"))return null;
+    // 置きかえの文字列に $ が入っても崩れないよう、関数で差し込む。
+    const body=cleaned.replace("</head>",()=>head+"</head>").replace("<script>",()=>'<script type="application/json" id="guide-data">'+raw.replace(/</g,"\\u003c")+"</script>\n<script>");
+    return new Response(body,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, must-revalidate","X-Content-Type-Options":"nosniff","X-Delivery":"prebuilt"}});
+  }catch(_){return null}
+}
+// ページを開いた人に、真っ白な画面や一行だけの文字を見せない（2026-12-25）。状態コードはそのまま、行き先のある案内ページにする。
+// 対象はブラウザでページを開いたときだけ。画像・データの取得には元の応答を返す。
+function friendlyErrorPage(request,response){
+  if(request.method!=="GET"||response.status<400||!(request.headers.get("Accept")||"").includes("text/html")||/^\/(?:api|assets|data)\//.test(new URL(request.url).pathname))return response;
+  const [title,note]=response.status===404?["ページが見つかりません","アドレスが変わったか、まだ公開されていないページです。"]:response.status<500?["この条件では開けませんでした","出題条件がいまの公開内容と合っていません。もう一度選び直してください。"]:["ただいま表示できません","少し時間をおいて、もう一度開いてください。学習記録はこの端末に残っています。"];
+  return new Response(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}｜SHIRUNOERA</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><style>*{box-sizing:border-box}body{margin:0;background:#F5F2EB;color:#141414;font:16px/1.8 "Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif}header{border-bottom:1px solid #D9D4CB;padding:22px 20px}header img{display:block}main{max-width:560px;margin:auto;padding:48px 20px 72px}h1{font-size:25px;line-height:1.5;margin:0 0 10px}p{margin:0 0 26px;color:#57534C}a{color:#141414}main a{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:12px 16px;margin-top:10px;border:1px solid #141414;background:#FFFDF8;font-weight:700;text-decoration:none}main a.primary{background:#141414;color:#F5F2EB}a:focus-visible{outline:3px solid #1F3F73;outline-offset:3px}</style></head><body><header><a href="/" aria-label="SHIRUNOERA 総合ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="200" height="21"></a></header><main><h1>${title}</h1><p>${note}</p><a class="primary" href="/high-school">問題を解く <span aria-hidden="true">→</span></a><a href="/study-guides.html">単元別解説を読む <span aria-hidden="true">→</span></a><a href="/">総合ホームへ <span aria-hidden="true">→</span></a></main></body></html>`,{status:response.status,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+}
 export default {
   async fetch(request, env) {
+    return friendlyErrorPage(request,await siteResponse(request,env));
+  }
+};
+async function siteResponse(request, env) {
     const url = new URL(request.url);
     if(request.method==="GET"&&url.pathname===ANSWER_IMAGE_PATH)return new Response(ICE_AGE_DIAGRAM,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=86400","Content-Security-Policy":"default-src 'none'; style-src 'none'; sandbox"}});
     if(request.method==="GET"&&url.pathname===CHIPPED_STONE_IMAGE_PATH)return new Response(CHIPPED_STONE_DIAGRAM,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=86400","Content-Security-Policy":"default-src 'none'; style-src 'none'; sandbox"}});
 
     if(url.pathname.startsWith(DELIVERY_DIR))return new Response("Not found",{status:404,headers:{"Cache-Control":"no-store"}});
-    if(request.method==="GET"){const prebuilt=await prebuiltDelivery(url,env);if(prebuilt)return prebuilt}
+    if(request.method==="GET"){const prebuilt=await prebuiltDelivery(url,env);if(prebuilt)return prebuilt;const guide=await guidePage(url,request,env);if(guide)return guide}
 
     // Review candidates are private to the release process, never public assets.
     // Block direct access to the old unreviewed embedded question bank.
@@ -4796,5 +4844,4 @@ export default {
     }
 
     return env.ASSETS.fetch(request);
-  }
-};
+}

@@ -7,7 +7,7 @@ import path from 'node:path';
 const out = process.argv[2] || 'data/delivery';
 const csv = fs.readFileSync('data/published/questions.csv', 'utf8');
 const src = fs.readFileSync('worker.js', 'utf8');
-const api = await import('data:text/javascript;base64,' + Buffer.from(src + '\nexport {deliveryFile, UNIT_PRACTICE_SETS, DELIVERY_SUBJECTS};').toString('base64'));
+const api = await import('data:text/javascript;base64,' + Buffer.from(src + '\nexport {deliveryFile, guideFile, UNIT_PRACTICE_SETS, DELIVERY_SUBJECTS};').toString('base64'));
 // 公開ファイル以外（古い完成品や外部のシート）は決して読まない。
 const env = {ASSETS: {fetch: async r => new URL(r.url).pathname === '/data/published/questions.csv' ? new Response(csv) : new Response('', {status: 404})}};
 globalThis.fetch = async () => { throw Error('公開ファイル以外は読みません'); };
@@ -31,6 +31,16 @@ for (const [list, must] of [[required, true], [optional, false]]) for (const p o
   if (!must && [404, 409].includes(res.status)) continue;
   if (!file || res.status !== 200) throw Error(`完成品を作れません: ${p} (${res.status})`);
   const body = Buffer.from(await res.arrayBuffer());
+  fs.writeFileSync(path.join(out, file), body);
+  files++; bytes += body.length;
+}
+// 単元ページ：その単元と前後の単元だけの小さなファイル。1単元を開くたびに全単元のデータを読ませない。
+const guides = JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json', 'utf8')).guides, isUnit = g => g.id.startsWith('SHR-JHS-U-');
+for (const g of guides) {
+  const file = api.guideFile(new URL('https://study.example/study-guides.html' + q({id: g.id})));
+  if (!file) throw Error(`単元のIDの形が違います: ${g.id}`);
+  const same = guides.filter(x => x.subject === g.subject && isUnit(x) === isUnit(g)), at = same.indexOf(g);
+  const body = Buffer.from(JSON.stringify({schema: 2, release: 'ready', guides: same.slice(Math.max(0, at - 1), at + 2)}));
   fs.writeFileSync(path.join(out, file), body);
   files++; bytes += body.length;
 }
