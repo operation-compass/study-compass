@@ -295,12 +295,12 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   <section id="history" class="history" aria-labelledby="history-title">
     <h2 id="history-title">学習記録</h2>
     <p class="history-desc">これまでの学習状況</p>
-    <div class="history-overview" aria-label="学習結果">
+    <div class="history-overview has-record" aria-label="学習結果">
       <div class="history-stat"><small>解いた問題</small><strong id="answered">—</strong></div>
       <div class="history-stat"><small>正答率</small><strong id="accuracy">—</strong></div>
       <div class="history-stat"><small>間違えた問題</small><strong id="mistakes">—</strong></div>
     </div>
-    <div class="history-empty" id="history-empty">学習の解答記録はまだありません。まずは上の教科を選んでください。</div>
+    <div class="history-empty" id="history-empty">1問解くと、ここに正答率・苦手な単元・5教科のバランスが出ます。記録はこの端末だけに保存されます。</div>
     <section class="progress-compare" id="progress-compare" aria-labelledby="progress-compare-title">
       <h3 id="progress-compare-title">学習の伸び</h3>
       <p class="history-desc">初回と直近の正答率を、同じ問題で比較します。</p>
@@ -311,8 +311,8 @@ select,.num button{background:var(--white);border-color:var(--kei)}
       </div>
       <p id="progress-compare-note" class="note">問題を解くと、ここで比べられます。</p>
     </section>
-    <p class="note">学習記録はこの端末に保存されます。別の端末との自動同期はありません。</p><button id="reset-learning" type="button">学習履歴をリセット</button><p id="reset-learning-status" role="status"></p>
-    <div class="record-grid">
+    <p class="note has-record">学習記録はこの端末に保存されます。別の端末との自動同期はありません。</p><button id="reset-learning" class="has-record" type="button">学習履歴をリセット</button><p id="reset-learning-status" role="status"></p>
+    <div class="record-grid has-record">
       <section class="record-panel" aria-labelledby="radar-title">
         <h3 id="radar-title">5教科の学習バランス</h3>
         <p>教科ごとに、どこまで解いたかが分かります。</p>
@@ -790,6 +790,7 @@ function render(){
   byId("history-empty").hidden=entries.length>0;
   // まだ1問も解いていない生徒には、空の成績表を並べない。
   byId("progress-compare").hidden=!entries.length;
+  document.querySelectorAll("#history .has-record").forEach(node=>{node.hidden=!entries.length});
   // Compare the same set of IDs; older records without firstCorrect are not retroactively guessed.
   const comparable=entries.filter(([,r])=>typeof r.firstCorrect==="boolean");
   const known=comparable.length;

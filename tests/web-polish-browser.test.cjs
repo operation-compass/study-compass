@@ -50,6 +50,13 @@ const nameOf=g=>g.name||g.path.at(-1);
   // 復習で全問正解なら、見直しは出ない。
   await page.locator('#review-skipped').click();const a=await right();await page.locator('#choices button').evaluateAll((b,a)=>b.find(x=>x.dataset.value===a).click(),a);await page.locator('#next').click();
   assert(await page.locator('#result-review').isHidden());
+  // ホーム：解いた記録があれば成績が出る。まだ解いていない生徒には、空の成績を並べない。
+  await page.goto(O+'/high-school');await page.waitForSelector('#quick-start:not([hidden])');assert(await page.locator('#record-radar').isVisible());assert(await page.locator('#reset-learning').isVisible());assert(await page.locator('#history-empty').isHidden());
+  await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('#quick-start:not([hidden])');
+  assert(await page.locator('#history-empty').isVisible());for(const id of ['#record-radar','#reset-learning','#answered','#progress-compare'])assert(await page.locator(id).isHidden(),id);await fit('home');
+  // 〇✖：ほかのページと同じヘッダー。押す所は大きいまま。
+  await page.goto(O+'/tf.html?subject='+encodeURIComponent('英語')+'&count=5');assert(await page.locator('.brand img').isVisible());await fit('tf');
+  await page.locator('.answers button').first().click();await fit('tf answered');assert((await page.locator('#next').boundingBox()).height>=44);
   // ページが見つからないとき。
   await page.goto(O+'/no-such-page');await fit('404');assert.equal(await page.locator('main a').count(),3);
   assert.deepEqual(errors,[]);await page.close();
