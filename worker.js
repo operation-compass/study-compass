@@ -3822,19 +3822,23 @@ function tfHtml(items,subject,choices=null){
   const data=JSON.stringify(items.map(q=>{const r=reachable(q),s=r?null:unitSet(q);return {id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r,...(s?{s}:{})}})).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
-<style>:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;color:#29232a;background:#faf8f4;--wine:#632b40;--muted:#69636a;--line:#e0d6d0;--paper:#fffdfb;--ok:#1f6b45;--ng:#a3262f}
-*{box-sizing:border-box}body{margin:0}main{max-width:640px;margin:0 auto;padding:16px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}header a{color:var(--wine)}
-h1{font-size:1.15rem;margin:8px 0}#progress{color:var(--muted);font-size:.95rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
-#unit{color:var(--muted);font-size:.85rem;margin:0 0 6px}#stem{font-size:1.12rem;line-height:1.7;margin:0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.answers button{font-size:2.4rem;line-height:1;padding:18px 0;border-radius:14px;border:2px solid var(--line);background:#fff;color:#29232a;cursor:pointer;min-height:84px}
-.answers button:focus-visible,.primary:focus-visible{outline:3px solid #294454;outline-offset:2px}.answers button[data-v="〇"]{color:var(--ok)}.answers button[data-v="✖"]{color:var(--ng)}
-.answers button.correct{background:#e3f3ea;border-color:var(--ok)}.answers button.wrong{background:#fbe6e7;border-color:var(--ng)}.answers button:disabled{cursor:default}
-#feedback{margin-top:14px;line-height:1.7}#verdict{font-weight:700;margin:0}#verdict.ok{color:var(--ok)}#verdict.ng{color:var(--ng)}#ex{margin:6px 0 0}
-.primary{display:block;width:100%;margin-top:16px;padding:14px;font-size:1.05rem;border:0;border-radius:12px;background:var(--wine);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
-.sub{display:block;text-align:center;margin-top:12px;color:var(--wine)}#score{font-size:1.6rem;font-weight:700;margin:4px 0}
-.missed-title{font-weight:700;margin:12px 0 4px}#missed-list{margin:0;padding-left:1.2em;line-height:1.6}#missed-list li{margin:6px 0}#missed-list b{color:var(--ng)}#again{background:#fff;color:var(--wine);border:2px solid var(--wine)}</style></head><body><main>
-<header><a href="/high-school">← ホーム</a><span id="progress"></span></header><h1>${title}</h1>
-<section class="card" id="quiz"><p id="unit"></p><p id="stem"></p>
+<meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<style>:root{--sumi:#141414;--kami:#F5F2EB;--white:#FFFDF8;--kei:#D9D4CB;--edge:#9C978E;--muted:#57534C;--ok:#1f6b45;--ng:#a3262f}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--kami);color:var(--sumi);font:16px/1.7 "Noto Sans JP","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+a{color:var(--sumi)}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #1F3F73;outline-offset:2px}
+.site-header{border-bottom:1px solid var(--kei)}.header-inner{max-width:960px;margin:auto;padding:8px 20px;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand img{display:block;width:clamp(140px,38vw,200px);height:auto}.home-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+main{width:100%;max-width:680px;margin:0 auto;padding:22px 16px 56px;flex:1}h1{font-size:22px;line-height:1.5;margin:0 0 14px;letter-spacing:.03em}
+.card{background:var(--white);border:1px solid var(--kei);border-top:2px solid var(--sumi);padding:18px}.card-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:12px}.card-head p{margin:0}#progress{white-space:nowrap;font-variant-numeric:tabular-nums}
+#stem{font-size:clamp(19px,2.6vw,23px);font-weight:650;line-height:1.75;margin:0;padding-left:14px;border-left:3px solid var(--sumi);overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.answers button{font-size:2.4rem;line-height:1;padding:18px 0;border:1px solid var(--edge);border-radius:4px;background:var(--white);min-height:88px}
+.answers button[data-v="〇"]{color:var(--ok)}.answers button[data-v="✖"]{color:var(--ng)}.answers button:hover:not(:disabled){background:var(--kami);border-color:var(--sumi)}
+.answers button.correct{background:#E3EFE6;border:2px solid var(--ok)}.answers button.wrong{background:#F7E3DF;border:2px solid var(--ng)}.answers button:disabled{cursor:default;opacity:1}
+#feedback{margin-top:16px;padding:16px;background:var(--kami);border-left:2px solid var(--sumi)}#verdict{font-weight:700;margin:0}#verdict.ok{color:var(--ok)}#verdict.ng{color:var(--ng)}#ex{margin:6px 0 0;overflow-wrap:anywhere}
+.primary{display:block;width:100%;min-height:54px;margin-top:16px;padding:13px;font-size:16px;font-weight:700;border:1px solid var(--sumi);border-radius:4px;background:var(--sumi);color:var(--kami);text-align:center;text-decoration:none}
+.sub{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:8px;font-weight:650}#result>p:first-child{margin:0;font-size:13px;color:var(--muted)}#score{font-size:26px;font-weight:700;line-height:1.5;margin:4px 0}#result-note{margin:0}
+.missed-title{font-weight:700;margin:20px 0 4px}#missed-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--kei)}#missed-list li{padding:12px 0;border-bottom:1px solid var(--kei);overflow-wrap:anywhere}#missed-list b{color:var(--ng)}#again{background:var(--white);color:var(--sumi)}
+footer{background:var(--sumi);color:var(--kami);padding:22px;text-align:center;font:12px/1.7 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.12em}</style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="SHIRUNOERA 総合ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="200" height="21"></a><a class="home-link" href="/high-school">高校受験へ戻る ↗</a></div></header><main><h1>${title}</h1>
+<section class="card" id="quiz"><div class="card-head"><p id="unit"></p><span id="progress"></span></div><p id="stem"></p>
 <div class="answers" role="group" aria-label="〇か✖を選ぶ"><button type="button" data-v="〇" aria-label="〇（正しい）">〇</button><button type="button" data-v="✖" aria-label="✖（まちがい）">✖</button></div>
 <div id="feedback" hidden aria-live="polite"><p id="verdict"></p><p id="ex"></p><button type="button" class="primary" id="next">次の問題へ</button></div></section>
 <section class="card" id="result" hidden><p>〇✖の結果</p><p id="score"></p><p id="result-note"></p><div id="missed" hidden><p class="missed-title">間違えた問題</p><ul id="missed-list"></ul></div><a class="primary" id="choice-link" hidden></a><button type="button" class="primary" id="again">もう5問 →</button><a class="sub" href="/high-school">ホームへ戻る</a></section>
@@ -3874,7 +3878,7 @@ $("next").addEventListener("click",()=>{if(++i<set.length)show();else{$("quiz").
   const best=[...tally.entries()].sort((x,y)=>y[1]-x[1])[0],[r,s]=best?JSON.parse(best[0]):[null,null],link=$("choice-link");
   if((s||r&&r.length)&&${JSON.stringify(subject||"")}){const qs=new URLSearchParams({subject:${JSON.stringify(subject||"")},major:"all",unit:"all",count:"5",mode:"normal",from:"configure"});if(s)qs.set("unit_set",s[0]);else qs.append("range",JSON.stringify(r));link.href="/study.html?"+qs.toString();link.textContent=(s?s[1]+"の":r.length>1?r[r.length-1]+"の":"")+"四択5問 →";link.hidden=false}else link.hidden=true;
   (link.hidden?$("again"):link).focus()}});
-$("again").addEventListener("click",start);start();})();</script></main></body></html>`;
+$("again").addEventListener("click",start);start();})();</script></main><footer>© SHIRUNOERA</footer></body></html>`;
 }
 function approvedOnlyHtml(questions,unitSetId="") {
   // 解説（ex）は回答後にしか使わないので、ページの最後に分けて送る。最初の問題は解説の到着を待たずに表示される（2026-12-20 軽量化）。
@@ -4405,8 +4409,32 @@ function deliveryFile(url){
   const from=params.getAll("from"),subject=params.getAll("subject");
   return from.length===1&&from[0]==="configure"&&subject.length===1&&Object.hasOwn(DELIVERY_SUBJECTS,subject[0])?"study-"+DELIVERY_SUBJECTS[subject[0]]+".html":"study-all.html";
 }
+// 1つの単元だけを選んだときの問題ページ（2026-12-25 軽量化）。教科の全問ではなく、その単元に出る可能性のある問題だけを入れる。
+// ページ側の範囲の判定は「範囲の最後の名前が、問題の分類のどれかと一致すること」が必ず条件になるので、
+// 名前が一致する問題を全部入れておけば、出る問題は全問のページと同じになる（tests/delivery.test.mjs で全単元を確認）。
+function rangeFile(url){
+  const p=url.searchParams,one=k=>p.getAll(k).length===1?p.get(k):null,subject=one("subject");
+  if(url.pathname!=="/study.html"||one("from")!=="configure"||!Object.hasOwn(DELIVERY_SUBJECTS,subject||"")||["unit_set","scope_preview","practice_set","chapter","section"].some(k=>p.has(k))||p.getAll("classification").some(v=>["eng-data-v1","mat-angle-v1","eng-ppg-v1"].includes(v)))return null;
+  let range;try{range=JSON.parse(one("range"))}catch(_){return null}
+  if(!Array.isArray(range)||range.length<2||range.length>3||range.some(v=>typeof v!=="string"||!v))return null;
+  let a=0x811c9dc5,b=0x1000193;for(const c of new TextEncoder().encode(JSON.stringify([subject,...range]))){a=Math.imul(a^c,0x01000193);b=Math.imul(b^c,0x85ebca6b)+c|0}
+  return "study-r-"+DELIVERY_SUBJECTS[subject]+"-"+[a,b].map(n=>(n>>>0).toString(16).padStart(8,"0")).join("")+".html";
+}
+function rangeQuestions(questions,subject,range){
+  const name=range.at(-1),names=v=>Array.isArray(v)?v.some(names):v===name;
+  return questions.filter(q=>{
+    if(q.subject!==subject)return false;
+    const {q:_text,ex,answer,options,...rest}=q;
+    // 以前の「中国地方」「四国地方」の範囲は、いまの「中国・四国地方」の問題に読みかえられる。
+    if(subject==="社会"&&["中国地方","四国地方"].includes(name)&&socialDisplay(q).display_section==="中国・四国地方")return true;
+    return [rest,socialDisplay(q),japaneseDisplay(q),englishMathDisplay(q),scienceSmrDisplay(q),mathRegDisplay(q),unitAssignMeta(q)].some(o=>Object.values(o||{}).some(names));
+  });
+}
 async function prebuiltDelivery(url,env){
-  const file=deliveryFile(url);
+  const range=rangeFile(url);
+  return range&&await prebuiltFile(range,env)||prebuiltFile(deliveryFile(url),env);
+}
+async function prebuiltFile(file,env){
   if(!file)return null;
   try{
     const type=DELIVERY_TYPES[file.split(".").pop()],asset=await env?.ASSETS?.fetch(new Request("https://assets.local"+DELIVERY_DIR+file));

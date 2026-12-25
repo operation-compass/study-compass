@@ -25,7 +25,7 @@ const setUrl=(id,o={})=>'/study.html'+q({subject:api.UNIT_PRACTICE_SETS[id].subj
 test('完成品は、その場で組み立てたものと同じ',async()=>{
   const list=['/study.html','/study.html?mode=qa','/study.html'+q({subject:'理科',mode:'wrong',from:'result'}),'/api/question-catalog.json?display=2','/api/question-catalog.json','/api/lesson-counts.json','/api/questions.csv',
     ...S.map(subject=>'/study.html'+q({subject,major:'all',unit:'all',count:'5',mode:'normal',from:'configure'})),
-    '/study.html'+q({subject:'理科',from:'configure',classification:'sci-smr-v1',range:JSON.stringify(['化学','化学変化'])}),
+    '/study.html'+q({subject:'理科',from:'configure',classification:'sci-smr-v1',range:JSON.stringify(['化学'])}),
     ...S.map(subject=>'/tf.html'+q({subject})),'/tf.html'];
   for(const p of list){const live=(await get(p,env(false))).status;await same(p,live===200?'prebuilt':null)}
 });
@@ -70,4 +70,25 @@ test('ページを開いて見つからないときは案内ページ。画像�
 test('sitemap.xml は公開中の正式単元と一致する（違うときは node scripts/build-sitemap.mjs）',()=>{
   const out=path.join(dir,'sitemap.xml');execFileSync('node',['scripts/build-sitemap.mjs',out]);
   assert.equal(fs.readFileSync('sitemap.xml','utf8'),fs.readFileSync(out,'utf8'));
+});
+test('1単元だけの問題ページ：出る問題と中身は、教科の全問のページと同じ。知らない範囲・複数の範囲は教科の全問のページ',async()=>{
+  const {default:vm}=await import('node:vm');
+  const guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides,e=env(true);
+  const load=html=>{const c=vm.createContext({questions:JSON.parse(/<script>const questions=(\[.*?\]);const socialOrder=/s.exec(html)[1])});
+    vm.runInContext(html.slice(html.indexOf('// Legacy links for the reviewed regional IDs only.'),html.indexOf('function socialRangeMatch(')),c);
+    vm.runInContext(html.slice(html.indexOf('  function selectedRangeMatch('),html.indexOf('  const params=new URLSearchParams(location.search);\n  const requested')),c);
+    return (s,range,mode)=>{c.a=[s,[range],mode];return vm.runInContext('(m=>questions.filter(q=>q.subject===a[0]&&m(q)))(rangeMatcher(...a))',c)}};
+  const url=(s,o)=>'/study.html'+q({subject:s,major:'all',unit:'all',count:'5',mode:'normal',from:'configure',...o}),full={};
+  for(const s of S)full[s]=await get(url(s,{}),e);
+  const pool={};for(const s of S)pool[s]=load(full[s].body);
+  let small=0;
+  for(const [key,g] of new Map(guides.map(g=>[JSON.stringify([g.subject,...g.path]),g]))){
+    const r=await get(url(g.subject,{range:JSON.stringify(g.path)}),e);assert.equal(r.from,'prebuilt',key);
+    if(r.body===full[g.subject].body){assert.equal(pool[g.subject](g.subject,g.path,g.subject==='国語'?'jp-v2':false).length,0,key+' は小さいページになるはず');continue}
+    small++;assert(r.body.length<full[g.subject].body.length/2,key);const one=load(r.body);
+    for(const mode of [false,'jp-v1','jp-v2','sci-smr-v1','mat-reg-v1'])assert.equal(JSON.stringify(one(g.subject,g.path,mode)),JSON.stringify(pool[g.subject](g.subject,g.path,mode)),key+' '+mode);
+  }
+  assert(small>=209,'単元の問題ページ '+small);
+  const eng=guides.find(g=>g.id==='SHR-JHS-U-ENG-021').path,two=url('英語',{range:JSON.stringify(eng)})+'&range='+encodeURIComponent(JSON.stringify(['文法','be動詞']));
+  for(const p of [two,url('英語',{range:JSON.stringify(['文法'])}),url('英語',{range:'こわれた'}),url('英語',{range:JSON.stringify(['ない','範囲'])}),url('英語',{range:JSON.stringify(eng),chapter:'x'})])assert(((await get(p,e)).body===full['英語'].body),p);
 });
