@@ -3691,6 +3691,56 @@ const UNIT_ASSIGN=Object.freeze({
   "SHR-JHS-U-ENG-035":["英語",["読むこと","図表・実用文の情報活用"],["長文読解","情報活用"],["SC-ENG-PRI70-000001","SC-ENG-PRI77-000002"]]
 });
 const UNIT_ASSIGN_BY_ID=new Map(Object.values(UNIT_ASSIGN).flatMap(([subject,path,shown,ids])=>ids.map(id=>[id,{subject,path,shown}])));
+// 正式単元の四択の範囲（振り分け・単元セットに無い単元）。〇✖の結果画面から四択へつなぐときに使う。
+// assets/editorial/guides-v2.json の path と同じ（国語「四字熟語・意味」だけは、問題の分類名「四字熟語」を使う）。全単元がつながることを tests/true-false-choice-link.test.mjs で確認する。
+const UNIT_RANGE_PATHS=Object.freeze({
+  "SHR-JHS-U-JPN-003":["国語",["漢字","同音異義語"]],
+  "SHR-JHS-U-JPN-004":["国語",["漢字","同訓異字"]],
+  "SHR-JHS-U-JPN-006":["国語",["語彙","熟語の構成"]],
+  "SHR-JHS-U-JPN-007":["国語",["語彙","類義語・対義語"]],
+  "SHR-JHS-U-JPN-008":["国語",["語彙","四字熟語"]],
+  "SHR-JHS-U-JPN-009":["国語",["語彙","ことわざ"]],
+  "SHR-JHS-U-JPN-010":["国語",["語彙","慣用句"]],
+  "SHR-JHS-U-JPN-011":["国語",["語彙","故事成語"]],
+  "SHR-JHS-U-JPN-020":["国語",["古典","漢文"]],
+  "SHR-JHS-U-JPN-024":["国語",["現代文読解","随筆"]],
+  "SHR-JHS-U-JPN-025":["国語",["読解","詩・短歌・俳句"]],
+  "SHR-JHS-U-MAT-009":["数学",["データの活用","多数回の試行による確率"]],
+  "SHR-JHS-U-SCI-003":["理科",["生物・生物の共通点","動物のつくりと分類"]],
+  "SHR-JHS-U-SCI-004":["理科",["化学","物質の性質"]],
+  "SHR-JHS-U-SCI-026":["理科",["物理・電流とその利用","静電気と放電"]],
+  "SHR-JHS-U-SCI-039":["理科",["生物・生命の連続性","生物の多様性と進化"]],
+  "SHR-JHS-U-SOC-005":["社会",["地理","世界の諸地域","アジア"]],
+  "SHR-JHS-U-SOC-006":["社会",["地理","世界の諸地域","ヨーロッパ"]],
+  "SHR-JHS-U-SOC-007":["社会",["地理","世界の諸地域","アフリカ"]],
+  "SHR-JHS-U-SOC-008":["社会",["地理","世界の諸地域","北アメリカ"]],
+  "SHR-JHS-U-SOC-009":["社会",["地理","世界の諸地域","南アメリカ"]],
+  "SHR-JHS-U-SOC-010":["社会",["地理","世界の諸地域","オセアニア"]],
+  "SHR-JHS-U-SOC-020":["社会",["地理","日本の諸地域","東北地方"]],
+  "SHR-JHS-U-SOC-021":["社会",["地理","日本の諸地域","北海道"]],
+  "SHR-JHS-U-SOC-025":["社会",["歴史","歴史の学び方","身近な地域の歴史"]],
+  "SHR-JHS-U-SOC-026":["社会",["歴史","原始・古代","旧石器時代"]],
+  "SHR-JHS-U-SOC-030":["社会",["歴史","原始・古代","古墳時代"]],
+  "SHR-JHS-U-SOC-038":["社会",["歴史","近世","ヨーロッパの変化と大航海時代"]],
+  "SHR-JHS-U-SOC-043":["社会",["歴史","近代","欧米の近代化"]],
+  "SHR-JHS-U-SOC-044":["社会",["歴史","近代","欧米の進出とアジア"]],
+  "SHR-JHS-U-SOC-045":["社会",["歴史","近代","幕末・開国"]],
+  "SHR-JHS-U-SOC-051":["社会",["歴史","二つの世界大戦","世界恐慌と戦争への道"]],
+  "SHR-JHS-U-SOC-052":["社会",["歴史","二つの世界大戦","日中戦争と第二次世界大戦"]],
+  "SHR-JHS-U-SOC-056":["社会",["公民","現代社会と私たち","現代社会と文化"]],
+  "SHR-JHS-U-SOC-057":["社会",["公民","現代社会と私たち","現代社会を捉える枠組み"]],
+  "SHR-JHS-U-SOC-059":["社会",["公民","日本国憲法と人権","基本的人権"]],
+  "SHR-JHS-U-SOC-060":["社会",["公民","民主政治","選挙と政治参加"]],
+  "SHR-JHS-U-SOC-064":["社会",["公民","民主政治","地方自治"]],
+  "SHR-JHS-U-SOC-067":["社会",["公民","経済と生活","金融と経済"]],
+  "SHR-JHS-U-SOC-069":["社会",["公民","経済と生活","財政と租税"]],
+  "SHR-JHS-U-SOC-075":["社会",["公民","持続可能な社会","地球規模の課題"]],
+  "SHR-JHS-U-ENG-003":["英語",["語彙・音声","発音・アクセント"]],
+  "SHR-JHS-U-ENG-004":["英語",["文法","be動詞"]],
+  "SHR-JHS-U-ENG-007":["英語",["文法","代名詞"]],
+  "SHR-JHS-U-ENG-011":["英語",["基本文と品詞","形容詞・副詞"]],
+  "SHR-JHS-U-ENG-014":["英語",["基本文と品詞","文型と語順"]],
+});
 function unitAssign(q){const a=UNIT_ASSIGN_BY_ID.get(q.id);return a&&a.subject===q.subject?a:null}
 // 画面へ渡す印：unit_path＝いまの行き先、old_path＝振り分け前の表示先（古いリンク用）。
 function unitAssignMeta(q){
@@ -3820,7 +3870,7 @@ function tfHtml(items,subject,choices=null){
   // 範囲でつなげない単元（四択をIDで決めている単元）は、〇✖のIDに入っている正式単元の四択へつなぐ。2026-12-24
   const choiceIds=new Set((choices||[]).map(c=>c.id)),unitSet=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],set=id&&Object.prototype.hasOwnProperty.call(UNIT_PRACTICE_SETS,id)?UNIT_PRACTICE_SETS[id]:null;return set&&set.subject===q.subject&&set.ids.filter(i=>choiceIds.has(i)).length>=5?[id,set.name]:null};
   // 〇✖と四択で分類名が違う単元（例：理科「地学・大地の変化」と「地学」の地震）は、正式単元の範囲へつなぐ。2026-12-25
-  const unitPath=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],u=id&&Object.hasOwn(UNIT_ASSIGN,id)?UNIT_ASSIGN[id]:null;return choicePaths&&u&&u[0]===q.subject&&under(q,u[1]).length>=5?u[1]:null};
+  const unitPath=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],u=id&&(Object.hasOwn(UNIT_ASSIGN,id)?UNIT_ASSIGN[id]:Object.hasOwn(UNIT_RANGE_PATHS,id)?UNIT_RANGE_PATHS[id]:null);return choicePaths&&u&&u[0]===q.subject&&under(q,u[1]).length>=5?u[1]:null};
   const data=JSON.stringify(items.map(q=>{let r=reachable(q);const s=r?null:unitSet(q);if(!r&&!s)r=unitPath(q);return {id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r,...(s?{s}:{})}})).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
