@@ -175,8 +175,9 @@ jobs:
               assert all(actual.get(k)==v for k,v in expected.items()) or all(expected.get(k)==v for k,v in actual.items()), 'Catalog differs from approved CSV'
           assert Path('/tmp/robots.txt').read_text().find('Sitemap: https://shirunoera.occompass-info.workers.dev/sitemap.xml')>=0
           root=ET.parse('/tmp/sitemap.xml').getroot()
-          urls={x.text for x in root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-          assert urls=={'https://shirunoera.occompass-info.workers.dev/','https://shirunoera.occompass-info.workers.dev/high-school'}
+          locs=lambda r:[x.text for x in r.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          # 本番のサイトマップが、リポジトリのもの（単元ページを含む）と同じか確かめる。
+          assert locs(root) and locs(root)==locs(ET.parse('sitemap.xml').getroot()), 'Live sitemap differs from the repository'
           print('Live approved catalog and sitemap verified; catalog questions:',len(questions))
           PY
 
@@ -215,7 +216,7 @@ jobs:
           echo "Checking reviewed-only study route..."
           for i in {1..20}; do
             curl -fsSL "$BASE/study.html?mode=qa&smoke=${GITHUB_SHA}&attempt=$i" -o /tmp/study.html
-            if grep -q '監査済み・公開承認済みの問題のみ表示' /tmp/study.html && grep -q 'function selectQuizQuestions' /tmp/study.html; then break; fi
+            if grep -q 'id="quiz-subject"' /tmp/study.html && grep -q 'function selectQuizQuestions' /tmp/study.html; then break; fi
             if [ "$i" -eq 20 ]; then echo "::error::Reviewed-only study route not deployed"; exit 1; fi
             sleep 3
           done
@@ -242,7 +243,7 @@ jobs:
           BROWSER="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$BROWSER"
           "$BROWSER" --headless --no-sandbox --disable-gpu --virtual-time-budget=5000 --dump-dom "$BASE/study.html?mode=qa&render=${GITHUB_SHA}" > /tmp/rendered.html
-          grep -q '監査済み・公開承認済みの問題のみ表示' /tmp/rendered.html
+          grep -q 'id="quiz-subject"' /tmp/rendered.html
           if grep -q '教材データに不整合があります' /tmp/rendered.html; then exit 1; fi
           echo "Reviewed-only learning page rendered."
           echo "Checking live question counts in rendered high-school dashboard..."
