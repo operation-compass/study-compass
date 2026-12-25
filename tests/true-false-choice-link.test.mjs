@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const csv = fs.readFileSync('data/published/questions.csv', 'utf8');
+const published = fs.readFileSync('data/published/questions.csv', 'utf8');
 const api = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync('worker.js', 'utf8') + '\nexport{UNIT_PRACTICE_SETS as __sets};').toString('base64'));
 const env = {ASSETS: {fetch: () => new Response('asset')}};
-async function tfItems(subject) {
+async function tfItems(subject, csv = published) {
   const prior = globalThis.fetch;
   globalThis.fetch = async () => new Response(csv, {status: 200});
   try {
@@ -18,7 +18,7 @@ async function tfItems(subject) {
 }
 const catalog = JSON.parse(await (async () => {
   const prior = globalThis.fetch;
-  globalThis.fetch = async () => new Response(csv, {status: 200});
+  globalThis.fetch = async () => new Response(published, {status: 200});
   try { return await (await api.default.fetch(new Request('https://study.example/api/question-catalog.json?display=2'), env)).text(); } finally { globalThis.fetch = prior; }
 })()).questions;
 test('どの教科の〇✖も、四択が5問以上ある範囲だけを渡す', async () => {
@@ -40,4 +40,9 @@ test('理科・社会：四択がある範囲はそのまま渡す', async () =>
   const soc = await tfItems('社会');
   assert.ok(soc.some(q => JSON.stringify(q.r) === JSON.stringify(['歴史', '原始・古代', '縄文時代'])));
   assert.ok(soc.every(q => Array.isArray(q.r)));
+});
+test('理科：〇✖と四択で分類名が違う単元も、IDの正式単元の四択へつなぐ', async () => {
+  const row = 'SHR-JHS-TF-SCI-012-TEST-S01,v1,理科,中1,地学・大地の変化,地震,〇✖,震央は震源の真上の地表の点である。（テスト用）,〇,✖,,,A,〇。震央は震源の真上にある地表の点。,https://www.mext.go.jp/,2\n';
+  const q = (await tfItems('理科', published.replace(/\n?$/, '\n') + row)).find(q => q.id === 'SHR-JHS-TF-SCI-012-TEST-S01');
+  assert.deepEqual(q.r, ['地学', '地震']);
 });
