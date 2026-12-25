@@ -3819,7 +3819,9 @@ function tfHtml(items,subject,choices=null){
   const memo=new Map(),reachable=q=>{const r=range(q);if(!choicePaths)return r;const k=JSON.stringify([q.subject,r]);if(!memo.has(k)){const hit=under(q,r);memo.set(k,hit.length>=5?r:hit.flatMap(c=>c.ps).find(p=>under(q,p).length>=5)||null)}return memo.get(k)};
   // 範囲でつなげない単元（四択をIDで決めている単元）は、〇✖のIDに入っている正式単元の四択へつなぐ。2026-12-24
   const choiceIds=new Set((choices||[]).map(c=>c.id)),unitSet=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],set=id&&Object.prototype.hasOwnProperty.call(UNIT_PRACTICE_SETS,id)?UNIT_PRACTICE_SETS[id]:null;return set&&set.subject===q.subject&&set.ids.filter(i=>choiceIds.has(i)).length>=5?[id,set.name]:null};
-  const data=JSON.stringify(items.map(q=>{const r=reachable(q),s=r?null:unitSet(q);return {id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r,...(s?{s}:{})}})).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  // 〇✖と四択で分類名が違う単元（例：理科「地学・大地の変化」と「地学」の地震）は、正式単元の範囲へつなぐ。2026-12-25
+  const unitPath=q=>{const m=/^SHR-JHS-TF-((?:JPN|MAT|ENG|SCI|SOC)-[0-9]{3})-/.exec(q.id),id=m&&"SHR-JHS-U-"+m[1],u=id&&Object.hasOwn(UNIT_ASSIGN,id)?UNIT_ASSIGN[id]:null;return choicePaths&&u&&u[0]===q.subject&&under(q,u[1]).length>=5?u[1]:null};
+  const data=JSON.stringify(items.map(q=>{let r=reachable(q);const s=r?null:unitSet(q);if(!r&&!s)r=unitPath(q);return {id:q.id,unit:q.topic_name,q:q.q,a:q.answer,ex:q.ex,r,...(s?{s}:{})}})).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
   const title=(subject?subject+"の":"")+"〇✖一問一答";
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}｜SHIRUNOERA</title>
 <meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
