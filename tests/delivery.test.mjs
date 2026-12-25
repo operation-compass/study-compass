@@ -44,3 +44,25 @@ test('完成品を渡すときは問題ファイルを読まない。形式が�
   assert.equal((await get('/study.html',env(true,'text/plain'))).from,null);
   assert.equal((await get('/data/delivery/study-all.html',env(true))).status,404);
 });
+test('単元ページ：その単元と前後だけのデータ・題名・説明を入れて渡す。完成品が無ければこれまでのページ',async()=>{
+  const page=fs.readFileSync('study-guides.html','utf8'),guides=JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json','utf8')).guides,isUnit=g=>g.id.startsWith('SHR-JHS-U-');
+  const site=ready=>{const base=env(ready);return {ASSETS:{fetch:async r=>new URL(r.url).pathname==='/study-guides.html'?new Response(page,{headers:{'Content-Type':TYPES.html}}):base.ASSETS.fetch(r)}}};
+  const titles=new Set();
+  for(const g of guides){
+    const r=await get('/study-guides.html'+q({id:g.id}),site(true));assert.equal(r.from,'prebuilt',g.id);
+    const same=guides.filter(x=>x.subject===g.subject&&isUnit(x)===isUnit(g)),at=same.indexOf(g);
+    assert.deepEqual(JSON.parse(r.body.match(/id="guide-data">([^<]*)<\/script>/)[1]).guides,same.slice(Math.max(0,at-1),at+2),g.id);
+    assert.equal(r.body.match(/<title>/g).length,1);assert.equal(r.body.match(/name="description"/g).length,1);assert.equal(r.body.match(/property="og:title"/g).length,1);
+    assert(r.body.includes('<link rel="canonical" href="https://study.example/study-guides.html?id='+g.id+'">'));
+    assert(r.body.endsWith(page.slice(page.indexOf('"use strict";'))),'ページの動きは同じ');
+    if(isUnit(g))titles.add(r.body.match(/<title>([^<]*)/)[1]);
+  }
+  assert.equal(titles.size,guides.filter(isUnit).length,'題名は単元ごとに違う');
+  for(const [p,ready] of [['/study-guides.html?id=JPN-001',false],['/study-guides.html',true],['/study-guides.html?id=../x',true],['/study-guides.html?id=ZZZ-999',true],['/study-guides.html?id=JPN-001&id=JPN-002',true]]){const r=await get(p,site(ready));assert.equal(r.status,200);assert.equal(r.from,null,p);assert(r.body===page,p)}
+});
+test('ページを開いて見つからないときは案内ページ。画像・データ・プログラムからの取得には元の応答',async()=>{
+  const open=async(p,accept)=>{const r=await api.default.fetch(new Request('https://study.example'+p,{headers:accept?{Accept:accept}:{}}),env(false));return {status:r.status,body:await r.text()}};
+  const nav='text/html,application/xhtml+xml,*/*;q=0.8';
+  for(const [p,status] of [['/no-such-page',404],['/legacy-study.html',404],['/study.html?scope_preview=bad',400],['/tf.html?subject=x',400]]){const r=await open(p,nav);assert.equal(r.status,status,p);assert.match(r.body,/<h1>[^<]+<\/h1>[\s\S]*href="\/high-school"/,p);assert(!(await open(p)).body.includes('<h1>'),p)}
+  for(const p of ['/assets/no.webp','/api/unit-count.json?id=bad','/data/staging/x'])assert(!(await open(p,nav)).body.includes('<h1>'),p);
+});

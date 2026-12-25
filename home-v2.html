@@ -257,6 +257,8 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 .quick-start-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
 .quick-start-actions button,.quick-start-actions a{min-height:52px;padding:12px 14px;border:1px solid var(--sumi,#141414);border-radius:6px;background:var(--white,#fff);color:var(--sumi,#141414);font:inherit;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .quick-start-actions .primary{background:var(--sumi,#141414);color:var(--kami,#F5F2EB);grid-column:1/-1}
+.quick-start-actions .quick-label{grid-column:1/-1;margin:6px 0 -2px;font-size:14px;font-weight:700;color:var(--sumi,#141414)}
+.quick-start-actions .tf-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.quick-start-actions .tf-row a{min-height:48px;padding:8px 2px;font-size:15px}
 .quick-start-actions .quiet{border-color:var(--kei,#D9D4CB);font-weight:500;font-size:14px;min-height:44px}
 @media(max-width:520px){.quick-start-actions{grid-template-columns:1fr 1fr}}
 </style></head><body>
@@ -299,7 +301,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
       <div class="history-stat"><small>間違えた問題</small><strong id="mistakes">—</strong></div>
     </div>
     <div class="history-empty" id="history-empty">学習の解答記録はまだありません。まずは上の教科を選んでください。</div>
-    <section class="progress-compare" aria-labelledby="progress-compare-title">
+    <section class="progress-compare" id="progress-compare" aria-labelledby="progress-compare-title">
       <h3 id="progress-compare-title">学習の伸び</h3>
       <p class="history-desc">初回と直近の正答率を、同じ問題で比較します。</p>
       <div class="history-overview">
@@ -307,15 +309,15 @@ select,.num button{background:var(--white);border-color:var(--kei)}
         <div class="history-stat"><small>直近正答率</small><strong id="latest-accuracy">—</strong></div>
         <div class="history-stat"><small>改善幅</small><strong id="improvement">—</strong></div>
       </div>
-      <p id="progress-compare-note" class="note">初回記録のある問題が増えると比較できます。</p>
+      <p id="progress-compare-note" class="note">問題を解くと、ここで比べられます。</p>
     </section>
     <p class="note">学習記録はこの端末に保存されます。別の端末との自動同期はありません。</p><button id="reset-learning" type="button">学習履歴をリセット</button><p id="reset-learning-status" role="status"></p>
     <div class="record-grid">
       <section class="record-panel" aria-labelledby="radar-title">
         <h3 id="radar-title">5教科の学習バランス</h3>
-        <p>各教科の<strong>解答済み率</strong>。未学習は正答率0％とは区別します。</p>
+        <p>教科ごとに、どこまで解いたかが分かります。</p>
         <svg class="record-radar" id="record-radar" viewBox="0 0 300 300" role="img" aria-label="5教科の解答済み率。記録がない教科は未学習として表示します"></svg>
-        <div class="record-legend">表示基準：現在公開されている問題のうち解答済みのID数 ÷ 公開問題数。正答率ではありません。公開終了した問題の履歴は保持します。</div>
+        <div class="record-legend">公開中の問題のうち、解いた問題の割合です（正答率ではありません）。</div>
       </section>
       <section class="record-panel" aria-labelledby="weak-title">
         <h3 id="weak-title">次に取り組みたい分野</h3>
@@ -325,7 +327,6 @@ select,.num button{background:var(--white);border-color:var(--kei)}
         <ul class="record-items" id="untouched-subjects"><li>5教科とも未学習です。</li></ul>
       </section>
     </div>
-    <p id="analytics-note">学習記録はこの端末だけで保存する設計です。サイト管理者向けアクセス解析とは分離します。</p>
   </section>
 </section>
 <section id="configure" class="subpage" aria-label="出題設定">
@@ -724,7 +725,12 @@ function renderQuickStart(){
     for(const value of subjects){const n=totalFor(taxonomy,value);if(!n)continue;actions.append(button(value+"の5問 →","",()=>quickStart(value,"normal")))}
   }
   // 〇✖（2026-12-20 試作）：公開されている教科だけ。四択の前の肩ならし。
-  for(const value of subjects){if(!(Number(tfCounts[value])>0))continue;const a=document.createElement("a");a.className="tf-start";a.href="/tf.html?subject="+encodeURIComponent(value)+"&count=5";a.textContent=value+"の〇✖5問 →";actions.insertBefore(a,actions.querySelector(".quiet"))}
+  const tfSubjects=subjects.filter(value=>Number(tfCounts[value])>0);
+  if(tfSubjects.length){
+    const label=document.createElement("p"),row=document.createElement("div");label.className="quick-label";label.textContent="〇✖で5問（答えるだけ・短時間）";row.className="tf-row";
+    for(const value of tfSubjects){const a=document.createElement("a");a.className="tf-start";a.href="/tf.html?subject="+encodeURIComponent(value)+"&count=5";a.textContent=value;a.setAttribute("aria-label",value+"の〇✖5問");row.append(a)}
+    const quiet=actions.querySelector(".quiet");actions.insertBefore(label,quiet);actions.insertBefore(row,quiet);
+  }
   box.hidden=!actions.children.length;
 }
 byId("catalog-retry").addEventListener("click",loadCatalog);
@@ -782,6 +788,8 @@ function render(){
   byId("accuracy").textContent=entries.length?Math.round(correct/entries.length*100)+"%":"—";
   byId("mistakes").textContent=entries.length?incorrect+"問":"—";
   byId("history-empty").hidden=entries.length>0;
+  // まだ1問も解いていない生徒には、空の成績表を並べない。
+  byId("progress-compare").hidden=!entries.length;
   // Compare the same set of IDs; older records without firstCorrect are not retroactively guessed.
   const comparable=entries.filter(([,r])=>typeof r.firstCorrect==="boolean");
   const known=comparable.length;
@@ -792,17 +800,17 @@ function render(){
   const delta=known?Math.round((latest-initial)/known*100):0;
   byId("improvement").textContent=known?(delta>0?"+":"")+delta+"pt":"—";
   byId("progress-compare-note").textContent=known
-    ?"初回記録がある"+known+"問を比較しています。昔の履歴の初回正誤は推測していません。"
-    :"初回記録を持つ新しい解答から比較を開始します。過去の履歴は保持しています。";
+    ?"初回記録がある"+known+"問で比べています。"
+    :"問題を解くと、ここで比べられます。";
   renderRadar(done);
   const untouched=subjectOrder.filter(s=>totalFor(taxonomy,s)>0&&done[s].size===0);
   const untouchedNode=byId("untouched-subjects");untouchedNode.replaceChildren();
   if(!untouched.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":subjectOrder.some(s=>totalFor(taxonomy,s)>0)?"公開中の教科はすべて学習済みです。":"公開問題はまだありません。";untouchedNode.append(li)}
-  for(const s of untouched){const li=document.createElement("li");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major:"all",unit:"all",count:"10",mode:"unseen"}).toString();a.textContent=s+"（未学習） → 10問に挑戦";a.setAttribute("aria-label",s+"の一問一答10問を開始");li.append(a);untouchedNode.append(li)}
+  for(const s of untouched){const li=document.createElement("li");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major:"all",unit:"all",count:"10",mode:"unseen",from:"configure"}).toString();a.textContent=s+"（未学習） → 10問に挑戦";a.setAttribute("aria-label",s+"の一問一答10問を開始");li.append(a);untouchedNode.append(li)}
   const list=Object.entries(weak).filter(([,s])=>s.total>=5&&s.correct<s.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total||b[1].total-a[1].total).slice(0,5);
   const node=byId("weak-units");node.replaceChildren();
   if(!list.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":"5問以上回答し、間違いが残っている単元はありません。";node.append(li)}
-  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:s==="理科"?{classification:"sci-smr-v1",range:selectionKey([major,minor])}:{})}).toString();const label=[s,major,publicUnitLabel(s,minor)].join(" / ");a.textContent=label+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",label+"の間違えた問題を復習");li.append(a);node.append(li)}
+  for(const [k,v] of list){const li=document.createElement("li");const [s,major,minor]=k.split(" / ");const a=document.createElement("a");a.href="/study.html?"+new URLSearchParams({subject:s,major,unit:s==="社会"?"all":minor,count:"10",mode:"wrong",from:"configure",...(s==="社会"?{chapter:minor}:s==="国語"?{classification:"jp-v2",range:selectionKey([major,minor])}:s==="理科"?{classification:"sci-smr-v1",range:selectionKey([major,minor])}:{})}).toString();const label=[s,major,publicUnitLabel(s,minor)].join(" / ");a.textContent=label+"：正答率 "+Math.round(v.correct/v.total*100)+"%（間違い"+(v.total-v.correct)+"問） → 復習";a.setAttribute("aria-label",label+"の間違えた問題を復習");li.append(a);node.append(li)}
 }
 byId("reset-learning").addEventListener("click",()=>{
   if(!window.confirm("この端末の全5教科の一問一答の解答履歴・正答率・学習進捗をリセットします。チェックした問題は残ります。元に戻せません。実行しますか？"))return;
