@@ -55,6 +55,7 @@ test('単元ページ：その単元と前後だけのデータ・題名・説�
     assert.equal(r.body.match(/<title>/g).length,1);assert.equal(r.body.match(/name="description"/g).length,1);assert.equal(r.body.match(/property="og:title"/g).length,1);
     assert(r.body.includes('<link rel="canonical" href="https://study.example/study-guides.html?id='+g.id+'">'));
     assert(r.body.endsWith(page.slice(page.indexOf('"use strict";'))),'ページの動きは同じ');
+    assert.equal(r.body.includes('name="robots" content="noindex'),!isUnit(g),'検索に出すのは正式単元だけ '+g.id);
     if(isUnit(g))titles.add(r.body.match(/<title>([^<]*)/)[1]);
   }
   assert.equal(titles.size,guides.filter(isUnit).length,'題名は単元ごとに違う');
@@ -65,4 +66,8 @@ test('ページを開いて見つからないときは案内ページ。画像�
   const nav='text/html,application/xhtml+xml,*/*;q=0.8';
   for(const [p,status] of [['/no-such-page',404],['/legacy-study.html',404],['/study.html?scope_preview=bad',400],['/tf.html?subject=x',400]]){const r=await open(p,nav);assert.equal(r.status,status,p);assert.match(r.body,/<h1>[^<]+<\/h1>[\s\S]*href="\/high-school"/,p);assert(!(await open(p)).body.includes('<h1>'),p)}
   for(const p of ['/assets/no.webp','/api/unit-count.json?id=bad','/data/staging/x'])assert(!(await open(p,nav)).body.includes('<h1>'),p);
+});
+test('sitemap.xml は公開中の正式単元と一致する（違うときは node scripts/build-sitemap.mjs）',()=>{
+  const out=path.join(dir,'sitemap.xml');execFileSync('node',['scripts/build-sitemap.mjs',out]);
+  assert.equal(fs.readFileSync('sitemap.xml','utf8'),fs.readFileSync(out,'utf8'));
 });
