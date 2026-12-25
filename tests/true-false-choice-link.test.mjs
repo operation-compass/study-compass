@@ -41,8 +41,14 @@ test('理科・社会：四択がある範囲はそのまま渡す', async () =>
   assert.ok(soc.some(q => JSON.stringify(q.r) === JSON.stringify(['歴史', '原始・古代', '縄文時代'])));
   assert.ok(soc.every(q => Array.isArray(q.r)));
 });
-test('理科：〇✖と四択で分類名が違う単元も、IDの正式単元の四択へつなぐ', async () => {
-  const row = 'SHR-JHS-TF-SCI-012-TEST-S01,v1,理科,中1,地学・大地の変化,地震,〇✖,震央は震源の真上の地表の点である。（テスト用）,〇,✖,,,A,〇。震央は震源の真上にある地表の点。,https://www.mext.go.jp/,2\n';
-  const q = (await tfItems('理科', published.replace(/\n?$/, '\n') + row)).find(q => q.id === 'SHR-JHS-TF-SCI-012-TEST-S01');
-  assert.deepEqual(q.r, ['地学', '地震']);
+test('正式単元のどれに〇✖を足しても、分類名が違っていても、その単元の四択5問へつながる', async () => {
+  const units = JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json', 'utf8')).guides.filter(g => g.id.startsWith('SHR-JHS-U-'));
+  const rows = units.map(g => `SHR-JHS-TF-${g.id.slice(10)}-TEST-S01,v1,${g.subject},中1,テスト用の分類,テスト用の単元名,〇✖,${g.id} のテスト用の文。,〇,✖,,,A,〇。テスト用の解説。,https://www.mext.go.jp/,2`).join('\n');
+  const items = new Map();
+  for (const s of ['国語', '数学', '英語', '理科', '社会']) for (const q of await tfItems(s, published.replace(/\n?$/, '\n') + rows + '\n')) items.set(q.id, q);
+  for (const g of units) {
+    const q = items.get(`SHR-JHS-TF-${g.id.slice(10)}-TEST-S01`);
+    assert.ok(q, g.id);
+    if (q.s) assert.equal(q.s[0], g.id); else assert.deepEqual(q.r, g.id === 'SHR-JHS-U-JPN-008' ? ['語彙', '四字熟語'] : g.path, g.id);
+  }
 });
