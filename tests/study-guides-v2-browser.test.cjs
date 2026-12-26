@@ -88,7 +88,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     assert.equal(await page.locator('#drill details').count(),5);
     const toc=page.getByRole('navigation',{name:'ページ内の目次'});
     assert.equal(await toc.locator('a').count(),4+(g.article?1:0)+(g.video?1:0));
-    assert.deepEqual(await toc.locator('.nav-number').allInnerTexts(),[...(g.video?['WATCH']:[]),...(g.article?['READ']:[]),'LEARN','SOLVE','CHECK','DRILL']);
+    assert.deepEqual(await toc.locator('a').allInnerTexts(),[...(g.video?['解説動画']:[]),...(g.article?['解説記事']:[]),'基礎知識','例題','確認問題','問題演習']);
     if(g.subject==='国語'){
      assert.equal(await page.locator('.worked-example').count(),g.examples.length);
      assert.equal(await page.locator('.example-answer').count(),g.examples.length);

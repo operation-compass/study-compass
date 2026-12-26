@@ -148,7 +148,6 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
 .study-guide-banner{margin:0 0 24px;background:var(--paper);border-top:1px solid var(--wine);border-bottom:1px solid var(--line)}
 .study-guide-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:22px 24px;color:var(--wine);text-decoration:none;min-height:44px}
 .study-guide-main{min-width:0}
-.study-guide-kicker{display:block;font:500 12px/1.4 Georgia,serif;letter-spacing:.2em;color:var(--wine)}
 #study-guide-title{font:600 clamp(25px,3.7vw,34px)/1.4 var(--serif);letter-spacing:.035em;color:var(--wine);margin:5px 0 6px}
 #study-guide-copy{font-size:14px;line-height:1.7;color:var(--ink);margin:0;overflow-wrap:anywhere}
 #study-guide-scope{font-size:12px;line-height:1.65;color:var(--muted);margin:6px 0 0}
@@ -156,7 +155,7 @@ select,.num button{background:#fff8ed;border-color:#c6afa6;color:var(--ink);bord
 .study-guide-action span{font:400 21px/1 Georgia,serif}
 .study-guide-link:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 @media(hover:hover){.study-guide-link:hover{background:#f4e5db}.study-guide-link:hover .study-guide-action{text-decoration:underline;text-underline-offset:4px}}
-@media(max-width:520px){.study-guide-link{gap:12px;padding:17px 16px}.study-guide-kicker{font-size:10px}#study-guide-title{font-size:25px}#study-guide-copy{font-size:13px}#study-guide-scope{font-size:11px}.study-guide-action{font-size:12px;gap:7px;padding-left:12px}}
+@media(max-width:520px){.study-guide-link{gap:12px;padding:17px 16px}#study-guide-title{font-size:25px}#study-guide-copy{font-size:13px}#study-guide-scope{font-size:11px}.study-guide-action{font-size:12px;gap:7px;padding-left:12px}}
 @media(max-width:350px){.study-guide-link{gap:8px;padding:15px 12px}.study-guide-action{padding-left:9px;font-size:11px}}
 /* ===== SHIRUNOERA brand 2026-12 (round 1) — 墨・紙・灰・罫＋教科色。この層が最終値。 ===== */
 :root{--sumi:#141414;--kami:#F5F2EB;--hai:#6B6760;--kei:#D9D4CB;--white:#FFFDF8;--c-ja:#B5412F;--c-ma:#1F3F73;--c-en:#7A5AAE;--c-sc:#2A6A4F;--c-so:#C8902E;--c-so-text:#8A5E14;--mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP","BIZ UDPMincho",serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;--latin:"Inter","Helvetica Neue",Arial,sans-serif;--wine:var(--sumi);--wine-dark:var(--sumi);--ink:var(--sumi);--muted:var(--hai);--rule:var(--kei);--line:var(--kei);--paper:var(--white);--gold:var(--kei);--copper:var(--hai);--serif:var(--mincho)}
@@ -175,8 +174,7 @@ header{background:var(--kami);border-top:0;border-bottom:1px solid var(--kei)}
 .hero-banner h1,.home-head .subject-heading,.history h2,#subject-title{color:var(--sumi);font-family:var(--mincho)}
 .hero-banner p{color:var(--hai)}
 .study-guide-banner{background:var(--white);border-top:1px solid var(--sumi);border-bottom:1px solid var(--kei)}
-.study-guide-link,.study-guide-kicker,#study-guide-title{color:var(--sumi)}
-.study-guide-kicker{font-family:var(--latin);font-weight:600;letter-spacing:.18em}
+.study-guide-link,#study-guide-title{color:var(--sumi)}
 #study-guide-title{font-family:var(--mincho)}
 .study-guide-action{border-left-color:var(--kei)}
 .study-guide-action span{font-family:var(--latin)}
@@ -245,13 +243,13 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 
 /* 読みやすさ・押しやすさ（2026-12-19）：意味のある説明文は12px以上、押す場所は高さ44px以上 */
 .history-stat small{font-size:12px!important}
-.header-sub{font-size:11px!important}
+.header-sub{font-size:12px!important}
 #study-guide-scope,.record-legend,#analytics-note,.traffic-notice{font-size:12px!important}
 #untouched-subjects a{display:inline-flex;align-items:center;min-height:44px}
 #home>a.back{display:inline-flex;align-items:center;min-height:44px}
 
 /* ホーム上部の「続きから／まずは5問」（2026-12-20・ベアー点検No1・2・14） */
-.quick-start{margin:18px 0 6px;padding:18px;border:1px solid var(--sumi,#141414);background:var(--white,#fff);border-radius:6px}
+.quick-start{margin:18px 0 24px;padding:18px;border:1px solid var(--sumi,#141414);background:var(--white,#fff);border-radius:6px}
 .quick-start h2{margin:0;font-size:21px;font-family:var(--sans,sans-serif)}
 .quick-start p{margin:6px 0 0;color:var(--hai,#6B6760);font-size:14px}
 .quick-start-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
@@ -261,11 +259,13 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 .quick-start-actions .tf-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.quick-start-actions .tf-row a{min-height:48px;padding:8px 2px;font-size:15px}
 .quick-start-actions .quiet{border-color:var(--kei,#D9D4CB);font-weight:500;font-size:14px;min-height:44px}
 @media(max-width:520px){.quick-start-actions{grid-template-columns:1fr 1fr}}
+/* 見た目の点検（2026-12-26）：文字は12px以上 */
+.subject .subject-detail,.study-guide-action,.select-cross-kicker{font-size:12px}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><div class="header-sub">高校受験 一問一答</div></div></header>
 <main><div class="wrap"><section class="home" id="home">
   <a href="/" class="back" style="display:inline-block;text-decoration:none">← 総合ホームへ戻る</a>
-  <section class="hero-banner" aria-label="高校受験"><div class="banner-copy"><h1>高校受験</h1><p style="margin:12px 0 0">毎日の学習を、確かな力に。</p></div><picture><source media="(max-width:520px)" srcset="/assets/portal/high-school-wide.webp" width="1120" height="490"><img class="study-art" src="/assets/portal/high-school.webp" alt="" width="1440" height="1080" decoding="async"></picture></section>
+  <section class="hero-banner" aria-label="高校受験"><div class="banner-copy"><h1>高校受験</h1><p style="margin:12px 0 0">5教科1万問を、5問ずつ。解説つき。</p></div><picture><source media="(max-width:520px)" srcset="/assets/portal/high-school-wide.webp" width="1120" height="490"><img class="study-art" src="/assets/portal/high-school.webp" alt="" width="1440" height="1080" decoding="async"></picture></section>
   <section id="quick-start" class="quick-start" aria-labelledby="quick-start-title" hidden>
     <h2 id="quick-start-title">まずは5問から</h2>
     <p id="quick-start-note"></p>
@@ -274,7 +274,6 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   <section class="study-guide-banner" aria-labelledby="study-guide-title">
     <a class="study-guide-link" href="/study-guides.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
       <div class="study-guide-main">
-        <span class="study-guide-kicker" lang="en">STUDY GUIDE</span>
         <h2 id="study-guide-title">単元別解説</h2>
         <p id="study-guide-copy">読む。理解する。問題を解く。</p>
         <p id="study-guide-scope">国語・数学・理科・社会・英語</p>
@@ -287,7 +286,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   <div class="subjects" id="subjects" aria-label="まずは一問一答から始める">
     <button class="subject" data-subject="国語" disabled><strong>国語</strong><span class="subject-detail">漢字・語彙・読解</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
     <button class="subject" data-subject="数学" disabled><strong>数学</strong><span class="subject-detail">計算・関数・図形</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
-    <button class="subject" data-subject="英語" disabled><strong>英語</strong><span class="subject-detail">英文法</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
+    <button class="subject" data-subject="英語" disabled><strong>英語</strong><span class="subject-detail">単語・文法・読解</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
     <button class="subject" data-subject="理科" disabled><strong>理科</strong><span class="subject-detail">物理・化学・生物・地学</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
     <button class="subject" data-subject="社会" disabled><strong>社会</strong><span class="subject-detail">歴史・地理・公民</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
   </div>
