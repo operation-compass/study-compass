@@ -101,7 +101,7 @@ const catalog={schema:1,questions:rows.flatMap((g,i)=>Array.from({length:g.id===
     }
     // 単元ページは、5問・10問を上と下に出す
     if(isUnit(g)){
-     assert.deepEqual(await quiz().evaluateAll(a=>a.map(x=>{const p=new URL(x.href).searchParams;return [p.get('count'),p.get('unit_set')||p.get('range')].join()})),['5','10','5','10'].map(c=>c+','+(g.unit_set||JSON.stringify(g.path))));
+     assert.deepEqual(await quiz().evaluateAll(a=>a.map(x=>{const p=new URL(x.href).searchParams;return [p.get('count'),p.get('unit_set')||p.get('range')].join()})),['5','10','5','10'].map(c=>c+','+(g.unit_set||JSON.stringify(g.path))).filter(()=>!g.writing),'書いて練習する単元だけ、四択のボタンを出さない');
      for(const a of await quiz().all()){const b=await a.boundingBox();assert(b.height>=44&&b.x>=0&&b.x+b.width<=width+1)}
      const b=await page.locator('#quick-practice a').last().boundingBox();assert(b.y+b.height<=850,'unit quick entry fit '+width);
      assert(await fit(),'unit page overflow '+width);continue;

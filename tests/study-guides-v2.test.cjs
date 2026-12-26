@@ -39,6 +39,12 @@ class Element {constructor(tag){this.tag=tag;this.children=[];this.textContent='
 ctx.document={createElement:tag=>new Element(tag)};
 const descendants=n=>[n,...n.children.flatMap(descendants)];
 const links=n=>descendants(n).filter(x=>x.tag==='a'&&x.href.startsWith('/study.html?'));
+// 書いて練習する単元：解答例が字数の条件を満たし、形の崩れたお題は読み込まない。
+for(const guide of rows.filter(g=>g.writing)){
+ for(const t of guide.writing){const n=[...t.model.replace(/\s/g,'')].length;assert(n>=t.min&&n<=t.max,guide.id+' '+t.title+' '+n)}
+ assert.equal(guide.unit_set,undefined);
+ const w=guide.writing[0];for(const bad of [[],[{...w,min:0}],[{...w,min:80,max:60}],[{...w,model:''}],[{...w,checks:[]}]])assert.throws(()=>ctx.validate({...data,guides:[{...guide,writing:bad}]}),JSON.stringify(bad).slice(0,60));
+}
 async function check(){
  for(const guide of rows.filter(g=>g.unit_set)){
   // 単元ページ：問題数は固定セットのAPIだけから取り、5問・10問の入口を上と下に出す。
@@ -62,7 +68,7 @@ async function check(){
   one({article:note,video});
   for(const bad of [{article:{...note,url:'https://example.com/n/n1'}},{article:{...note,title:''}},{video:{...video,url:'https://youtu.be/abcdefghijk'}},{hint:{...guide.hint,sources:[['x','javascript:alert(1)']]}},{unit_set:''}])assert.throws(()=>one(bad),JSON.stringify(bad));
  }
- for(const guide of rows.filter(g=>ctx.isUnitPage(g)&&!g.unit_set)){
+ for(const guide of rows.filter(g=>ctx.isUnitPage(g)&&!g.unit_set&&!g.writing)){
   // 問題ページの同じ単元へ飛ばす単元ページ：公開数に合う5問・10問だけを上と下に出す。
   const [major,minor]=guide.path,unitQ=id=>guide.subject==='社会'?{...q(id,'社会',major,guide.path[2]),display_chapter:guide.path[1],display_section:guide.path[2]}:q(id,guide.subject,major,minor);
   for(const [count,expected] of [[0,[]],[4,[]],[5,['5']],[9,['5']],[10,['5','10']],[40,['5','10']]]){
