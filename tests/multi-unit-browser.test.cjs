@@ -91,7 +91,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
     assert(ratio>=min,selector+' contrast '+ratio+' at '+width);
   };
   await page.locator('#back').click();
-  for(const selector of ['.study-guide-kicker','#study-guide-title','#study-guide-copy','#study-guide-scope','.study-guide-action'])await contrast(selector);
+  for(const selector of ['#study-guide-title','#study-guide-copy','#study-guide-scope','.study-guide-action'])await contrast(selector);
   assert(await fit(),'guide horizontal overflow '+width);
   await page.locator('[data-subject="社会"]').click();
   for(const selector of ['[data-mode="normal"]','[data-mode="wrong"]','#mode-note','#available','.range-row label','.range-count','#start','[data-n="20"]'])await contrast(selector);

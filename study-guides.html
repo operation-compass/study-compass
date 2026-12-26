@@ -6,7 +6,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap"></noscript>
 <style>
 :root{--wine:#622b45;--ink:#352b2f;--muted:#66525a;--paper:#fffaf4;--line:#cdbbb0;--gold:#b59162}*{box-sizing:border-box}body{margin:0;background:#f2e7dc;color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif;line-height:1.8}a{color:var(--wine)}a:focus-visible{outline:3px solid var(--wine);outline-offset:4px}header{border-top:4px solid var(--wine);background:#f1d9d8;border-bottom:1px solid var(--line)}.wrap{width:min(100%,1000px);margin:auto;padding:20px 24px}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:500 clamp(19px,4vw,28px) Georgia,serif;letter-spacing:.12em;text-decoration:none}.small{font-size:13px;color:var(--muted)}.hero{background:linear-gradient(115deg,#462335,#763c50);color:#fff6ec;padding:34px 28px;margin:16px 0 22px;border-top:3px solid var(--gold)}.kicker{font:12px Georgia,serif;letter-spacing:.2em}.hero h1{font-size:clamp(29px,6vw,44px);line-height:1.4;margin:8px 0}.hero p{margin:0}.trail{font-size:13px;color:var(--muted);margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--wine);padding:20px;min-width:0}.card h2,.panel h2{line-height:1.5;margin:8px 0 12px;font-size:23px}.card h3{font-size:18px;margin:10px 0}.panel{margin:16px 0}.panel p,.card p{margin:8px 0}.button{display:block;text-align:center;min-height:44px;padding:10px 12px;margin-top:14px;border:1px solid var(--wine);background:var(--wine);color:#fff;text-decoration:none;font-weight:650}.secondary{background:transparent;color:var(--wine)}.unavailable{display:block;padding:10px 12px;border:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:12px}.points{padding-left:22px}.cover{display:block;width:100%;height:auto;aspect-ratio:1280/670;object-fit:cover;margin:10px 0}.editorial-mark{background:#f0ded9;padding:20px 12px;color:var(--wine);font:15px Georgia,serif;letter-spacing:.12em;text-align:center}.footer{margin-top:32px;padding:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}#status:empty{display:none}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:16px}.hero{padding:24px 18px}.panel,.card{padding:17px}} 
- .section-label{color:var(--wine);font:12px Georgia,serif;letter-spacing:.16em}.terms{margin:14px 0}.terms dt{font-weight:700;color:var(--wine);margin-top:10px}.terms dd{margin:0 0 8px;line-height:1.65}.exam{background:#f5e8dd;border-left:3px solid var(--gold);padding:12px 16px;margin-top:16px}.exam h3{margin:0}.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#372735}.video-pending{display:grid;place-content:center;text-align:center;min-height:100px;padding:16px;background:#f0ded9;color:var(--wine)}button.button{width:100%;font:inherit;font-weight:650;cursor:pointer}.unit-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.unit-nav a{flex:1 1 200px;margin:0}.points{margin:8px 0}.practice-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.practice-choices .button{display:flex;align-items:center;justify-content:center;margin-top:0;padding:10px 5px;overflow-wrap:anywhere}@media(max-width:480px){.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .terms{margin:14px 0}.terms dt{font-weight:700;color:var(--wine);margin-top:10px}.terms dd{margin:0 0 8px;line-height:1.65}.exam{background:#f5e8dd;border-left:3px solid var(--gold);padding:12px 16px;margin-top:16px}.exam h3{margin:0}.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#372735}.video-pending{display:grid;place-content:center;text-align:center;min-height:100px;padding:16px;background:#f0ded9;color:var(--wine)}button.button{width:100%;font:inherit;font-weight:650;cursor:pointer}.unit-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.unit-nav a{flex:1 1 200px;margin:0}.points{margin:8px 0}.practice-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.practice-choices .button{display:flex;align-items:center;justify-content:center;margin-top:0;padding:10px 5px;overflow-wrap:anywhere}@media(max-width:480px){.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* EDITORIAL V3 — existing wine, paper and gold palette; editorial web typography. */
 :root{--canvas:#f2e7dc;--blush:#f1d9d8;--wine-dark:#462335;--serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",Georgia,serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif}
 body{font-family:var(--sans);font-size:15px;line-height:1.85}
@@ -22,8 +22,6 @@ header a.small:hover{text-decoration:underline}
 .hero .kicker::before{content:"";width:25px;height:1px;background:var(--gold)}
 .hero h1{font-family:var(--serif);font-weight:650;letter-spacing:.025em;font-size:clamp(30px,5vw,54px);line-height:1.25;margin:15px 0 12px}
 .hero p{font-size:14px;max-width:35em;color:#fff6ec;line-height:1.8}
-.section-label{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;margin-bottom:13px;line-height:1.5}
-.section-label::after{content:"";height:1px;flex:1;background:var(--line)}
 .list-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px;padding-bottom:11px;border-bottom:1px solid var(--wine)}
 .list-heading h2{font-size:21px;margin:0;font-family:var(--serif);color:var(--wine)}
 .list-heading p{margin:0;text-align:right}
@@ -52,7 +50,6 @@ header a.small:hover{text-decoration:underline}
 .section-nav a{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.35;border-right:1px solid var(--line);overflow-wrap:anywhere}
 .section-nav a:last-child{border-right:0}
 .section-nav a:hover{background:var(--blush)}
-.section-nav .nav-number{font:12px Georgia,serif;letter-spacing:.1em;color:var(--muted)}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .detail-layout>.back-link,.detail-layout>.section-nav,.detail-layout>.unit-nav,.detail-layout>#drill{grid-column:1/-1}
 .detail-layout>.panel{margin:0;scroll-margin-top:18px}
@@ -108,7 +105,6 @@ header a.small:hover{text-decoration:underline}
  .card-body{width:100%}
  .card h2,.panel h2{font-size:25px}
  .section-nav a{padding:8px 6px;font-size:11px;min-height:60px}
- .section-label{font-size:10px;letter-spacing:.1em}
  .panel{padding:19px}
  .practice-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .unit-nav{margin-top:2px}
@@ -118,7 +114,7 @@ header a.small:hover{text-decoration:underline}
 /* Approved typography: display serif, Japanese serif and readable sans. */
 :root{--logo:"Bodoni Moda",Georgia,serif;--latin:"Cormorant Garamond",Georgia,serif}
 .brand{font-family:var(--logo);font-weight:500;letter-spacing:.1em}
-.hero .kicker,.section-label,.editorial-mark,.section-nav .nav-number{font-family:var(--latin);font-weight:600}
+.hero .kicker,.editorial-mark{font-family:var(--latin);font-weight:600}
 .card-index{font-family:var(--latin);font-weight:500}
 .card h3,#editorial h3{font-family:var(--serif);font-weight:600}
 @media(max-width:540px){.brand{letter-spacing:.055em}}
@@ -169,10 +165,8 @@ header a.small{font-size:12px;font-weight:600}
 .detail-layout>.panel{scroll-margin-top:20px}
 .panel{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--wine);padding:28px;box-shadow:none}
 .panel h2{font-weight:650;font-size:clamp(23px,3vw,31px);letter-spacing:.025em;line-height:1.55;margin:0 0 17px}
-.section-label{font-size:14px;letter-spacing:.115em;margin-bottom:16px;line-height:1.4}
 .section-nav{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:3px}
 .section-nav a{min-height:65px;padding:9px 15px;font-size:13px}
-.section-nav .nav-number{font-size:17px;line-height:1}
 #basics>p{font-size:16px;line-height:2.05;letter-spacing:.015em}
 #basics h3{font-family:var(--serif);color:var(--wine);font-size:18px;letter-spacing:.035em;margin-top:27px}
 .points{gap:7px;margin-bottom:22px}
@@ -191,7 +185,7 @@ header a.small{font-size:12px;font-weight:600}
 .practice-choices .button{font-variant-numeric:tabular-nums}
 .footer{background:transparent;border-color:var(--line);letter-spacing:.04em;margin-top:45px}
 @media(max-width:800px){.wrap{padding:20px 24px}.hero{padding:28px 0 29px;margin-bottom:27px}.detail-layout{display:block}.panel{padding:24px}.grid{gap:0 22px}.card,.card:first-child{grid-template-columns:42px minmax(0,1fr);gap:12px}.card .card-index,.card:first-child .card-index{font-size:35px}.detail-layout>.panel{margin-bottom:18px}.detail-layout>.section-nav{margin-bottom:18px}}
-@media(max-width:540px){.wrap{padding:16px 19px}header .wrap{padding-top:13px;padding-bottom:13px}.brand{font-size:21px;letter-spacing:.045em}header a.small{font-size:11px}.trail{font-size:11px;margin-bottom:16px}.hero{padding:24px 0 26px;margin-bottom:26px}.hero h1{font-size:clamp(34px,9vw,43px);margin:10px 0 9px}.hero .kicker{font-size:12px}.hero p{font-size:14px}.chapter-nav{gap:0 15px;margin-bottom:25px;padding-bottom:9px}.chapter{margin-bottom:32px}.chapter-head{gap:10px;margin-bottom:2px;padding-bottom:10px}.chapter-no{font-size:29px}.chapter-head h3{font-size:23px}.grid{grid-template-columns:1fr;gap:0}.card,.card:first-child{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:21px 0}.card .card-index,.card:first-child .card-index{font-size:35px}.card h2{font-size:24px}.card h3{font-size:14px}.panel{padding:19px}.panel h2{font-size:25px}.section-label{font-size:12px}.section-nav a{font-size:11px;padding:8px 6px;min-height:58px}.section-nav .nav-number{font-size:15px}#basics>p{font-size:16px;line-height:1.95}.exam{padding:16px 14px}.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.note-embed{height:360px}}
+@media(max-width:540px){.wrap{padding:16px 19px}header .wrap{padding-top:13px;padding-bottom:13px}.brand{font-size:21px;letter-spacing:.045em}header a.small{font-size:11px}.trail{font-size:11px;margin-bottom:16px}.hero{padding:24px 0 26px;margin-bottom:26px}.hero h1{font-size:clamp(34px,9vw,43px);margin:10px 0 9px}.hero .kicker{font-size:12px}.hero p{font-size:14px}.chapter-nav{gap:0 15px;margin-bottom:25px;padding-bottom:9px}.chapter{margin-bottom:32px}.chapter-head{gap:10px;margin-bottom:2px;padding-bottom:10px}.chapter-no{font-size:29px}.chapter-head h3{font-size:23px}.grid{grid-template-columns:1fr;gap:0}.card,.card:first-child{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:21px 0}.card .card-index,.card:first-child .card-index{font-size:35px}.card h2{font-size:24px}.card h3{font-size:14px}.panel{padding:19px}.panel h2{font-size:25px}.section-nav a{font-size:11px;padding:8px 6px;min-height:58px}#basics>p{font-size:16px;line-height:1.95}.exam{padding:16px 14px}.practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.note-embed{height:360px}}
 @media(max-width:350px){.wrap{padding-left:14px;padding-right:14px}.brand{font-size:18px}.chapter-head{gap:8px}.chapter-head h3{font-size:20px}.chapter-head .small{font-size:11px}.section-nav a{font-size:10px}}
 
 
@@ -226,7 +220,6 @@ header .wrap{min-width:0}
 #basics .exam h3{margin:0 0 10px}
 .exam li+li{margin-top:9px}
 .detail-layout>.supplement-pending{padding:20px 24px;border:1px solid var(--line);background:transparent}
-.supplement-pending .section-label{margin-bottom:8px}
 .supplement-pending h2{font-size:20px;margin:0 0 9px}
 .supplement-pending>p{margin:0;font-size:13px;line-height:1.8;color:var(--muted)}
 .detail-layout>#drill{padding:28px clamp(20px,4vw,36px)}
@@ -243,7 +236,6 @@ header .wrap{min-width:0}
 .drill-copy .small{font-size:13px;line-height:1.7;margin:0}
 #drill .practice-choices{margin-top:18px}
 .section-nav a[href="#drill"]{color:var(--wine);font-weight:700}
-.section-nav a[href="#drill"] .nav-number{color:var(--wine)}
 @media(max-width:700px){.drill-intro{gap:13px;padding:12px 0 15px}.drill-number{font-size:44px}.drill-copy .small{font-size:12px}.detail-layout>#drill{padding:22px 19px}}
 
 /* EDITORIAL V5.4 — unobtrusive research references. */
@@ -262,7 +254,6 @@ header .wrap{min-width:0}
 /* V5.3: only published media, compact lead before the independent learning panels. */
 .detail-layout>.media-lead{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;min-width:0}
 .media-lead>.panel{margin:0;padding:16px 20px;min-width:0}
-.media-lead .section-label{margin-bottom:6px}
 .media-lead h2{font-size:clamp(18px,2.1vw,23px);margin:0 0 8px}
 .media-lead .article-cover{margin:8px 0}
 .media-lead .article-cover .cover{width:min(100%,220px);height:auto;aspect-ratio:1280/670;object-fit:contain}
@@ -297,7 +288,6 @@ header a.small,.trail a{color:var(--sumi)}
 .card .button{color:var(--sumi);border-bottom-color:var(--sumi)}
 .card .button:hover{color:var(--sumi)}
 .panel{background:var(--white);border-color:var(--kei);border-top:2px solid var(--sumi);box-shadow:none}
-.section-label{font-size:11px;letter-spacing:.18em;color:var(--hai)}
 .section-nav{background:transparent}
 #basics h3{color:var(--sumi)}
 .points li{background:var(--kami);border-color:var(--kei);color:var(--sumi)}
@@ -319,9 +309,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F
 .guide-detail>.panel{grid-column:1/-1}.guide-detail>.unit-nav{order:9}
 .guide-detail>#drill{border:1px solid var(--kei);border-top:2px solid var(--sumi)}.guide-detail>#practice{border:1px solid var(--sumi);border-top:3px solid var(--sumi)}
 .guide-detail>.section-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.guide-detail>.section-nav.has-media{grid-template-columns:repeat(3,minmax(0,1fr))}
-.guide-detail>.section-nav a[href="#drill"]{color:inherit;font-weight:600}.guide-detail>.section-nav a[href="#drill"] .nav-number{color:var(--muted);font-weight:600}
-.guide-detail>.section-nav a.nav-drill,.guide-detail>.section-nav a.nav-drill .nav-number{color:var(--sumi);font-weight:700}
-@media(max-width:540px){.guide-detail>.section-nav a{padding:8px 4px}.guide-detail>.section-nav .nav-number{font-size:14px;letter-spacing:.05em}}
+.guide-detail>.section-nav a[href="#drill"]{color:inherit;font-weight:600}
+.guide-detail>.section-nav a.nav-drill{color:var(--sumi);font-weight:700}
+@media(max-width:540px){.guide-detail>.section-nav a{padding:8px 4px}}
 #quick-practice:not(:empty){margin-top:16px}
 /* 動画と記事は、PCでは横に並べる。片方だけのときは横いっぱい。 */
 .guide-detail>#video,.guide-detail>#article{grid-column:1/-1;align-self:stretch}.guide-detail>#video:has(+#article),.guide-detail>#video+#article{grid-column:auto}.guide-detail>#article>p{font-size:14px;line-height:1.85}
@@ -348,6 +338,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F
 .guide-detail.detail-layout{row-gap:16px}
 .worked-example+.worked-example{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .worked-example .example-answer{margin:12px 0 0;padding:12px 14px;background:var(--canvas);border-left:2px solid var(--ink)}
+/* 見た目の点検（2026-12-26）：英語ラベルをなくし、目次は日本語だけ。文字は12px以上 */
+.hero .kicker[hidden]{display:none}.hero .kicker[hidden]+h1{margin-top:0}
+.guide-detail>.section-nav a{font-size:14px;font-weight:600;min-height:48px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left}
+.trail,header a.small,.chapter-head .small,.card .unit-marks,.points li{font-size:12px}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="/high-school" aria-label="SHIRUNOERA 高校受験ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="210" height="22"></a><a class="small" href="/high-school">高校受験ホーム</a></div></header>
@@ -432,7 +426,7 @@ async function getGuideCount(g,force=false){
 const isUnit=g=>g.id.startsWith("SHR-JHS-U-");
 function quizUrl(g,count){if(g.unit_set)return unitQuizUrl(g,count);const p=new URLSearchParams({subject:g.subject,major:"all",unit:"all",mode:"normal",count:String(count),from:"configure"});if(g.subject==="国語"){p.set("classification","jp-v2");p.set("guide_id",g.id)}if(isUnit(g))p.set("guide_id",g.id);p.append("range",JSON.stringify(g.path));return "/study.html?"+p}
 function guideLabel(g){return g.id==='JPN-032'?'入試漢字・過去問参考演習':g.name||g.path.at(-1)}
-function panel(id,label,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("div",label,"section-label"),el("h2",heading));return p}
+function panel(id,heading){const p=el("section",undefined,"panel guide-panel");p.id=id;p.append(el("h2",heading));return p}
 function list(items,cls){const ul=el("ul",undefined,cls);for(const item of items)ul.append(el("li",item));return ul}
 const OLD_GROUP="これまでの解説";
 const chapterOf=g=>g.chapter||g.path.slice(0,-1).join(" / ");
@@ -471,12 +465,12 @@ function index(rows){
 }
 const external=(label,href,cls)=>{const a=link(label,href,cls);a.target="_blank";a.rel="noopener noreferrer";return a};
 const unitQuizUrl=(g,count)=>"/study.html?"+new URLSearchParams({subject:g.subject,major:"all",unit:"all",count:String(count),mode:"normal",from:"configure",unit_set:g.unit_set});
-function mediaPanel(root,id,label,heading,item,action){const p=panel(id,label,heading);
+function mediaPanel(root,id,heading,item,action){const p=panel(id,heading);
  // 画像も同じリンク先へ。読み上げとキーボード操作では下のボタンだけを使う（二重にしない）。
  if(item.image){const a=external("",item.url,"media-cover"),img=el("img");img.src=item.image.src;img.width=item.image.width;img.height=item.image.height;img.alt="";img.loading="lazy";a.setAttribute("aria-hidden","true");a.tabIndex=-1;a.append(img);p.append(a)}
  p.append(el("p",item.title),external(action,item.url,"button secondary"));root.append(p)}
 async function unitDrill(g,root,quick){
- const p=panel("practice","04 / QUESTION BANK","単元別の問題演習"),status=el("p",undefined,"small"),actions=el("div");status.setAttribute("role","status");p.append(status,actions);
+ const p=panel("practice","単元別の問題演習"),status=el("p",undefined,"small"),actions=el("div");status.setAttribute("role","status");p.append(status,actions);
  if(g.practice_note)p.append(el("p",g.practice_note,"small"));
  if(g.hint){const h=el("div",undefined,"exam");h.id="practice-hint";h.append(el("h3","演習前のヒント｜"+g.hint.title));for(const [lead,body] of g.hint.items){const n=el("p");n.append(el("strong",lead),el("span"," "+body));h.append(n)}
   if(g.hint.sources.length){const n=el("p","出典：","small");g.hint.sources.forEach(([label,href],i)=>{if(i)n.append(el("span","、"));n.append(external(label,href,""))});n.append(el("span","。例文は独自作成。"));h.append(n)}p.append(h)}
@@ -491,7 +485,7 @@ async function unitDrill(g,root,quick){
   status.textContent="公開問題数を確認中です。";actions.replaceChildren();if(quick)quick.replaceChildren();
   try{
    const n=await unitCount(force),counts=[5,10].filter(c=>n>=c);status.textContent=counts.length?"公開問題 "+n+"問":"この単元の問題は準備中です。";
-   for(const box of [quick,actions])if(box&&counts.length){const links=el("div",undefined,"guide-links");for(const c of counts)links.append(link(c+"問解く",quizUrl(g,c),"button"));box.append(links)}
+   for(const box of [quick,actions])if(box&&counts.length){const links=el("div",undefined,"guide-links");for(const c of counts)links.append(link(c+"問解く",quizUrl(g,c),c===5?"button":"button secondary"));box.append(links)}
   }catch{
    status.textContent="公開問題数を取得できません。再取得するか、出題条件を選び直してください。";
    const retry=el("button","問題数を再取得","button secondary");retry.type="button";retry.onclick=()=>{retry.disabled=true;refresh(true)};actions.append(retry);
@@ -501,7 +495,7 @@ async function unitDrill(g,root,quick){
 }
 async function drill(g,root,quick){
  if(isUnit(g))return unitDrill(g,root,quick);
- const p=panel("practice","04 / QUESTION BANK","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
+ const p=panel("practice","単元別の問題演習");const status=el("p","公開問題数を確認中です。","small");status.setAttribute("role","status");const actions=el("div");const fallback=link("高校入試の出題条件を選ぶ","/high-school");p.append(status,actions,fallback);root.append(p);
  async function refresh(force=false){
   status.textContent="公開問題数を確認中です。";actions.replaceChildren();if(quick)quick.replaceChildren();
   try{
@@ -525,17 +519,17 @@ function unitExtras(g,basics){
  basics.append(box);
 }
 function detail(g,rows){
- $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").replaceChildren(link("高校受験","/high-school",""),document.createTextNode(" / "),link("単元別解説","/study-guides.html",""),document.createTextNode(" / "+[g.subject,chapterOf(g),guideLabel(g)].join(" / ")));$("guide-lead").hidden=true;document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
+ $("heading").textContent=guideLabel(g);$("subtitle").textContent=g.title;$("trail").replaceChildren(link("高校受験","/high-school",""),document.createTextNode(" / "),link("単元別解説","/study-guides.html",""),document.createTextNode(" / "+[g.subject,chapterOf(g),guideLabel(g)].join(" / ")));$("guide-lead").hidden=true;document.querySelector(".hero .kicker").hidden=true;document.title=guideLabel(g)+"｜単元別解説｜SHIRUNOERA";
  const quick=g.subject==="国語"||g.id==="MAT-001"||isUnit(g)?el("div"):null;
  if(quick){quick.id="quick-practice";$("subtitle").after(quick)}
  const root=$("content");root.append(link("← 解説一覧",g.subject==="国語"||isUnit(g)?"/study-guides.html#guide-subject-"+subjects.indexOf(g.subject):"/study-guides.html","back-link"));root.classList.add("detail-layout","guide-detail");const nav=el("nav",undefined,g.article||g.video?"section-nav has-media":"section-nav");nav.setAttribute("aria-label","ページ内の目次");
- // 歴史の解説と同じ目次：英語の見出し＋日本語。記事と動画は登録があるときだけ、いちばん上に出す。
- const sections=[...(g.video?[["WATCH","解説動画","video"]]:[]),...(g.article?[["READ","解説記事","article"]]:[]),["LEARN","基礎知識","basics"],["SOLVE","例題","examples"],["CHECK","確認問題","drill"],["DRILL","問題演習","practice"]];
- for(const [en,label,id] of sections){const a=link("","#"+id,id==="practice"?"nav-drill":"");a.append(el("span",en,"nav-number"),el("span",label));nav.append(a)}root.append(nav);
- if(g.video)mediaPanel(root,"video","WATCH / WEB LESSON","動画で理解する",g.video,"YouTubeで動画を見る");if(g.article)mediaPanel(root,"article","READ / EDITORIAL","記事で深く理解する",g.article,"noteで記事を読む");
- const basics=panel("basics","01 / BASIC KNOWLEDGE","まず押さえるポイント");basics.append(el("p",g.overview),el("h3","学習の要点"),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);unitExtras(g,basics);root.append(basics);
- const examples=panel("examples","02 / WORKED EXAMPLES","例題と解き方");if(g.passage){const box=el("div",undefined,"exam");box.id="unit-passage";box.append(el("h3","例題で使う文章"),el("p",g.passage));examples.append(box)}g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+(label==="例題"?"":"｜"+label));const item=el("div",undefined,"worked-example");item.append(heading,el("p","問題："+q),el("p","解答・解説："+a,"example-answer"));examples.append(item)});root.append(examples);
- const checks=panel("drill","03 / STUDY DRILL","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は、この解説のために作った例題です。","small"));root.append(checks);drill(g,root,quick);
+ // 目次は日本語だけ。記事と動画は登録があるときだけ、いちばん上に出す。
+ const sections=[...(g.video?[["解説動画","video"]]:[]),...(g.article?[["解説記事","article"]]:[]),["基礎知識","basics"],["例題","examples"],["確認問題","drill"],["問題演習","practice"]];
+ for(const [label,id] of sections)nav.append(link(label,"#"+id,id==="practice"?"nav-drill":""));root.append(nav);
+ if(g.video)mediaPanel(root,"video","動画で理解する",g.video,"YouTubeで動画を見る");if(g.article)mediaPanel(root,"article","記事で深く理解する",g.article,"noteで記事を読む");
+ const basics=panel("basics","まず押さえるポイント");basics.append(el("p",g.overview),el("h3","学習の要点"),list(g.points,"points"),el("h3","重要用語"));const dl=el("dl",undefined,"terms");for(const [term,meaning] of g.terms){const entry=el("div",undefined,"term-entry");entry.append(el("dt",term),el("dd",meaning));dl.append(entry)}const exam=el("div",undefined,"exam");exam.append(el("h3","入試重要ポイント"),list(g.exam));basics.append(dl,exam);unitExtras(g,basics);root.append(basics);
+ const examples=panel("examples","例題と解き方");if(g.passage){const box=el("div",undefined,"exam");box.id="unit-passage";box.append(el("h3","例題で使う文章"),el("p",g.passage));examples.append(box)}g.examples.forEach(([label,q,a],i)=>{const heading=el("h3","例題"+(i+1)+(label==="例題"?"":"｜"+label));const item=el("div",undefined,"worked-example");item.append(heading,el("p","問題："+q),el("p","解答・解説："+a,"example-answer"));examples.append(item)});root.append(examples);
+ const checks=panel("drill","確認問題");checks.append(el("p","まず自分で解き、答えと解説を開いて確認しましょう。"));g.checks.forEach(([q,a,e],i)=>{const d=el("details");d.append(el("summary","Q"+(i+1)+(i===0?" ★ ":" ")+q),el("p","答え："+a),el("p","解説："+e));checks.append(d)});checks.append(el("p","確認問題は、この解説のために作った例題です。","small"));root.append(checks);drill(g,root,quick);
  const same=rows.filter(x=>x.subject===g.subject&&isUnit(x)===isUnit(g)),at=same.indexOf(g),move=el("nav",undefined,"unit-nav");move.setAttribute("aria-label","前後の単元");if(at>0)move.append(link("← "+guideLabel(same[at-1]),guideUrl(same[at-1])));if(at+1<same.length)move.append(link(guideLabel(same[at+1])+" →",guideUrl(same[at+1])));root.append(move);
 }
 // 単元ページには、その単元と前後のデータが入って届く。無い・壊れているときは全単元のデータを読む。
