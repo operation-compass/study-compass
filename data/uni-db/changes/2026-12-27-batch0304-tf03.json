@@ -1,0 +1,930 @@
+{
+ "operation_id": "UNIDB-20261227-BATCH0304-TF03",
+ "description": "四択第3・4便20問（UNI-101-00000131〜150）と〇✖第3弾30問（同151〜180）、知識30件を登録する。本文は非公開シートから読む",
+ "approved_by": "編集長（2026-12-27 大学50問の非公開DBへの登録を承認・登録はフォックスに委任）",
+ "private_payload": {
+  "sheet_id": "1iP_2T_zkHzpabWpnmrQesVeQfNoTZHpuLGeYie8FxMc",
+  "sha256": "185dfa0abb8ef253ecb31e14494b510cc9414d43bc8b8df97576ce488566554b"
+ },
+ "changes": [
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000131",
+    "question_id": "UNI-101-00000131",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 132,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000132",
+    "question_id": "UNI-101-00000132",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 133,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000133",
+    "question_id": "UNI-101-00000133",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 134,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000134",
+    "question_id": "UNI-101-00000134",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 135,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で修正）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000135",
+    "question_id": "UNI-101-00000135",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 136,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000136",
+    "question_id": "UNI-101-00000136",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 137,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000137",
+    "question_id": "UNI-101-00000137",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 138,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000138",
+    "question_id": "UNI-101-00000138",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 139,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000139",
+    "question_id": "UNI-101-00000139",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 140,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000140",
+    "question_id": "UNI-101-00000140",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 141,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第3便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000141",
+    "question_id": "UNI-101-00000141",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 142,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で修正）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000142",
+    "question_id": "UNI-101-00000142",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 143,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000143",
+    "question_id": "UNI-101-00000143",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 144,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で修正）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000144",
+    "question_id": "UNI-101-00000144",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 145,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000145",
+    "question_id": "UNI-101-00000145",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 146,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000146",
+    "question_id": "UNI-101-00000146",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 147,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で修正）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000147",
+    "question_id": "UNI-101-00000147",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 148,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000148",
+    "question_id": "UNI-101-00000148",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 149,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000149",
+    "question_id": "UNI-101-00000149",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 150,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000150",
+    "question_id": "UNI-101-00000150",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 151,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "第4便（オウル作問・フォックス独立監査で合格）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000151",
+    "question_id": "UNI-101-00000151",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 152,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000008）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000152",
+    "question_id": "UNI-101-00000152",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 153,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000028）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000153",
+    "question_id": "UNI-101-00000153",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 154,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000061）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000154",
+    "question_id": "UNI-101-00000154",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 155,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で修正・派生元UNI-101-00000001）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000155",
+    "question_id": "UNI-101-00000155",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 156,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000002）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000156",
+    "question_id": "UNI-101-00000156",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 157,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で修正・派生元UNI-101-00000004）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000157",
+    "question_id": "UNI-101-00000157",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 158,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000006）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000158",
+    "question_id": "UNI-101-00000158",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 159,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000007）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000159",
+    "question_id": "UNI-101-00000159",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 160,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000009）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000160",
+    "question_id": "UNI-101-00000160",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 161,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000011）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000161",
+    "question_id": "UNI-101-00000161",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 162,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000012）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000162",
+    "question_id": "UNI-101-00000162",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 163,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000017）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000163",
+    "question_id": "UNI-101-00000163",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 164,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000019）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000164",
+    "question_id": "UNI-101-00000164",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 165,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000022）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000165",
+    "question_id": "UNI-101-00000165",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 166,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（アストラ下書き・オウル独立監査で合格・派生元UNI-101-00000026）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000166",
+    "question_id": "UNI-101-00000166",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 167,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000031）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000167",
+    "question_id": "UNI-101-00000167",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 168,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000032）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000168",
+    "question_id": "UNI-101-00000168",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 169,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000035）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000169",
+    "question_id": "UNI-101-00000169",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 170,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000037）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000170",
+    "question_id": "UNI-101-00000170",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 171,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000038）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000171",
+    "question_id": "UNI-101-00000171",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 172,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000050）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000172",
+    "question_id": "UNI-101-00000172",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 173,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000052）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000173",
+    "question_id": "UNI-101-00000173",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 174,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000053）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000174",
+    "question_id": "UNI-101-00000174",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 175,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で修正・派生元UNI-101-00000062）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000175",
+    "question_id": "UNI-101-00000175",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 176,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000064）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000176",
+    "question_id": "UNI-101-00000176",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 177,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000066）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000177",
+    "question_id": "UNI-101-00000177",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 178,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で修正・派生元UNI-101-00000068）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000178",
+    "question_id": "UNI-101-00000178",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 179,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で修正・派生元UNI-101-00000070）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000179",
+    "question_id": "UNI-101-00000179",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 180,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で修正・派生元UNI-101-00000005）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "append_row",
+   "tab": "OPERATION_LOG",
+   "values": {
+    "operation_id": "OP-101-00000180",
+    "question_id": "UNI-101-00000180",
+    "version": 1,
+    "course_id": "TEST-UNI",
+    "allocation_code": "101",
+    "next_serial": 181,
+    "state": "REVIEW_REQUIRED",
+    "check_1": false,
+    "check_2": false,
+    "check_3": false,
+    "publish_approved": false,
+    "note": "〇✖第3弾（ChatGPT（6.2 Sol・設定 高い）下書き・オウル独立監査で合格・派生元UNI-101-00000058）。権利PENDING・範囲暫定・非公開"
+   }
+  },
+  {
+   "type": "set",
+   "tab": "HOME",
+   "key_column": "項目",
+   "key": "採番",
+   "column": "備考",
+   "expect": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番131",
+   "value": "12/19 正式IDへ移行（100番台方式・連番維持）。旧TEST-IDはQUESTION_MASTERのtest_question_id列。次連番181"
+  },
+  {
+   "type": "append_row",
+   "tab": "HOME",
+   "values": {
+    "項目": "12/27 四択第3・4便20問と〇✖第3弾30問の登録",
+    "内容": "四択 UNI-101-00000131〜150（B03 鎌倉政治 20）、〇✖ 同151〜180（A08 17／A09 4／A10 5／B01 4）。知識30件（四択20・〇✖10）を単元表に追加",
+    "状態": "REVIEW_REQUIRED",
+    "備考": "四択はオウル作問・フォックス独立監査、〇✖はアストラとChatGPT（6.2 Sol）下書き・オウル独立監査で内容合格（修正反映済み）。権利PENDING・公開FALSE・範囲暫定。同じ回に出さない組：四択135・148・150／137・143・146／138・143／131・141／139・147・150、〇✖は派生元が同じ問題。本文は非公開シート経由で登録"
+   }
+  }
+ ]
+}
