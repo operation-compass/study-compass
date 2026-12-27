@@ -14577,6 +14577,7 @@
     {
       "id": "SHR-JHS-U-SOC-010",
       "subject": "社会",
+      "article": {"title": "オセアニア州｜島々と自然のオセアニア", "url": "https://note.com/shirunoera/n/nfdf737fdba0a", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-010-article.webp", "width": 960, "height": 502}},
       "path": [
         "地理",
         "世界の諸地域",
@@ -14720,6 +14721,7 @@
     {
       "id": "SHR-JHS-U-SOC-011",
       "subject": "社会",
+      "article": {"title": "地形・気候・自然災害｜日本の地形・気候と自然災害", "url": "https://note.com/shirunoera/n/n83cfeb019c90", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-011-article.webp", "width": 960, "height": 502}},
       "path": [
         "地理",
         "日本の地域的特色",
@@ -14877,6 +14879,7 @@
     {
       "id": "SHR-JHS-U-SOC-012",
       "subject": "社会",
+      "article": {"title": "人口と都市｜人口の動きと都市の課題", "url": "https://note.com/shirunoera/n/n45556a632daf", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-012-article.webp", "width": 960, "height": 502}},
       "path": [
         "地理",
         "日本の地域的特色",
@@ -27692,6 +27695,7 @@
       "id": "SHR-JHS-U-ENG-026",
       "subject": "英語",
       "article": {"title": "関係代名詞｜なぜ、英語では名詞の後ろに説明を付け足すのか。", "url": "https://note.com/shirunoera/n/n243377a77a3d", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-ENG-026-article.webp", "width": 960, "height": 502}},
+      "video": {"title": "【英語】関係代名詞｜who・which・that の使い分けと省略できる場合【高校入試】", "url": "https://www.youtube.com/watch?v=CY9DZrjMbTI", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-ENG-026-video.webp", "width": 640, "height": 360}},
       "path": [
         "文法",
         "関係代名詞"
