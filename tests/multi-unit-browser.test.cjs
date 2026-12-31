@@ -61,7 +61,7 @@ const data=[q('h1','社会','歴史','縄文時代'),q('h2','社会','歴史','�
   const guide=page.locator('.study-guide-link');
   assert.equal(await guide.getAttribute('href'),'/study-guides.html');
   assert.equal(await guide.getAttribute('aria-labelledby'),'study-guide-title study-guide-action');
-  assert.match(await guide.innerText(),/国語・数学・理科・社会・英語/);
+  assert.match(await guide.innerText(),/国語・数学・英語・理科・社会/);
   assert.equal(await guide.locator('img').count(),0);
   const box=await guide.boundingBox();
   assert(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width+1,'guide touch area '+width);

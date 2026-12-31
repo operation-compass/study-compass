@@ -261,8 +261,35 @@ select,.num button{background:var(--white);border-color:var(--kei)}
 @media(max-width:520px){.quick-start-actions{grid-template-columns:1fr 1fr}}
 /* 見た目の点検（2026-12-26）：文字は12px以上 */
 .subject .subject-detail,.study-guide-action,.select-cross-kicker{font-size:12px}
+
+/* ===== 2026-12-31 構成の見直し：全ページ共通のメニュー ===== */
+.site-nav{display:flex;align-items:center;gap:22px;font-family:var(--sans,"Noto Sans JP",sans-serif)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;color:#141414;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.site-nav a[aria-current]{border-bottom-color:#141414}
+@media(hover:hover){.site-nav a:hover{border-bottom-color:#9C978E}}
+@media(max-width:520px){.site-nav{gap:12px}.site-nav a{font-size:12px;letter-spacing:0}}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F2EB;font:500 13px/1.5 var(--sans,"Noto Sans JP",sans-serif);letter-spacing:.02em;text-decoration:none}
+.foot-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+/* 最初の画面で「5問」に手が届くように、上の写真を低くする */
+@media(min-width:521px){.hero-banner{min-height:0!important}.hero-banner .study-art{height:240px!important;min-height:0!important;object-fit:cover;object-position:50% 62%}}
+@media(max-width:520px){.hero-banner .study-art{height:112px!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover}#home>a.back{margin-bottom:0}}
+/* 続きから：解き直しと教科選びを横に並べる。奇数で余る最後のボタンは横いっぱい */
+.quick-start-actions.returning{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-start-actions.returning .primary+.quiet{grid-column:1/-1}
+@media(max-width:520px){.quick-start-actions:not(.returning)>button:nth-of-type(odd):last-of-type{grid-column:1/-1}.quick-start-actions.returning>button:not(.primary),.quick-start-actions.returning>.quiet{font-size:14px;padding:10px 8px;line-height:1.5}}
+.quick-start-actions .primary{margin-top:0}
+.study-guide-banner{margin-top:28px}
+.record-progress{list-style:none;margin:14px 0;padding:0}
+.record-progress li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:40px;font-size:14px;border-bottom:1px solid var(--kei)}
+.record-progress li>span:first-child{font-weight:700}.record-progress li>span:last-child{font-size:13px;color:var(--hai);font-variant-numeric:tabular-nums}
+.record-progress i{display:block;height:8px;background:var(--kei)}.record-progress b{display:block;height:100%;background:var(--c,var(--sumi))}.record-progress b.on{min-width:4px}
+.record-progress [data-progress="国語"]{--c:var(--c-ja)}.record-progress [data-progress="数学"]{--c:var(--c-ma)}.record-progress [data-progress="英語"]{--c:var(--c-en)}.record-progress [data-progress="理科"]{--c:var(--c-sc)}.record-progress [data-progress="社会"]{--c:var(--c-so)}
+.record-progress[hidden]{display:none}
+#eng-ppg-links,#mat-angle-links,#eng-data-links{margin:10px 0 16px}
+#eng-ppg-links a,#mat-angle-links a,#eng-data-links a{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 12px;border:1px solid #9C978E;border-radius:4px;background:var(--white);color:var(--sumi);text-decoration:none}
 </style></head><body>
-<header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><div class="header-sub">高校受験 一問一答</div></div></header>
+<header><div class="wrap"><a class="logo" href="/" aria-label="SHIRUNOERA 総合ホーム"><img class="brand-wordmark" src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="220" height="23"></a><nav class="site-nav" aria-label="サイト内のメニュー"><a href="/high-school" aria-current="page">高校受験</a><a href="/study-guides.html">解説</a><a href="/select.html">SELECT</a></nav></div></header>
 <main><div class="wrap"><section class="home" id="home">
   <a href="/" class="back" style="display:inline-block;text-decoration:none">← 総合ホームへ戻る</a>
   <section class="hero-banner" aria-label="高校受験"><div class="banner-copy"><h1>高校受験</h1><p style="margin:12px 0 0">5教科1万問を、5問ずつ。解説つき。</p></div><picture><source media="(max-width:520px)" srcset="/assets/portal/high-school-wide.webp" width="1120" height="490"><img class="study-art" src="/assets/portal/high-school.webp" alt="" width="1440" height="1080" decoding="async"></picture></section>
@@ -271,17 +298,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
     <p id="quick-start-note"></p>
     <div id="quick-start-actions" class="quick-start-actions"></div>
   </section>
-  <section class="study-guide-banner" aria-labelledby="study-guide-title">
-    <a class="study-guide-link" href="/study-guides.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
-      <div class="study-guide-main">
-        <h2 id="study-guide-title">単元別解説</h2>
-        <p id="study-guide-copy">読む。理解する。問題を解く。</p>
-        <p id="study-guide-scope">国語・数学・理科・社会・英語</p>
-      </div>
-      <span class="study-guide-action" id="study-guide-action">解説一覧へ <span aria-hidden="true">→</span></span>
-    </a>
-  </section>
-  <div class="home-head"><h2 class="subject-heading">一問一答</h2><p>学びたい教科を選択</p></div>
+  <div class="home-head"><h2 class="subject-heading">一問一答</h2><p>教科を選んで、単元・問題数・復習を決めてから解く</p></div>
   <div class="catalog-line"><p id="catalog-status" role="status" data-state="loading">最新の公開問題を確認しています…</p><button id="catalog-retry" type="button" hidden>再取得</button><a id="catalog-fallback" href="/study.html?mode=qa" hidden>一問一答を直接開く →</a></div>
   <div class="subjects" id="subjects" aria-label="まずは一問一答から始める">
     <button class="subject" data-subject="国語" disabled><strong>国語</strong><span class="subject-detail">漢字・語彙・読解</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
@@ -291,6 +308,16 @@ select,.num button{background:var(--white);border-color:var(--kei)}
     <button class="subject" data-subject="社会" disabled><strong>社会</strong><span class="subject-detail">歴史・地理・公民</span><span class="subject-count"></span><span class="arrow" aria-hidden="true">↗</span></button>
   </div>
   
+  <section class="study-guide-banner" aria-labelledby="study-guide-title">
+    <a class="study-guide-link" href="/study-guides.html" aria-labelledby="study-guide-title study-guide-action" aria-describedby="study-guide-copy study-guide-scope">
+      <div class="study-guide-main">
+        <h2 id="study-guide-title">単元別解説</h2>
+        <p id="study-guide-copy">読む。理解する。問題を解く。</p>
+        <p id="study-guide-scope">国語・数学・英語・理科・社会</p>
+      </div>
+      <span class="study-guide-action" id="study-guide-action">解説一覧へ <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
   <section id="history" class="history" aria-labelledby="history-title">
     <h2 id="history-title">学習記録</h2>
     <p class="history-desc">これまでの学習状況</p>
@@ -310,12 +337,12 @@ select,.num button{background:var(--white);border-color:var(--kei)}
       </div>
       <p id="progress-compare-note" class="note">問題を解くと、ここで比べられます。</p>
     </section>
-    <p class="note has-record">学習記録はこの端末に保存されます。別の端末との自動同期はありません。</p><button id="reset-learning" class="has-record" type="button">学習履歴をリセット</button><p id="reset-learning-status" role="status"></p>
     <div class="record-grid has-record">
       <section class="record-panel" aria-labelledby="radar-title">
         <h3 id="radar-title">5教科の学習バランス</h3>
         <p>教科ごとに、どこまで解いたかが分かります。</p>
         <svg class="record-radar" id="record-radar" viewBox="0 0 300 300" role="img" aria-label="5教科の解答済み率。記録がない教科は未学習として表示します"></svg>
+        <ul class="record-progress" id="record-progress"></ul>
         <div class="record-legend">公開中の問題のうち、解いた問題の割合です（正答率ではありません）。</div>
       </section>
       <section class="record-panel" aria-labelledby="weak-title">
@@ -326,6 +353,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
         <ul class="record-items" id="untouched-subjects"><li>5教科とも未学習です。</li></ul>
       </section>
     </div>
+    <p class="note has-record">学習記録はこの端末に保存されます。別の端末との自動同期はありません。</p><button id="reset-learning" class="has-record" type="button">学習履歴をリセット</button><p id="reset-learning-status" role="status"></p>
   </section>
 </section>
 <section id="configure" class="subpage" aria-label="出題設定">
@@ -351,7 +379,7 @@ select,.num button{background:var(--white);border-color:var(--kei)}
   </div>
 <div id="selection" class="preview" hidden aria-live="polite"></div>
 </section></div><div class="wrap"><a class="select-cross" href="/select.html"><span class="select-cross-kicker" lang="en">SELECT</span><span class="select-cross-title">教材・学習用品を選ぶ</span><span class="select-cross-go" aria-hidden="true">→</span></a></div></main>
-<footer class="footer">© SHIRUNOERA<p class="traffic-notice">現在アクセス集計は行っていません。</p>
+<footer class="footer"><nav class="foot-nav" aria-label="フッターのメニュー"><a href="/">総合ホーム</a><a href="/high-school">高校受験</a><a href="/study-guides.html">単元別解説</a><a href="/select.html">SELECT</a></nav>© SHIRUNOERA<p class="traffic-notice">現在アクセス集計は行っていません。</p>
 <div hidden aria-hidden="true"><div id="today"></div><div id="written"></div><div id="generated"></div><div id="total"></div><i id="writtenBar"></i><i id="generatedBar"></i><i id="totalBar"></i><p id="storageStatus"></p></div>
 </footer>
 <script>
@@ -614,7 +642,7 @@ function updateCatalogUI(){
   status.dataset.state=catalogState;
     status.textContent=catalogState==="loading"?"最新の問題を確認しています…":"";
   retry.hidden=catalogState!=="error";fallback.hidden=catalogState!=="error";
-  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;const solvable=n-[...catalogById.values()].filter(q=>q.subject===btn.dataset.subject&&q.math_legacy_duplicate).length;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?solvable+"問":"準備中"):""});
+  document.querySelectorAll("[data-subject]").forEach(btn=>{const n=totalFor(taxonomy,btn.dataset.subject);btn.disabled=catalogState==="ready"&&n===0;const solvable=n-[...catalogById.values()].filter(q=>q.subject===btn.dataset.subject&&q.math_legacy_duplicate).length;btn.querySelector(".subject-count").textContent=catalogState==="ready"?(n?solvable.toLocaleString("ja-JP")+"問":"準備中"):""});
 }
 // Reuse the same opt-in panel behavior without altering legacy taxonomy or saved ranges.
 function updateFocusSet({blockId,linksId,course,priorityKey,total,classification,path,label}){
@@ -710,7 +738,7 @@ function renderQuickStart(){
   const answers=quickLearning();let last=null;
   for(const [id,a] of Object.entries(answers)){if(!a||typeof a.lastAnswered!=="string"||!catalogById.has(id)||!subjects.includes(a.subject))continue;if(!last||a.lastAnswered>last.lastAnswered)last=a}
   const button=(label,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.addEventListener("click",fn);return b};
-  actions.replaceChildren();
+  actions.replaceChildren();actions.classList.toggle("returning",!!last);
   if(last){
     const wrong=Object.entries(answers).filter(([id,a])=>a&&a.subject===last.subject&&a.correct===false&&catalogById.has(id)).length;
     byId("quick-start-title").textContent="続きから";
@@ -720,7 +748,7 @@ function renderQuickStart(){
     const other=document.createElement("a");other.className="quiet";other.href="#subjects";other.textContent="ほかの教科を選ぶ ↓";actions.append(other);
   }else{
     byId("quick-start-title").textContent="まずは5問から";
-    byId("quick-start-note").textContent="教科を押すと、すぐに5問はじまります。範囲はあとから選べます。";
+    byId("quick-start-note").textContent="教科を押すと、すぐに5問はじまります。単元を決めて解くときは、下の「一問一答」から。";
     for(const value of subjects){const n=totalFor(taxonomy,value);if(!n)continue;actions.append(button(value+"の5問 →","",()=>quickStart(value,"normal")))}
   }
   // 〇✖（2026-12-20 試作）：公開されている教科だけ。四択の前の肩ならし。
@@ -728,7 +756,7 @@ function renderQuickStart(){
   if(tfSubjects.length){
     const label=document.createElement("p"),row=document.createElement("div");label.className="quick-label";label.textContent="〇✖で5問（答えるだけ・短時間）";row.className="tf-row";
     for(const value of tfSubjects){const a=document.createElement("a");a.className="tf-start";a.href="/tf.html?subject="+encodeURIComponent(value)+"&count=5";a.textContent=value;a.setAttribute("aria-label",value+"の〇✖5問");row.append(a)}
-    const quiet=actions.querySelector(".quiet");actions.insertBefore(label,quiet);actions.insertBefore(row,quiet);
+    actions.append(label,row);
   }
   box.hidden=!actions.children.length;
 }
@@ -778,6 +806,17 @@ function renderRadar(done){
   subjectOrder.forEach((s,i)=>{const [x,y]=vertex(i,1.22);const t=elem("text",{x,y,"text-anchor":"middle","dominant-baseline":"central",fill:"#141414","font-size":"13"});t.textContent=s;svg.append(t)});
   const desc=elem("title",{});desc.textContent=subjectOrder.map(s=>s+"："+(totals[s]?(done[s]?.size||0)+"/"+totals[s]+"問":"公開問題なし")).join("、");svg.append(desc);
 }
+// 問題数が多く、始めたばかりの図は点にしか見えない。教科ごとの「解いた数／全体」を文字と棒でも出す。
+function renderProgress(done){
+  const totals=tally(),list=byId("record-progress");
+  // 教科カードの問題数と同じ数え方にそろえる（重複登録の数学を除く）。
+  for(const q of catalogById.values())if(q.math_legacy_duplicate&&!done[q.subject]?.has(q.id))totals[q.subject]--;list.replaceChildren();
+  const ready=catalogState==="ready"&&Object.values(totals).some(Boolean);list.hidden=!ready;
+  if(!ready)return;
+  for(const s of subjectOrder){const li=document.createElement("li"),name=document.createElement("span"),bar=document.createElement("i"),fill=document.createElement("b"),n=document.createElement("span");
+    li.dataset.progress=s;name.textContent=s;bar.setAttribute("aria-hidden","true");fill.style.width=(totals[s]?done[s].size/totals[s]*100:0)+"%";if(done[s].size)fill.className="on";bar.append(fill);
+    n.textContent=done[s].size.toLocaleString("ja-JP")+" / "+totals[s].toLocaleString("ja-JP")+"問";li.append(name,bar,n);list.append(li)}
+}
 function render(){
   const entries=Object.entries(read()).filter(([id,r])=>r&&typeof r==="object"&&typeof r.correct==="boolean"&&subjectOrder.includes(r.subject)&&typeof r.major==="string"&&typeof r.minor==="string");
   const done={};for(const s of subjectOrder)done[s]=new Set();
@@ -788,7 +827,8 @@ function render(){
   byId("mistakes").textContent=entries.length?incorrect+"問":"—";
   byId("history-empty").hidden=entries.length>0;
   // まだ1問も解いていない生徒には、空の成績表を並べない。
-  byId("progress-compare").hidden=!entries.length;
+  // 同じ問題を解き直すまでは、初回と直近が必ず同じ数字になるので出さない。
+  byId("progress-compare").hidden=!entries.some(([,r])=>r.attempts>1);
   document.querySelectorAll("#history .has-record").forEach(node=>{node.hidden=!entries.length});
   // Compare the same set of IDs; older records without firstCorrect are not retroactively guessed.
   const comparable=entries.filter(([,r])=>typeof r.firstCorrect==="boolean");
@@ -802,7 +842,7 @@ function render(){
   byId("progress-compare-note").textContent=known
     ?"初回記録がある"+known+"問で比べています。"
     :"問題を解くと、ここで比べられます。";
-  renderRadar(done);
+  renderRadar(done);renderProgress(done);
   const untouched=subjectOrder.filter(s=>totalFor(taxonomy,s)>0&&done[s].size===0);
   const untouchedNode=byId("untouched-subjects");untouchedNode.replaceChildren();
   if(!untouched.length){const li=document.createElement("li");li.textContent=catalogState!=="ready"?"公開問題数の確認後に表示します。":subjectOrder.some(s=>totalFor(taxonomy,s)>0)?"公開中の教科はすべて学習済みです。":"公開問題はまだありません。";untouchedNode.append(li)}
