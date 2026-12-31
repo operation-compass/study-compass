@@ -9,7 +9,7 @@ const ignored = new Set(git('-c', '-i', '-X', '.assetsignore'));
 const served = git('-c').filter(f => !ignored.has(f));
 
 // サイトの表示に必要なファイル。新しいページを足すときは、ここにも足す。
-const PAGES = ['beta-storage.js', 'favicon.ico', 'home-v2.html', 'index.html', 'legacy-study.html', 'lessons.html', 'portal.html', 'robots.txt', 'select.html', 'sitemap.xml', 'study-guides.html', 'study-v2.css'];
+const PAGES = ['about.html', 'beta-storage.js', 'favicon.ico', 'home-v2.html', 'index.html', 'legacy-study.html', 'lessons.html', 'portal.html', 'robots.txt', 'select.html', 'sitemap.xml', 'study-guides.html', 'study-v2.css'];
 
 test('サイトに必要なファイルは配る', () => {
   for (const f of [...PAGES, 'data/published/questions.csv', 'assets/editorial/guides-v2.json', 'assets/editorial/lessons.json']) assert(served.includes(f), f);
