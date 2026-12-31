@@ -342,16 +342,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1F
 .hero .kicker[hidden]{display:none}.hero .kicker[hidden]+h1{margin-top:0}
 .guide-detail>.section-nav a{font-size:14px;font-weight:600;min-height:48px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left}
 .trail,header a.small,.chapter-head .small,.card .unit-marks,.points li{font-size:12px}
+
+/* ===== 2026-12-31 構成の見直し：全ページ共通のメニュー ===== */
+.site-nav{display:flex;align-items:center;gap:22px;font-family:var(--sans,"Noto Sans JP",sans-serif)}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;color:#141414;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.site-nav a[aria-current]{border-bottom-color:#141414}
+@media(hover:hover){.site-nav a:hover{border-bottom-color:#9C978E}}
+@media(max-width:520px){.site-nav{gap:12px}.site-nav a{font-size:12px;letter-spacing:0}}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F2EB;font:500 13px/1.5 var(--sans,"Noto Sans JP",sans-serif);letter-spacing:.02em;text-decoration:none}
+.foot-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+/* 目次：1段に並べ、読んでいる間も上に残す */
+.guide-detail>.section-nav,.guide-detail>.section-nav.has-media{position:sticky;top:0;z-index:5;background:var(--kami);grid-template-columns:repeat(4,minmax(0,1fr))}
+.guide-detail>.section-nav:has(a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+.guide-detail>.section-nav:has(a:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.guide-detail>.section-nav a{justify-content:center;text-align:center;padding:8px 2px}
+.guide-detail>.panel{scroll-margin-top:64px}
+@media(max-width:540px){.guide-detail>.section-nav a{font-size:12px;letter-spacing:0;min-height:44px}.guide-detail>.section-nav:has(a:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}.guide-detail>.panel{scroll-margin-top:104px}}
+@media(max-width:359px){.guide-detail>.section-nav:has(a:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 動画だけのとき、PCでは画像の右に題名とボタンを置く */
+@media(min-width:760px){.guide-detail>#video:not(:has(+#article)):has(.media-cover){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:28px;align-content:start}
+#video:not(:has(+#article)):has(.media-cover)>h2{grid-column:1/-1}#video:not(:has(+#article)):has(.media-cover)>.media-cover{grid-row:2/span 2;margin-bottom:0}#video:not(:has(+#article)):has(.media-cover)>p{align-self:end}#video:not(:has(+#article)):has(.media-cover)>.button{align-self:start}
+/* 1行が長くなりすぎないようにする */
+.guide-detail>#basics>p,#unit-worked>p{max-width:46em;margin-left:0;margin-right:0}}
+/* 一覧：検索と教科が最初の画面に入るように上の余白をつめる */
+.hero:not(:has(#quick-practice)){padding-top:20px;padding-bottom:16px;margin-bottom:14px}
+@media(max-width:540px){.subject-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.subject-tabs a{justify-content:center;text-align:center;padding:6px 2px;line-height:1.35;font-size:13px;min-height:52px}}
 </style></head>
 <body>
-<header><div class="wrap"><a class="brand" href="/high-school" aria-label="SHIRUNOERA 高校受験ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="210" height="22"></a><a class="small" href="/high-school">高校受験ホーム</a></div></header>
+<header><div class="wrap"><a class="brand" href="/high-school" aria-label="SHIRUNOERA 高校受験ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="210" height="22"></a><nav class="site-nav" aria-label="サイト内のメニュー"><a href="/high-school">高校受験</a><a href="/study-guides.html" aria-current="page">解説</a><a href="/select.html">SELECT</a></nav></div></header>
 <main class="wrap"><nav class="trail" id="trail" aria-label="パンくず">高校受験 / 単元別解説</nav>
 <div class="hero"><div class="kicker">SHIRUNOERA / STUDY GUIDE</div><h1 id="heading">単元別解説</h1><p id="subtitle">読む。理解する。問題を解く。</p></div>
 <p class="small" id="guide-lead">基礎から確認問題まで、単元ごとに学習できます。</p><p id="status" role="status">解説を取得しています。</p><div id="content"></div>
-<noscript>解説の表示にはJavaScriptが必要です。<a href="/high-school">高校入試へ</a></noscript></main><footer class="footer">SHIRUNOERA / STUDY GUIDE</footer>
+<noscript>解説の表示にはJavaScriptが必要です。<a href="/high-school">高校入試へ</a></noscript></main><footer class="footer"><nav class="foot-nav" aria-label="フッターのメニュー"><a href="/">総合ホーム</a><a href="/high-school">高校受験</a><a href="/study-guides.html">単元別解説</a><a href="/select.html">SELECT</a></nav>SHIRUNOERA / STUDY GUIDE</footer>
 <script>
 "use strict";
 const subjects=["国語","数学","理科","社会","英語"];
+// 並べて見せる順番（ほかのページと同じ）。番号は #guide-subject-3 のようなリンクで使っているので変えない。
+const shownOrder=["国語","数学","英語","理科","社会"].map(s=>subjects.indexOf(s));
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(label,href,cls="button secondary")=>{const a=el("a",label,cls);a.href=href;return a};
@@ -434,14 +462,14 @@ function index(rows){
  const root=$("content");
  const search=el("div",undefined,"guide-search"),label=el("label","単元名で探す"),box=el("input"),found=el("p","","small");box.type="search";box.id="guide-search";box.placeholder="例：不定詞、二次関数、江戸";box.autocomplete="off";label.htmlFor=box.id;found.setAttribute("role","status");search.append(label,box,found);root.append(search);
  const subjectNav=el("nav",undefined,"chapter-nav subject-tabs");subjectNav.setAttribute("aria-label","教科から探す");
- subjects.forEach((subject,i)=>{const n=rows.filter(g=>g.subject===subject&&isUnit(g)).length;subjectNav.append(link(subject+"（"+n+"）","#guide-subject-"+i,""))});root.append(subjectNav);
+ shownOrder.forEach(i=>{const subject=subjects[i],n=rows.filter(g=>g.subject===subject&&isUnit(g)).length;subjectNav.append(link(subject+"（"+n+"）","#guide-subject-"+i,""))});root.append(subjectNav);
  // 1単元1行。行のどこを押しても開く。動画・記事がある単元には印をつける。
  const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s・、。]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
  // ひらがなでも探せるように、本文のふりがな「漢字（かな）」を読みとして使う。
  const readings=new Map();for(const g of rows)for(const t of [...g.points,...g.terms.flat(),...g.exam])for(const m of t.matchAll(/([一-龠々]{2,})（([ぁ-んー]+)）/g))readings.set(m[1],m[2]);
  const kana=text=>[...readings].filter(([k])=>text.includes(k)).map(x=>x[1]).join(" ");
  function gridFor(subset){const grid=el("div",undefined,"grid");subset.forEach(g=>{const c=el("article",undefined,"card"),a=link("",guideUrl(g),""),marks=el("span",undefined,"unit-marks");if(g.video)marks.append(el("span","動画"));if(g.article)marks.append(el("span","記事"));a.append(el("h4",guideLabel(g),"unit-title"),el("p",g.title,"unit-deck"),marks);c.append(a);c.dataset.find=norm([guideLabel(g),kana(guideLabel(g)),chapterOf(g),g.title,...g.points].join(" "));grid.append(c)});return grid}
- for(const [i,s] of subjects.entries()){const subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"chapter guide-subject");block.id="guide-subject-"+i;const head=el("div",undefined,"chapter-head");head.append(el("span",String(i+1).padStart(2,"0"),"chapter-no"),el("h2",s),el("span",subset.filter(isUnit).length+"単元","small"));block.append(head);
+ for(const i of shownOrder){const s=subjects[i],subset=rows.filter(g=>g.subject===s);const block=el("section",undefined,"chapter guide-subject");block.id="guide-subject-"+i;const head=el("div",undefined,"chapter-head");head.append(el("span",String(shownOrder.indexOf(i)+1).padStart(2,"0"),"chapter-no"),el("h2",s),el("span",subset.filter(isUnit).length+"単元","small"));block.append(head);
  if(!subset.length){block.append(el("p","この教科の解説は準備中です。","small"));root.append(block);continue}
  // 正式単元を大単元ごとに先に並べ、これまでの解説は件数を分けて最後に折りたたむ（消さない。元のURLもそのまま）。
  const groupOf=g=>isUnit(g)?chapterOf(g):OLD_GROUP,groups=[...new Set(subset.map(groupOf))].sort((a,b)=>(a===OLD_GROUP)-(b===OLD_GROUP));
@@ -452,7 +480,7 @@ function index(rows){
  // 折りたたんだ「これまでの解説」へのリンクは、開いてから移動する。
  // 表示するのは選んだ1教科だけ（はじめは国語）。検索中は全教科から合う単元だけを出す。
  const blocks=[...root.querySelectorAll(".guide-subject")];let current=0;
- const showSubject=i=>{current=i;blocks.forEach((b,j)=>{b.hidden=j!==i});subjectNav.querySelectorAll("a").forEach((a,j)=>{if(j===i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})};
+ const showSubject=i=>{current=i;blocks.forEach(b=>{b.hidden=b.id!=="guide-subject-"+i});subjectNav.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")==="#guide-subject-"+i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})};
  const filter=()=>{const word=norm(box.value),cards=[...root.querySelectorAll(".card")];let n=0;for(const c of cards){c.hidden=!!word&&!c.dataset.find.includes(word);if(word&&!c.hidden)n++}
   for(const c of root.querySelectorAll(".guide-category")){const hit=!!c.querySelector(".card:not([hidden])");c.hidden=!hit;const more=c.querySelector(":scope > details");if(more)more.open=!!word&&hit}
   for(const nav of root.querySelectorAll(".chapter-nav"))nav.hidden=!!word;
