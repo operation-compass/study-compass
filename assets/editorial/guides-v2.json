@@ -6073,6 +6073,7 @@
     {
       "id": "SHR-JHS-U-MAT-020",
       "subject": "数学",
+      "video": {"title": "【数学】二次方程式｜因数分解の解き方・解が二つある理由【高校入試】", "url": "https://www.youtube.com/watch?v=uzqR-fpap18", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-MAT-020-video.webp", "width": 640, "height": 360}},
       "path": [
         "方程式",
         "二次方程式"
@@ -6190,6 +6191,7 @@
     {
       "id": "SHR-JHS-U-MAT-021",
       "subject": "数学",
+      "video": {"title": "【数学】関数 y＝ax²｜放物線・変域・変化の割合【高校入試】", "url": "https://www.youtube.com/watch?v=ILTI_6aWQew", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-MAT-021-video.webp", "width": 640, "height": 360}},
       "path": [
         "関数",
         "関数 y=ax²"
@@ -6315,6 +6317,7 @@
     {
       "id": "SHR-JHS-U-MAT-022",
       "subject": "数学",
+      "video": {"title": "【数学】相似｜相似比と三角形の相似条件・平行線【高校入試】", "url": "https://www.youtube.com/watch?v=ynxPK6g2qKE", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-MAT-022-video.webp", "width": 640, "height": 360}},
       "path": [
         "図形",
         "相似"
@@ -17161,6 +17164,7 @@
     {
       "id": "SHR-JHS-U-SOC-028",
       "subject": "社会",
+      "article": {"title": "縄文時代｜土器と竪穴住居の縄文の暮らし", "url": "https://note.com/shirunoera/n/na736ce032828", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-028-article.webp", "width": 960, "height": 502}},
       "path": [
         "歴史",
         "原始・古代",
@@ -17301,6 +17305,7 @@
     {
       "id": "SHR-JHS-U-SOC-029",
       "subject": "社会",
+      "article": {"title": "弥生時代｜稲作と金属器が変えた暮らし", "url": "https://note.com/shirunoera/n/nac7d6de52506", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-029-article.webp", "width": 960, "height": 502}},
       "path": [
         "歴史",
         "原始・古代",
@@ -17441,6 +17446,7 @@
     {
       "id": "SHR-JHS-U-SOC-030",
       "subject": "社会",
+      "article": {"title": "古墳時代｜大きな古墳と豪族の時代", "url": "https://note.com/shirunoera/n/n9c6bbbd67a7d", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-030-article.webp", "width": 960, "height": 502}},
       "path": [
         "歴史",
         "原始・古代",
@@ -17581,6 +17587,7 @@
     {
       "id": "SHR-JHS-U-SOC-031",
       "subject": "社会",
+      "article": {"title": "飛鳥時代｜仏教と政治改革の飛鳥時代", "url": "https://note.com/shirunoera/n/nb216f834ed23", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-031-article.webp", "width": 960, "height": 502}},
       "path": [
         "歴史",
         "原始・古代",
@@ -17727,6 +17734,7 @@
     {
       "id": "SHR-JHS-U-SOC-032",
       "subject": "社会",
+      "article": {"title": "律令国家のしくみ｜律令で国を治める仕組み", "url": "https://note.com/shirunoera/n/nefe51016d8eb", "image": {"src": "/assets/editorial/unit-media/SHR-JHS-U-SOC-032-article.webp", "width": 960, "height": 502}},
       "path": [
         "歴史",
         "原始・古代",
