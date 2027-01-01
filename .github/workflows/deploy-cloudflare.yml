@@ -30,6 +30,7 @@ jobs:
           node --test tests/true-false-feed.test.mjs
           node --test tests/build-published-questions.test.mjs
           node --test tests/public-files.test.mjs
+          node --test tests/web-analytics.test.mjs
           node --test tests/traffic-analytics.test.mjs
           python3 -m unittest discover -s tests -p 'test_traffic_report.py'
           node tests/live-catalog-home.test.cjs

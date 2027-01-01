@@ -49,14 +49,15 @@ const src=fs.readFileSync('worker.js','utf8');
    assert.equal(await page.locator('#missed').isVisible(),true);
    assert.deepEqual(await page.locator('#missed-list li').allInnerTexts(),['答え「'+seen[0].a+'」　'+seen[0].q]);
    const link=page.locator('#choice-link');
-   assert.equal(await link.isVisible(),true);assert.equal(await link.innerText(),seen[0].r.at(-1)+'の四択5問 →','間違えた問題の単元へつなぐ');target=seen[0].r;
+   assert.equal(await link.isVisible(),true);// 分類名（r）で5問に届かない単元は、正式単元の四択5問（s＝[単元ID,単元名]）へつなぐ（2027-01-02 公開分から）
+   assert.equal(await link.innerText(),(seen[0].s?seen[0].s[1]:seen[0].r.at(-1))+'の四択5問 →','間違えた問題の単元へつなぐ');target=seen[0];
    if(run<39)await page.locator('#again').click();
   }
   assert.equal(doguBoth,0);
   // 四択5問へのボタンから、間違えた問題の単元の四択が5問で始まる
   const href=await page.locator('#choice-link').getAttribute('href');
   const u=new URL(href,'https://study.example');
-  assert.deepEqual(JSON.parse(u.searchParams.get('range')),target);
+  if(target.s)assert.equal(u.searchParams.get('unit_set'),target.s[0]);else assert.deepEqual(JSON.parse(u.searchParams.get('range')),target.r);
   studyBody=(await call(u.pathname+u.search)).body;
   await page.locator('#choice-link').click();await page.waitForURL(/study\.html/);
   await page.waitForFunction(()=>/\/ [0-9]+ 問/.test(document.querySelector('#progress')?.textContent||''));

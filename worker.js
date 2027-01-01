@@ -4536,9 +4536,17 @@ function friendlyErrorPage(request,response){
   const [title,note]=response.status===404?["ページが見つかりません","アドレスが変わったか、まだ公開されていないページです。"]:response.status<500?["この条件では開けませんでした","出題条件がいまの公開内容と合っていません。もう一度選び直してください。"]:["ただいま表示できません","少し時間をおいて、もう一度開いてください。学習記録はこの端末に残っています。"];
   return new Response(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}｜SHIRUNOERA</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F5F2EB"><link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"><style>*{box-sizing:border-box}body{margin:0;background:#F5F2EB;color:#141414;font:16px/1.8 "Noto Sans JP","Hiragino Kaku Gothic ProN",system-ui,sans-serif}header{border-bottom:1px solid #D9D4CB;padding:22px 20px}header img{display:block}main{max-width:560px;margin:auto;padding:48px 20px 72px}h1{font-size:25px;line-height:1.5;margin:0 0 10px}p{margin:0 0 26px;color:#57534C}a{color:#141414}main a{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:12px 16px;margin-top:10px;border:1px solid #141414;background:#FFFDF8;font-weight:700;text-decoration:none}main a.primary{background:#141414;color:#F5F2EB}a:focus-visible{outline:3px solid #1F3F73;outline-offset:3px}</style></head><body><header><a href="/" aria-label="SHIRUNOERA 総合ホーム"><img src="/assets/brand/wordmark.svg" alt="SHIRUNOERA" width="200" height="21"></a></header><main><h1>${title}</h1><p>${note}</p><a class="primary" href="/high-school">問題を解く <span aria-hidden="true">→</span></a><a href="/study-guides.html">単元別解説を読む <span aria-hidden="true">→</span></a><a href="/">総合ホームへ <span aria-hidden="true">→</span></a></main></body></html>`,{status:response.status,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 }
+// アクセス解析（Cloudflare Web Analytics、2027-01-02 編集長決定）。本番で正常に開けたページの最後に、計測コードを1回だけ入れる。
+// 全ページがここを通るので、各HTMLには書かない（二重に数えないため）。プレビューや手元の確認では入れない。
+const ANALYTICS_HOST="shirunoera.occompass-info.workers.dev";
+const ANALYTICS_SNIPPET=`<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f24c4bc70844a34b97beca646af9311"}'></script><!-- End Cloudflare Web Analytics -->`;
+function withAnalytics(request,response){
+  if(request.method!=="GET"||response.status!==200||new URL(request.url).hostname!==ANALYTICS_HOST||!(response.headers.get("Content-Type")||"").startsWith("text/html")||typeof HTMLRewriter==="undefined")return response;
+  return new HTMLRewriter().onDocument({end(end){end.append(ANALYTICS_SNIPPET,{html:true})}}).transform(response);
+}
 export default {
   async fetch(request, env) {
-    return friendlyErrorPage(request,await siteResponse(request,env));
+    return withAnalytics(request,friendlyErrorPage(request,await siteResponse(request,env)));
   }
 };
 async function siteResponse(request, env) {
