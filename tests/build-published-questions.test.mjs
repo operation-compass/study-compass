@@ -179,6 +179,51 @@ test('新DB：公開済みの下書きを保留にすると非公開、内容を
   assert.equal(parseCsv(next.csv)[1][13], '解説');
 });
 
+test('新DB：公開中の問題の修正版は、①②OKのときだけ教科タブの元の行より優先し、掲載順は変えない', async () => {
+  const prev = live([q('A'), q('B'), q('C')]);
+  const legacy = () => ({checked_at: 'legacy', checked_by: '', fingerprint: 'x'});
+  const ledger = {schema: 1, questions: {A: legacy(), B: legacy(), C: legacy()}};
+  const run = (drafts, over = {}) => buildPublished({sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[1], over.subject ?? [q('A'), q('B'), q('C')]), draftTab(drafts)]), previousCsv: over.prev ?? prev, ledger: over.ledger ?? ledger, allowDecrease: true});
+  const text = (r, id) => parseCsv(r.csv).find(x => x[0] === id)?.[7];
+  const fixed = over => okDraft('B', {question_text: '直した問題文', ...over});
+
+  const done = await run([fixed()]);
+  assert.deepEqual(ids(done.csv), ['A', 'B', 'C']);
+  assert.equal(text(done, 'B'), '直した問題文');
+  assert.deepEqual(done.report.updated.map(x => x.id), ['B']);
+  assert.equal(done.report.skipped.length, 0);
+  assert.equal(done.ledger.questions.B.checked_at, '2026-12-18');
+
+  // ①②・status・checked_at のどれかが欠けた修正版と、公開前の保留は、公開中の内容を変えない。
+  for (const over of [{check1_answer: ''}, {check2_content: ''}, {status: '下書き'}, {checked_at: ''}, {check1_answer: '保留'}, {status: '保留'}]) {
+    const r = await run([fixed(over)]);
+    assert.equal(r.csv, prev, JSON.stringify(over));
+    assert.deepEqual(r.ledger.questions, ledger.questions);
+    assert.match(r.report.skipped[0].reason, /修正版/);
+  }
+  // ③不合格の修正版も、公開中の内容を変えない。
+  const bad = await run([fixed({correct_answer: '選択肢にない'})]);
+  assert.equal(bad.csv, prev);
+  assert.match(bad.report.keptOld[0].reason, /③/);
+
+  // 教科タブで取り下げた問題は、修正版が①②OKでも公開しない。
+  const down = await run([fixed()], {subject: [q('A'), q('B', {publish_flag: 'FALSE'}), q('C')]});
+  assert.deepEqual(ids(down.csv), ['A', 'C']);
+
+  // 修正版を公開したあと：同じ内容なら変更なし、書き換えは checked_at 更新まで前の内容、①②を消しても前の内容、保留は非公開。
+  const after = {prev: done.csv, ledger: done.ledger};
+  assert.equal((await run([fixed()], after)).csv, done.csv);
+  assert.equal(text(await run([fixed({question_text: '再変更'})], after), 'B'), '直した問題文');
+  assert.equal(text(await run([fixed({question_text: '再変更', checked_at: '2026-12-19'})], after), 'B'), '再変更');
+  assert.equal(text(await run([fixed({check1_answer: ''})], after), 'B'), '直した問題文');
+  assert.deepEqual(ids((await run([fixed({check1_answer: '保留'})], after)).csv), ['A', 'C']);
+});
+
+test('新DB：教科タブにあっても公開していない問題は、下書きタブに同じIDを足しても公開しない', async () => {
+  const r = await buildPublished({sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[1], [q('A'), q('N')]), draftTab([okDraft('N')])]), previousCsv: live([q('A')])});
+  assert.deepEqual(ids(r.csv), ['A']);
+});
+
 test('継続リストの問題はシートに無くても公開を続け、リスト外で消えた問題は数に入る', async () => {
   const prev = live([q('A1'), q('C1'), q('C2'), q('GONE')]);
   const r = await buildPublished({previousCsv: prev, sheetCsv: combineTabs([subjectTab(SUBJECT_TABS[1], [q('A1')])]), carryover: ['C1', 'C2']});

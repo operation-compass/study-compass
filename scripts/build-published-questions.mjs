@@ -19,6 +19,8 @@
 //   legacy＝移行済みの問題（公開中と同じ内容なら継続）、hold＝新DBで取り下げた問題（非公開）、
 //   check＝下書きタブの問題（①②とstatusで判定）。
 //   check の行は status が「①②OK」で、①②が両方OK、checked_at が入っているときだけ公開する。
+//   公開中の移行済みの問題と同じIDの行が下書きタブにあれば「修正版」とみなし、上の条件がそろったときだけ
+//   元の行より優先する。チェック前の修正版は使わない。元の行が取り下げ（hold）なら取り下げが優先。
 // - --only-priority（重要度だけ更新）は、公開中の問題の★だけを新DBの値にする。
 //   問題の追加・取り下げ・内容の変更はせず、新DBの★が空の問題は公開中の値を残す。
 // - 継続リスト（carryover.json）に載っている問題は、シートに無くても前回の内容のまま公開を続ける。
@@ -134,6 +136,26 @@ const REASON_JA = {
 };
 const reasonJa = r => REASON_JA[r] || r;
 
+// 公開中の移行済みの問題（教科タブの legacy 行）と、同じIDの下書きタブの行（修正版）の組を探す。
+// use＝元の行の代わりに修正版を判定に使う。
+function findRevisions(rows, {get, previous, ledger}) {
+  const originals = new Map(), revisions = new Map();
+  for (const cells of rows) {
+    const id = get(cells, 'question_id'), mode = get(cells, 'row_mode');
+    if (!previous.has(id)) continue;
+    if (mode !== 'check') { if (!originals.has(id)) originals.set(id, {cells, mode}); continue; }
+    const original = originals.get(id);
+    if (!original || original.mode !== 'legacy' || revisions.has(id)) continue;
+    const c1 = get(cells, 'check1_answer'), c2 = get(cells, 'check2_content'), status = get(cells, 'status');
+    const ready = OK_VALUES.has(c1) && OK_VALUES.has(c2) && status === '①②OK' && get(cells, 'checked_at') !== '';
+    // 修正版をすでに公開したあとの「保留」は、ほかの下書きの問題と同じく取り下げとして扱う。
+    const held = HOLD_VALUES.has(c1) || HOLD_VALUES.has(c2) || status === '保留';
+    const live = (ledger.questions[id]?.checked_at ?? 'legacy') !== 'legacy';
+    revisions.set(id, {original: original.cells, draft: cells, use: ready || (held && live)});
+  }
+  return revisions;
+}
+
 export async function buildPublished({sheetCsv, previousCsv = null, ledger = {schema: 1, questions: {}}, allowDecrease = false, carryover = [], onlyNewFourChoice = false, onlyNewTrueFalse = false, expectedAdditions = null, today = new Date().toISOString().slice(0, 10)}) {
   if (onlyNewFourChoice && onlyNewTrueFalse) throw Error('「新規四択だけ追加」と「新規〇✖だけ追加」は同時に使えません');
   // 新規追加専用モード：形式と出所のタブの両方で絞り、既公開の行には触らない。
@@ -172,8 +194,16 @@ export async function buildPublished({sheetCsv, previousCsv = null, ledger = {sc
   const report = {added: [], updated: [], unchanged: 0, held: [], keptOld: [], skipped: [], waiting: 0, continued: 0, removed: [], carried: [], excluded: [], preserved: only ? previous.size : 0};
   const get = (cells, name) => (cells[col[name]] ?? '').trim();
 
+  const revisions = perRow && !only ? findRevisions(rows.slice(1), {get, previous, ledger}) : new Map();
+
   for (const [n, cells] of rows.slice(1).entries()) {
     const line = n + 2;
+    const revision = revisions.get(get(cells, 'question_id'));
+    if (revision && revision.use && cells === revision.original) continue;
+    if (revision && !revision.use && cells === revision.draft) {
+      report.skipped.push({line, id: get(cells, 'question_id'), reason: '修正版の①②チェックがそろっていないため、まだ使いません（公開中の内容は変わりません）'});
+      continue;
+    }
     const rec = Object.fromEntries(BASE_COLUMNS.map(c => [c, cells[col[c]] ?? '']));
     const id = rec.question_id.trim();
     if (!id) { report.skipped.push({line, id: '(IDなし)', reason: '問題IDが空です'}); continue; }
