@@ -16,6 +16,7 @@ on:
       - 'tests/true-false-feed.test.mjs'
       - 'tests/true-false-browser.test.cjs'
       - 'tests/true-false-polish-browser.test.cjs'
+      - 'tests/true-false-line-breaks-browser.test.cjs'
       - 'tests/true-false-choice-link.test.mjs'
       - 'tests/unit-page.test.mjs'
       - 'tests/unit-page-browser.test.cjs'
@@ -74,6 +75,7 @@ jobs:
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/web-polish-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-polish-browser.test.cjs
+          PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/true-false-line-breaks-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/eng-math-display-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/study-explanations-browser.test.cjs
           PLAYWRIGHT_CORE="$RUNNER_TEMP/shirunoera-ui-test/node_modules/playwright-core" node tests/unit-page-browser.test.cjs
