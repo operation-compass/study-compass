@@ -32,14 +32,16 @@ test('どの教科の〇✖も、四択が5問以上ある範囲だけを渡す'
 });
 test('英語：同じ名前の四択が少なくても、同じ単元の四択へつなぐ', async () => {
   const all = (await tfItems('英語')).filter(q => q.id.includes('-ENG-019-') || /現在完了/.test(q.unit));
-  assert.ok(all.length >= 5 && all.every(q => q.r?.at(-1) === '現在完了'), JSON.stringify(all.map(q => q.r)));
+  // 2027-01-02：「現在完了進行形」の〇✖も公開されたので、それぞれ自分と同じ単元名の四択へつながることを確かめる。
+  assert.ok(all.filter(q => q.unit === '現在完了').length >= 5 && all.every(q => q.r?.at(-1) === q.unit), JSON.stringify(all.map(q => q.r)));
 });
 test('理科・社会：四択がある範囲はそのまま渡す', async () => {
   const sci = (await tfItems('理科')).filter(q => q.unit === '電力と発熱');
   assert.ok(sci.length >= 5 && sci.every(q => JSON.stringify(q.r) === JSON.stringify(['物理・電流とその利用', '電力と発熱'])));
   const soc = await tfItems('社会');
   assert.ok(soc.some(q => JSON.stringify(q.r) === JSON.stringify(['歴史', '原始・古代', '縄文時代'])));
-  assert.ok(soc.every(q => Array.isArray(q.r)));
+  // 2027-01-02：分類名で5問に届かない単元は、正式単元の四択5問（s）へつながる。s の中身が5問以上あることは最初のテストで確かめている。
+  assert.ok(soc.every(q => Array.isArray(q.r) || q.s));
 });
 test('正式単元のどれに〇✖を足しても、分類名が違っていても、その単元の四択5問へつながる', async () => {
   const units = JSON.parse(fs.readFileSync('assets/editorial/guides-v2.json', 'utf8')).guides.filter(g => g.id.startsWith('SHR-JHS-U-'));
